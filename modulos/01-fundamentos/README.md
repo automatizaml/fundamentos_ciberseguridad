@@ -1,6 +1,8 @@
 # Módulo 01 — Introducción a la ciberseguridad
 
-[Regresar al programa](../../docs/programa.md) · [Guía del estudiante](../../docs/guia-estudiante.md)
+[Regresar al programa](../../docs/programa.md) · [Guía del estudiante](../../docs/guia-estudiante.md) · [Siguiente: módulo 02](../02-arquitectura/README.md)
+
+**Estado editorial:** aprobado por Luciano Badilla el 19-12-2026.
 
 **Nivel:** inicial, sin conocimientos previos. **Tiempo estimado:** 8–12 horas (lectura, prácticas y evaluación). Estimación no pilotada.
 

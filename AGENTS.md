@@ -6,4 +6,6 @@ Leer README.md, CONTRIBUTING.md, docs/seguridad-laboratorios.md y docs/avance.md
 
 Los laboratorios solo usan entornos propios, aislados y autorizados, datos sintéticos y pruebas de controles. No usar secretos, datos personales ni sistemas ajenos. Ejecutar pruebas de código cuando sea posible, registrar sistema/versiones y resultados reales; distinguir una guía teórica de una prueba ejecutada. No marcar una unidad como aprobada sin aceptación del autor.
 
+Criterio de programación aprobado el 19-12-2026: en los módulos siguientes, incluir preferentemente dos o más programas o prácticas de código originales, y más cuando lo justifique la materia. Explicar el código, guiar la ejecución y modificación, mostrar resultados esperados y comprobar también casos negativos con pruebas. Elegir el lenguaje adecuado (Python como base); introducir otras herramientas cuando enseñen el mecanismo mejor. Evitar código ornamental o redundante; justificar una excepción si la materia requiere principalmente práctica documental.
+
 Preferir estándar de Markdown de GitHub y Python sin dependencias innecesarias. Registrar decisiones, limitaciones y avance por módulo. No publicar información privada o nuevas credenciales.

@@ -4,8 +4,8 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 
 | Módulo | Temas | Evidencia práctica prevista |
 |---:|---|---|
-| 01 | Introducción, CIA, activos, amenazas, riesgo, ética, NIST CSF | Inventario y registro de riesgo; evidencia SHA-256 |
-| 02 | Arquitectura de computadores, CPU, memoria, almacenamiento, privilegios | Inspección local de memoria, procesos y archivos |
+| [01](../modulos/01-fundamentos/README.md) | Introducción, CIA, activos, amenazas, riesgo, ética, NIST CSF | Inventario y registro de riesgo; evidencia SHA-256 |
+| [02](../modulos/02-arquitectura/README.md) | Arquitectura de computadores, CPU, memoria, almacenamiento, privilegios | Representación binaria, CPU y memoria simuladas, persistencia validada y perfil del propio proceso |
 | 03 | Windows y Linux; kernel, servicios, permisos, identidades | Matriz de permisos y configuración local |
 | 04 | Python, Bash, PowerShell, Git y pruebas | Analizador de registros y pruebas unitarias |
 | 05 | OSI y TCP/IP, Ethernet, ARP, IPv4/IPv6 y VLAN | Diagrama y captura de tráfico propio |
@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 02–32.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 03–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas.
 
 ## Requisitos de aprendizaje
 

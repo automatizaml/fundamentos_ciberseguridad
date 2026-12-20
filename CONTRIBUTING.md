@@ -16,6 +16,10 @@ Este proyecto privilegia rigurosidad, originalidad, utilidad profesional y verif
 
 Alcance autorizado, requisitos y versiones, arquitectura, pasos, resultados esperados, interpretación, evidencia, errores frecuentes, método de recuperación y evaluación.
 
+## Programación como práctica recurrente
+
+En cada nueva unidad se incluirán preferentemente al menos dos prácticas de código, idealmente más si son relevantes. Cada programa tendrá un propósito pedagógico distinto, explicaciones de sus partes y relación con la teoría, instrucciones para ejecutarlo y modificarlo, salida esperada y pruebas positivas y negativas cuando apliquen. Usar ejemplos sintéticos y seguros. Evitar dependencias sin valor didáctico; distinguir lenguajes, sistemas y versiones efectivamente probados. No sustituir comprensión por copiar y pegar comandos.
+
 Para cambios de contenido, preservar numeración y enlaces, usar ejemplos sintéticos, evitar copiar documentación externa y documentar licencias de cualquier material incorporado. Si se deriva contenido con licencia específica, verificar compatibilidad con la licencia que decida el titular antes de publicar.
 
 ## Revisión
