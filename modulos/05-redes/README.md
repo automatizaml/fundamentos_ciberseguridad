@@ -1,6 +1,6 @@
 # Módulo 05 — Arquitectura de redes y modelo OSI/TCP-IP
 
-[Anterior: módulo 04](../04-programacion/README.md) · [Programa](../../docs/programa.md)
+[Anterior: módulo 04](../04-programacion/README.md) · [Siguiente: módulo 06](../06-protocolos/README.md) · [Programa](../../docs/programa.md)
 
 **Nivel:** inicial a intermedio. **Dedicación estimada:** 24–32 horas (no pilotada). Requiere módulos 01–04, Python 3.10+ y terminal. Wireshark o TShark opcionales, solo lectura del archivo sintético; captura loopback en VM propia aislada es una ampliación opcional, con herramienta y permisos previamente autorizados. No se requieren privilegios administrativos, red externa ni librerías Python adicionales.
 
