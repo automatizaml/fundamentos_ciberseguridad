@@ -1,6 +1,6 @@
 # Seguridad de los laboratorios
 
-Las prácticas iniciales son locales, usan datos ficticios y no realizan conexiones externas. El módulo 04 permite solamente un par de sockets conectados localmente, creado por el propio programa para aprender framing, sin exponer servicios a terceros. Las futuras prácticas deben observar estos límites:
+Las prácticas iniciales son locales, usan datos ficticios y no realizan conexiones externas. El módulo 04 permite solamente un par de sockets conectados localmente, creado por el propio programa para aprender framing, sin exponer servicios a terceros. El módulo 05 genera y analiza un PCAP sintético offline (no transmite ni reproduce tramas) y envía un único datagrama UDP entre dos sockets del propio proceso en 127.0.0.1. La captura de ese flujo es una ampliación opcional solo en una VM propia aislada, restringida al puerto seleccionado y con permisos ya autorizados. No se realizan escaneos, consultas de red externas ni cambios en configuración. Las futuras prácticas deben observar estos límites:
 
 - Define por escrito qué activos, cuentas, personas, técnicas y horarios están autorizados. Que un servicio esté accesible por Internet no autoriza a probarlo.
 - No uses IP, dominios, servicios, equipos, datos ni credenciales de terceros. Las pruebas serán sobre máquinas propias o entornos expresamente autorizados.

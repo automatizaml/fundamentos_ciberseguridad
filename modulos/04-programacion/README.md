@@ -1,6 +1,6 @@
 # Módulo 04 — Fundamentos de programación aplicada a ciberseguridad
 
-[Anterior: módulo 03](../03-sistemas-operativos/README.md) · [Programa](../../docs/programa.md)
+[Anterior: módulo 03](../03-sistemas-operativos/README.md) · [Siguiente: módulo 05](../05-redes/README.md) · [Programa](../../docs/programa.md)
 
 **Nivel:** inicial a intermedio. **Dedicación estimada:** 24–32 horas (no pilotada). Requisitos: módulos 01–03, editor y terminal, Python 3.10+. Bash/GNU Linux y Git opcionales según laboratorio; PowerShell 5.1/7 en Windows, opcional. No se necesitan librerías externas ni permisos administrativos. Todos los registros son sintéticos de SAD, empresa ficticia. Se utiliza un par de sockets conectados localmente, sin abrir un servicio de red a terceros.
 
@@ -58,3 +58,5 @@ En seguridad, automatizar no consiste en ejecutar comandos más rápido. Consist
 [Evaluación y proyecto de cierre](evaluacion.md) · [Soluciones y rúbrica](soluciones.md) · [Glosario](glosario.md) · [Referencias](../../docs/referencias.md) · [Registro de pruebas](registro-pruebas.md).
 
 Los seis programas Python y Bash se probaron en Linux. PowerShell y Windows no se ejecutaron en esta entrega. Los ejemplos adicionales de anexos son referencias: no se ejecutaron exhaustivamente. El objetivo de aprendizaje es reproducir e interpretar, no copiar comandos indiscriminadamente.
+
+Estado editorial: aprobado por Luciano Badilla el 19-12-2026.

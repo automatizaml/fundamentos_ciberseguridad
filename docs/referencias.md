@@ -48,6 +48,20 @@ Consulta inicial: 19-12-2026. Las fuentes respaldan conceptos; no se incorporan 
 | R42 | GNU Bash. [Manual bash(1)](https://man7.org/linux/man-pages/man1/bash.1.html), consultado 19-12-2026; versión local Bash 5.2.37 | Expansiones, códigos de estado, pipelines y opciones |
 | R43 | Microsoft. [about_Try_Catch_Finally](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_try_catch_finally?view=powershell-7.5) y [about_Automatic_Variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.5), documentación PowerShell 7.5 | Excepciones y variables de estado nativo |
 
+| R44 | ITU-T. [Recomendación X.200, modelo de referencia OSI](https://www.itu.int/ITU-T/recommendations/rec.aspx?lang=es&rec=2820), 1994; IETF [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122), 1989 | Modelos y arquitectura de Internet |
+| R45 | IETF [RFC 9542](https://www.rfc-editor.org/info/rfc9542/), 2024; IANA [IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml) | Identificadores de enlace y EtherType |
+| R46 | IETF [RFC 826](https://www.rfc-editor.org/rfc/rfc826), 1982 | ARP, resolución IPv4/Ethernet |
+| R47 | IETF [RFC 791](https://www.rfc-editor.org/rfc/rfc791), 1981; [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632), 2006; [RFC 3021](https://www.rfc-editor.org/rfc/rfc3021), 2000 | IPv4, CIDR y /31 punto a punto; RFC 791 tiene actualizaciones |
+| R48 | IETF [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918), 1996; [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), 2010; [RFC 3849](https://www.rfc-editor.org/rfc/rfc3849), 2004 | IPv4 privada y bloques IPv4/IPv6 de documentación |
+| R49 | IETF [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200), 2017; [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291), 2006 | IPv6, cabecera y direcciones |
+| R50 | IETF [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861), 2007 | Neighbor Discovery y alcance de enlace |
+| R51 | IEEE 802.1. [IEEE 802.1Q revision 2022](https://1.ieee802.org/maintenance/p802-1q-rev/); [página histórica 802.1Q](https://www.ieee802.org/1/pages/802.1Q.html) | Puentes y VLAN; no sustituye el texto normativo |
+| R52 | IETF [RFC 768](https://www.rfc-editor.org/rfc/rfc768), 1980; [RFC 1071](https://www.rfc-editor.org/rfc/rfc1071), 1988 | UDP y cálculo de checksum |
+| R53 | IETF OPSAWG [PCAP Capture File Format](https://datatracker.ietf.org/doc/draft-ietf-opsawg-pcap/), borrador -09 consultado | Estructura PCAP clásico; documento en proceso, no citar como RFC definitivo |
+| R54 | Wireshark [User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/); [Wireshark display filters](https://www.wireshark.org/docs/man-pages/wireshark-filter.html); [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html) | Filtros de visualización y lectura; comprobar campos y versión instalada; para BPF consultar man tcpdump y man pcap-filter |
+| R55 | Python Software Foundation [ipaddress](https://docs.python.org/3.12/library/ipaddress.html), Python 3.12 | Direcciones, interfaces, subredes y operaciones de prefijos |
+| R56 | Linux [ip-neighbour(8)](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html), [bridge(8)](https://man7.org/linux/man-pages/man8/bridge.8.html), Microsoft [NetTCPIP](https://learn.microsoft.com/en-us/powershell/module/nettcpip/?view=windowsserver2025-ps) | Consultas de red local; macOS consultar manuales instalados; verificar compatibilidad de comandos y permisos |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

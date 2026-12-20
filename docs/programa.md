@@ -8,7 +8,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | [02](../modulos/02-arquitectura/README.md) | Arquitectura de computadores, CPU, memoria, almacenamiento, privilegios | Representación binaria, CPU y memoria simuladas, persistencia validada y perfil del propio proceso |
 | [03](../modulos/03-sistemas-operativos/README.md) | Windows y Linux; kernel, servicios, permisos, identidades, AD DS | Matrices POSIX/DACL, procesos propios, eventos sintéticos, diagnóstico Bash y PowerShell, catálogos de comandos |
 | [04](../modulos/04-programacion/README.md) | Python, tipos, regex, CSV/JSON, integridad, sockets locales, Bash, PowerShell, Git y pruebas | Inventario, analizador de eventos/CLI, reportes CSV/JSON, manifiesto, mensajes locales, pruebas y regresión Git |
-| 05 | OSI y TCP/IP, Ethernet, ARP, IPv4/IPv6 y VLAN | Diagrama y captura de tráfico propio |
+| [05](../modulos/05-redes/README.md) | OSI y TCP/IP, Ethernet, ARP/ND, IPv4/IPv6, VLAN y encapsulación | Diagrama, cálculo CIDR, modelo de VLAN, PCAP sintético offline y datagrama loopback propio |
 | 06 | TCP, UDP, DNS, DHCP, HTTP, QUIC | Interpretación de paquetes y solicitudes locales |
 | 07 | Enrutamiento, NAT, puertos, ICMP | Topología simulada y comprobación de conectividad |
 | 08 | Firewalls, VPN, proxies, segmentación y Zero Trust | Políticas y validación de aislamiento |
@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 05–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 06–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 
