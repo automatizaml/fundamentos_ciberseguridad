@@ -1,6 +1,6 @@
 # Módulo 06 — Protocolos de comunicación: TCP, UDP, DNS, DHCP, HTTP y QUIC
 
-[Anterior: módulo 05](../05-redes/README.md) · [Programa](../../docs/programa.md)
+[Anterior: módulo 05](../05-redes/README.md) · [Programa](../../docs/programa.md) · [Siguiente: módulo 07](../07-enrutamiento/README.md)
 
 **Nivel:** intermedio a avanzado (partiendo de los fundamentos previos). **Dedicación estimada:** 36–48 horas, sin pilotaje. Requisitos: módulos 01–05, Python 3.10+ (verificado 3.12.16), terminal y editor. Opcionales: curl, Wireshark, TShark o tcpdump para PCAP sintético. No se necesitan privilegios administrativos ni librerías Python adicionales.
 

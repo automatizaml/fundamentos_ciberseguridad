@@ -10,7 +10,7 @@ Aprender ciberseguridad exige comprender primero los sistemas que se protegen. E
 
 1. Lee la [guía del estudiante](docs/guia-estudiante.md) y las [normas de seguridad](docs/seguridad-laboratorios.md).
 2. Consulta el [programa de 32 módulos](docs/programa.md).
-3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md), el [módulo 03: Sistemas operativos Linux y Windows](modulos/03-sistemas-operativos/README.md), el [módulo 04: Programación aplicada](modulos/04-programacion/README.md), el [módulo 05: Arquitectura de redes](modulos/05-redes/README.md) y el [módulo 06: Protocolos de comunicación](modulos/06-protocolos/README.md).
+3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md), el [módulo 03: Sistemas operativos Linux y Windows](modulos/03-sistemas-operativos/README.md), el [módulo 04: Programación aplicada](modulos/04-programacion/README.md), el [módulo 05: Arquitectura de redes](modulos/05-redes/README.md), el [módulo 06: Protocolos de comunicación](modulos/06-protocolos/README.md) y el [módulo 07: Enrutamiento, NAT, puertos e ICMP](modulos/07-enrutamiento/README.md).
 4. Estudia la teoría, ejecuta los laboratorios, conserva las evidencias y completa la evaluación antes de revisar las soluciones.
 
 ## Ruta de aprendizaje
@@ -30,7 +30,7 @@ Se utilizará una empresa ficticia de servicios con un portal documental y de pe
 
 ## Estado del curso
 
-En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El módulo 03 está disponible para revisión (263 ejemplos de comandos). El módulo 04 fue aprobado tras su publicación (nueve lecciones, ocho laboratorios, 34 pruebas y 240 ejemplos de catálogo). El módulo 05 inaugura la parte de redes y queda disponible para revisión: nueve lecciones, ocho laboratorios, siete programas Python, 42 pruebas aprobadas y 302 ejemplos de consulta, filtrado y cálculo distribuidos en cuatro catálogos, más ocho recetas. El módulo 06 está desarrollado y disponible para revisión, con doce lecciones, diez laboratorios y diez programas Python originales, 77 pruebas aprobadas, 444 ejemplos técnicos adicionales, diez recetas y un PCAP sintético de 13 tramas DNS/TCP/HTTP. Los módulos 07–32 siguen planificados. Se priorizan prácticas de programación y anexos técnicos con alcance y precauciones.
+En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El módulo 03 está disponible para revisión (263 ejemplos de comandos). El módulo 04 fue aprobado tras su publicación (nueve lecciones, ocho laboratorios, 34 pruebas y 240 ejemplos de catálogo). El módulo 05 inaugura la parte de redes y queda disponible para revisión: nueve lecciones, ocho laboratorios, siete programas Python, 42 pruebas aprobadas y 302 ejemplos de consulta, filtrado y cálculo distribuidos en cuatro catálogos, más ocho recetas. El módulo 06 está desarrollado y disponible para revisión, con doce lecciones, diez laboratorios y diez programas Python originales, 77 pruebas aprobadas, 444 ejemplos técnicos adicionales, diez recetas y un PCAP sintético de 13 tramas DNS/TCP/HTTP. El módulo 07 está disponible para revisión: doce lecciones, once laboratorios (diez programas Python y una práctica de arquitectura con código), 84 pruebas aprobadas, seis tramas PCAP sintéticas, 474 ejemplos en cinco catálogos y diez recetas de diagnóstico. Los módulos 08–32 siguen planificados. Se priorizan prácticas de programación y anexos técnicos con alcance y precauciones.
 
 - [Catálogo Linux](modulos/03-sistemas-operativos/anexos/A-comandos-linux.md)
 - [Catálogo PowerShell](modulos/03-sistemas-operativos/anexos/B-comandos-powershell.md)
@@ -55,6 +55,13 @@ En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El mó
 - [Diagnóstico DNS y DHCP](modulos/06-protocolos/anexos/D-dns-dhcp.md)
 - [Python, cabeceras y fórmulas](modulos/06-protocolos/anexos/E-python-formulas.md)
 - [Recetas de diagnóstico y protocolos](modulos/06-protocolos/anexos/F-recetas.md)
+
+- [Rutas y políticas Linux](modulos/07-enrutamiento/anexos/A-rutas-linux.md)
+- [Diagnóstico Windows y macOS](modulos/07-enrutamiento/anexos/B-plataformas-diagnostico.md)
+- [Filtros de enrutamiento e ICMP para PCAP](modulos/07-enrutamiento/anexos/C-pcap-filtros.md)
+- [NAT, conntrack y contenedores](modulos/07-enrutamiento/anexos/D-nat-contenedores.md)
+- [Python y fórmulas de enrutamiento](modulos/07-enrutamiento/anexos/E-python-formulas.md)
+- [Recetas de diagnóstico por evidencia](modulos/07-enrutamiento/anexos/F-recetas.md)
 
 - [Registro de avance y decisiones](docs/avance.md)
 - [Fuentes y referencias iniciales](docs/referencias.md)
