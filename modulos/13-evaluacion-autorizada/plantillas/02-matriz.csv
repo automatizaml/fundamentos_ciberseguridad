@@ -1,0 +1,4 @@
+evaluacion,caso,control,activo,build,metodo,aplicable,peso,precondicion,esperado,estado,evidencia
+LAB13-001,T1,C-CACHE-01,portal-lab,B1,examinar,TRUE,3,fixture B1,cache_reservada booleano false,pendiente,
+LAB13-001,T2,C-LOG-01,portal-lab,B1,examinar,TRUE,2,fixture B1,registro booleano true,pendiente,
+LAB13-001,T3,C-AUTH-01,bd-lab,B1,probar,TRUE,3,SQLite memoria,solo fila propia cambia,pendiente,

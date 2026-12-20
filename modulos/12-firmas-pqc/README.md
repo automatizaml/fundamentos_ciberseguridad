@@ -93,4 +93,4 @@ La instalación es preparación opcional con índice autorizado; no fue necesari
 
 Las prácticas incluyen firmas reales clásicas y postcuánticas, CMS/ESS, dos perfiles de una PDF mínima, RFC 3161 local y comprobaciones negativas. No demuestran conformidad PAdES integral, certificación FIPS, identidad de personas, firma electrónica avanzada chilena, fechado acreditado ni un sistema productivo. Los modelos de workflow, validación histórica, archivo y firma dual tienen un alcance didáctico estricto; no constituyen estándares de firma híbrida.
 
-**Siguiente unidad planificada:** módulo 13 (parte IV).
+**Siguiente unidad:** [módulo 13 — Metodologías de evaluación de seguridad autorizada](../13-evaluacion-autorizada/README.md) (parte IV).

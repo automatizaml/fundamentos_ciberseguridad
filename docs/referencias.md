@@ -211,6 +211,28 @@ Referencias primarias consultadas para la edición del 20-12-2026. La normativa 
 | R190 | NIST [SP 800-227](https://csrc.nist.gov/pubs/sp/800/227/final) | Recomendaciones KEM |
 | R191 | OpenSSL 3.5 [cms](https://docs.openssl.org/3.5/man1/openssl-cms/), [ts](https://docs.openssl.org/3.5/man1/openssl-ts/), [pkeyutl](https://docs.openssl.org/3.5/man1/openssl-pkeyutl/); cryptography [asimétrica](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/), [PKCS7](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#pkcs7); [pdfsig](https://manpages.debian.org/bookworm/poppler-utils/pdfsig.1.en.html) | Interfaces CLI y biblioteca, capacidades dependientes de versión |
 
+
+## Módulo 13 — Metodologías de evaluación autorizada
+
+Referencias primarias consultadas para la edición del 20-12-2026. Se utilizan conceptos metodológicos, no reproducimos procedimientos de intrusión. Requisitos o marcos no implican conformidad ni permiso legal. Verificar textos vigentes y aplicabilidad antes de evaluaciones reales.
+
+| ID | Fuente | Aplicación |
+|---|---|---|
+| R192 | NIST [SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) (septiembre 2008) | Planificar y realizar evaluaciones técnicas y analizar resultados; guía histórica, no catálogo actualizado de herramientas |
+| R193 | NIST [SP 800-53A Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/a/r5/final) (enero 2022; release 5.2.0, 27-08-2025) | Examen, entrevista, prueba, plan y ajuste de procedimientos |
+| R194 | OWASP [WSTG v4.2](https://wstg.owasp.org/v4.2/) (estable consultada) | Orientación versionada de evaluación web; se desarrolla v5.0 |
+| R195 | OWASP [ASVS 5.0.0](https://asvs.owasp.org/) (30-05-2025) | Requisitos de verificación de aplicaciones; no equivalencia con pruebas parciales |
+| R196 | BCN [Ley 21.459](https://www.bcn.cl/leychile/navegar?i=1177743), texto con modificaciones de Ley 21.663 | Delitos informáticos, autorización, alcance y condiciones legales específicas |
+| R197 | BCN [Ley 21.663](https://www.bcn.cl/leychile/navegar?i=1202434) | Marco de ciberseguridad y reporte de incidentes según aplicabilidad |
+| R198 | BCN [Ley 21.719](https://www.bcn.cl/leychile/navegar?i=1209272&f=2026-12-01) (vigencia general 01-12-2026) | Protección/tratamiento de datos personales |
+| R199 | NIST [SP 800-30 Rev. 1](https://csrc.nist.gov/pubs/sp/800/30/r1/final) (septiembre 2012) | Evaluaciones de riesgo, contexto y limitaciones |
+| R200 | IETF [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html) (junio 2022), especialmente §5.2 | Semántica de caché HTTP; no-store no garantiza privacidad absoluta |
+| R201 | FIRST [CVSS v4.0, Specification Document](https://www.first.org/cvss/v4.0/specification-document) | Grupos de métricas y severidad; no calculador implementado |
+| R202 | FIRST [EPSS FAQ](https://www.first.org/epss/faq), [Using EPSS](https://www.first.org/epss/using-epss) | Probabilidad de actividad observable para CVE en 30 días; no riesgo local |
+| R203 | CISA [KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [When to Issue VEX Information](https://www.cisa.gov/sites/default/files/2023-11/When-to-Issue-a-VEX-508c.pdf) (2023); catálogo no abierto en la consulta, concepto corroborado por publicación CISA | Evidencia de explotación conocida, aplicabilidad y actualización de contexto |
+| R204 | [CVE Program](https://www.cve.org/), [MITRE CWE About](https://cwe.mitre.org/about/) | Diferencia vulnerabilidad divulgada y tipo de debilidad |
+| R205 | Python 3.12 [unittest](https://docs.python.org/3.12/library/unittest.html), [sqlite3](https://docs.python.org/3.12/library/sqlite3.html), [http.server](https://docs.python.org/3.12/library/http.server.html), [http.client](https://docs.python.org/3.12/library/http.client.html), [fractions](https://docs.python.org/3.12/library/fractions.html), [hashlib](https://docs.python.org/3.12/library/hashlib.html), [csv](https://docs.python.org/3.12/library/csv.html) | Interfaces de biblioteca estándar y ejemplos ejecutados con 3.12.16 |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.
