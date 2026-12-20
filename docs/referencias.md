@@ -180,6 +180,37 @@ Consulta inicial: 19-12-2026. Las fuentes respaldan conceptos; no se incorporan 
 | R167 | Nginx [SSL](https://nginx.org/en/docs/http/ngx_http_ssl_module.html), [proxy](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) | Terminación TLS y verificación upstream; no desplegado |
 | R168 | IETF [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162.html), [RFC 8659](https://www.rfc-editor.org/rfc/rfc8659.html) | Transparencia de certificados y CAA |
 
+
+## Módulo 12 — Firma, evidencia y criptografía postcuántica
+
+Referencias primarias consultadas para la edición del 20-12-2026. La normativa chilena se aplica según documento, acto, fecha y procedimiento; revisar texto vigente y asesoría profesional antes de decisiones productivas.
+
+| ID | Fuente | Aplicación |
+|---|---|---|
+| R169 | NIST [FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final), [SP 800-186](https://csrc.nist.gov/pubs/sp/800/186/final); IETF [RFC 6979](https://www.rfc-editor.org/rfc/rfc6979.html) | DSS, curvas y generación determinista de nonce ECDSA |
+| R170 | IETF [RFC 8017](https://www.rfc-editor.org/rfc/rfc8017.html) | RSA y EMSA-PSS |
+| R171 | IETF [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html) | EdDSA y vectores públicos |
+| R172 | IETF [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785.html), [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html), [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html) | JCS, Base64url, JSON |
+| R173 | IETF [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html), [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html), [RFC 8037](https://www.rfc-editor.org/rfc/rfc8037.html), [RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) | JWS, algoritmos JOSE; RFC 9864 (octubre 2025) distingue identificadores plenamente especificados |
+| R174 | IETF [RFC 5652](https://www.rfc-editor.org/rfc/rfc5652.html), [RFC 5035](https://www.rfc-editor.org/rfc/rfc5035.html); ETSI [EN 319 122-1 V1.3.1](https://www.etsi.org/deliver/etsi_en/319100_319199/31912201/01.03.01_60/en_31912201v010301p.pdf) (2023) | CMS, ESSCertIDv2 y CAdES |
+| R175 | IETF [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161.html), [RFC 5816](https://www.rfc-editor.org/rfc/rfc5816.html), [RFC 5612](https://www.rfc-editor.org/rfc/rfc5612.html) | Protocolo TSP, ESS y OID de ejemplo |
+| R176 | PDF Association [Correcciones ISO 32000-2:2020, cláusula 12](https://pdf-issues.pdfa.org/32000-2-2020/clause12.html) | Estructura de firma PDF y revisiones |
+| R177 | ETSI [EN 319 142-1 V1.3.1](https://www.etsi.org/deliver/etsi_en/319100_319199/31914201/01.03.01_60/en_31914201v010301p.pdf) (2026-11) | Perfiles baseline PAdES |
+| R178 | ETSI [EN 319 102-1 V1.4.1](https://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.04.01_60/en_31910201v010401p.pdf) (2024-06) | Procedimientos de creación y validación |
+| R179 | IETF [RFC 4998](https://www.rfc-editor.org/rfc/rfc4998.html) | Evidence Record Syntax, preservación |
+| R180 | BCN [Ley 19.799](https://www.bcn.cl/leychile/navegar?idNorma=196640) (texto vigente consultado) | Documentos electrónicos, firma electrónica y servicios de certificación en Chile |
+| R181 | BCN [Decreto 181](https://www.bcn.cl/leychile/navegar?idNorma=201668) | Reglamento Ley 19.799 |
+| R182 | [Entidad Acreditadora](https://www.entidadacreditadora.gob.cl/); [TSL](https://www.entidadacreditadora.gob.cl/tls-trust-services-list/) | Prestadores acreditados y lista de confianza |
+| R183 | Dirección del Trabajo [ORD. 1036](https://www.dt.gob.cl/legislacion/1624/w3-article-119945.html); [ORD. 738 de 13-11-2024](https://www.dt.gob.cl/legislacion/1624/articles-126929_recurso_1.pdf) | Requisitos de documentación laboral electrónica y consentimiento |
+| R184 | BCN [Código del Trabajo](https://www.bcn.cl/leychile/navegar?idNorma=207436); DT [finiquito laboral electrónico](https://www.dt.gob.cl/portal/1628/w3-article-118104.html) | Actos laborales especiales y procedimiento oficial |
+| R185 | BCN [Ley 21.719](https://www.bcn.cl/leychile/Navegar/imprimir?idNorma=1209272) | Protección y tratamiento de datos personales; vigencia 01-12-2026 |
+| R186 | NIST [IR 8547 final](https://csrc.nist.gov/pubs/ir/8547/final) (octubre 2026) | Transición postcuántica; planificación NIST, no obligación chilena universal |
+| R187 | NIST [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) (2024) | ML-KEM |
+| R188 | NIST [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) (2024) | ML-DSA |
+| R189 | NIST [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) (2024) | SLH-DSA |
+| R190 | NIST [SP 800-227](https://csrc.nist.gov/pubs/sp/800/227/final) | Recomendaciones KEM |
+| R191 | OpenSSL 3.5 [cms](https://docs.openssl.org/3.5/man1/openssl-cms/), [ts](https://docs.openssl.org/3.5/man1/openssl-ts/), [pkeyutl](https://docs.openssl.org/3.5/man1/openssl-pkeyutl/); cryptography [asimétrica](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/), [PKCS7](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/serialization/#pkcs7); [pdfsig](https://manpages.debian.org/bookworm/poppler-utils/pdfsig.1.en.html) | Interfaces CLI y biblioteca, capacidades dependientes de versión |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

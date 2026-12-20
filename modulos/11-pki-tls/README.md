@@ -79,4 +79,4 @@ Para el código de cada laboratorio utiliza PYTHONPATH=codigo python3 -B, o sigu
 
 Comprobadas 127 pruebas, 16 programas Python, 16 bloques de práctica, 248 expresiones y 74 comandos. TLS 1.3 real en MemoryBIO y en servidor propio 127.0.0.1 efímero con Python/curl/OpenSSL (s_client confirma handshake, no HTTP); contraste TLS 1.2 en memoria exclusivamente. No captura, keylog ni secretos de conexiones. ACME es modelo offline; revocación de perfil limitado offline; no se ejecutó Nginx, RLS, CA pública, ECH, OCSP online, reanudación o 0-RTT. La seguridad de producción requiere revisión y pruebas del entorno. No es certificación de conformidad.
 
-**Siguiente unidad planificada:** módulo 12, Firmas digitales/electrónicas y criptografía postcuántica.
+**Siguiente unidad:** [módulo 12 — Firmas digitales/electrónicas y criptografía postcuántica](../12-firmas-pqc/README.md).

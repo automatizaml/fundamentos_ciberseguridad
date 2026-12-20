@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 12–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 13–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 
