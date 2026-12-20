@@ -12,7 +12,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | [06](../modulos/06-protocolos/README.md) | TCP, UDP, DNS, DHCP, HTTP/1.1/2/3, TLS y QUIC | Sockets TCP/UDP/HTTP propios, parsers sintéticos, varints, caché DNS, lease DHCP, PCAP de conversación, diagnóstico por etapas |
 | [07](../modulos/07-enrutamiento/README.md) | Enrutamiento, NAT, puertos, ICMP, MTU, forwarding, OSPF/BGP y diagnóstico | LPM y RPDB, grafo, NAT y DNAT simbólicos, fragmentación, PCAP sintético de seis tramas, diagnóstico SaaS |
 | [08](../modulos/08-controles-red/README.md) | Firewalls, VPN, proxies, WAF, segmentación, Zero Trust e introducción a OT | Motor de reglas y auditoría, estado, AllowedIPs, proxy HTTP propio, cuotas, matriz, autorización por tenant y diagnóstico |
-| 09 | Matemática criptográfica, probabilidad y entropía | Ejercicios reproducibles y límites de ejemplos didácticos |
+| [09](../modulos/09-matematica-criptografica/README.md) | Bits, aritmética modular, Euclides, primalidad, grupos/campos, probabilidad, entropía, aleatoriedad, colisiones, curvas elípticas y matemática postcuántica | Doce laboratorios: GF(256), Bayes, sesgo, identidades RSA/DH y polinomios públicos de juguete; 125 pruebas y límites explícitos |
 | 10 | Hash, HMAC, cifrado simétrico/asimétrico y KDF | Integridad, autenticación y cifrado con bibliotecas estándar |
 | 11 | PKI, certificados y TLS | Cadena de confianza de laboratorio |
 | 12 | Firmas digitales/electrónicas y criptografía postcuántica | Verificación de firmas y plan de migración |
@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 09–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 10–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 

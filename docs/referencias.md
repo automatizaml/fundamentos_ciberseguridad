@@ -120,6 +120,25 @@ Consulta inicial: 19-12-2026. Las fuentes respaldan conceptos; no se incorporan 
 | R110 | Kubernetes [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/), [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), consulta 20-12-2026 | CNI enforcement, combinación de políticas y exposición L7; API Ingress congelada, Gateway recomendado |
 | R111 | NIST [SP 800-82 Rev. 3, Guide to Operational Technology Security](https://csrc.nist.gov/pubs/sp/800/82/r3/final), septiembre 2023; nota de borrador Rev.4 consultada 20-12-2026 | OT, seguridad física, zonas y segmentación; no aplicar pruebas activas |
 
+| R112 | A. Menezes, P. van Oorschot y S. Vanstone, *Handbook of Applied Cryptography*, 1996, [cap. 2](https://cacr.uwaterloo.ca/hac/about/chap2.pdf), [cap. 4](https://cacr.uwaterloo.ca/hac/about/chap4.pdf) | Fundamentos matemáticos y primalidad; citar, no redistribuir el texto |
+| R113 | Python 3.12: [tipos incorporados](https://docs.python.org/3.12/library/stdtypes.html), [pow](https://docs.python.org/3.12/library/functions.html#pow), [math](https://docs.python.org/3.12/library/math.html) | Representaciones, módulo, MCD, combinatoria y potencia |
+| R114 | G. Jaeschke, [On strong pseudoprimes to several bases](https://cr.yp.to/bib/1993/jaeschke.pdf), *Mathematics of Computation* 61(204), 1993, pp. 915–926 | Cota de bases para Miller–Rabin; leer dominio exacto |
+| R115 | NIST [FIPS 186-5, Digital Signature Standard](https://csrc.nist.gov/pubs/fips/186-5/final), 2023 | Primalidad y parámetros reales, no equivalentes al modelo |
+| R116 | IETF [RFC 6090, Fundamental Elliptic Curve Cryptography Algorithms](https://www.rfc-editor.org/info/rfc6090/), 2011 | Álgebra de puntos y modelos |
+| R117 | NIST [FIPS 197, Advanced Encryption Standard](https://csrc.nist.gov/pubs/fips/197/final), actualización editorial mayo 2023 | GF(2^8) y operaciones de AES |
+| R118 | C. E. Shannon, [A Mathematical Theory of Communication](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf), 1948; Python 3.12 [fractions](https://docs.python.org/3.12/library/fractions.html); R112 | Información, combinatoria y cálculo racional |
+| R119 | NIST [SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final), 2018; IETF [RFC 4086](https://www.rfc-editor.org/info/rfc4086/), 2005 | Entropía de fuentes, requisitos de aleatoriedad |
+| R120 | NIST [SP 800-90A Rev. 1](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final), 2015; [SP 800-90C](https://csrc.nist.gov/pubs/sp/800/90/c/final) | DRBG y construcciones de generación de bits aleatorios; verificar ediciones vigentes |
+| R121 | Python 3.12 [secrets](https://docs.python.org/3.12/library/secrets.html) | API para aleatoriedad criptográfica |
+| R122 | Python 3.12 [random](https://docs.python.org/3.12/library/random.html) | Simulación determinista, no para secretos |
+| R123 | R112, [cap. 9 del Handbook of Applied Cryptography](https://cacr.uwaterloo.ca/hac/about/chap9.pdf) | Colisiones, preimágenes y propiedades de funciones hash |
+| R124 | NIST [SP 800-57 Part 1 Rev. 5](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final), 2020 | Fuerza criptográfica y gestión de claves, edición referenciada |
+| R125 | P. W. Shor, [Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer](https://arxiv.org/abs/quant-ph/9508027); L. K. Grover, [A fast quantum mechanical algorithm for database search](https://arxiv.org/abs/quant-ph/9605043) | Modelos de coste cuántico, no afirmación sobre hardware actual |
+| R126 | IETF [RFC 8017, PKCS #1 v2.2](https://www.rfc-editor.org/rfc/rfc8017), 2016 | Esquemas RSA normalizados |
+| R127 | NIST [SP 800-56A Rev. 3](https://csrc.nist.gov/pubs/sp/800/56/a/r3/final), 2018 | Acuerdo de claves y requisitos adicionales |
+| R128 | NIST [FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://csrc.nist.gov/pubs/fips/203/final), 2024 | ML-KEM; consultar erratas antes de una implementación |
+| R129 | O. Regev, [On Lattices, Learning with Errors, Random Linear Codes, and Cryptography](https://doi.org/10.1145/1568318.1568324), JACM, 2009 | Fundamentos de LWE, hipótesis y reducciones |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.
