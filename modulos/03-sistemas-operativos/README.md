@@ -1,6 +1,6 @@
 # Módulo 03 — Sistemas operativos: Linux y Windows
 
-[Anterior: módulo 02](../02-arquitectura/README.md) · [Programa](../../docs/programa.md)
+[Anterior: módulo 02](../02-arquitectura/README.md) · [Programa](../../docs/programa.md) · [Siguiente: módulo 04](../04-programacion/README.md)
 
 **Nivel:** inicial–intermedio. **Tiempo estimado:** 20–28 horas (no pilotado). Requiere los módulos 01–02, terminal básica y Python 3.10+. Los ejemplos de Windows se diseñaron para Windows 11/Server 2022–2025 con Windows PowerShell 5.1 o PowerShell 7; los de Linux para una distribución GNU/Linux moderna (Ubuntu/Debian como referencia). No se requiere disponer de un dominio Active Directory.
 

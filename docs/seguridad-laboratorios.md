@@ -1,6 +1,6 @@
 # Seguridad de los laboratorios
 
-Las prácticas iniciales son locales, usan datos ficticios y no realizan conexiones de red. Las futuras prácticas deben observar estos límites:
+Las prácticas iniciales son locales, usan datos ficticios y no realizan conexiones externas. El módulo 04 permite solamente un par de sockets conectados localmente, creado por el propio programa para aprender framing, sin exponer servicios a terceros. Las futuras prácticas deben observar estos límites:
 
 - Define por escrito qué activos, cuentas, personas, técnicas y horarios están autorizados. Que un servicio esté accesible por Internet no autoriza a probarlo.
 - No uses IP, dominios, servicios, equipos, datos ni credenciales de terceros. Las pruebas serán sobre máquinas propias o entornos expresamente autorizados.

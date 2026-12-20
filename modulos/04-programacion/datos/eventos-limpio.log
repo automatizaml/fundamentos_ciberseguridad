@@ -1,0 +1,6 @@
+2026-01-01T10:00:00Z servicio=portal-demo estado=OK ms=12
+2026-01-01T10:01:00Z servicio=portal-demo estado=ERROR ms=80
+2026-01-01T10:02:00Z servicio=backup-demo estado=OK ms=30
+2026-01-01T10:03:00Z servicio=portal-demo estado=OK ms=75
+2026-01-01T10:04:00Z servicio=backup-demo estado=ERROR ms=500
+2026-01-01T10:05:00Z servicio=backup-demo estado=ERROR ms=410

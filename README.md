@@ -10,7 +10,7 @@ Aprender ciberseguridad exige comprender primero los sistemas que se protegen. E
 
 1. Lee la [guía del estudiante](docs/guia-estudiante.md) y las [normas de seguridad](docs/seguridad-laboratorios.md).
 2. Consulta el [programa de 32 módulos](docs/programa.md).
-3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md) y el [módulo 03: Sistemas operativos Linux y Windows](modulos/03-sistemas-operativos/README.md).
+3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md), el [módulo 03: Sistemas operativos Linux y Windows](modulos/03-sistemas-operativos/README.md) y el [módulo 04: Programación aplicada](modulos/04-programacion/README.md).
 4. Estudia la teoría, ejecuta los laboratorios, conserva las evidencias y completa la evaluación antes de revisar las soluciones.
 
 ## Ruta de aprendizaje
@@ -30,12 +30,18 @@ Se utilizará una empresa ficticia de servicios con un portal documental y de pe
 
 ## Estado del curso
 
-En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El módulo 03 está redactado, pendiente de revisión editorial: ocho lecciones, seis laboratorios, cuatro programas Python y scripts Bash y PowerShell. Contiene catálogos de 263 ejemplos de comandos Linux, PowerShell y CMD. Los módulos 04–32 siguen planificados. Se priorizan prácticas de programación y anexos de comandos con alcance y precauciones.
+En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El módulo 03 está disponible para revisión (263 ejemplos de comandos). El titular indicó continuar con el módulo 04, que ya está redactado y publicado para revisión: nueve lecciones, ocho laboratorios, seis programas Python, scripts Bash y PowerShell, 34 pruebas Python aprobadas y 240 ejemplos adicionales en catálogos técnicos. Los módulos 05–32 siguen planificados. Se priorizan prácticas de programación y anexos de comandos con alcance y precauciones.
 
 - [Catálogo Linux](modulos/03-sistemas-operativos/anexos/A-comandos-linux.md)
 - [Catálogo PowerShell](modulos/03-sistemas-operativos/anexos/B-comandos-powershell.md)
 - [Catálogo CMD y equivalencias](modulos/03-sistemas-operativos/anexos/C-comandos-cmd.md)
 - [Recetas de diagnóstico](modulos/03-sistemas-operativos/anexos/D-recetas.md)
+
+- [Catálogo Python](modulos/04-programacion/anexos/A-python.md)
+- [Catálogo de expresiones regulares](modulos/04-programacion/anexos/B-regex.md)
+- [Catálogo de Bash y PowerShell para automatización](modulos/04-programacion/anexos/C-shell.md)
+- [Catálogo Git, pruebas y entorno Python](modulos/04-programacion/anexos/D-git-pruebas.md)
+- [Recetas de desarrollo defensivo](modulos/04-programacion/anexos/E-recetas.md)
 
 - [Registro de avance y decisiones](docs/avance.md)
 - [Fuentes y referencias iniciales](docs/referencias.md)

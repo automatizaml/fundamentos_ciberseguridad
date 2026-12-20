@@ -1,0 +1,7 @@
+identificador,tipo,criticidad,respaldo_verificado
+AS-001,servidor,5,false
+AS-002,estacion,2,true
+AS-003,servicio,4,true
+AS-001,servidor,3,true
+AS-004,servidor,9,false
+AS-005,servidor,4,false
