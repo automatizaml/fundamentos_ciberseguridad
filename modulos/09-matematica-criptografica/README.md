@@ -94,4 +94,4 @@ La empresa ficticia del curso quiere proteger documentos y controlar accesos a u
 
 [Evaluación (100 puntos)](evaluacion.md) · [Soluciones y rúbrica](soluciones.md) · [Glosario](glosario.md) · [Registro de pruebas](registro-pruebas.md) · [Referencias R112–R129](../../docs/referencias.md).
 
-Verificados doce programas, los bloques Python de los doce laboratorios y 125 pruebas automatizadas. Las 387 expresiones de A–D fueron evaluadas; 39 comandos de E se ejecutaron localmente, tres equivalencias de otras plataformas no se probaron. Los resultados de aula no certifican ninguna implementación ni fuente de entropía. Próxima unidad: módulo 10, hash, HMAC, cifrado simétrico/asimétrico y KDF (planificada).
+Verificados doce programas, los bloques Python de los doce laboratorios y 125 pruebas automatizadas. Las 387 expresiones de A–D fueron evaluadas; 39 comandos de E se ejecutaron localmente, tres equivalencias de otras plataformas no se probaron. Los resultados de aula no certifican ninguna implementación ni fuente de entropía. Próxima unidad: [módulo 10 — hash, HMAC, cifrado simétrico/asimétrico y KDF](../10-criptografia-aplicada/README.md).

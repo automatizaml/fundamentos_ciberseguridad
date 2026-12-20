@@ -139,6 +139,28 @@ Consulta inicial: 19-12-2026. Las fuentes respaldan conceptos; no se incorporan 
 | R128 | NIST [FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://csrc.nist.gov/pubs/fips/203/final), 2024 | ML-KEM; consultar erratas antes de una implementación |
 | R129 | O. Regev, [On Lattices, Learning with Errors, Random Linear Codes, and Cryptography](https://doi.org/10.1145/1568318.1568324), JACM, 2009 | Fundamentos de LWE, hipótesis y reducciones |
 
+| R130 | NIST [FIPS 180-4, Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/upd1/final), 2015; [FIPS 202, SHA-3 Standard](https://csrc.nist.gov/pubs/fips/202/final), 2015 | SHA-2, SHA-3, SHAKE; consultar revisiones y erratas |
+| R131 | Python 3.12 [hashlib](https://docs.python.org/3.12/library/hashlib.html), [hmac](https://docs.python.org/3.12/library/hmac.html), [base64](https://docs.python.org/3.12/library/base64.html) | API incremental, comparación de etiquetas, codificación |
+| R132 | IETF [RFC 2104, HMAC](https://www.rfc-editor.org/rfc/rfc2104), 1997 | Construcción HMAC; usar hash y perfil actuales pertinentes |
+| R133 | NIST [SP 800-38A](https://csrc.nist.gov/pubs/sp/800/38/a/final), 2001; [SP 800-38E](https://csrc.nist.gov/pubs/sp/800/38/e/final), 2010 | Modos ECB/CBC/CTR y XTS, no garantizan autenticación de mensaje |
+| R134 | NIST [SP 800-38D, GCM and GMAC](https://csrc.nist.gov/pubs/sp/800/38/d/final), 2007; revisión anunciada 2024 | GCM, GHASH, IV y límites; curso tag de 128 bits e IV de 96 |
+| R135 | IETF [RFC 8439, ChaCha20 and Poly1305](https://www.rfc-editor.org/rfc/rfc8439), 2018 | ARX, autenticador polinómico y AEAD, vectores |
+| R136 | IETF [RFC 5869, HKDF](https://www.rfc-editor.org/rfc/rfc5869), 2010 | Extract/Expand y vectores |
+| R137 | Cryptography [AEAD](https://cryptography.io/en/stable/hazmat/primitives/aead/), [KDF](https://cryptography.io/en/stable/hazmat/primitives/key-derivation-functions/), [RSA](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/rsa/), [X25519](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/x25519/), [key wrapping](https://cryptography.io/en/stable/hazmat/primitives/keywrap/), consultadas 20-12-2026 | Contratos API; versión ejecutada en aula 50.0.0, documentación estable puede ser posterior |
+| R138 | IETF [RFC 8018, PKCS#5 v2.1](https://www.rfc-editor.org/rfc/rfc8018), 2017; [RFC 7914, scrypt](https://www.rfc-editor.org/rfc/rfc7914), 2016 | PBKDF2 y scrypt |
+| R139 | IETF [RFC 9106, Argon2](https://www.rfc-editor.org/rfc/rfc9106), 2021 | Argon2id, parámetros y diseño |
+| R140 | OWASP [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), consultada 20-12-2026 | Recomendaciones y parámetros sujetos a calibración y vigencia |
+| R141 | IETF [RFC 7748, Elliptic Curves for Security](https://www.rfc-editor.org/rfc/rfc7748), 2016; [RFC 9180, HPKE](https://www.rfc-editor.org/rfc/rfc9180.html), 2022 | X25519 y cifrado híbrido normalizado |
+| R142 | IETF [RFC 3394, AES Key Wrap](https://www.rfc-editor.org/rfc/rfc3394), 2002; NIST [SP 800-38F](https://csrc.nist.gov/pubs/sp/800/38/f/final), 2012 | Envoltura autenticada de claves, no AEAD general de datos |
+| R143 | NIST [SP 800-63B-4, Digital Identity Guidelines](https://csrc.nist.gov/pubs/sp/800/63/b/4/final), julio 2025 | Gestión de autenticadores y contraseñas |
+| R144 | OWASP [Key Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html) y R124 | Ciclo de vida y separación de responsabilidades |
+| R145 | OWASP [Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html), consulta 20-12-2026 | Diseño de almacenamiento, DEK/KEK y threat model |
+| R146 | NIST [SP 800-185, SHA-3 Derived Functions](https://csrc.nist.gov/pubs/sp/800/185/final), 2016; borrador Rev.1 2026 | KMAC, cSHAKE, TupleHash; no confundir borrador con edición final |
+| R147 | IETF [RFC 8785, JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785), 2020 | Canonización inequívoca en perfil JCS |
+| R148 | IETF [RFC 4231, HMAC-SHA2 Identifiers and Test Vectors](https://www.rfc-editor.org/rfc/rfc4231), 2005 | Vectores públicos HMAC-SHA256 y variantes |
+| R149 | NIST [Cryptographic Algorithm Validation Program — Block Cipher Modes](https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/cavp-testing-block-cipher-modes); R134 y R117 | Vectores y alcance de validación; ejecutar ejemplos no certifica implementación |
+| R150 | OpenSSL [openssl-enc, 3.5](https://docs.openssl.org/3.5/man1/openssl-enc/), [openssl-dgst, 3.5](https://docs.openssl.org/3.5/man1/openssl-dgst/), [openssl-mac, 3.5](https://docs.openssl.org/3.5/man1/openssl-mac/) | Consultas CLI sintéticas; enc no admite AEAD GCM/CCM |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.
