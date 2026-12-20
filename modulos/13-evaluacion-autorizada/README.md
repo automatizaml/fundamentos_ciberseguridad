@@ -95,4 +95,4 @@ Las plantillas son propuestas didácticas originales, no autorizaciones ni contr
 
 129 pruebas aprobadas sin saltos; 17 scripts originales y bloques guiados ejecutados, más un archivo de preparación de catálogos. 177 expresiones y 107 comandos verificados. Los resultados corresponden a fixtures e instrumentos de aula, no a un servicio real; no certifican conformidad ASVS, NIST ni jurídica, no calculan CVSS ni obtienen datos CVE/EPSS/KEV en vivo. La estimación temporal no fue pilotada.
 
-**Siguiente unidad planificada:** módulo 14 — Inventario y exposición de activos autorizados.
+**Siguiente unidad:** [módulo 14 — Inventario y exposición de activos autorizados](../14-inventario-exposicion/README.md).

@@ -1,0 +1,2 @@
+activo,namespace,servicio,perfil_origen,protocolo,familia,bind,puerto_interno,publicacion,perimetro,host,traduccion,ruta,l4,aplicacion,evidencia,corte_utc
+VM1,APP,api,app,tcp,IPv4,127.0.0.1,8080,no_confirmada,desconocido,desconocido,desconocido,desconocido,desconocido,desconocido,E1,2026-12-20T12:00:00Z

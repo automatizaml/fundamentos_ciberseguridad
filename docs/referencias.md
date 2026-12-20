@@ -233,6 +233,34 @@ Referencias primarias consultadas para la edición del 20-12-2026. Se utilizan c
 | R204 | [CVE Program](https://www.cve.org/), [MITRE CWE About](https://cwe.mitre.org/about/) | Diferencia vulnerabilidad divulgada y tipo de debilidad |
 | R205 | Python 3.12 [unittest](https://docs.python.org/3.12/library/unittest.html), [sqlite3](https://docs.python.org/3.12/library/sqlite3.html), [http.server](https://docs.python.org/3.12/library/http.server.html), [http.client](https://docs.python.org/3.12/library/http.client.html), [fractions](https://docs.python.org/3.12/library/fractions.html), [hashlib](https://docs.python.org/3.12/library/hashlib.html), [csv](https://docs.python.org/3.12/library/csv.html) | Interfaces de biblioteca estándar y ejemplos ejecutados con 3.12.16 |
 
+
+## Módulo 14 — Inventario y exposición de activos autorizados
+
+Referencias primarias de base para la edición 20-12-2026. Consultar documentación aplicable a la versión instalada. Los modelos del aula no implementan los estándares completos ni certifican cumplimiento.
+
+| ID | Fuente | Aplicación |
+|---|---|---|
+| R206 | NIST [CSF 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final) | ID.AM, identificación y gestión de activos |
+| R207 | CIS [Controls Navigator](https://www.cisecurity.org/controls/cis-controls-navigator) | Controles de inventario empresarial/software y gestión de cuentas/accesos |
+| R208 | CIS [Controls Assessment Specification](https://cas.docs.cisecurity.org/en/latest/source/Controls2/) | Cobertura, inventario de software y medición |
+| R209 | [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737.html), [RFC 3849](https://www.rfc-editor.org/rfc/rfc3849.html), [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606.html) | Direcciones de documentación IPv4/IPv6 y nombres reservados |
+| R210 | Linux [proc_pid_net(5)](https://man7.org/linux/man-pages/man5/proc_pid_net.5.html), kernel [proc_net_tcp](https://www.kernel.org/doc/html/latest/networking/proc_net_tcp.html) | Namespace y tablas proc; interfaces de diagnóstico, no inventario estable |
+| R211 | Linux [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html), [ipv6(7)](https://man7.org/linux/man-pages/man7/ipv6.7.html) | Filtros de sockets, IPv6 y comportamiento V6ONLY |
+| R212 | [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918.html), [RFC 6598](https://www.rfc-editor.org/rfc/rfc6598.html), [RFC 4193](https://www.rfc-editor.org/rfc/rfc4193.html), [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html), Python [ipaddress](https://docs.python.org/3.12/library/ipaddress.html) | Clasificación de direcciones, no alcance efectivo |
+| R213 | Python 3.12 [socket](https://docs.python.org/3.12/library/socket.html), [os](https://docs.python.org/3.12/library/os.html) | Creación local, opciones y descriptor |
+| R214 | systemd [systemctl](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html), [systemd.socket](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html) | Activación, estados y unidades socket |
+| R215 | IETF [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html), [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035.html) | DNS y registros de recursos, TTL |
+| R216 | IETF [RFC 3596](https://www.rfc-editor.org/rfc/rfc3596.html) | Registros AAAA |
+| R217 | Docker [Port publishing](https://docs.docker.com/engine/network/port-publishing/) | Publicaciones, modos de gateway y caveat de localhost en versiones anteriores a 28.0.0 |
+| R218 | Docker [Compose services](https://docs.docker.com/reference/compose-file/services/), [Bridge driver](https://docs.docker.com/engine/network/drivers/bridge/) | Modelo declarado y redes bridge |
+| R219 | AWS [Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html) | Reglas permisivas y seguimiento de estado |
+| R220 | AWS [Network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html) | Orden de evaluación, políticas sin estado y dirección de tráfico |
+| R221 | Nginx [How nginx processes a request](https://nginx.org/en/docs/http/request_processing.html) | Selección de servidor y ubicación, límites del contrato simbólico |
+| R222 | IETF [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525.html) | PKI e identidad de servicio, no basta metadata |
+| R223 | PostgreSQL [Connection settings](https://www.postgresql.org/docs/19/runtime-config-connection.html), [pg_hba.conf](https://www.postgresql.org/docs/19/auth-pg-hba-conf.html) | Bind, SSL y autenticación como aspectos separados |
+| R224 | [CycloneDX specification](https://cyclonedx.org/specification/overview/), [SPDX](https://spdx.dev/specifications/), [OCI descriptor](https://github.com/opencontainers/image-spec/blob/main/descriptor.md) | Inventario de componentes y descripción de contenido por digest |
+| R225 | Microsoft [Get-NetTCPConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection), [Get-NetUDPEndpoint](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netudpendpoint), [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html) | Consultas de referencia por proceso propio, no ejecutadas en Windows/macOS |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

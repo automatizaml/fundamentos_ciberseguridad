@@ -1,0 +1,28 @@
+{
+  "evaluacion": "LAB14-001",
+  "assets": ["VM1", "VM2", "VM3"],
+  "snapshots": [
+    {
+      "revision": "S1",
+      "cobertura": ["VM1", "VM2"],
+      "servicios": [
+        ["VM1", "HOST", "proxy", "perimetro_aprobado"],
+        ["VM1", "APP", "api", "interna"],
+        ["VM2", "DB", "bd", "interna"]
+      ]
+    },
+    {
+      "revision": "S2",
+      "cobertura": ["VM1"],
+      "servicios": [
+        ["VM1", "HOST", "proxy", "perimetro_aprobado"],
+        ["VM1", "APP", "api", "publicacion_no_aprobada"]
+      ]
+    }
+  ],
+  "esperados": [
+    ["VM1", "HOST", "proxy", "perimetro_aprobado"],
+    ["VM1", "APP", "api", "interna"],
+    ["VM2", "DB", "bd", "interna"]
+  ]
+}

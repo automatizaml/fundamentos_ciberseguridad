@@ -1,0 +1,3 @@
+proveedor,cuenta,region,recurso,ambiente,dueno,nombre,ip_declarada,ciclo,ultima_revision_utc,evidencia
+LAB,A,R1,VM1,lab,equipo-app,portal,192.0.2.10,activo,2026-12-20T12:00:00Z,E1
+LAB,A,R1,VM2,lab,equipo-datos,bd,,activo,,PENDIENTE

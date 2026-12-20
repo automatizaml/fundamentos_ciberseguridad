@@ -1,0 +1,3 @@
+consumidor,dependencia,tipo,esencial,responsable,evidencia,observado_utc
+portal,api,solicitud_logica,si,equipo-app,E1,2026-12-20T12:00:00Z
+api,bd,persistencia,si,equipo-app,E2,2026-12-20T12:00:00Z

@@ -1,0 +1,3 @@
+activo,componente_ref,ecosistema,nombre,version,directo,digest,observado_utc,evidencia
+VM1,C1,pypi,app-ficticia,1.0,si,,2026-12-20T12:00:00Z,E1
+VM1,C2,pypi,lib-ficticia,,no,,2026-12-20T12:00:00Z,E1

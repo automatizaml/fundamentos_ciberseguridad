@@ -10,3 +10,7 @@ Las prácticas iniciales son locales, usan datos ficticios y no realizan conexio
 - Ante un resultado inesperado que pueda afectar terceros, detén la actividad, conserva la evidencia y revisa el alcance.
 
 Cada práctica futura especificará productos, versiones, aislamiento, resultado esperado, recuperación y pruebas. La autorización es un requisito independiente del manejo técnico.
+
+## Alcance específico del módulo 14
+
+Los ejercicios trabajan con inventarios preidentificados de aula, registros sintéticos y modelos simbólicos, sin descubrimiento de destinos ni búsqueda de infraestructura real. El laboratorio D crea sockets TCP/UDP propios sobre 127.0.0.1 con puertos efímeros asignados por el kernel; no conecta ni intercambia datos. La evidencia se limita a esos sockets: fila propia por inode y filtro de endpoint exacto en ss. No recolectar tablas completas del host, no sustituir los fixtures por redes reales, secretos o cuentas cloud. Las consultas de plataforma son referencias no ejecutadas en recursos aislados hipotéticos; no extrapolar resultados de los modelos a producción.

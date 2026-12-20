@@ -1,0 +1,2 @@
+id,activo,nombre_san_exacto,desde_utc,hasta_utc,dueno,evidencia,estado
+C1,VM1,portal.lab.test,2026-12-15T12:00:00Z,2026-12-30T12:00:00Z,equipo-app,E1,renovacion_proxima
