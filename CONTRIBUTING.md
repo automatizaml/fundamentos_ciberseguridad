@@ -22,6 +22,10 @@ En cada nueva unidad se incluirán preferentemente al menos dos prácticas de c�
 
 Para cambios de contenido, preservar numeración y enlaces, usar ejemplos sintéticos, evitar copiar documentación externa y documentar licencias de cualquier material incorporado. Si se deriva contenido con licencia específica, verificar compatibilidad con la licencia que decida el titular antes de publicar.
 
+## Anexos de comandos
+
+Los módulos técnicos incorporarán catálogos amplios por objetivo: sintaxis, ejemplo reproducible, plataforma y versión, interpretación del resultado y limitaciones. Clasificar ejemplos que observan, modifican exclusivamente el laboratorio o dependen de permisos/herramientas; no presentar comandos de cambio global como instrucciones para copiar en producción. Añadir recetas de diagnóstico que enlacen la teoría con evidencia y registrar qué ejemplos se probaron realmente.
+
 ## Revisión
 
 - Exactitud técnica y fuentes primarias.

@@ -1,6 +1,8 @@
 # Módulo 02 — Arquitectura y funcionamiento interno de computadores
 
-[Anterior: módulo 01](../01-fundamentos/README.md) · [Programa](../../docs/programa.md)
+[Anterior: módulo 01](../01-fundamentos/README.md) · [Programa](../../docs/programa.md) · [Siguiente: módulo 03](../03-sistemas-operativos/README.md)
+
+**Estado editorial:** aprobado por Luciano Badilla el 19-12-2026.
 
 **Nivel:** inicial a intermedio. **Dedicación estimada:** 12–16 horas (orientativa, no pilotada). Prerrequisitos: módulo 01 y familiaridad básica con archivos y terminal.
 

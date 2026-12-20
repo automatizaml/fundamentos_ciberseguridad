@@ -10,7 +10,7 @@ Aprender ciberseguridad exige comprender primero los sistemas que se protegen. E
 
 1. Lee la [guía del estudiante](docs/guia-estudiante.md) y las [normas de seguridad](docs/seguridad-laboratorios.md).
 2. Consulta el [programa de 32 módulos](docs/programa.md).
-3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md).
+3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md) y el [módulo 03: Sistemas operativos Linux y Windows](modulos/03-sistemas-operativos/README.md).
 4. Estudia la teoría, ejecuta los laboratorios, conserva las evidencias y completa la evaluación antes de revisar las soluciones.
 
 ## Ruta de aprendizaje
@@ -30,7 +30,12 @@ Se utilizará una empresa ficticia de servicios con un portal documental y de pe
 
 ## Estado del curso
 
-En desarrollo. El módulo 01 fue aprobado por Luciano Badilla. El módulo 02 está redactado y verificado técnicamente, pendiente de revisión editorial (seis lecciones, cinco laboratorios, cinco programas Python y un ejemplo en C). Los módulos 03–32 siguen planificados. Se priorizan múltiples prácticas de programación en cada nueva unidad.
+En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El módulo 03 está redactado, pendiente de revisión editorial: ocho lecciones, seis laboratorios, cuatro programas Python y scripts Bash y PowerShell. Contiene catálogos de 263 ejemplos de comandos Linux, PowerShell y CMD. Los módulos 04–32 siguen planificados. Se priorizan prácticas de programación y anexos de comandos con alcance y precauciones.
+
+- [Catálogo Linux](modulos/03-sistemas-operativos/anexos/A-comandos-linux.md)
+- [Catálogo PowerShell](modulos/03-sistemas-operativos/anexos/B-comandos-powershell.md)
+- [Catálogo CMD y equivalencias](modulos/03-sistemas-operativos/anexos/C-comandos-cmd.md)
+- [Recetas de diagnóstico](modulos/03-sistemas-operativos/anexos/D-recetas.md)
 
 - [Registro de avance y decisiones](docs/avance.md)
 - [Fuentes y referencias iniciales](docs/referencias.md)
