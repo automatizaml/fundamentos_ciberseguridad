@@ -1,0 +1,4 @@
+id,activo,escenario,amenaza,debilidad,impacto,probabilidad,puntaje,prioridad,control_propuesto,evidencia,propietario,estado
+R01,A03,,,,,,,,,,,Sin evaluar
+R02,A06,,,,,,,,,,,Sin evaluar
+R03,A05,,,,,,,,,,,Sin evaluar

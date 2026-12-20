@@ -1,0 +1,7 @@
+id,activo,tipo,propietario,clasificacion,dependencia,control_actual
+A01,Portal documental,Servicio,Tecnologia,Interno,A02;A03,Autenticacion
+A02,Base de datos sintética,Datos,RRHH,Restringido,A04,Permisos de servicio
+A03,Repositorio de documentos ficticios,Datos,RRHH,Restringido,A04,Permisos de archivo
+A04,Servidor de laboratorio,Infraestructura,Tecnologia,Interno,Ninguna,Cuentas separadas
+A05,Registro de eventos,Datos,Seguridad,Interno,A04,Permisos limitados
+A06,Copia de respaldo,Datos,Tecnologia,Restringido,A02;A03,Copia programada

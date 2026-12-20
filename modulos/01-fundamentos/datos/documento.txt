@@ -1,0 +1,3 @@
+documento=LAB-001
+concepto=Registro de prueba
+monto=1000

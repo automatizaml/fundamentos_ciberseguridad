@@ -1,5 +1,43 @@
 # Fundamentos de Ciberseguridad
 
-Curso técnico en español, de fundamentos a práctica profesional, dirigido por Luciano Badilla (AutomatizaML).
+**Curso técnico en español · De los fundamentos a la práctica profesional**
 
-Proyecto en desarrollo. Material de formación original, con laboratorios locales y autorizados. El programa inicial y su primera unidad se incorporarán en esta entrega.
+Proyecto dirigido por Luciano Badilla — AutomatizaML.
+
+Aprender ciberseguridad exige comprender primero los sistemas que se protegen. Este curso combina explicaciones de mecanismos internos, programación, infraestructura, evaluación de seguridad autorizada, defensa y gestión de riesgos. No es una colección de comandos ni una preparación exclusiva para una certificación.
+
+## Comenzar
+
+1. Lee la [guía del estudiante](docs/guia-estudiante.md) y las [normas de seguridad](docs/seguridad-laboratorios.md).
+2. Consulta el [programa de 32 módulos](docs/programa.md).
+3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md).
+4. Estudia la teoría, ejecuta los laboratorios, conserva las evidencias y completa la evaluación antes de revisar las soluciones.
+
+## Ruta de aprendizaje
+
+| Parte | Módulos | Competencia principal |
+|---|---:|---|
+| I. Fundamentos | 01–04 | Computadores, sistemas, programación y seguridad |
+| II. Redes | 05–08 | Tráfico, protocolos, segmentación y protección |
+| III. Criptografía | 09–12 | Integridad, cifrado, confianza y firmas |
+| IV. Evaluación autorizada | 13–16 | Identificar, validar y documentar riesgos en laboratorios propios |
+| V. Seguridad de aplicaciones | 17–20 | Diseñar y comprobar controles de aplicaciones y APIs |
+| VI. Infraestructura | 21–24 | Endurecer, administrar y observar Linux, contenedores y cloud |
+| VII. Defensa | 25–28 | Detectar y responder a incidentes, analizar evidencias |
+| VIII. Profesión | 29–32 | Auditoría, riesgo, normativa chilena y proyecto integrador |
+
+Se utilizará una empresa ficticia de servicios con un portal documental y de personas como caso transversal. Todos los datos serán sintéticos.
+
+## Estado del curso
+
+En desarrollo. Esta entrega incluye el módulo 01 en versión inicial para revisión editorial (seis lecciones, dos laboratorios, código de apoyo, evaluación y soluciones). El resto es planificación, no contenido terminado.
+
+- [Registro de avance y decisiones](docs/avance.md)
+- [Fuentes y referencias iniciales](docs/referencias.md)
+- [Metodología editorial y aportes](CONTRIBUTING.md)
+
+## Uso y seguridad
+
+Utiliza los ejercicios únicamente en equipos propios, laboratorios aislados o sistemas cuya evaluación esté expresamente autorizada. No uses datos reales, secretos, dominios o credenciales de producción.
+
+La licencia de distribución y reutilización definitiva está pendiente de decisión del titular. La visibilidad pública del repositorio no equivale a una licencia abierta para adaptar y redistribuir.

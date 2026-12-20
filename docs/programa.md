@@ -1,0 +1,44 @@
+# Programa del curso
+
+El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos con lecciones y laboratorios. Los tiempos se ajustarán tras pilotear cada unidad. El grado de profundidad prima sobre una extensión fija en páginas.
+
+| Módulo | Temas | Evidencia práctica prevista |
+|---:|---|---|
+| 01 | Introducción, CIA, activos, amenazas, riesgo, ética, NIST CSF | Inventario y registro de riesgo; evidencia SHA-256 |
+| 02 | Arquitectura de computadores, CPU, memoria, almacenamiento, privilegios | Inspección local de memoria, procesos y archivos |
+| 03 | Windows y Linux; kernel, servicios, permisos, identidades | Matriz de permisos y configuración local |
+| 04 | Python, Bash, PowerShell, Git y pruebas | Analizador de registros y pruebas unitarias |
+| 05 | OSI y TCP/IP, Ethernet, ARP, IPv4/IPv6 y VLAN | Diagrama y captura de tráfico propio |
+| 06 | TCP, UDP, DNS, DHCP, HTTP, QUIC | Interpretación de paquetes y solicitudes locales |
+| 07 | Enrutamiento, NAT, puertos, ICMP | Topología simulada y comprobación de conectividad |
+| 08 | Firewalls, VPN, proxies, segmentación y Zero Trust | Políticas y validación de aislamiento |
+| 09 | Matemática criptográfica, probabilidad y entropía | Ejercicios reproducibles y límites de ejemplos didácticos |
+| 10 | Hash, HMAC, cifrado simétrico/asimétrico y KDF | Integridad, autenticación y cifrado con bibliotecas estándar |
+| 11 | PKI, certificados y TLS | Cadena de confianza de laboratorio |
+| 12 | Firmas digitales/electrónicas y criptografía postcuántica | Verificación de firmas y plan de migración |
+| 13 | Metodologías de evaluación autorizada | Reglas de alcance y plan de pruebas |
+| 14 | Inventario y exposición de activos autorizados | Mapa de superficie de laboratorio |
+| 15 | Vulnerabilidades, CVE/CWE, CVSS, EPSS | Priorización de hallazgos sintéticos |
+| 16 | Validación controlada de vulnerabilidades y remediación | Evidencia, corrección y prueba de regresión en app didáctica |
+| 17 | Arquitectura web, modelado de amenazas y DevSecOps | Diagrama y controles con pruebas |
+| 18 | Inyección SQL y seguridad de bases de datos | Consultas parametrizadas y aislamiento de datos |
+| 19 | XSS, CSRF, SSRF, archivos y control de acceso | Pruebas de controles y correcciones locales |
+| 20 | APIs, autenticación/autorización, sesiones e IA | API con autorización por recurso, permisos RAG y agentes |
+| 21 | Hardening Linux, SSH, sudo, systemd y auditoría | Baseline reproducible y verificación |
+| 22 | Docker, cgroups, namespaces, virtualización, SBOM y CI/CD | Contenedor de mínimos privilegios y análisis de dependencias |
+| 23 | Cloud/VPS, IAM, secretos y responsabilidad compartida | Diseño de arquitectura segura en simulación |
+| 24 | Monitoreo, logs, sincronización y detección | Registros estructurados y alertas verificadas |
+| 25 | SOC, EDR/XDR e inteligencia de amenazas | Matriz de capacidades defensivas |
+| 26 | SIEM, IDS/IPS, Wazuh y Suricata | Correlación de eventos sintéticos |
+| 27 | Respuesta a incidentes, forense y restauración | Informe cronológico, hashes y recuperación comprobada |
+| 28 | Malware y ransomware desde una perspectiva defensiva | Análisis de artefactos inocuos y respuesta simulada |
+| 29 | Auditoría técnica y evaluación de controles | Informe con pruebas y retest |
+| 30 | Riesgos, ISO 27001, continuidad, métricas y terceros | Plan de tratamiento y prueba de restauración |
+| 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
+| 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
+
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 02–32.
+
+## Requisitos de aprendizaje
+
+El módulo inicial solo requiere un computador, un editor de texto y Python 3.10 o posterior para el segundo laboratorio. Los módulos siguientes explicarán los prerrequisitos antes de utilizarlos. Se privilegiarán herramientas gratuitas y alternativas para Linux, macOS y Windows cuando la compatibilidad pueda verificarse.

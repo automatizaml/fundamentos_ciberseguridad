@@ -1,0 +1,12 @@
+# Seguridad de los laboratorios
+
+Las prácticas iniciales son locales, usan datos ficticios y no realizan conexiones de red. Las futuras prácticas deben observar estos límites:
+
+- Define por escrito qué activos, cuentas, personas, técnicas y horarios están autorizados. Que un servicio esté accesible por Internet no autoriza a probarlo.
+- No uses IP, dominios, servicios, equipos, datos ni credenciales de terceros. Las pruebas serán sobre máquinas propias o entornos expresamente autorizados.
+- Separa los entornos de laboratorio de la red doméstica y corporativa; no uses redes en modo puente para sistemas deliberadamente inseguros. No expongas sus puertos a Internet.
+- No reutilices secretos reales ni montes directorios personales dentro de máquinas de prueba. Trabaja con copias y snapshots y restáuralos cuando termine el ejercicio.
+- Para amenazas e incidentes utiliza eventos y artefactos sintéticos. No ejecutes muestras desconocidas en el anfitrión.
+- Ante un resultado inesperado que pueda afectar terceros, detén la actividad, conserva la evidencia y revisa el alcance.
+
+Cada práctica futura especificará productos, versiones, aislamiento, resultado esperado, recuperación y pruebas. La autorización es un requisito independiente del manejo técnico.
