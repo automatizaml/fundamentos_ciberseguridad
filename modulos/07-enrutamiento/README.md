@@ -1,6 +1,6 @@
 # Módulo 07 — Enrutamiento, NAT, puertos e ICMP
 
-[Inicio del curso](../../README.md) · [Programa](../../docs/programa.md) · [Anterior: protocolos de comunicación](../06-protocolos/README.md)
+[Inicio del curso](../../README.md) · [Programa](../../docs/programa.md) · [Anterior: protocolos de comunicación](../06-protocolos/README.md) · [Siguiente: módulo 08](../08-controles-red/README.md)
 
 **Pregunta central:** ¿cómo llega un paquete de una aplicación a otra cuando atraviesa redes, gateways, traducciones, proxies, túneles y límites de tamaño, y qué evidencias permiten demostrar dónde falla?
 
@@ -86,4 +86,4 @@ El generador PCAP escribe exclusivamente un nuevo archivo `resultados/rutas.pcap
 
 Los diez programas originales y sus 84 pruebas se ejecutaron con Python 3.12.16. La captura artificial se valida con Python (seis tramas). No se verificó un router, NAT real, Docker, topología OSPF/BGP, filtros de Wireshark/TShark/tcpdump ni comandos de Windows/macOS. La consulta de ruta Linux de prueba fue denegada por el entorno. Los modelos no representan todos los comportamientos normativos o de un kernel específico. Revisar las referencias y manuales de las versiones instaladas.
 
-Próximo módulo: 08 — Firewalls, VPN, proxies, segmentación y Zero Trust (planificado).
+Siguiente: [08 — Firewalls, VPN, proxies, segmentación y Zero Trust](../08-controles-red/README.md).

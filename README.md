@@ -10,7 +10,7 @@ Aprender ciberseguridad exige comprender primero los sistemas que se protegen. E
 
 1. Lee la [guía del estudiante](docs/guia-estudiante.md) y las [normas de seguridad](docs/seguridad-laboratorios.md).
 2. Consulta el [programa de 32 módulos](docs/programa.md).
-3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md), el [módulo 03: Sistemas operativos Linux y Windows](modulos/03-sistemas-operativos/README.md), el [módulo 04: Programación aplicada](modulos/04-programacion/README.md), el [módulo 05: Arquitectura de redes](modulos/05-redes/README.md), el [módulo 06: Protocolos de comunicación](modulos/06-protocolos/README.md) y el [módulo 07: Enrutamiento, NAT, puertos e ICMP](modulos/07-enrutamiento/README.md).
+3. Comienza por el [módulo 01: Introducción a la ciberseguridad](modulos/01-fundamentos/README.md) y continúa con el [módulo 02: Arquitectura de computadores](modulos/02-arquitectura/README.md), el [módulo 03: Sistemas operativos Linux y Windows](modulos/03-sistemas-operativos/README.md), el [módulo 04: Programación aplicada](modulos/04-programacion/README.md), el [módulo 05: Arquitectura de redes](modulos/05-redes/README.md), el [módulo 06: Protocolos de comunicación](modulos/06-protocolos/README.md), el [módulo 07: Enrutamiento, NAT, puertos e ICMP](modulos/07-enrutamiento/README.md) y el [módulo 08: Firewalls, VPN, proxies, segmentación y Zero Trust](modulos/08-controles-red/README.md).
 4. Estudia la teoría, ejecuta los laboratorios, conserva las evidencias y completa la evaluación antes de revisar las soluciones.
 
 ## Ruta de aprendizaje
@@ -30,7 +30,7 @@ Se utilizará una empresa ficticia de servicios con un portal documental y de pe
 
 ## Estado del curso
 
-En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El módulo 03 está disponible para revisión (263 ejemplos de comandos). El módulo 04 fue aprobado tras su publicación (nueve lecciones, ocho laboratorios, 34 pruebas y 240 ejemplos de catálogo). El módulo 05 inaugura la parte de redes y queda disponible para revisión: nueve lecciones, ocho laboratorios, siete programas Python, 42 pruebas aprobadas y 302 ejemplos de consulta, filtrado y cálculo distribuidos en cuatro catálogos, más ocho recetas. El módulo 06 está desarrollado y disponible para revisión, con doce lecciones, diez laboratorios y diez programas Python originales, 77 pruebas aprobadas, 444 ejemplos técnicos adicionales, diez recetas y un PCAP sintético de 13 tramas DNS/TCP/HTTP. El módulo 07 está disponible para revisión: doce lecciones, once laboratorios (diez programas Python y una práctica de arquitectura con código), 84 pruebas aprobadas, seis tramas PCAP sintéticas, 474 ejemplos en cinco catálogos y diez recetas de diagnóstico. Los módulos 08–32 siguen planificados. Se priorizan prácticas de programación y anexos técnicos con alcance y precauciones.
+En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El módulo 03 está disponible para revisión (263 ejemplos de comandos). El módulo 04 fue aprobado tras su publicación (nueve lecciones, ocho laboratorios, 34 pruebas y 240 ejemplos de catálogo). El módulo 05 inaugura la parte de redes y queda disponible para revisión: nueve lecciones, ocho laboratorios, siete programas Python, 42 pruebas aprobadas y 302 ejemplos de consulta, filtrado y cálculo distribuidos en cuatro catálogos, más ocho recetas. El módulo 06 está desarrollado y disponible para revisión, con doce lecciones, diez laboratorios y diez programas Python originales, 77 pruebas aprobadas, 444 ejemplos técnicos adicionales, diez recetas y un PCAP sintético de 13 tramas DNS/TCP/HTTP. El módulo 07 está disponible para revisión: doce lecciones, once laboratorios (diez programas Python y una práctica de arquitectura con código), 84 pruebas aprobadas, seis tramas PCAP sintéticas, 474 ejemplos en cinco catálogos y diez recetas de diagnóstico. El módulo 08 completa la parte de redes: doce lecciones, once laboratorios, once programas Python (diez offline y un proxy HTTP propio en loopback), 99 pruebas aprobadas, 446 ejemplos en cinco catálogos, doce recetas y cuatro patrones declarativos comentados. Disponible para revisión. Los módulos 09–32 siguen planificados. Se priorizan prácticas de programación y anexos técnicos con alcance y precauciones.
 
 - [Catálogo Linux](modulos/03-sistemas-operativos/anexos/A-comandos-linux.md)
 - [Catálogo PowerShell](modulos/03-sistemas-operativos/anexos/B-comandos-powershell.md)
@@ -62,6 +62,14 @@ En desarrollo. Los módulos 01 y 02 fueron aprobados por Luciano Badilla. El mó
 - [NAT, conntrack y contenedores](modulos/07-enrutamiento/anexos/D-nat-contenedores.md)
 - [Python y fórmulas de enrutamiento](modulos/07-enrutamiento/anexos/E-python-formulas.md)
 - [Recetas de diagnóstico por evidencia](modulos/07-enrutamiento/anexos/F-recetas.md)
+
+- [Firewall Linux y Netfilter](modulos/08-controles-red/anexos/A-linux.md)
+- [Firewall Windows y macOS](modulos/08-controles-red/anexos/B-plataformas.md)
+- [VPN y túneles](modulos/08-controles-red/anexos/C-vpn.md)
+- [Proxy y contenedores](modulos/08-controles-red/anexos/D-proxy-contenedores.md)
+- [Python y políticas de controles de red](modulos/08-controles-red/anexos/E-python.md)
+- [Recetas de diagnóstico de controles](modulos/08-controles-red/anexos/F-recetas.md)
+- [Patrones declarativos comentados](modulos/08-controles-red/anexos/G-diseno-declarativo.md)
 
 - [Registro de avance y decisiones](docs/avance.md)
 - [Fuentes y referencias iniciales](docs/referencias.md)
