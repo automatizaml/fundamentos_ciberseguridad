@@ -161,6 +161,25 @@ Consulta inicial: 19-12-2026. Las fuentes respaldan conceptos; no se incorporan 
 | R149 | NIST [Cryptographic Algorithm Validation Program — Block Cipher Modes](https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/cavp-testing-block-cipher-modes); R134 y R117 | Vectores y alcance de validación; ejecutar ejemplos no certifica implementación |
 | R150 | OpenSSL [openssl-enc, 3.5](https://docs.openssl.org/3.5/man1/openssl-enc/), [openssl-dgst, 3.5](https://docs.openssl.org/3.5/man1/openssl-dgst/), [openssl-mac, 3.5](https://docs.openssl.org/3.5/man1/openssl-mac/) | Consultas CLI sintéticas; enc no admite AEAD GCM/CCM |
 
+| R151 | IETF [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html) | X.509, CRL, extensiones y validación de rutas |
+| R152 | IETF [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525.html) | Identidad de servicio TLS, DNS-ID/IP-ID, SAN |
+| R153 | IETF [RFC 7468](https://www.rfc-editor.org/rfc/rfc7468.html) | Codificación textual de estructuras PKIX |
+| R154 | ITU-T [X.690](https://www.itu.int/rec/T-REC-X.690/en); IETF [RFC 2986](https://www.rfc-editor.org/rfc/rfc2986.html) | BER/DER y PKCS#10 CSR |
+| R155 | IETF [RFC 6960](https://www.rfc-editor.org/rfc/rfc6960.html), [RFC 7633](https://www.rfc-editor.org/rfc/rfc7633.html) | OCSP y TLS Feature |
+| R156 | IETF [RFC 8555](https://www.rfc-editor.org/rfc/rfc8555.html), [RFC 8737](https://www.rfc-editor.org/rfc/rfc8737.html), [RFC 9773](https://www.rfc-editor.org/rfc/rfc9773.html), [RFC 7638](https://www.rfc-editor.org/rfc/rfc7638.html) | ACME, TLS-ALPN-01, ARI y JWK thumbprint |
+| R157 | IETF [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html) | TLS 1.3, handshake, registros, derivación, PSK y 0-RTT |
+| R158 | IETF [RFC 8448](https://www.rfc-editor.org/rfc/rfc8448.html), sección 3 | Vector público TLS 1.3 |
+| R159 | IETF [RFC 5246](https://www.rfc-editor.org/rfc/rfc5246.html), [RFC 7627](https://www.rfc-editor.org/rfc/rfc7627.html), [RFC 8996](https://www.rfc-editor.org/rfc/rfc8996.html) | TLS 1.2 histórico, EMS, deprecación TLS 1.0/1.1 |
+| R160 | IETF [RFC 6066](https://www.rfc-editor.org/rfc/rfc6066.html), [RFC 7301](https://www.rfc-editor.org/rfc/rfc7301.html) | SNI y ALPN |
+| R161 | IETF [RFC 8705](https://www.rfc-editor.org/rfc/rfc8705.html) | OAuth con mTLS y tokens ligados a certificado |
+| R162 | IETF [RFC 9325](https://www.rfc-editor.org/rfc/rfc9325.html) | Recomendaciones de uso seguro TLS/DTLS |
+| R163 | CA/B Forum [TLS Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/); Let's Encrypt [tipos de desafío](https://letsencrypt.org/docs/challenge-types/) | Política pública y desafíos; verificar vigencia de requisitos |
+| R164 | cryptography [X.509](https://cryptography.io/en/latest/x509/), [Verification](https://cryptography.io/en/latest/x509/verification/) | Biblioteca de certificados y validación, distinguir versión instalada |
+| R165 | OpenSSL 3.5 [verify](https://docs.openssl.org/3.5/man1/openssl-verify/), [x509](https://docs.openssl.org/3.5/man1/openssl-x509/), [req](https://docs.openssl.org/3.5/man1/openssl-req/), [crl](https://docs.openssl.org/3.5/man1/openssl-crl/), [s_client](https://docs.openssl.org/3.5/man1/openssl-s_client/) | Referencias CLI y validación |
+| R166 | Python 3.12 [ssl](https://docs.python.org/3.12/library/ssl.html); curl [manpage](https://curl.se/docs/manpage.html) | MemoryBIO, SSLContext, cliente HTTPS |
+| R167 | Nginx [SSL](https://nginx.org/en/docs/http/ngx_http_ssl_module.html), [proxy](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) | Terminación TLS y verificación upstream; no desplegado |
+| R168 | IETF [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162.html), [RFC 8659](https://www.rfc-editor.org/rfc/rfc8659.html) | Transparencia de certificados y CAA |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.
