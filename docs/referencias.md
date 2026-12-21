@@ -694,3 +694,104 @@ Consulta de documentación: 21-12-2026. Referencias de estudio y de contraste; l
 | R597 | [Linux statvfs(3)](https://man7.org/linux/man-pages/man3/statvfs.3.html) | Observación de flags de filesystem |
 
 Consulta: 21-12-2026. Documentación de estudio (varía con edición). OCI Image Layout 1.0.0 como formato del fixture, Distribution 1.1 para referrers y SLSA 1.1 como edición didáctica; no se acredita conformidad de herramientas ni niveles. Documentación online de Docker y GitHub evoluciona: confirmar versión, flags y alcance en cada VM. No se ejecutó Engine, Compose, BuildKit, scanner ni Sigstore.
+
+## Módulo 23 — Cloud/VPS, IAM y responsabilidad compartida
+
+| ID | Fuente primaria | Alcance |
+|---|---|---|
+| R598 | [NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final) | Modelos de cloud |
+| R599 | [NIST SP 800-144](https://csrc.nist.gov/pubs/sp/800/144/final) | Seguridad y privacidad en nube pública |
+| R600 | [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared-responsibility-model/) | Responsabilidad compartida |
+| R601 | [CISA Cloud Security Technical Reference Architecture v2](https://www.cisa.gov/sites/default/files/2023-05/Cloud%20Security%20Technical%20Reference%20Architecture%20v2.pdf) | Arquitectura y postura |
+| R602 | [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) | Zero Trust |
+| R603 | [Azure shared responsibility](https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility) | Modelos y deberes |
+| R604 | [AWS Organizations concepts](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html) | Cuentas y OUs |
+| R605 | [Azure management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview) | Jerarquía |
+| R606 | [Google Cloud resource hierarchy](https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy) | Organización y proyectos |
+| R607 | [AWS IAM policy evaluation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) | Evaluación, deny y excepciones |
+| R608 | [AWS IAM permissions boundaries](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) | Límites |
+| R609 | [Azure RBAC overview](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) | Roles y scopes |
+| R610 | [Google Cloud IAM overview](https://cloud.google.com/iam/docs/overview) | Principals, allow/deny |
+| R611 | [AWS IAM temporary credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) | STS y sesiones |
+| R612 | [Azure managed identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview) | Identidades workload |
+| R613 | [GitHub Actions OIDC](https://docs.github.com/en/actions/concepts/security/openid-connect) | Federación CI |
+| R614 | [Google Cloud Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation) | Identidad sin claves estáticas |
+| R615 | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | Claims, issuer y audiencia |
+| R616 | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) | Autenticación y ciclo de vida |
+| R617 | [Microsoft Entra PIM](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure) | Privilegios temporales |
+| R618 | [Microsoft emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) | Acceso de emergencia |
+| R619 | [AWS VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) | Red virtual |
+| R620 | [Azure Virtual Network](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview) | VNet |
+| R621 | [Google Cloud VPC](https://cloud.google.com/vpc/docs/vpc) | Redes y subredes |
+| R622 | [AWS VPC route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) | Rutas |
+| R623 | [AWS NAT gateways](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) | Egreso y NAT |
+| R624 | [AWS infrastructure security in VPC](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html) | SG y NACL |
+| R625 | [Azure network security groups](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview) | NSG |
+| R626 | [OCI network security groups](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/networksecuritygroups.htm) | VCN, NSG y security lists |
+| R627 | [Google Cloud firewall rules](https://cloud.google.com/firewall/docs/firewalls) | Filtrado |
+| R628 | [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) | Endpoints privados |
+| R629 | [Azure Private Endpoint](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview) | Private Link |
+| R630 | [Google Private Service Connect](https://cloud.google.com/vpc/docs/private-service-connect) | Conectividad privada |
+| R631 | [AWS IMDS configuration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html) | IMDSv2 |
+| R632 | [Azure Instance Metadata Service](https://learn.microsoft.com/en-us/azure/virtual-machines/instance-metadata-service) | Metadata |
+| R633 | [Google Compute metadata](https://cloud.google.com/compute/docs/metadata/overview) | Metadata |
+| R634 | [AWS Elastic Load Balancing](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html) | Balanceo |
+| R635 | [AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html) | WAF |
+| R636 | [RFC 8446](https://www.rfc-editor.org/info/rfc8446) | TLS 1.3 |
+| R637 | [AWS S3 block public access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) | Bloqueo S3 |
+| R638 | [Azure Blob access authorization](https://learn.microsoft.com/en-us/azure/storage/common/authorize-data-access) | Data plane |
+| R639 | [Google Cloud Storage access control](https://cloud.google.com/storage/docs/access-control) | IAM y ACL |
+| R640 | [AWS S3 presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) | Acceso temporal |
+| R641 | [Azure SAS overview](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview) | Delegación de recursos |
+| R642 | [Google Cloud signed URLs](https://cloud.google.com/storage/docs/access-control/signed-urls) | Acceso firmado |
+| R643 | [AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html) | Envelope y claves |
+| R644 | [Google envelope encryption](https://cloud.google.com/kms/docs/envelope-encryption) | DEK/KEK |
+| R645 | [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final) | GCM |
+| R646 | [NIST SP 800-57 Part 1 Rev 5](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) | Gestión de claves |
+| R647 | [Azure Key Vault overview](https://learn.microsoft.com/en-us/azure/key-vault/general/overview) | Claves y secretos |
+| R648 | [AWS Secrets Manager rotation](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html) | Rotación |
+| R649 | [Azure Key Vault overview](https://learn.microsoft.com/en-us/azure/key-vault/general/overview) | Secretos y claves |
+| R650 | [Google Secret Manager overview](https://cloud.google.com/secret-manager/docs/overview) | Versiones e IAM |
+| R651 | [AWS S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) | Retención y hold |
+| R652 | [Azure immutable storage](https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview) | Retención |
+| R653 | [GCS Bucket Lock](https://cloud.google.com/storage/docs/bucket-lock) | Retención |
+| R654 | [BCN Ley 21.719](https://www.bcn.cl/leychile/navegar?idNorma=1209272) | Consultar texto vigente y versiones diferidas; no dictamen |
+| R655 | [BCN Ley 21.663](https://www.bcn.cl/leychile/navegar?i=1202434) | Ley Marco de Ciberseguridad; aplicabilidad en módulo 31 |
+| R656 | [NIST SP 800-144](https://csrc.nist.gov/pubs/sp/800/144/final) | Privacidad y localización |
+| R657 | [AWS CloudTrail user guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) | Eventos control/datos |
+| R658 | [Azure Activity Log](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log) | Logs plano control |
+| R659 | [Google Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) | Tipos de logs |
+| R660 | [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | Referencia de postura |
+| R661 | [AWS Config](https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html) | Observación configuración |
+| R662 | [Terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan) | Plan y refresh |
+| R663 | [Terraform state](https://developer.hashicorp.com/terraform/language/state) | Estado |
+| R664 | [Terraform validate](https://developer.hashicorp.com/terraform/cli/commands/validate) | Validación |
+| R665 | [Terraform sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data) | Plan y state sensibles |
+| R666 | [Terraform state locking](https://developer.hashicorp.com/terraform/language/state/locking) | Concurrencia |
+| R667 | [OpenTofu state encryption](https://opentofu.org/docs/language/state/encryption/) | Diferencias de cifrado |
+| R668 | [Terraform JSON output](https://developer.hashicorp.com/terraform/internals/json-format) | Plan JSON |
+| R669 | [Google SRE error budgets](https://sre.google/workbook/error-budget-policy/) | SLI/SLO/error budget |
+| R670 | [AWS Well-Architected Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html) | Fiabilidad |
+| R671 | [NIST SP 800-34r1](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) | Continuidad |
+| R672 | [AWS global infrastructure regions/AZ](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/) | Dominios de fallo |
+| R673 | [Azure availability zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview) | Zonas |
+| R674 | [Google Cloud regions and zones](https://cloud.google.com/compute/docs/regions-zones) | Ubicaciones |
+| R675 | [PostgreSQL high availability](https://www.postgresql.org/docs/current/high-availability.html) | Replicación y failover |
+| R676 | [PostgreSQL warm standby](https://www.postgresql.org/docs/current/warm-standby.html) | WAL y replicación |
+| R677 | [AWS Reliability DR](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html) | Recuperación |
+| R678 | [AWS disaster recovery options](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) | Estrategias |
+| R679 | [NIST SP 800-34r1](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) | BIA, RPO/RTO |
+| R680 | [Google Cloud DR planning guide](https://cloud.google.com/architecture/dr-scenarios-planning-guide) | Continuidad |
+| R681 | [SQLite online backup API](https://www.sqlite.org/backup.html) | Backup consistente local |
+| R682 | [Amazon EBS snapshots](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html) | Snapshots |
+| R683 | [Azure managed disk snapshots](https://learn.microsoft.com/en-us/azure/virtual-machines/snapshot-copy-managed-disk) | Copias de disco |
+| R684 | [Google persistent disk snapshots](https://cloud.google.com/compute/docs/disks/snapshots) | Snapshots |
+| R685 | [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) | Alertas y presupuesto |
+| R686 | [Azure budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets) | Presupuesto |
+| R687 | [Google Cloud budgets](https://cloud.google.com/billing/docs/how-to/budgets) | Alertas |
+| R688 | [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) | Respuesta incidentes |
+| R689 | [AWS IAM Security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) | Identidad y recuperación |
+| R690 | [OCI IAM security policies](https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-IAM_Security_Policies.htm) | Tenancy/compartments |
+| R691 | [Terraform terraform_data](https://developer.hashicorp.com/terraform/language/resources/terraform-data) | Provider integrado local |
+
+Consulta: 21-12-2026. Guías de proveedores cambian según versión, servicio y región. Fuentes legales: consultar texto consolidado y vigencia efectiva (incluidas modificaciones y textos diferidos); no se emite conclusión jurídica. No se consultan cuentas o precios reales ni se certifica cumplimiento. Terraform CLI, AWS/Azure/GCP/OCI CLI y servicios cloud no ejecutados.

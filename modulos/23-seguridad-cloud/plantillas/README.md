@@ -1,0 +1,22 @@
+# Plantillas de trabajo (18 CSV)
+
+[Índice](../README.md). Cabeceras editables, sin datos reales. Completar con identificadores sintéticos en repositorio público. No guardar credenciales, URLs firmadas, estados ni datos personales. Un campo de evidencia debe apuntar a un registro autorizado y redactado, no al secreto.
+
+- [responsabilidad](responsabilidad.csv)
+- [inventario](inventario.csv)
+- [guardrails](guardrails.csv)
+- [iam](iam.csv)
+- [federacion](federacion.csv)
+- [acceso_admin](acceso_admin.csv)
+- [redes](redes.csv)
+- [flujos](flujos.csv)
+- [objetos](objetos.csv)
+- [claves](claves.csv)
+- [secretos](secretos.csv)
+- [residencia](residencia.csv)
+- [auditoria](auditoria.csv)
+- [postura](postura.csv)
+- [iac](iac.csv)
+- [continuidad](continuidad.csv)
+- [costos](costos.csv)
+- [incidente_gate](incidente_gate.csv)

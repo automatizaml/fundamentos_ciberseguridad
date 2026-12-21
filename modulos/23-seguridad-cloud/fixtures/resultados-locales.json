@@ -1,0 +1,457 @@
+[
+  {
+    "grupo": "A",
+    "programa": "responsabilidad",
+    "comando": "python3 -B codigo/responsabilidad.py",
+    "codigo": 0,
+    "salida": "{'guest_vps': 'cliente', 'guest_paas': 'proveedor', 'datos': 'compartida', 'backup': 'NO_DEFINIDO'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "responsabilidad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Responsabilidad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "inventario",
+    "comando": "python3 -B codigo/inventario.py",
+    "codigo": 0,
+    "salida": "{'base': [], 'sin_owner': ['metadatos'], 'sin_db': ['dependencia']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "inventario",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Inventario -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "guardrails",
+    "comando": "python3 -B codigo/guardrails.py",
+    "codigo": 0,
+    "salida": "{'read': True, 'deploy': True, 'deny': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "guardrails",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Guardrails -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "iam",
+    "comando": "python3 -B codigo/iam.py",
+    "codigo": 0,
+    "salida": "{'allow': 'ALLOW', 'boundary': 'LIMIT_DENY', 'deny': 'EXPLICIT_DENY', 'other': 'IMPLICIT_DENY'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "iam",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k IAM -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "delegacion",
+    "comando": "python3 -B codigo/delegacion.py",
+    "codigo": 0,
+    "salida": "{'vigente': True, 'vencida': False, 'otra': False, 'sin_mfa': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "delegacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Delegacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "federacion",
+    "comando": "python3 -B codigo/federacion.py",
+    "codigo": 0,
+    "salida": "{'vigente': True, 'vence': False, 'audiencia': False, 'alterado': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "federacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Federacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 7 tests in 0.003s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "acceso_admin",
+    "comando": "python3 -B codigo/acceso_admin.py",
+    "codigo": 0,
+    "salida": "{'normal': 'ALLOW', 'vencido': 'DENY', 'emergencia': 'REGISTRAR_EMERGENCIA'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "acceso_admin",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k AccesoAdmin -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "cidr",
+    "comando": "python3 -B codigo/cidr.py",
+    "codigo": 0,
+    "salida": "{'validas': True, 'solapadas': False, 'total_ipv4': 256, 'total_ipv6': 18446744073709551616}"
+  },
+  {
+    "grupo": "A",
+    "programa": "cidr",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k CIDR -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "rutas",
+    "comando": "python3 -B codigo/rutas.py",
+    "codigo": 0,
+    "salida": "{'db': 'private', 'publico': 'nat', 'v6': 'local-v6', 'v6_otro': 'deny'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "rutas",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Rutas -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "firewall",
+    "comando": "python3 -B codigo/firewall.py",
+    "codigo": 0,
+    "salida": "{'acl_allow': True, 'acl_deny': False, 'db': False, 'return': True, 'new_reverse': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "firewall",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Firewall -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "flujos",
+    "comando": "python3 -B codigo/flujos.py",
+    "codigo": 0,
+    "salida": "{'https': True, 'db_externa': False, 'drift': {'faltan': [], 'sobran': [('internet', 'db', 5432)]}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "flujos",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Flujos -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "egreso",
+    "comando": "python3 -B codigo/egreso.py",
+    "codigo": 0,
+    "salida": "{'storage': True, 'db': False, 'sin_tls': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "egreso",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Egreso -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "metadatos",
+    "comando": "python3 -B codigo/metadatos.py",
+    "codigo": 0,
+    "salida": "{'agent': True, 'app': False, 'sin_sesion': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "metadatos",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Metadatos -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "objetos",
+    "comando": "python3 -B codigo/objetos.py",
+    "codigo": 0,
+    "salida": "{'a': True, 'cruce': False, 'publico': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "objetos",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Objetos -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "enlace",
+    "comando": "python3 -B codigo/enlace.py",
+    "codigo": 0,
+    "salida": "{'valid': True, 'expired': False, 'otro': False, 'bytes': 32}"
+  },
+  {
+    "grupo": "A",
+    "programa": "enlace",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Enlace -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "envelope",
+    "comando": "python3 -B codigo/envelope.py",
+    "codigo": 0,
+    "salida": "{'roundtrip': True, 'tenant_rechazado': True, 'rewrap': True, 'cipher_igual': True, 'old_rechazado': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "envelope",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Envelope -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "llaves",
+    "comando": "python3 -B codigo/llaves.py",
+    "codigo": 0,
+    "salida": "{'app': True, 'admin_decrypt': False, 'disabled': False, 'destroy_sin_restore': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "llaves",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Llaves -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "rotacion",
+    "comando": "python3 -B codigo/rotacion.py",
+    "codigo": 0,
+    "salida": "{'secuencia': ['current', 'pending', 'tested', 'switched', 'revoked'], 'no_revocar_antes': 'pending', 'fallo_test': 'pending'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "rotacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Rotacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "retencion",
+    "comando": "python3 -B codigo/retencion.py",
+    "codigo": 0,
+    "salida": "{'antes': False, 'despues': True, 'hold': False, 'app': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "retencion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Retencion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "datos",
+    "comando": "python3 -B codigo/datos.py",
+    "codigo": 0,
+    "salida": "{'permitido': True, 'backup_fuera': False, 'sin_conocer': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "datos",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Datos -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "audit",
+    "comando": "python3 -B codigo/audit.py",
+    "codigo": 0,
+    "salida": "{'ok': True, 'alterado': False, 'truncado': False, 'reordenado': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "audit",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Audit -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "postura",
+    "comando": "python3 -B codigo/postura.py",
+    "codigo": 0,
+    "salida": "{'mfa': 'COINCIDE', 'db_publica': 'REVISAR', 'storage_publico': 'COINCIDE', 'audit': 'COINCIDE', 'backup_restore': 'NO_OBSERVADO', 'metadata_restringida': 'NO_OBSERVADO'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "postura",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Postura -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "plan",
+    "comando": "python3 -B codigo/plan.py",
+    "codigo": 0,
+    "salida": "{'bueno': [], 'bloquear': ['cifrado_o_desconocido', 'destruccion', 'publico_o_desconocido']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "plan",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Plan -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "state",
+    "comando": "python3 -B codigo/state.py",
+    "codigo": 0,
+    "salida": "{'sin_aprobacion': True, 'ok': True, 'stale': True, 'serial': 1}"
+  },
+  {
+    "grupo": "A",
+    "programa": "state",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k State -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "drift",
+    "comando": "python3 -B codigo/drift.py",
+    "codigo": 0,
+    "salida": "{'missing': ['region'], 'extra': ['extra'], 'changed': ['db.public']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "drift",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Drift -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "disponibilidad",
+    "comando": "python3 -B codigo/disponibilidad.py",
+    "codigo": 0,
+    "salida": "{'minutos_30d_999': 43.2, 'serie': 0.998001, 'paralelo_independiente': 0.9999}"
+  },
+  {
+    "grupo": "A",
+    "programa": "disponibilidad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Disponibilidad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "failover",
+    "comando": "python3 -B codigo/failover.py",
+    "codigo": 0,
+    "salida": "{'replica': 'r2', 'rpo_10': None, 'sin_fence': None}"
+  },
+  {
+    "grupo": "A",
+    "programa": "failover",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Failover -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "continuidad",
+    "comando": "python3 -B codigo/continuidad.py",
+    "codigo": 0,
+    "salida": "{'loss_min': 10, 'restore_min': 55, 'rpo_ok': True, 'rto_ok': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "continuidad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Continuidad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "restore",
+    "comando": "python3 -B codigo/restore.py",
+    "codigo": 0,
+    "salida": "{'integridad': True, 'coherente': True, 'distinto_origen': True, 'documento_alterado': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "restore",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Restore -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.004s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "presupuesto",
+    "comando": "python3 -B codigo/presupuesto.py",
+    "codigo": 0,
+    "salida": "{'unidades': 50, 'alerta': 'ALERTA', 'excedido': 'EXCEDIDO'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "presupuesto",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Presupuesto -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "incidente",
+    "comando": "python3 -B codigo/incidente.py",
+    "codigo": 0,
+    "salida": "{'sin_autorizacion': 'ESCALAR', 'preservar': 'PRESERVAR_EVIDENCIA', 'no_cerrar': 'RECUPERACION_PENDIENTE'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "incidente",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Incidente -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "gate",
+    "comando": "python3 -B codigo/gate.py",
+    "codigo": 0,
+    "salida": "{'local': 31, 'total': 57, 'checks': {'responsabilidad': 'PASA_LOCAL', 'inventario': 'PASA_LOCAL', 'guardrails': 'PASA_LOCAL', 'iam': 'PASA_LOCAL', 'delegacion': 'PASA_LOCAL', 'federacion': 'PASA_LOCAL', 'admin': 'PASA_LOCAL', 'cidr': 'PASA_LOCAL', 'rutas': 'PASA_LOCAL', 'firewall': 'PASA_LOCAL', 'flujos': 'PASA_LOCAL', 'metadata': 'PASA_LOCAL', 'egreso': 'PASA_LOCAL', 'objeto': 'PASA_LOCAL', 'enlace': 'PASA_LOCAL', 'sobre': 'PASA_LOCAL', 'llaves': 'PASA_LOCAL', 'rotacion': 'PASA_LOCAL', 'retencion': 'PASA_LOCAL', 'datos': 'PASA_LOCAL', 'audit': 'PASA_LOCAL', 'postura': 'PASA_LOCAL', 'plan': 'PASA_LOCAL', 'drift': 'PASA_LOCAL', 'state': 'PASA_LOCAL', 'disponibilidad': 'PASA_LOCAL', 'failover': 'PASA_LOCAL', 'continuidad': 'PASA_LOCAL', 'restore': 'PASA_LOCAL', 'presupuesto': 'PASA_LOCAL', 'incidente': 'PASA_LOCAL', 'cuenta': 'NO_EJECUTADO', 'cloud_iam': 'NO_EJECUTADO', 'federation_sts': 'NO_EJECUTADO', 'mfa_real': 'NO_EJECUTADO', 'org_policy': 'NO_EJECUTADO', 'role_instance': 'NO_EJECUTADO', 'provider_firewall': 'NO_EJECUTADO', 'route_actual': 'NO_EJECUTADO', 'private_endpoint': 'NO_EJECUTADO', 'vpn_actual': 'NO_EJECUTADO', 'metadata_actual': 'NO_EJECUTADO', 'object_storage': 'NO_EJECUTADO', 'signed_url': 'NO_EJECUTADO', 'kms_actual': 'NO_EJECUTADO', 'secret_store': 'NO_EJECUTADO', 'object_lock': 'NO_EJECUTADO', 'data_residency': 'NO_EJECUTADO', 'cloud_audit': 'NO_EJECUTADO', 'cspm': 'NO_EJECUTADO', 'terraform_cli': 'NO_EJECUTADO', 'remote_state': 'NO_EJECUTADO', 'multi_az': 'NO_EJECUTADO', 'dr_restore': 'NO_EJECUTADO', 'failover_real': 'NO_EJECUTADO', 'incident_real': 'NO_EJECUTADO', 'costos_reales': 'NO_EJECUTADO'}, 'gate': 'PENDIENTE'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "gate",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -k Gate -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.006s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "suite",
+    "comando": "python3 -B -m unittest discover -s tests -p test_cloud23.py -v",
+    "codigo": 0,
+    "salida": "test_allow (test_cloud23.AccesoAdmin.test_allow) ... ok\ntest_emergency (test_cloud23.AccesoAdmin.test_emergency) ... ok\ntest_expired (test_cloud23.AccesoAdmin.test_expired) ... ok\ntest_no_mfa (test_cloud23.AccesoAdmin.test_no_mfa) ... ok\ntest_ok (test_cloud23.Audit.test_ok) ... ok\ntest_rebuilt (test_cloud23.Audit.test_rebuilt) ... ok\ntest_reorder (test_cloud23.Audit.test_reorder) ... ok\ntest_tamper (test_cloud23.Audit.test_tamper) ... ok\ntest_truncate (test_cloud23.Audit.test_truncate) ... ok\ntest_count (test_cloud23.CIDR.test_count) ... ok\ntest_family (test_cloud23.CIDR.test_family) ... ok\ntest_outside (test_cloud23.CIDR.test_outside) ... ok\ntest_overlap (test_cloud23.CIDR.test_overlap) ... ok\ntest_valid (test_cloud23.CIDR.test_valid) ... ok\ntest_duration (test_cloud23.Continuidad.test_duration) ... ok\ntest_loss (test_cloud23.Continuidad.test_loss) ... ok\ntest_rpo (test_cloud23.Continuidad.test_rpo) ... ok\ntest_rto (test_cloud23.Continuidad.test_rto) ... ok\ntest_backup (test_cloud23.Datos.test_backup) ... ok\ntest_class (test_cloud23.Datos.test_class) ... ok\ntest_local (test_cloud23.Datos.test_local) ... ok\ntest_unknown (test_cloud23.Datos.test_unknown) ... ok\ntest_expiry (test_cloud23.Delegacion.test_expiry) ... ok\ntest_future (test_cloud23.Delegacion.test_future) ... ok\ntest_live (test_cloud23.Delegacion.test_live) ... ok\ntest_mfa (test_cloud23.Delegacion.test_mfa) ... ok\ntest_scope (test_cloud23.Delegacion.test_scope) ... ok\ntest_ttl (test_cloud23.Delegacion.test_ttl) ... ok\ntest_error_budget (test_cloud23.Disponibilidad.test_error_budget) ... ok\ntest_parallel (test_cloud23.Disponibilidad.test_parallel) ... ok\ntest_range (test_cloud23.Disponibilidad.test_range) ... ok\ntest_series (test_cloud23.Disponibilidad.test_series) ... ok\ntest_changed (test_cloud23.Drift.test_changed) ... ok\ntest_equal (test_cloud23.Drift.test_equal) ... ok\ntest_extra (test_cloud23.Drift.test_extra) ... ok\ntest_missing (test_cloud23.Drift.test_missing) ... ok\ntest_no_db (test_cloud23.Egreso.test_no_db) ... ok\ntest_port (test_cloud23.Egreso.test_port) ... ok\ntest_storage (test_cloud23.Egreso.test_storage) ... ok\ntest_tls (test_cloud23.Egreso.test_tls) ... ok\ntest_expiry (test_cloud23.Enlace.test_expiry) ... ok\ntest_key (test_cloud23.Enlace.test_key) ... ok\ntest_operation (test_cloud23.Enlace.test_operation) ... ok\ntest_tamper (test_cloud23.Enlace.test_tamper) ... ok\ntest_tenant (test_cloud23.Enlace.test_tenant) ... ok\ntest_valid (test_cloud23.Enlace.test_valid) ... ok\ntest_cipher (test_cloud23.Envelope.test_cipher) ... ok\ntest_key (test_cloud23.Envelope.test_key) ... ok\ntest_limit (test_cloud23.Envelope.test_limit) ... ok\ntest_old (test_cloud23.Envelope.test_old) ... ok\ntest_rewrap (test_cloud23.Envelope.test_rewrap) ... ok\ntest_roundtrip (test_cloud23.Envelope.test_roundtrip) ... ok\ntest_tenant (test_cloud23.Envelope.test_tenant) ... ok\ntest_choose (test_cloud23.Failover.test_choose) ... ok\ntest_fence (test_cloud23.Failover.test_fence) ... ok\ntest_rpo (test_cloud23.Failover.test_rpo) ... ok\ntest_verified (test_cloud23.Failover.test_verified) ... ok\ntest_audience (test_cloud23.Federacion.test_audience) ... ok\ntest_changed (test_cloud23.Federacion.test_changed) ... ok\ntest_expiry (test_cloud23.Federacion.test_expiry) ... ok\ntest_future (test_cloud23.Federacion.test_future) ... ok\ntest_subject (test_cloud23.Federacion.test_subject) ... ok\ntest_valid (test_cloud23.Federacion.test_valid) ... ok\ntest_wrong_key (test_cloud23.Federacion.test_wrong_key) ... ok\ntest_acl_allow (test_cloud23.Firewall.test_acl_allow) ... ok\ntest_acl_order (test_cloud23.Firewall.test_acl_order) ... ok\ntest_acl_port (test_cloud23.Firewall.test_acl_port) ... ok\ntest_new (test_cloud23.Firewall.test_new) ... ok\ntest_return (test_cloud23.Firewall.test_return) ... ok\ntest_sg_db (test_cloud23.Firewall.test_sg_db) ... ok\ntest_db (test_cloud23.Flujos.test_db) ... ok\ntest_extra (test_cloud23.Flujos.test_extra) ... ok\ntest_https (test_cloud23.Flujos.test_https) ... ok\ntest_matrix (test_cloud23.Flujos.test_matrix) ... ok\ntest_missing (test_cloud23.Flujos.test_missing) ... ok\ntest_local (test_cloud23.Gate.test_local) ... ok\ntest_pending (test_cloud23.Gate.test_pending) ... ok\ntest_real (test_cloud23.Gate.test_real) ... ok\ntest_total (test_cloud23.Gate.test_total) ... ok\ntest_approval (test_cloud23.Guardrails.test_approval) ... ok\ntest_deploy (test_cloud23.Guardrails.test_deploy) ... ok\ntest_explicit (test_cloud23.Guardrails.test_explicit) ... ok\ntest_read (test_cloud23.Guardrails.test_read) ... ok\ntest_target (test_cloud23.Guardrails.test_target) ... ok\ntest_allow (test_cloud23.IAM.test_allow) ... ok\ntest_boundary (test_cloud23.IAM.test_boundary) ... ok\ntest_explicit (test_cloud23.IAM.test_explicit) ... ok\ntest_implicit (test_cloud23.IAM.test_implicit) ... ok\ntest_matrix (test_cloud23.IAM.test_matrix) ... ok\ntest_org (test_cloud23.IAM.test_org) ... ok\ntest_shape (test_cloud23.IAM.test_shape) ... ok\ntest_evidence (test_cloud23.Incidente.test_evidence) ... ok\ntest_retest (test_cloud23.Incidente.test_retest) ... ok\ntest_review (test_cloud23.Incidente.test_review) ... ok\ntest_scope (test_cloud23.Incidente.test_scope) ... ok\ntest_base (test_cloud23.Inventario.test_base) ... ok\ntest_duplicate (test_cloud23.Inventario.test_duplicate) ... ok\ntest_environment (test_cloud23.Inventario.test_environment) ... ok\ntest_missing (test_cloud23.Inventario.test_missing) ... ok\ntest_owner (test_cloud23.Inventario.test_owner) ... ok\ntest_admin (test_cloud23.Llaves.test_admin) ... ok\ntest_app (test_cloud23.Llaves.test_app) ... ok\ntest_destroy (test_cloud23.Llaves.test_destroy) ... ok\ntest_disabled (test_cloud23.Llaves.test_disabled) ... ok\ntest_no_restore (test_cloud23.Llaves.test_no_restore) ... ok\ntest_agent (test_cloud23.Metadatos.test_agent) ... ok\ntest_app (test_cloud23.Metadatos.test_app) ... ok\ntest_operation (test_cloud23.Metadatos.test_operation) ... ok\ntest_session (test_cloud23.Metadatos.test_session) ... ok\ntest_allow (test_cloud23.Objetos.test_allow) ... ok\ntest_cross (test_cloud23.Objetos.test_cross) ... ok\ntest_delete (test_cloud23.Objetos.test_delete) ... ok\ntest_public (test_cloud23.Objetos.test_public) ... ok\ntest_unknown (test_cloud23.Objetos.test_unknown) ... ok\ntest_destroy (test_cloud23.Plan.test_destroy) ... ok\ntest_duplicate (test_cloud23.Plan.test_duplicate) ... ok\ntest_good (test_cloud23.Plan.test_good) ... ok\ntest_missing (test_cloud23.Plan.test_missing) ... ok\ntest_public (test_cloud23.Plan.test_public) ... ok\ntest_quota (test_cloud23.Plan.test_quota) ... ok\ntest_absent (test_cloud23.Postura.test_absent) ... ok\ntest_known (test_cloud23.Postura.test_known) ... ok\ntest_type (test_cloud23.Postura.test_type) ... ok\ntest_wrong (test_cloud23.Postura.test_wrong) ... ok\ntest_alert (test_cloud23.Presupuesto.test_alert) ... ok\ntest_negative (test_cloud23.Presupuesto.test_negative) ... ok\ntest_over (test_cloud23.Presupuesto.test_over) ... ok\ntest_sum (test_cloud23.Presupuesto.test_sum) ... ok\ntest_guest (test_cloud23.Responsabilidad.test_guest) ... ok\ntest_missing (test_cloud23.Responsabilidad.test_missing) ... ok\ntest_paas (test_cloud23.Responsabilidad.test_paas) ... ok\ntest_saas (test_cloud23.Responsabilidad.test_saas) ... ok\ntest_bad_doc (test_cloud23.Restore.test_bad_doc) ... ok\ntest_consistent (test_cloud23.Restore.test_consistent) ... ok\ntest_integrity (test_cloud23.Restore.test_integrity) ... ok\ntest_point (test_cloud23.Restore.test_point) ... ok\ntest_after (test_cloud23.Retencion.test_after) ... ok\ntest_before (test_cloud23.Retencion.test_before) ... ok\ntest_hold (test_cloud23.Retencion.test_hold) ... ok\ntest_role (test_cloud23.Retencion.test_role) ... ok\ntest_failed (test_cloud23.Rotacion.test_failed) ... ok\ntest_no_revoke (test_cloud23.Rotacion.test_no_revoke) ... ok\ntest_no_switch (test_cloud23.Rotacion.test_no_switch) ... ok\ntest_sequence (test_cloud23.Rotacion.test_sequence) ... ok\ntest_ambiguous (test_cloud23.Rutas.test_ambiguous) ... ok\ntest_default (test_cloud23.Rutas.test_default) ... ok\ntest_ipv6 (test_cloud23.Rutas.test_ipv6) ... ok\ntest_no_route (test_cloud23.Rutas.test_no_route) ... ok\ntest_specific (test_cloud23.Rutas.test_specific) ... ok\ntest_initial (test_cloud23.State.test_initial) ... ok\ntest_no_approval (test_cloud23.State.test_no_approval) ... ok\ntest_stale (test_cloud23.State.test_stale) ... ok\ntest_update (test_cloud23.State.test_update) ... ok\n\n----------------------------------------------------------------------\nRan 153 tests in 0.019s\n\nOK"
+  }
+]

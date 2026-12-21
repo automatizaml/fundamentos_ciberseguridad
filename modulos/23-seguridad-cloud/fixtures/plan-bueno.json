@@ -1,0 +1,16 @@
+{
+  "resource_changes": [
+    {
+      "address": "aula.db",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "after": {
+          "public": false,
+          "encrypted": true
+        }
+      }
+    }
+  ]
+}

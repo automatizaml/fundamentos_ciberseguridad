@@ -137,4 +137,4 @@ python3 -B codigo/gate.py
 
 **160 métodos aprobados, 219 comandos ejecutados** (incluye los mismos métodos ejecutados individualmente). 100 subcasos de una matriz, no sumados a métodos. OCI Image Layout propio de datos no ejecutable, gzip/tar/SHA256, lectura de proc propio, parsing YAML, Ed25519, Git aislado, transacción SQLite rollback y compilación C ELF estática reales, modelos restantes. Ningún daemon, contenedor, sandbox, registry, SBOM scanner, Sigstore, runner, VM o aplicación real. Gate 28/51 PASA_LOCAL y 23 NO_EJECUTADO; **PENDIENTE**. No constituye certificación OCI/SLSA ni hardening del VPS.
 
-**Siguiente unidad:** módulo 23 — Cloud/VPS, IAM, secretos y responsabilidad compartida (planificado).
+**Siguiente unidad:** [módulo 23 — Cloud/VPS, IAM, secretos y responsabilidad compartida](../23-seguridad-cloud/README.md).

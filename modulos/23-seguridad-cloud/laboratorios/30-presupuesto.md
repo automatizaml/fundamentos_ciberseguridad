@@ -1,0 +1,46 @@
+# Laboratorio 30 — presupuesto
+
+[Índice](../README.md) · [Código](../codigo/presupuesto.py) · [Pruebas](../tests/test_cloud23.py)
+
+**Modalidad:** Modelo didáctico local. Sin credenciales, acceso a proveedor, red externa ni cambios al host.
+
+## Objetivo
+
+Presupuesto operativo, límites, cuotas y seguridad de consumo. Lee la función demo y las aserciones; identifica qué entrada representa identidad, alcance, estado o tiempo. Predice la salida completa antes de ejecutar.
+
+Lecciones: [35](../35-costos.md), [44](../44-migracion.md).
+
+## Ejecución desde el directorio del módulo
+
+~~~bash
+python3 -B codigo/presupuesto.py
+python3 -B -m unittest discover -s tests -p test_cloud23.py -k Presupuesto -q
+~~~
+
+Salida observada:
+
+~~~text
+{'unidades': 50, 'alerta': 'ALERTA', 'excedido': 'EXCEDIDO'}
+~~~
+
+Regresión del laboratorio:
+
+~~~text
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+~~~
+
+## Variaciones y controles
+
+- **test_sum**: lee la aserción y predice la decisión; ejecuta de forma individual con el comando del anexo B.
+- **test_alert**: lee la aserción y predice la decisión; ejecuta de forma individual con el comando del anexo B.
+- **test_over**: lee la aserción y predice la decisión; ejecuta de forma individual con el comando del anexo B.
+- **test_negative**: lee la aserción y predice la decisión; ejecuta de forma individual con el comando del anexo B.
+
+En una copia desechable, deriva un caso de frontera adicional cambiando sólo un atributo; fija el resultado esperado antes de ejecutar. Registra la comparación con el modelo inicial. No cambies el código original para que la prueba pase artificialmente.
+
+## Criterio de aceptación
+
+Salida explicada, todas las aserciones exitosas, variación documentada con causa y evidencia, y al menos una limitación al pasar a un servicio real. El paso local no autoriza producción. Para evidencia real usa el [protocolo de staging](../anexos/E-staging.md).
