@@ -1,0 +1,2 @@
+id,invariante,caso,resultado_observado,alcance,correccion,retest,estado
+H01,aislar tenant,A01,sin ejecutar,fixture,definir,pendiente,PENDIENTE

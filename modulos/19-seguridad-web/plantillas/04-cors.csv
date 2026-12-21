@@ -1,0 +1,2 @@
+caso,origen,metodo,credenciales,preflight,lectura_permitida,evidencia
+CO01,https://portal.lab.test,POST,fixture,revisar,segun politica,PENDIENTE

@@ -22,7 +22,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | [16](../modulos/16-validacion-remediacion/README.md) | Validación controlada, oráculos, aislamiento, transacciones, pruebas negativas, evidencia y remediación | 18 laboratorios, 130 pruebas; SQLite en memoria, 12 contratos, rollback, retest con baseline simulado, gate pendiente |
 | [17](../modulos/17-arquitectura-devsecops/README.md) | Arquitectura web, DFD/STRIDE, origen, proxy, DTO, tenant, segmentación, SAST/SCA/SBOM, build, procedencia, CI, gate y canary | 21 laboratorios, 175 pruebas; HTTP propio, ZIP reproducible, 5/10 requisitos verificados en modelo, gate pendiente |
 | [18](../modulos/18-seguridad-bases-datos/README.md) | SQL parametrizado, multitenancy, roles, RLS, pool, FK, MVCC, transacciones, ORM, HBA/TLS, backup/PITR, RAG/BI y seguridad operacional | 24 laboratorios, 132 pruebas; SQLite real, CAS y restore; 3 scripts PostgreSQL 17 nativos preparados no ejecutados, 10/15 controles locales, gate pendiente |
-| 19 | XSS, CSRF, SSRF, archivos y control de acceso | Pruebas de controles y correcciones locales |
+| 19 | [XSS, CSRF, SSRF, archivos y control de acceso](../modulos/19-seguridad-web/README.md) | Portal documental, navegador, API ASGI, pruebas negativas de objeto, egreso y archivos sintéticos |
 | 20 | APIs, autenticación/autorización, sesiones e IA | API con autorización por recurso, permisos RAG y agentes |
 | 21 | Hardening Linux, SSH, sudo, systemd y auditoría | Baseline reproducible y verificación |
 | 22 | Docker, cgroups, namespaces, virtualización, SBOM y CI/CD | Contenedor de mínimos privilegios y análisis de dependencias |
@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. No se ha publicado todavía contenido de los módulos 17–32. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 20–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 

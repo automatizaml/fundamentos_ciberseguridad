@@ -1,0 +1,2 @@
+caso,metodo,sesion,origen,token,efecto_esperado,resultado
+CS01,POST,A,permitido,ausente,sin cambio,PENDIENTE

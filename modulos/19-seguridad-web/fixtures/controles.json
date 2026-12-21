@@ -1,0 +1,27 @@
+{
+  "controles": {
+    "almacen_produccion": "NO_EJECUTADO",
+    "asgi": "PASA_LOCAL",
+    "auth_sesion_real": "NO_EJECUTADO",
+    "av_cdr_real": "NO_EJECUTADO",
+    "bloques": "PASA_LOCAL",
+    "cache": "PASA_LOCAL",
+    "capacidad": "PASA_LOCAL",
+    "carga": "PASA_LOCAL",
+    "contrato_peticion": "PASA_LOCAL",
+    "cors_modelo": "PASA_LOCAL",
+    "csrf_token": "PASA_LOCAL",
+    "cuarentena_modelo": "PASA_LOCAL",
+    "descarga": "PASA_LOCAL",
+    "egreso_dns_tls_real": "NO_EJECUTADO",
+    "egreso_modelo": "PASA_LOCAL",
+    "html": "PASA_LOCAL",
+    "navegador_csp": "NO_EJECUTADO",
+    "navegador_csrf_cookies": "NO_EJECUTADO",
+    "objeto": "PASA_LOCAL",
+    "zip": "PASA_LOCAL"
+  },
+  "gate": "PENDIENTE",
+  "locales_pasan": 14,
+  "total": 20
+}

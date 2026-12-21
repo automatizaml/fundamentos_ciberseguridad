@@ -1,0 +1,2 @@
+caso,actor,tenant,objeto,accion,permiso,efecto,observacion
+A01,ana,A,B-2,leer,denegar,sin bytes,PENDIENTE

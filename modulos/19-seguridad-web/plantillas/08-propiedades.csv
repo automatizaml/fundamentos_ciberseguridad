@@ -1,0 +1,2 @@
+endpoint,campo,tipo,accion,rol,entrada,salida,oracle
+editar,tenant,identificador,cambio,lector,no,no,denegar

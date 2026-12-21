@@ -1,0 +1,40 @@
+[
+  {
+    "acl": [
+      "ana",
+      "leo",
+      "rev"
+    ],
+    "estado": "borrador",
+    "id": 1,
+    "tenant": "A",
+    "titulo": "Contrato A"
+  },
+  {
+    "acl": [
+      "ana"
+    ],
+    "estado": "firmado",
+    "id": 2,
+    "tenant": "A",
+    "titulo": "Reservado A"
+  },
+  {
+    "acl": [
+      "bea"
+    ],
+    "estado": "borrador",
+    "id": 1,
+    "tenant": "B",
+    "titulo": "Contrato B"
+  },
+  {
+    "acl": [
+      "bea"
+    ],
+    "estado": "borrador",
+    "id": 3,
+    "tenant": "B",
+    "titulo": "Exclusivo B"
+  }
+]

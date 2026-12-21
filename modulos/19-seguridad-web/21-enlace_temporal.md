@@ -1,0 +1,17 @@
+# 19.21 — Capacidades, enlaces temporales, expiración y consumo único
+
+[Índice](README.md) · [Laboratorio 21](laboratorios/L21-enlace_temporal.md) · [Código](codigo/enlace_temporal.py).
+
+**Objetivo:** Explicar el mecanismo, identificar la frontera de confianza, distinguir evidencia y límites, y completar el oráculo de la práctica o el diseño de aceptación propuesto.
+
+A veces se necesita compartir un documento durante un intervalo limitado o habilitar una descarga sin exponer credenciales de almacenamiento. Una capacidad es un dato que confiere cierta operación bajo reglas, no un identificador ordinario. Un enlace que contiene una capacidad bearer puede ser utilizado por quien lo posee dentro de su alcance; esto exige proteger transmisión, logs, historial, referrers y canales de entrega, definir vencimiento, revocación y política de uso. No confundir secreto de firma del enlace con token de sesión. Distinguir enlace autentica capacidad de enlace que requiere también identidad y ACL actuales. La naturaleza exacta de invitaciones y consentimiento se diseña con requisitos de negocio.
+
+Contenido firmado/MAC debe vincular propósito, sujeto cuando aplique, tenant, objeto y versión, operación, emisión, expiración, nonce/identificador y política relevante. Para estructuras serializadas, el algoritmo debe usar representación inequívoca, tipos y lista de campos explícitos. HMAC autentica la integridad ante quien comparte la clave; no cifra ni demuestra identidad de un firmante externo. Usar secretos generados y rotados con gestión independiente, comparar MAC mediante función adecuada, rechazar campos inesperados. No implementar protocolos token propios en producción cuando existan bibliotecas y mecanismos establecidos. No registrar token ni material secreto. Un token válido no implica que el sujeto aún tiene permiso; revalidar ACL, revocación y estado si diseño exige acceso actual.
+
+Para consumo único, verificar y registrar uso juntos bajo control de concurrencia. Una colección en memoria sirve para demostrar secuencia, pero dos workers o procesos pueden usarla por separado; el consumo real debe ser atómico en almacenamiento compartido con constraint, transacción o mecanismo de operación única, vinculado al identificador y expiración. Considerar commit incierto, retry idempotente, revocación, clock skew y compatibilidad de key rotation. Fallo después de consumir y antes de entregar requiere política explícita de recuperación. Un enlace de un solo uso no debe ser consumido accidentalmente por una petición GET de preview/preload; modelar ceremonia de activación y confirmación. Para firma, nunca usar descarga o apertura como evidencia de aceptación.
+
+enlace_temporal.py genera clave aleatoria real en memoria y nonce, firma representación JSON ordenada con HMAC-SHA256. La capacidad no es URL, la clave y MAC no se imprimen, ni se emiten por HTTP. Incluye iat/exp sintéticos y operación leer. Consumir verifica estructura, MAC, vigencia, sujeto, autorización y nonce no consumido, después marca uso local. Resultados: otro sujeto no consume; propio sí; repetición no; cambio de id no, antes de iat o en exp no. Es un modelo secuencial de autenticidad e intención de uso, no protocolo de enlace de producción, no JWT, no storage URL, no autenticación de usuario. El reloj es argumento lógico del ejercicio, no debe venir de cliente real. En producción, considerar versión exacta del objeto y auditar sin mostrar capacidad.
+
+## Referencias
+
+R357, R365, R366; consultar [fuentes primarias](../../docs/referencias.md).

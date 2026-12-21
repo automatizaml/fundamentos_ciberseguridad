@@ -106,4 +106,4 @@ Integrador: 10/15 checks PASA_LOCAL (incluyen dos modelos declarativos), cinco N
 
 [Evaluación](evaluacion.md) · [Soluciones](soluciones.md) · [Glosario](glosario.md) · [Registro técnico de pruebas](registro-pruebas.md) · [Referencias R293–R325](../../docs/referencias.md)
 
-**Siguiente unidad:** módulo 19 — XSS, CSRF, SSRF, archivos y control de acceso (planificado).
+**Siguiente unidad:** [Módulo 19 — XSS, CSRF, SSRF, archivos y control de acceso](../19-seguridad-web/README.md).

@@ -391,6 +391,64 @@ Consulta de documentación primaria: 20-12-2026. Complementos: R255–R268 y R27
 
 Consulta de documentación primaria: 21-12-2026. PostgreSQL 17 se fija como versión de referencia de este módulo, no se declara la última versión. La documentación psycopg 3 consultada reportaba 3.4 dev; se usan APIs clásicas de 3.x, no funciones nuevas de desarrollo. Los motores, bibliotecas y herramientas externas no se ejecutaron; Python 3.12.16 y SQLite 3.55.0 sí se verificaron. Complementos de módulos 10 (criptografía), 16 (evidencia) y 17 (arquitectura). No se distribuyen textos ajenos.
 
+## Módulo 19 — Seguridad web y portal documental
+
+| ID | Fuente | Tema |
+|---|---|---|
+| R326 | [MDN Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy) | Origen, sitio y SOP |
+| R327 | [MDN CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) | Enforcement CORS del navegador |
+| R328 | [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) | Atributos de cookie |
+| R329 | [OWASP XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) | Codificación contextual y sinks |
+| R330 | [OWASP DOM XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html) | Fuentes, contextos y DOM |
+| R331 | [Python 3.12 html](https://docs.python.org/3.12/library/html.html), [Python 3.12 html.parser](https://docs.python.org/3.12/library/html.parser.html) | Escape y parser de aula |
+| R332 | [MDN textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent), [MDN innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML), [Node URL](https://nodejs.org/docs/latest-v24.x/api/url.html) | API texto, interpretación de HTML y URL |
+| R333 | [OWASP Unvalidated Redirects](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) | Navegación de destino autorizado |
+| R334 | [OWASP XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), [React common components](https://react.dev/reference/react-dom/components/common) | Sanitización y APIs de render |
+| R335 | [OWASP Content Security Policy](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) | Directivas y defensa adicional |
+| R336 | [MDN CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy), [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy) | Política efectiva y renderizado |
+| R337 | [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) | Secure, HttpOnly, SameSite, Domain, Path |
+| R338 | [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) | Credenciales ambientales e intención |
+| R339 | [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) | Token asociado al contexto y verificaciones |
+| R340 | [Python 3.12 secrets](https://docs.python.org/3.12/library/secrets.html), [Python 3.12 hmac](https://docs.python.org/3.12/library/hmac.html) | Aleatoriedad y comparación autenticada |
+| R341 | [MDN Sec-Fetch-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site), [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) | Metadata y métodos HTTP |
+| R342 | [MDN CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) | Preflight y credenciales |
+| R343 | [FastAPI CORS](https://fastapi.tiangolo.com/tutorial/cors/), [Starlette middleware](https://www.starlette.io/middleware/) | Middleware ASGI y política CORS |
+| R344 | [OWASP SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) | Autoridad de egreso y red |
+| R345 | [Python 3.12 ipaddress](https://docs.python.org/3.12/library/ipaddress.html), [Python 3.12 urllib.parse](https://docs.python.org/3.12/library/urllib.parse.html) | Direcciones y análisis URL |
+| R346 | [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), [RFC 3849](https://www.rfc-editor.org/rfc/rfc3849) | Rangos reservados de documentación |
+| R347 | [HTTPX Transports](https://www.python-httpx.org/advanced/transports/), [HTTPX Environment Variables](https://www.python-httpx.org/environment_variables/), [HTTPX Quickstart](https://www.python-httpx.org/quickstart/) | Transporte, proxies, ambiente y redirects |
+| R348 | [OWASP SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html), [HTTPX Timeouts](https://www.python-httpx.org/advanced/timeouts/) | Presupuestos de conexión y respuesta |
+| R349 | [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) | Tipo, almacenamiento y validación |
+| R350 | [FastAPI Request Files](https://fastapi.tiangolo.com/tutorial/request-files/), [Starlette requests](https://www.starlette.io/requests/) | Multipart, UploadFile y streaming |
+| R351 | [OWASP API 2023 API4 resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) | Límites de recursos y cuotas |
+| R352 | [Python 3.12 tempfile](https://docs.python.org/3.12/library/tempfile.html), [Python 3.12 os](https://docs.python.org/3.12/library/os.html) | Temporales y operaciones de sistema de archivos |
+| R353 | [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) | Nombre generado, almacenamiento privado |
+| R354 | [Python 3.12 zipfile](https://docs.python.org/3.12/library/zipfile.html) | Metadatos ZIP, límites y riesgos de extracción |
+| R355 | [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) | AV, CDR y cuarentena |
+| R356 | [Python 3.12 hashlib](https://docs.python.org/3.12/library/hashlib.html), referencias R267 del módulo 17 | Identidad de bytes y evidencia |
+| R357 | [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Denegar por defecto, verificar permiso |
+| R358 | [OWASP API 2023 API1 BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/), [OWASP API 2023 API3 BOPLA](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/) | Autorización por objeto y propiedad |
+| R359 | [OWASP IDOR Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html) | Contexto de acceso al recurso |
+| R360 | [OWASP Mass Assignment](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html) | Allowlist y DTO |
+| R361 | [OWASP API 2023 API5 BFLA](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/) | Autorización por función |
+| R362 | [MDN Content-Disposition](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition), [OWASP HTTP Headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) | Descarga y cabeceras |
+| R363 | [MDN Cache-Control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control) | Caché y no-store |
+| R364 | [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111) | Semántica HTTP cache |
+| R365 | [Python 3.12 secrets](https://docs.python.org/3.12/library/secrets.html), [Python 3.12 hmac](https://docs.python.org/3.12/library/hmac.html) | Tokens, MAC y comparación |
+| R366 | [RFC 2104](https://www.rfc-editor.org/rfc/rfc2104) | HMAC; no implica anti-replay |
+| R367 | [MDN postMessage](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) | Origen, fuente y mensajería |
+| R368 | [MDN iframe](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) | Sandbox, origen y marcos |
+| R369 | [OWASP Clickjacking Defense](https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html), [OWASP HTTP Headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) | Frame-ancestors y políticas |
+| R370 | [OWASP API 2023 API4 resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) | Cuotas, concurrencia y consumo |
+| R371 | [FastAPI Request Files](https://fastapi.tiangolo.com/tutorial/request-files/), [OWASP API 2023 API4 resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/) | Cargas acotadas y presupuesto |
+| R372 | [OWASP LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | Datos no confiables y autoridad de herramientas |
+| R373 | [OWASP Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | Eventos, datos sensibles y correlación |
+| R374 | [OWASP HTTP Headers](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html), [OWASP Content Security Policy](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html) | Política de respuesta y evidencia |
+| R375 | [OWASP XML External Entity Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html), [Python 3.12 xml](https://docs.python.org/3.12/library/xml.html) | Riesgos parser XML y opciones de seguridad |
+| R376 | [Next.js Data Security](https://nextjs.org/docs/app/guides/data-security), [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy), [FastAPI](https://fastapi.tiangolo.com/) | Arquitectura de frontend/backend y adopción |
+
+Consulta de documentación primaria: 21-12-2026. Python 3.12 y Node 24 como referencias de aula; los sitios de frameworks y MDN documentan versiones o plataformas cambiantes. No afirmar que los snippets sirven para cualquier versión. OWASP API Security 2023 como taxonomía de referencia. Ejemplos originales y modelos con límites; no se reproduce material de terceros.
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.
