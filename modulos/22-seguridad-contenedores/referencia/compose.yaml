@@ -1,0 +1,22 @@
+services:
+  sonda:
+    image: aula-sonda:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: none
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    pids_limit: 16
+    mem_limit: 32m
+    cpus: 0.25
+    restart: "no"
+    pull_policy: never
+    logging:
+      driver: local
+      options:
+        max-size: "1m"
+        max-file: "2"

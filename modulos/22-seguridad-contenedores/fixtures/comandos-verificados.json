@@ -1,0 +1,881 @@
+{
+  "total_entradas": 219,
+  "comandos": [
+    {
+      "comando": "python3 -B codigo/virtualizacion.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Virtualizacion -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/runtime.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Runtime -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/oci.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k OCI -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/capas.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Capas -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/plataforma.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Plataforma -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/namespaces.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Namespaces -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/sonda.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Sonda -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/uidmap.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k UIDMap -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/cgroup.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Cgroup -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/workflow.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Workflow -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/red.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Red -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/puertos.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Puertos -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/egreso.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Egreso -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/volumen.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Volumen -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/contexto.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Contexto -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/dockerfile.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Dockerfile -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/cache.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Cache -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/secretos.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Secretos -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/compose_modelo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Compose -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/health.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Health -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/telemetria.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Telemetria -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/backup.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Backup -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/procedencia.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Procedencia -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/sbom.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k SBOM -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/vex.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k VEX -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/firma.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Firma -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/git_aula.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Git -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/rollout.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Rollout -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/gate.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_container22.py -k Gate -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -v",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_reproducible -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_layout -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_manifest -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_diff -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_corrupt -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_wrong_size -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_wrong_platform -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_quota -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_media -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.OCI.test_no_extra -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Capas.test_replace -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Capas.test_whiteout -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Capas.test_original_bytes -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Capas.test_bad_whiteout -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Capas.test_size -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Capas.test_closed_names -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Plataforma.test_amd -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Plataforma.test_arm -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Plataforma.test_ambiguous -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Plataforma.test_absent -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Plataforma.test_variant -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Namespaces.test_types -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Namespaces.test_links -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Namespaces.test_uid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Namespaces.test_lines -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.UIDMap.test_root -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.UIDMap.test_app -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.UIDMap.test_boundary -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.UIDMap.test_outside -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.UIDMap.test_overlap -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.UIDMap.test_negative -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_cpu -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_unlimited -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_period -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_pressure -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_over -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_boundary -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_budget -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cgroup.test_negative_budget -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Runtime.test_base -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Runtime.test_uid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Runtime.test_privileged -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Runtime.test_nnp -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Runtime.test_cap -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Runtime.test_read -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Runtime.test_ns -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Virtualizacion.test_vm -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Virtualizacion.test_kernel -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Virtualizacion.test_capacity -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Virtualizacion.test_devices -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Virtualizacion.test_container -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Red.test_api -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Red.test_db -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Red.test_app_db -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Red.test_reverse -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Red.test_matrix -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Puertos.test_loopback -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Puertos.test_v6_loopback -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Puertos.test_v4 -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Puertos.test_v6 -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Puertos.test_invalid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Puertos.test_missing -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Volumen.test_read -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Volumen.test_write -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Volumen.test_worker -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Volumen.test_bind -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Volumen.test_other -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Secretos.test_valid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Secretos.test_old -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Secretos.test_cross -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Secretos.test_none -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Health.test_one -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Health.test_recovery -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Health.test_retries -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Health.test_reset -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Health.test_bad -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Contexto.test_excluded -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Contexto.test_names -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Contexto.test_missing -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Contexto.test_link -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Contexto.test_large -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Dockerfile.test_profile -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Dockerfile.test_tag -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Dockerfile.test_root -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Dockerfile.test_unknown -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Dockerfile.test_missing_copy -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cache.test_same -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cache.test_code -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cache.test_arch -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cache.test_parent -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Cache.test_canonical -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_good -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_priv -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_duplicate -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_anchor -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_interpolation -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_tag -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_root -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_cap -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Compose.test_unknown -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.SBOM.test_delta -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.SBOM.test_added -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.SBOM.test_duplicate -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.SBOM.test_missing_version -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.SBOM.test_dangling -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.VEX.test_missing -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.VEX.test_valid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.VEX.test_expired -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.VEX.test_digest -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.VEX.test_approval -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.VEX.test_evidence -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Firma.test_valid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Firma.test_other_digest -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Firma.test_wrong_builder -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Firma.test_modified -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Firma.test_wrong_key -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Firma.test_length -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Procedencia.test_ok -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Procedencia.test_builder -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Procedencia.test_source -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Procedencia.test_missing -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Workflow.test_ok -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Workflow.test_ref -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Workflow.test_privilege -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Workflow.test_trigger -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Workflow.test_runner -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Workflow.test_secret -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Git.test_sha -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Git.test_change -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Git.test_parent -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Git.test_clean -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Rollout.test_initial -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Rollout.test_rollback -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Rollout.test_promote -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Rollout.test_stale -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Rollout.test_other_digest -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Rollout.test_revision -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Backup.test_roundtrip -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Backup.test_hashes -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Backup.test_no_overwrite -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Backup.test_bad_data -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Backup.test_missing -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Backup.test_link -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Telemetria.test_count -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Telemetria.test_error -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Telemetria.test_no_msg -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Telemetria.test_bad_time -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Egreso.test_api -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Egreso.test_db -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Egreso.test_other -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Egreso.test_port -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Sonda.test_static -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Sonda.test_uid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Sonda.test_observed -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Sonda.test_not_docker -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Gate.test_local -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Gate.test_total -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Gate.test_pending -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Gate.test_runtime -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_container22.Gate.test_no_fail -q",
+      "retorno": 0
+    }
+  ]
+}

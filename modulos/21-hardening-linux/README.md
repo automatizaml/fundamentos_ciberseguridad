@@ -144,4 +144,4 @@ python3 -B codigo/integrador.py
 
 **170 métodos aprobados, 248 ejecuciones registradas** (incluye comandos individuales de los mismos métodos, no pruebas adicionales). Los modelos tienen casos positivos/negativos, y existen operaciones reales Linux restringidas a procesos hijos, ficheros de fixture, claves SSH efímeras, evaluación estática de cliente y units, dpkg y restore. No hay despliegue real, tráfico SSH, daemon ni sandbox activo. 23/38 condiciones pasan localmente; 15 pendientes de pruebas reales, por lo que el gate es PENDIENTE. No se certifican sistemas productivos ni conformidad CIS.
 
-**Siguiente unidad:** módulo 22 — Docker, cgroups, namespaces, virtualización, SBOM y CI/CD (planificado).
+**Siguiente unidad:** [módulo 22 — Docker, cgroups, namespaces, virtualización, SBOM y CI/CD](../22-seguridad-contenedores/README.md).

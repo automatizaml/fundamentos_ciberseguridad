@@ -605,3 +605,92 @@ Los tutoriales de comunidades y repositorios en español son referencias secunda
 | R515 | [GNU Coreutils — df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html) | Capacidad e inodos |
 
 Consulta de documentación: 21-12-2026. Referencias de estudio y de contraste; las versiones de manuales online pueden diferir de la instalada. Verificar siempre man local, edición y soporte antes de aplicar cambios. Modelos de aula no reemplazan manuales ni certificaciones. [Debian Security](https://www.debian.org/security/) complementa avisos de Ubuntu.
+
+## Módulo 22 — Seguridad de contenedores y supply chain
+
+| ID | Referencia primaria | Alcance |
+|---|---|---|
+| R516 | [NIST SP 800-190](https://csrc.nist.gov/pubs/sp/800/190/final) | Application Container Security Guide (2017) |
+| R517 | [Docker Engine security](https://docs.docker.com/engine/security/) | Superficie del daemon y aislamiento |
+| R518 | [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final) | Desarrollo seguro |
+| R519 | [Docker architecture](https://docs.docker.com/get-started/docker-overview/) | Cliente, daemon y objetos |
+| R520 | [OCI runtime-spec](https://github.com/opencontainers/runtime-spec) | Config y runtime Linux |
+| R521 | [Linux KVM](https://docs.kernel.org/virt/kvm/index.html) | Virtualización |
+| R522 | [Firecracker](https://github.com/firecracker-microvm/firecracker) | MicroVM y frontera |
+| R523 | [OCI Image Specification](https://github.com/opencontainers/image-spec) | Layout config manifest capas e índice |
+| R524 | [OCI descriptors](https://github.com/opencontainers/image-spec/blob/main/descriptor.md) | Media type, digest y tamaño |
+| R525 | [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec) | Registry, digest y referrers |
+| R526 | [OCI image index](https://github.com/opencontainers/image-spec/blob/main/image-index.md) | Plataformas |
+| R527 | [Docker storage drivers](https://docs.docker.com/engine/storage/drivers/) | Capas y snapshotters |
+| R528 | [Kernel OverlayFS](https://docs.kernel.org/filesystems/overlayfs.html) | Union, copy-up y whiteouts |
+| R529 | [Docker multi-platform builds](https://docs.docker.com/build/building/multi-platform/) | Arquitectura y emulación |
+| R530 | [Linux namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) | Namespaces |
+| R531 | [Linux user_namespaces(7)](https://man7.org/linux/man-pages/man7/user_namespaces.7.html) | Mapeos y autoridad |
+| R532 | [Dockerfile reference](https://docs.docker.com/reference/dockerfile/) | ENTRYPOINT y HEALTHCHECK |
+| R533 | [Docker run reference](https://docs.docker.com/engine/containers/run/) | Ciclo de vida y proceso |
+| R534 | [Docker userns-remap](https://docs.docker.com/engine/security/userns-remap/) | Mapeos de usuario |
+| R535 | [Docker rootless mode](https://docs.docker.com/engine/security/rootless/) | Daemon no root |
+| R536 | [Linux cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) | Controladores y límites |
+| R537 | [Docker resource constraints](https://docs.docker.com/engine/containers/resource_constraints/) | CPU, memoria y flags |
+| R538 | [Docker rootless troubleshooting](https://docs.docker.com/engine/security/rootless/troubleshoot/) | Compatibilidad cgroup/red/storage |
+| R539 | [Linux capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html) | Conjuntos y semántica |
+| R540 | [Linux No New Privileges](https://docs.kernel.org/userspace-api/no_new_privs.html) | NNP |
+| R541 | [Docker seccomp security profiles](https://docs.docker.com/engine/security/seccomp/) | Perfiles |
+| R542 | [Docker AppArmor](https://docs.docker.com/engine/security/apparmor/) | MAC |
+| R543 | [Kernel LSM](https://docs.kernel.org/security/lsm.html) | Seguridad de kernel |
+| R544 | [Docker protect daemon socket](https://docs.docker.com/engine/security/protect-access/) | Acceso administrativo |
+| R545 | [Docker bridge network driver](https://docs.docker.com/engine/network/drivers/bridge/) | Bridge de usuario y DNS |
+| R546 | [Compose services](https://docs.docker.com/reference/compose-file/services/) | Modelo declarativo |
+| R547 | [Compose networks](https://docs.docker.com/reference/compose-file/networks/) | Pertenencias e internal |
+| R548 | [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/) | Bind v4/v6 y particularidades |
+| R549 | [Docker packet filtering and firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/) | UFW, NAT y filtrado |
+| R550 | [Docker nftables](https://docs.docker.com/engine/network/firewall-nftables/) | Backend y versión |
+| R551 | [Docker volumes](https://docs.docker.com/engine/storage/volumes/) | Persistencia |
+| R552 | [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) | Mount del host |
+| R553 | [Docker Build contexts](https://docs.docker.com/build/concepts/context/) | Contexto y dockerignore |
+| R554 | [Docker building best practices](https://docs.docker.com/build/building/best-practices/) | Buenas prácticas de imagen |
+| R555 | [Docker cache optimization](https://docs.docker.com/build/cache/optimize/) | Inputs y caché |
+| R556 | [Dockerfile reference](https://docs.docker.com/reference/dockerfile/) | FROM, USER, COPY |
+| R557 | [Docker image base](https://docs.docker.com/build/building/base-images/) | scratch y bases |
+| R558 | [Docker multi-stage builds](https://docs.docker.com/build/building/multi-stage/) | Stages y artefactos |
+| R559 | [Docker BuildKit](https://docs.docker.com/build/buildkit/) | Builder y DAG |
+| R560 | [Docker build secrets](https://docs.docker.com/build/building/secrets/) | Credenciales temporales |
+| R561 | [Docker cache invalidation](https://docs.docker.com/build/cache/invalidation/) | Actualización e invalidación |
+| R562 | [Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/) | Entrega por servicio |
+| R563 | [Compose secrets top-level](https://docs.docker.com/reference/compose-file/secrets/) | Origen y restricciones |
+| R564 | [Compose specification](https://docs.docker.com/reference/compose-file/) | Versión del modelo |
+| R565 | [Compose interpolation](https://docs.docker.com/reference/compose-file/interpolation/) | Fuentes y composición |
+| R566 | [Compose merge](https://docs.docker.com/reference/compose-file/merge/) | Composición de YAML |
+| R567 | [Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/) | Depends_on y salud |
+| R568 | [Docker logging configuration](https://docs.docker.com/engine/logging/configure/) | Drivers y rotación |
+| R569 | [Docker stats](https://docs.docker.com/reference/cli/docker/container/stats/) | Métricas |
+| R570 | [NIST SP 800-34r1](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) | Recuperación y continuidad |
+| R571 | [PostgreSQL backup and restore](https://www.postgresql.org/docs/current/backup.html) | Respaldo consistente; consultar edición instalada |
+| R572 | [OCI Distribution Specification v1.1](https://github.com/opencontainers/distribution-spec/blob/main/spec.md) | Referrers y transferencia |
+| R573 | [SPDX specifications](https://spdx.dev/use/specifications/) | Formatos de SBOM |
+| R574 | [CycloneDX SBOM](https://www.cyclonedx.org/capabilities/sbom/) | Inventario |
+| R575 | [Package URL spec](https://github.com/package-url/purl-spec) | Identidad de componentes |
+| R576 | [Syft](https://github.com/anchore/syft) | Catalogación |
+| R577 | [Trivy](https://trivy.dev/latest/docs/target/container_image/) | Scanner y cobertura |
+| R578 | [Grype](https://github.com/anchore/grype) | Correlación de vulnerabilidades |
+| R579 | [OpenVEX](https://github.com/openvex/spec) | Estados de afectación |
+| R580 | [CycloneDX VEX](https://cyclonedx.org/capabilities/vex/) | VEX |
+| R581 | [Sigstore security model](https://docs.sigstore.dev/about/security/) | Identidad OIDC y confianza |
+| R582 | [Cosign verification](https://docs.sigstore.dev/cosign/verifying/verify/) | Verificación de firma |
+| R583 | [Sigstore signing overview](https://docs.sigstore.dev/cosign/signing/overview/) | Firmas y transparencia |
+| R584 | [SLSA v1.1 provenance](https://slsa.dev/spec/v1.1/provenance) | Procedencia fijada como referencia |
+| R585 | [SLSA v1.1 levels](https://slsa.dev/spec/v1.1/levels) | Tracks/levels de build |
+| R586 | [in-toto attestation](https://github.com/in-toto/attestation) | Subject y predicate |
+| R587 | [Git objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) | Commits, trees y blobs |
+| R588 | [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) | Revisión y protección |
+| R589 | [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) | Pin de acciones y trust boundaries |
+| R590 | [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token) | Permisos y vida |
+| R591 | [GitHub Actions OIDC](https://docs.github.com/en/actions/concepts/security/openid-connect) | Federación |
+| R592 | [GitHub Actions deployment environments](https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments) | Aprobación y separación |
+| R593 | [Docker build attestations](https://docs.docker.com/build/metadata/attestations/) | Provenance y SBOM |
+| R594 | [Compose deploy specification](https://docs.docker.com/reference/compose-file/deploy/) | Soporte según plataforma |
+| R595 | [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) | Admission y perfiles |
+| R596 | [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) | Políticas y plugin |
+| R597 | [Linux statvfs(3)](https://man7.org/linux/man-pages/man3/statvfs.3.html) | Observación de flags de filesystem |
+
+Consulta: 21-12-2026. Documentación de estudio (varía con edición). OCI Image Layout 1.0.0 como formato del fixture, Distribution 1.1 para referrers y SLSA 1.1 como edición didáctica; no se acredita conformidad de herramientas ni niveles. Documentación online de Docker y GitHub evoluciona: confirmar versión, flags y alcance en cada VM. No se ejecutó Engine, Compose, BuildKit, scanner ni Sigstore.
