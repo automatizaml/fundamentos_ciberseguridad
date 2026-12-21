@@ -147,4 +147,4 @@ python3 -B codigo/integrador.py
 
 **197 pruebas aprobadas, 36 subcasos en dos matrices (no se suman), 269 comandos ejecutados**, además de 70 referencias no ejecutadas. RSA/ECDSA/scrypt/HMAC reales, PKCE y TOTP con vectores públicos; SQLite real local con rollback y dos conexiones de refresh concurrentes; API FastAPI/HTTPX ASGI en memoria, 16 solicitudes con firma JWT real y oráculos de efecto/tenant/RAG. No autenticación humana real, IdP OAuth/OIDC, navegador, WebAuthn, Redis, PG/RLS, vector store, LLM, MCP, KMS ni despliegue. Los modelos no son código productivo. Gate 26/38 PASA_LOCAL y 12 NO_EJECUTADO: PENDIENTE. Consultar registro.
 
-**Siguiente unidad:** módulo 21 — Hardening Linux, SSH, sudo, systemd y auditoría (planificado).
+**Siguiente unidad:** [módulo 21 — Hardening Linux, SSH, sudo, systemd y auditoría](../21-hardening-linux/README.md).

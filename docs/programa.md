@@ -24,7 +24,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | [18](../modulos/18-seguridad-bases-datos/README.md) | SQL parametrizado, multitenancy, roles, RLS, pool, FK, MVCC, transacciones, ORM, HBA/TLS, backup/PITR, RAG/BI y seguridad operacional | 24 laboratorios, 132 pruebas; SQLite real, CAS y restore; 3 scripts PostgreSQL 17 nativos preparados no ejecutados, 10/15 controles locales, gate pendiente |
 | 19 | [XSS, CSRF, SSRF, archivos y control de acceso](../modulos/19-seguridad-web/README.md) | Portal documental, navegador, API ASGI, pruebas negativas de objeto, egreso y archivos sintéticos |
 | 20 | [APIs, autenticación/autorización, sesiones e IA](../modulos/20-apis-identidad-ia/README.md) | 54 lecciones, 36 laboratorios; KDF/MFA/WebAuthn modelo, OAuth/OIDC/JWT, refresh concurrente, ACL/DTO, ASGI, RAG y agentes, 197 pruebas y gate pendiente |
-| 21 | Hardening Linux, SSH, sudo, systemd y auditoría | Baseline reproducible y verificación |
+| 21 | [Hardening Linux, SSH, sudo, systemd y auditoría](../modulos/21-hardening-linux/README.md) | 51 lecciones, 38 laboratorios, 170 pruebas; permisos/NNP/RLIMIT propios, SSH cliente/keygen, validación unit y dpkg reales, restore local, gate pendiente |
 | 22 | Docker, cgroups, namespaces, virtualización, SBOM y CI/CD | Contenedor de mínimos privilegios y análisis de dependencias |
 | 23 | Cloud/VPS, IAM, secretos y responsabilidad compartida | Diseño de arquitectura segura en simulación |
 | 24 | Monitoreo, logs, sincronización y detección | Registros estructurados y alertas verificadas |
@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 21–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 22–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 

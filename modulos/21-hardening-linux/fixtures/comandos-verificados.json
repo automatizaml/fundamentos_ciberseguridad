@@ -1,0 +1,997 @@
+{
+  "total_entradas": 248,
+  "comandos": [
+    {
+      "comando": "python3 -B codigo/baseline.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Baseline -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/proc_propio.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Proc -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/cuentas.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Cuentas -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/modos.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Modos -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/dac.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k DAC -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/acl.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k ACL -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/umask_aula.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Umask -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/rutas_seguras.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Rutas -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/reemplazo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Reemplazo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "bash codigo/bash_aula.sh",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Bash -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/capacidades.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Capacidades -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/no_new_privs.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k NNP -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/cgroups_modelo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Cgroups -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/limites.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Limites -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/montajes.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Montajes -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/sysctl_modelo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Sysctl -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/pam_modelo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k PAM -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/ssh_claves.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k SSHClaves -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/ssh_cliente.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k SSHCliente -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/ssh_politica.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k SSHPolitica -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/despliegue.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Despliegue -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/sudo_politica.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Sudo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/unidad.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Unidad.test_sintaxis -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/unidad_politica.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k UnidadPolitica -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/reinicios.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Reinicios -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/temporizador.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Temporizador -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/red_modelo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Red -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/apparmor_modelo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k AppArmor -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/versiones.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Versiones -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/parches.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Parches -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/journal.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Journal -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/audit_modelo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Audit -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/timeline.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Timeline -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/integridad.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Integridad -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/respaldo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Respaldo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/bloqueo.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Bloqueo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/verificar_unidad.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Unidad.test_incompleta -q",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B codigo/integrador.py",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -p test_linux21.py -k Integrador -q",
+      "retorno": 0
+    },
+    {
+      "comando": "bash -n codigo/bash_aula.sh",
+      "retorno": 0
+    },
+    {
+      "comando": "python3 -B -m unittest discover -s tests -v",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Modos.test_antes -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Modos.test_despues -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Modos.test_dueno -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Modos.test_bytes -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Modos.test_bits -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.DAC.test_dueno -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.DAC.test_grupo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.DAC.test_no_escritura -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.DAC.test_otro -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.DAC.test_no_fallback -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.DAC.test_root_no_modelado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.DAC.test_matriz -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.ACL.test_dueno -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.ACL.test_nom_r -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.ACL.test_nom_w -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.ACL.test_grupo_w -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.ACL.test_ajeno -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.ACL.test_nom_prevalece -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.ACL.test_union -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Umask.test_archivo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Umask.test_directorio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Rutas.test_regular -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Rutas.test_symlink -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Rutas.test_directorio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Rutas.test_fuera -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Rutas.test_limite -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reemplazo.test_aborto -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reemplazo.test_intacto -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reemplazo.test_publicado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reemplazo.test_contenido -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reemplazo.test_hash -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reemplazo.test_temporal -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Bloqueo.test_conflicto -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Bloqueo.test_despues -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Proc.test_uid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Proc.test_gid -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Proc.test_cap -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Proc.test_nnp -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Proc.test_seccomp -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Proc.test_proyeccion -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Capacidades.test_minimo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Capacidades.test_nombres -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Capacidades.test_excesivo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Capacidades.test_ptrace -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Capacidades.test_vacio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Capacidades.test_negativo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.NNP.test_pr_get -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.NNP.test_proc -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Limites.test_acotado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Limites.test_hard -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Limites.test_aplicado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Montajes.test_tmp -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Montajes.test_falta -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Montajes.test_datos -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Montajes.test_otro -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Montajes.test_completo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sysctl.test_symlinks -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sysctl.test_hardlinks -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sysctl.test_forward -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sysctl.test_ausente -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.PAM.test_valido -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.PAM.test_required -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.PAM.test_requisite -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.PAM.test_custom -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.PAM.test_suficiente -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.PAM.test_vacia -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cuentas.test_servicio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cuentas.test_sin_dueno -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cuentas.test_login -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cuentas.test_baja -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHClaves.test_tipo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHClaves.test_bits -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHClaves.test_fingerprint -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHClaves.test_modo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHClaves.test_publica -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHCliente.test_host -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHCliente.test_usuario -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHCliente.test_port -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHCliente.test_batch -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHCliente.test_identities -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHCliente.test_hostkey -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHCliente.test_forward -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHPolitica.test_root -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHPolitica.test_password -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHPolitica.test_pub -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.SSHPolitica.test_ausente -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sudo.test_lector -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sudo.test_lector_reinicio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sudo.test_no_aprobacion -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sudo.test_aprobado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sudo.test_otro -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Sudo.test_matriz -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Unidad.test_sintaxis -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Unidad.test_no_inicio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Unidad.test_valida -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Unidad.test_incompleta -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Unidad.test_no_inicio_verify -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.UnidadPolitica.test_user -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.UnidadPolitica.test_nnp -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.UnidadPolitica.test_cap -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.UnidadPolitica.test_umask -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.UnidadPolitica.test_ausente -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reinicios.test_decisiones -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reinicios.test_reloj -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Reinicios.test_frontera -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cgroups.test_ok -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cgroups.test_exceso -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cgroups.test_negativo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cgroups.test_saldo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Cgroups.test_pids -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Temporizador.test_primera -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Temporizador.test_solapada -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Temporizador.test_fin -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Temporizador.test_duplicada -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Temporizador.test_siguiente -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Red.test_admin -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Red.test_ssh_publico -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Red.test_https -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Red.test_db_publica -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Red.test_api_db -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Red.test_matriz -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.AppArmor.test_entrada -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.AppArmor.test_escritura -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.AppArmor.test_secreto -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.AppArmor.test_resultado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Versiones.test_epoch -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Versiones.test_rc -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Versiones.test_revision -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Versiones.test_igual -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Versiones.test_fuera -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Parches.test_aviso -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Parches.test_faltante -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Parches.test_reinicio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Parches.test_retest -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Parches.test_cerrado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Journal.test_eventos -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Journal.test_errores -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Journal.test_mensaje -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Journal.test_invalido -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Journal.test_otro -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Audit.test_grupo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Audit.test_ignora -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Audit.test_esquema -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Integridad.test_digest -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Integridad.test_cambio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Integridad.test_reproducible -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Respaldo.test_restaurar -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Respaldo.test_hash -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Respaldo.test_archivos -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Respaldo.test_invalido -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Respaldo.test_limite -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Respaldo.test_miembro_no_permitido -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Baseline.test_coincide -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Baseline.test_revisar -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Baseline.test_ausente -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Baseline.test_vacio -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Despliegue.test_consola -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Despliegue.test_retest -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Despliegue.test_completo -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Despliegue.test_sin_autorizacion -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Despliegue.test_canario -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Timeline.test_duracion -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Timeline.test_otro_boot -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Timeline.test_utc -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Bash.test_sintaxis -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Bash.test_resultado -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Integrador.test_locales -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Integrador.test_total -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Integrador.test_gate -q",
+      "retorno": 0
+    },
+    {
+      "comando": "PYTHONPATH=tests python3 -B -m unittest test_linux21.Integrador.test_sshd -q",
+      "retorno": 0
+    }
+  ]
+}

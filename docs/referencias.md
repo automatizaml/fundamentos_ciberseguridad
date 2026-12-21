@@ -518,3 +518,90 @@ Consulta: 21-12-2026. OAuth 2.0 se estudia junto al BCP RFC 9700; las referencia
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.
+
+## Módulo 21 — Hardening Linux y administración segura
+
+| ID | Referencia primaria | Alcance |
+|---|---|---|
+| R436 | [NIST CSF 2.0](https://www.nist.gov/cyberframework) | Gobierno y gestión de riesgo |
+| R437 | [CIS Ubuntu Linux Benchmarks](https://www.cisecurity.org/benchmark/ubuntu_linux) | Baseline según edición/rol; no reproducción ni evaluación CIS |
+| R438 | [NIST SSDF SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final) | Cambios y evidencia |
+| R439 | [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html) | Proceso, UID, capacidades y estado |
+| R440 | [credentials(7)](https://man7.org/linux/man-pages/man7/credentials.7.html) | Identidades del proceso |
+| R441 | [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html) | Conjuntos y capacidades Linux |
+| R442 | [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html) | Sockets de laboratorio |
+| R443 | [findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html) | Topología de montajes |
+| R444 | [login.defs(5)](https://man7.org/linux/man-pages/man5/login.defs.5.html) | Valores de cuentas |
+| R445 | [pam.conf(5)](https://man7.org/linux/man-pages/man5/pam.conf.5.html) | Servicios y controles |
+| R446 | [stat(1)](https://man7.org/linux/man-pages/man1/stat.1.html) | Metadatos del objeto |
+| R447 | [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html) | Resolución de rutas |
+| R448 | [acl(5)](https://man7.org/linux/man-pages/man5/acl.5.html) | ACL POSIX |
+| R449 | [umask(2)](https://man7.org/linux/man-pages/man2/umask.2.html) | Máscara de creación |
+| R450 | [openat(2)](https://man7.org/linux/man-pages/man2/openat.2.html) | Descriptores y apertura |
+| R451 | [openat2(2)](https://man7.org/linux/man-pages/man2/openat2.2.html) | Restricciones de resolución |
+| R452 | [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html) | Sustitución |
+| R453 | [fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html) | Persistencia y directorios |
+| R454 | [flock(2)](https://man7.org/linux/man-pages/man2/flock.2.html) | Bloqueos advisory |
+| R455 | [GNU Bash Reference](https://www.gnu.org/software/bash/manual/html_node/) | Expansión y ejecución |
+| R456 | [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html) | CapEff y CapBnd |
+| R457 | [Kernel — No New Privileges](https://docs.kernel.org/userspace-api/no_new_privs.html) | NNP |
+| R458 | [Kernel — seccomp filter](https://docs.kernel.org/userspace-api/seccomp_filter.html) | Filtrado de syscalls |
+| R459 | [systemd.exec](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html) | Entorno y sandbox |
+| R460 | [namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) | Aislamiento |
+| R461 | [Kernel — Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) | Recursos y jerarquía |
+| R462 | [systemd.resource-control](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html) | Presupuestos |
+| R463 | [getrlimit(2)](https://man7.org/linux/man-pages/man2/getrlimit.2.html) | Soft y hard limits |
+| R464 | [fstab(5)](https://man7.org/linux/man-pages/man5/fstab.5.html) | Configuración de montajes |
+| R465 | [findmnt(8)](https://man7.org/linux/man-pages/man8/findmnt.8.html) | Estado efectivo |
+| R466 | [systemd.mount](https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html) | Montajes y dependencias |
+| R467 | [Kernel — sysctl fs](https://docs.kernel.org/admin-guide/sysctl/fs.html) | Políticas filesystem |
+| R468 | [Kernel — sysctl kernel](https://docs.kernel.org/admin-guide/sysctl/kernel.html) | Parámetros kernel |
+| R469 | [Kernel — sysctl net](https://docs.kernel.org/admin-guide/sysctl/net.html) | Red por familia e interfaz |
+| R470 | [pam.conf(5)](https://man7.org/linux/man-pages/man5/pam.conf.5.html) | Pila PAM |
+| R471 | [sshd_config](https://man.openbsd.org/sshd_config) | Autenticación y Match |
+| R472 | [sshd_config](https://man.openbsd.org/sshd_config) | Política efectiva SSH |
+| R473 | [ssh-keygen](https://man.openbsd.org/ssh-keygen) | Gestión de claves |
+| R474 | [RFC 4251](https://www.rfc-editor.org/info/rfc4251) | Arquitectura SSH |
+| R475 | [Ubuntu — OpenSSH server](https://documentation.ubuntu.com/server/how-to/security/openssh-server/) | Configuración y precauciones |
+| R476 | [ssh_config](https://man.openbsd.org/ssh_config) | Cliente y precedencia |
+| R477 | [sshd](https://man.openbsd.org/sshd) | Validación y ejecución servidor |
+| R478 | [systemd.socket](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html) | Socket activation |
+| R479 | [sudoers(5), Debian trixie](https://manpages.debian.org/trixie/sudo/sudoers.5.en.html) | Política y argumentos |
+| R480 | [visudo(8), Debian trixie](https://manpages.debian.org/trixie/sudo/visudo.8.en.html) | Validación |
+| R481 | [systemd.unit](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html) | Units y dependencias |
+| R482 | [systemd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) | Ciclo de vida |
+| R483 | [systemd-analyze](https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html) | Verificación estática |
+| R484 | [systemd.exec](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html) | Directivas de ejecución |
+| R485 | [systemd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html) | Reinicio |
+| R486 | [systemd.resource-control](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html) | Cgroups |
+| R487 | [systemd.timer](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html) | Timers |
+| R488 | [Ubuntu — Firewalls](https://documentation.ubuntu.com/server/how-to/security/firewalls/) | UFW y reglas |
+| R489 | [Netfilter nftables](https://www.nftables.org/) | Framework de filtrado |
+| R490 | [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html) | Listeners |
+| R491 | [Ubuntu — AppArmor](https://documentation.ubuntu.com/server/how-to/security/apparmor/) | Perfiles y estado |
+| R492 | [Kernel — LSM](https://docs.kernel.org/security/lsm.html) | Controles MAC |
+| R493 | [dpkg(1), Debian trixie](https://manpages.debian.org/trixie/dpkg/dpkg.1.en.html) | Versiones |
+| R494 | [apt-secure(8), Debian trixie](https://manpages.debian.org/trixie/apt/apt-secure.8.en.html) | Confianza de repositorios |
+| R495 | [Ubuntu Security Notices](https://ubuntu.com/security/notices) | Avisos; consultar también Debian Security en distribución Debian |
+| R496 | [Ubuntu — Automatic updates](https://documentation.ubuntu.com/server/how-to/software/automatic-updates/) | Actualización y reboots |
+| R497 | [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final) | Verificación de cambios |
+| R498 | [journald.conf](https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html) | Persistencia y cuotas |
+| R499 | [journalctl](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) | Consultas |
+| R500 | [auditctl(8)](https://man7.org/linux/man-pages/man8/auditctl.8.html) | Reglas y estado de auditoría |
+| R501 | [ausearch(8)](https://man7.org/linux/man-pages/man8/ausearch.8.html) | Agrupar eventos |
+| R502 | [systemd-journald.service](https://www.freedesktop.org/software/systemd/man/latest/systemd-journald.service.html) | Transporte y campos |
+| R503 | [clock_gettime(2)](https://man7.org/linux/man-pages/man2/clock_gettime.2.html) | Relojes |
+| R504 | [logrotate(8), Debian trixie](https://manpages.debian.org/trixie/logrotate/logrotate.8.en.html) | Rotación |
+| R505 | [Python hashlib](https://docs.python.org/3/library/hashlib.html) | Digest |
+| R506 | [Python tarfile](https://docs.python.org/3/library/tarfile.html) | Archivo tar |
+| R507 | [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) | Respuesta a incidentes |
+| R508 | [NIST SP 800-34r1](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) | Continuidad y recuperación |
+| R509 | [OpenSSH client](https://man.openbsd.org/ssh_config) | Cliente |
+| R510 | [Tailscale grants](https://tailscale.com/docs/features/access-control/grants) | Política de red autorizada |
+| R511 | [systemd.exec](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html) | Credenciales por unidad |
+| R512 | [NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final) | Secretos y cambios |
+| R513 | [systemd-analyze](https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html) | Validación estática |
+| R514 | [Ubuntu Server documentation](https://documentation.ubuntu.com/server/) | Variaciones de edición |
+| R515 | [GNU Coreutils — df](https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html) | Capacidad e inodos |
+
+Consulta de documentación: 21-12-2026. Referencias de estudio y de contraste; las versiones de manuales online pueden diferir de la instalada. Verificar siempre man local, edición y soporte antes de aplicar cambios. Modelos de aula no reemplazan manuales ni certificaciones. [Debian Security](https://www.debian.org/security/) complementa avisos de Ubuntu.
