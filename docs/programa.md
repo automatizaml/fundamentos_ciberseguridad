@@ -18,7 +18,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | [12](../modulos/12-firmas-pqc/README.md) | Firmas digitales/electrónicas y criptografía postcuántica | 22 laboratorios, firmas reales clásicas/PQ, PDF/CMS, RFC3161, workflow y evidencia; 197 pruebas |
 | [13](../modulos/13-evaluacion-autorizada/README.md) | Metodologías de evaluación autorizada, RoE, NIST/OWASP, muestreo, evidencia, cobertura y retest | 17 laboratorios, evaluación simbólica/offline, HTTP propio efímero y SQLite en memoria, 129 pruebas, ocho plantillas |
 | [14](../modulos/14-inventario-exposicion/README.md) | Inventario y exposición de activos autorizados, identidad, direcciones/bind, DNS, Docker, cloud, proxy, certificados, IAM, SBOM, dependencias, deriva y métricas | 17 laboratorios, sockets propios TCP/UDP loopback y modelos offline, 142 pruebas, 8 plantillas |
-| [15](../modulos/15-vulnerabilidades/README.md) | Vulnerabilidades, CWE/CVE, comparadores, backport, SBOM, VEX, CVSS 3.1/4.0, EPSS, KEV, SSVC, triage y remediación | 17 laboratorios, 149 pruebas; fórmulas 3.1, MacroVector 4.0 sin score, gestión de cartera sintética |
+| [15](../modulos/15-vulnerabilidades/README.md) | Vulnerabilidades, CWE/CVE, comparadores, backport, SBOM, VEX, CVSS 3.1/4.0, EPSS, KEV, SSVC, triage y remediación | 19 laboratorios, 171 pruebas; fórmulas 3.1, cálculo trazable 4.0 con tablas externas, contraste con FIRST, gestión de cartera sintética |
 | 16 | Validación controlada de vulnerabilidades y remediación | Evidencia, corrección y prueba de regresión en app didáctica |
 | 17 | Arquitectura web, modelado de amenazas y DevSecOps | Diagrama y controles con pruebas |
 | 18 | Inyección SQL y seguridad de bases de datos | Consultas parametrizadas y aislamiento de datos |

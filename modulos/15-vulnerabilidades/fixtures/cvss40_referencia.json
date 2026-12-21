@@ -1,0 +1,148 @@
+{
+  "procedencia": "Puntuaciones numéricas generadas con algoritmo público FIRST, sin relación con CVE o activos reales; tres vectores FAQ se compararon con el valor publicado.",
+  "fecha": "2026-12-20",
+  "revision": "c5b0d409ae9f57c44264c6ce5f27d89298e1d32a",
+  "fuente": "https://github.com/FIRSTdotorg/cvss-v4-calculator/tree/c5b0d409ae9f57c44264c6ce5f27d89298e1d32a",
+  "node": "v24.24.0",
+  "casos": [
+    {
+      "id": "faq_base",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "macro": "001200",
+      "score": "8.7"
+    },
+    {
+      "id": "faq_amenaza_ambiente",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/CR:H/IR:H/AR:H",
+      "macro": "001200",
+      "score": "8.7"
+    },
+    {
+      "id": "faq_efectivo",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/CR:H/IR:H/AR:H/MAV:N/MAC:L/MAT:N/MPR:N/MUI:N/MVC:N/MVI:N/MVA:H/MSC:N/MSI:N/MSA:N",
+      "macro": "001200",
+      "score": "8.7"
+    },
+    {
+      "id": "ejemplo_15_13",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:P/CR:M",
+      "macro": "001211",
+      "score": "7.0"
+    },
+    {
+      "id": "base_15_13",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "macro": "001200",
+      "score": "8.8"
+    },
+    {
+      "id": "sin_impactos",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "macro": "002201",
+      "score": "0.0"
+    },
+    {
+      "id": "suplemental",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/S:P/AU:Y/U:Red",
+      "macro": "001200",
+      "score": "8.8"
+    },
+    {
+      "id": "amenaza_x",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X",
+      "macro": "001200",
+      "score": "8.8"
+    },
+    {
+      "id": "amenaza_a",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:A",
+      "macro": "001200",
+      "score": "8.8"
+    },
+    {
+      "id": "amenaza_p",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:P",
+      "macro": "001210",
+      "score": "7.8"
+    },
+    {
+      "id": "amenaza_u",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:U",
+      "macro": "001220",
+      "score": "6.7"
+    },
+    {
+      "id": "requisito_h",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/CR:H",
+      "macro": "001200",
+      "score": "8.8"
+    },
+    {
+      "id": "requisito_m",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/CR:M",
+      "macro": "001201",
+      "score": "8.0"
+    },
+    {
+      "id": "requisito_l",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/CR:L",
+      "macro": "001201",
+      "score": "7.9"
+    },
+    {
+      "id": "safety_si",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/MSI:S",
+      "macro": "001000",
+      "score": "9.7"
+    },
+    {
+      "id": "safety_sa",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/MSA:S",
+      "macro": "001000",
+      "score": "9.7"
+    },
+    {
+      "id": "ambiente_mav_l",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/MAV:L",
+      "macro": "101200",
+      "score": "7.0"
+    },
+    {
+      "id": "ambiente_mpr_h",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/MPR:H",
+      "macro": "101200",
+      "score": "7.0"
+    },
+    {
+      "id": "maximo",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/MSI:S/MSA:S",
+      "macro": "000000",
+      "score": "10.0"
+    },
+    {
+      "id": "base_alto",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+      "macro": "000100",
+      "score": "10.0"
+    },
+    {
+      "id": "perfil_fisico",
+      "vector": "CVSS:4.0/AV:P/AC:H/AT:P/PR:H/UI:A/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:U",
+      "macro": "212221",
+      "score": "0.1"
+    },
+    {
+      "id": "ambiente_impacto_nulo",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/MVC:N/MVI:N/MVA:N/MSC:N/MSI:N/MSA:N",
+      "macro": "002201",
+      "score": "0.0"
+    },
+    {
+      "id": "frontera_binaria",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:L/VA:N/SC:H/SI:H/SA:H",
+      "macro": "101100",
+      "score": "8.5",
+      "score_decimal": "8.6"
+    }
+  ]
+}

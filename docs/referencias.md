@@ -287,7 +287,7 @@ Referencias primarias de base para la edición 20-12-2026. Se utilizan mecanismo
 | R242 | [OpenVEX specification](https://github.com/openvex/spec) | Alternativa de formato VEX |
 | R243 | FIRST [CVSS v3.1 Specification](https://www.first.org/cvss/v3.1/specification-document) §7 y apéndice A | Métricas, ecuaciones y redondeo |
 | R244 | FIRST [CVSS 3.1 Examples](https://www.first.org/cvss/v3.1/examples), [Calculator](https://www.first.org/cvss/calculator/3.1) | Comparación de puntuaciones publicadas 6.4 y 3.1; calculador UI no ejecutado |
-| R245 | FIRST [CVSS v4.0 Specification](https://www.first.org/cvss/v4.0/specification-document), [Calculator](https://www.first.org/cvss/calculator/4.0) | Grupos, MacroVectors e interpolación; score no implementado |
+| R245 | FIRST [CVSS v4.0 Specification](https://www.first.org/cvss/v4.0/specification-document), [Calculator](https://www.first.org/cvss/calculator/4.0) | Grupos, MacroVectors e interpolación; extensión 15.21 implementa scoring con datos fijados |
 | R246 | FIRST [CVSS v4.0 User Guide](https://www.first.org/cvss/v4.0/user-guide), [Examples](https://www.first.org/cvss/v4.0/examples) | Interpretación, nomenclatura y límites |
 | R247 | FIRST [EPSS FAQ](https://www.first.org/epss/faq) | Probabilidad de 30 días y percentil |
 | R248 | FIRST [EPSS How it works](https://www.first.org/epss/how-it-works) | Calibración, evaluación, cobertura, precisión, esfuerzo |
@@ -295,6 +295,9 @@ Referencias primarias de base para la edición 20-12-2026. Se utilizan mecanismo
 | R250 | CISA [SSVC guide](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf) | Árbol categórico de decisiones; política de aula no SSVC |
 | R251 | NIST [SP 800-40 Rev. 4](https://csrc.nist.gov/pubs/sp/800/40/r4/final) (abril 2022) | Gestión empresarial de parches y verificación |
 | R252 | PostgreSQL [Upgrading a PostgreSQL Cluster](https://www.postgresql.org/docs/current/upgrading.html) y Python [unittest](https://docs.python.org/3.12/library/unittest.html), [decimal](https://docs.python.org/3.12/library/decimal.html) | Cambio, continuidad, regresión y números decimales |
+
+| R253 | FIRST [CVSS 4.0 Implementation Guide](https://www.first.org/cvss/v4.0/implementation-guide), [FAQ](https://www.first.org/cvss/v4.0/faq) | Implementación, nomenclatura y equivalencia de tres ejemplos con score 8.7 |
+| R254 | FIRST [CVSS v4.0 calculator, revisión c5b0d409ae9f57c44264c6ce5f27d89298e1d32a](https://github.com/FIRSTdotorg/cvss-v4-calculator/tree/c5b0d409ae9f57c44264c6ce5f27d89298e1d32a), [licencia](https://github.com/FIRSTdotorg/cvss-v4-calculator/blob/c5b0d409ae9f57c44264c6ce5f27d89298e1d32a/LICENSE) | Tablas externas identificadas por blob; referencia de contraste local; no redistribuidas |
 
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 

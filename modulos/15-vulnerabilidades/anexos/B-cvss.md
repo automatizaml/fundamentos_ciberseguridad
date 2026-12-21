@@ -83,7 +83,9 @@ Ejecutar desde la raíz del módulo, `PYTHONPATH=codigo python3 -Bi anexos/prepa
 | `c3.roundup(D('4.02'))` | `Decimal('4.1')` | Techo normativo con estabilización |
 | `c3.roundup(D('9.999'))` | `Decimal('10')` | Techo normativo con estabilización |
 
-## CVSS 4.0 sin puntuaciones
+## CVSS 4.0 sin puntuaciones (parser)
+
+Para la interpolación numérica, véase [anexo G](G-cvss40-puntuacion.md).
 
 | Expresión | Resultado | Interpretación |
 |---|---|---|

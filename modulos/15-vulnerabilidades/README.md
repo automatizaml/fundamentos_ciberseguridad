@@ -4,15 +4,15 @@
 
 **Propósito.** Comprender los mecanismos internos de las vulnerabilidades, interpretar sus fuentes y medir severidad y señales sin confundirlas con riesgo local. Construir una cartera de remediación sustentada por identidad de artefacto, evidencia y contexto (Linux, VPS, Docker y SaaS multitenant).
 
-**Competencias medibles:** formalizar invariantes de límites y autorización; clasificar debilidad vs vulnerabilidad; reconciliar registros y comparadores por ecosistema; demostrar aplicabilidad con fuentes y condición; interpretar VEX y SBOM; calcular CVSS 3.1 base, temporal y ambiental con trazas; validar vector y MacroVector 4.0; calcular métricas probabilísticas de un fixture; manejar vigencia EPSS/KEV, triage, prioridad, cambio y retest.
+**Competencias medibles:** formalizar invariantes de límites y autorización; clasificar debilidad vs vulnerabilidad; reconciliar registros y comparadores por ecosistema; demostrar aplicabilidad con fuentes y condición; interpretar VEX y SBOM; calcular CVSS 3.1 base, temporal y ambiental con trazas; validar vector y MacroVector 4.0; calcular su puntuación con tablas fijadas y verificar compatibilidad con FIRST; calcular métricas probabilísticas de un fixture; manejar vigencia EPSS/KEV, triage, prioridad, cambio y retest.
 
-**Prerrequisitos:** 03, 04, 05–08, 13–14. **Dedicación orientativa:** 28–40 horas (estimación no pilotada). **Entorno:** Python 3.12 estándar; Bash, dpkg opcional solo para comparación de seis pares ficticios.
+**Prerrequisitos:** 03, 04, 05–08, 13–14. **Dedicación orientativa:** 32–46 horas (estimación no pilotada). **Entorno:** Python 3.12 estándar; Node.js opcional para contraste S, tablas externas para R/S; Bash, dpkg opcional solo para comparación de seis pares ficticios.
 
 ## Alcance y seguridad
 
-No se ejecuta escaneo, explotación, conexión externa, descarga de feeds, instalación de paquetes, descubrimiento de sistemas, cambios de infraestructura ni consultas de inventario del host. Solo datos ficticios LAB, modelos de control, comparaciones y aritmética. Los avisos LAB no corresponden a CVE reales. Las conclusiones del aula no representan sistemas reales, certificaciones, obligaciones jurídicas ni autorizaciones de cambio. Las referencias oficiales explican mecanismos, no se reproduce explotación.
+No se ejecuta escaneo, explotación, conexión externa, descarga de feeds, instalación de paquetes, descubrimiento de sistemas, cambios de infraestructura ni consultas de inventario del host. Solo datos ficticios LAB, modelos de control, comparaciones y aritmética. Los avisos LAB no corresponden a CVE reales. Las conclusiones del aula no representan sistemas reales, certificaciones, obligaciones jurídicas ni autorizaciones de cambio. La extensión de scoring requiere datos públicos de referencia obtenidos manualmente antes de la práctica; S ejecuta opcionalmente un algoritmo local de referencia revisado y fijado, en entorno de aula aislado sin red. Las referencias oficiales explican mecanismos, no se reproduce explotación.
 
-## Teoría — 20 lecciones
+## Teoría — 22 lecciones
 
 - [15.01 — La vulnerabilidad como propiedad verificable de un sistema](01-fundamentos.md)
 - [15.02 — Anatomía de errores de memoria, tipos y límites](02-memoria.md)
@@ -35,7 +35,10 @@ No se ejecuta escaneo, explotación, conexión externa, descarga de feeds, insta
 - [15.19 — Gobierno de cartera: métricas, cobertura y SLA](19-metricas.md)
 - [15.20 — Caso integrador: cartera de vulnerabilidades de un SaaS ficticio](20-integracion.md)
 
-## Práctica — 17 laboratorios
+- [15.21 — CVSS 4.0: algoritmo de puntuación, paso a paso](21-cvss40-puntuacion.md)
+- [15.22 — Ingeniería de verificación de cálculos de seguridad](22-cvss40-verificacion.md)
+
+## Práctica — 19 laboratorios
 
 Cada laboratorio incorpora una explicación del código, salida comprobada, experimento guiado, pruebas negativas/regresión, oráculo y límites de inferencia.
 
@@ -57,6 +60,9 @@ Cada laboratorio incorpora una explicación del código, salida comprobada, expe
 - [Laboratorio P — Cartera y cumplimiento con denominador fijo](laboratorios/P-metricas.md)
 - [Laboratorio Q — Cartera de cuatro avisos ficticios](laboratorios/Q-integrador.md)
 
+- [Laboratorio R — Puntuación CVSS 4.0 con traza](laboratorios/R-puntuacion.md)
+- [Laboratorio S — Contraste con referencia FIRST](laboratorios/S-contraste.md)
+
 ## Catálogos y recetas
 
 - [A — Validación, identidad y aplicabilidad](anexos/A-identidad-version.md)
@@ -66,7 +72,9 @@ Cada laboratorio incorpora una explicación del código, salida comprobada, expe
 - [E — Referencia de plataforma y herramientas (no ejecutadas)](anexos/E-referencias-plataformas.md)
 - [F — Recetas de diagnóstico y gestión](anexos/F-recetas.md)
 
-246 expresiones evaluadas + 108 comandos ejecutados + 20 referencias o consultas de plataforma no ejecutadas; 33 recetas. [Preparación de expresiones](anexos/preparacion.py).
+- [G — CVSS 4.0: 12 comandos y 23 oráculos de regresión](anexos/G-cvss40-puntuacion.md)
+
+246 expresiones evaluadas + 108 comandos ejecutados + 20 referencias o consultas de plataforma no ejecutadas; 33 recetas de la primera edición, más 6 recetas y 12 entradas de comandos en G (algunas repetidas). [Preparación de expresiones](anexos/preparacion.py).
 
 ## Plantillas de gestión
 
@@ -83,9 +91,9 @@ Ocho plantillas de aula; no publicar información real. Completar con ámbito, f
 
 ## Evaluación
 
-[Evaluación (100 puntos)](evaluacion.md) · [Soluciones y rúbrica](soluciones.md) · [Glosario](glosario.md) · [Registro de pruebas](registro-pruebas.md) · [Referencias R226–R252](../../docs/referencias.md).
+[Evaluación (100 puntos)](evaluacion.md) · [Soluciones y rúbrica](soluciones.md) · [Glosario](glosario.md) · [Registro de pruebas](registro-pruebas.md) · [Referencias R226–R254](../../docs/referencias.md).
 
-**Verificación.** 149 pruebas unitarias sin saltos, 17 scripts y 17 bloques guiados ejecutados. Un test recorrió las 2.592 combinaciones base CVSS 3.1 verificando rango/granularidad; dos puntuaciones base se contrastaron con ejemplos numéricos de FIRST. El código 3.1 incluye fórmulas base, temporal y ambiental, no validación completa independiente. El código 4.0 valida vector y clasifica MacroVector, **no calcula score** ni reproduce tablas oficiales. El EPSS es un conjunto de probabilidades y etiquetas sintéticas para evaluación estadística, no entrenamiento ni consulta del modelo real.
+**Verificación.** 171 pruebas unitarias sin saltos, 20 scripts y 19 laboratorios. Los tres nuevos scripts requieren datos externos fijados; S requiere además Node. Un test recorrió las 2.592 combinaciones base CVSS 3.1 verificando rango/granularidad; dos puntuaciones base se contrastaron con ejemplos numéricos de FIRST. El código 3.1 incluye fórmulas base, temporal y ambiental, no validación completa independiente. El parser 4.0 valida vector y clasifica MacroVector sin calcular score. La extensión implementa scoring con las tablas externas; 23 regresiones y 116.998 comparaciones contra FIRST (104.976 base exhaustivas, 12.000 contextuales y 22 diseñadas) coinciden en clase y score de compatibilidad. La aritmética Decimal difiere en 561 fronteras; no es validación exhaustiva ambiental. El EPSS es un conjunto de probabilidades y etiquetas sintéticas para evaluación estadística, no entrenamiento ni consulta del modelo real.
 
 ```bash
 python3 -B -m unittest discover -s tests -v

@@ -4,7 +4,7 @@
 
 ## Objetivo, requisitos y alcance
 
-El programa valida orden y conjuntos de métricas, aplica herencias/defaults, determina nomenclatura y seis EQ. No implementa la tabla ni el score/interpolación; None es deliberado. Trabajar desde la raíz del módulo, con Python 3.12 y datos sintéticos. Solo E usa dpkg como comparador sin IO de inventario; no requiere root. Ningún programa conecta a una red, prueba servicios reales, ejecuta explotación ni altera infraestructura.
+El programa valida orden y conjuntos de métricas, aplica herencias/defaults, determina nomenclatura y seis EQ. No implementa la tabla ni el score/interpolación; None es deliberado. Para la puntuación numérica con datos fijados, continúa con [laboratorio R](R-puntuacion.md). Trabajar desde la raíz del módulo, con Python 3.12 y datos sintéticos. Solo E usa dpkg como comparador sin IO de inventario; no requiere root. Ningún programa conecta a una red, prueba servicios reales, ejecuta explotación ni altera infraestructura.
 
 ## Demostración inicial
 
