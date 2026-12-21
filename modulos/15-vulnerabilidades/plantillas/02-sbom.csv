@@ -1,0 +1,3 @@
+build,componente_ref,ecosistema,nombre,version,digest_o_id,cobertura,fuente,corte_utc,evidencia
+B1,C1,semver-lab,lib-a,1.0.0,hashA,completa,build-sim,2026-12-20T12:00:00Z,E1
+B1,C1,semver-lab,lib-a,1.1.0,hashC,parcial,runtime-sim,2026-12-20T12:00:00Z,E2

@@ -1,0 +1,10 @@
+{
+  "corte": "2026-12-20T12:00:00+00:00",
+  "modelo": "cartera-sintetica-v1",
+  "registros": [
+    {"id": "LAB-0001", "activo": "VM1", "build": "B1", "aplicabilidad": "afectado", "impacto": "medio", "alcance": "denegado", "kev": true, "epss": "0.08", "control_verificado": true, "evidencia": "E1", "cvss31": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N"},
+    {"id": "LAB-0002", "activo": "VM2", "build": "B2", "aplicabilidad": "afectado", "impacto": "alto", "alcance": "permitido", "kev": false, "epss": "0.02", "control_verificado": false, "evidencia": "E2", "cvss31": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"},
+    {"id": "LAB-0003", "activo": "VM3", "build": "B3", "aplicabilidad": "indeterminado", "impacto": "alto", "alcance": "desconocido", "kev": null, "epss": null, "control_verificado": false, "evidencia": "E3", "cvss31": null},
+    {"id": "LAB-0004", "activo": "VM4", "build": "B4", "aplicabilidad": "afectado", "impacto": "bajo", "alcance": "denegado", "kev": false, "epss": "0.01", "control_verificado": true, "evidencia": "E4", "cvss31": "CVSS:3.1/AV:P/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N"}
+  ]
+}

@@ -1,0 +1,3 @@
+aviso,epss_prob_sim,epss_percentil_sim,epss_modelo,epss_corte_utc,kev_sim,kev_cobertura,kev_corte_utc,evidencia
+LAB-0001,0.08,0.94,modelo-sim,2026-12-20T12:00:00Z,si,completa,2026-12-20T12:00:00Z,E1
+LAB-0003,,,,,desconocido,parcial,,PENDIENTE

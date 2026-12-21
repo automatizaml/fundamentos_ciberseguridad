@@ -261,6 +261,41 @@ Referencias primarias de base para la edición 20-12-2026. Consultar documentaci
 | R224 | [CycloneDX specification](https://cyclonedx.org/specification/overview/), [SPDX](https://spdx.dev/specifications/), [OCI descriptor](https://github.com/opencontainers/image-spec/blob/main/descriptor.md) | Inventario de componentes y descripción de contenido por digest |
 | R225 | Microsoft [Get-NetTCPConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection), [Get-NetUDPEndpoint](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netudpendpoint), [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html) | Consultas de referencia por proceso propio, no ejecutadas en Windows/macOS |
 
+
+## Módulo 15 — Vulnerabilidades, CVE/CWE, CVSS y EPSS
+
+Referencias primarias de base para la edición 20-12-2026. Se utilizan mecanismos y definiciones, sin reproducir pruebas de explotación ni avisos operativos específicos. Los modelos son originales de aula, no implementaciones certificadas ni herramientas de producción.
+
+| ID | Fuente | Aplicación |
+|---|---|---|
+| R226 | [CVE Program](https://www.cve.org/), [Terminology (archivo histórico)](https://www.cve.org/Resources/Media/Archives/OldWebsite/about/terminology.html) | Identificadores, CNA y estados |
+| R227 | CVE Quality Working Group [CVE JSON Record Format](https://github.com/CVEProject/cve-schema) | Esquema de registros/versión y contenedores; no validado por el modelo |
+| R228 | NIST [NVD Vulnerability API](https://nvd.nist.gov/developers/vulnerabilities) (página sin líneas legibles al consultar) | Enriquecimiento y condiciones de aplicabilidad; no API en el aula |
+| R229 | MITRE [CVE→CWE Root Cause Mapping](https://cwe.mitre.org/documents/cwe_usage/guidance.html), [CWE](https://cwe.mitre.org/) | Mapeo y abstracción de debilidades |
+| R230 | Linux kernel [Memory management concepts](https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html) | Memoria virtual, MMU y páginas |
+| R231 | MITRE [CWE-125](https://cwe.mitre.org/data/definitions/125.html), [CWE-787](https://cwe.mitre.org/data/definitions/787.html), [CWE-190](https://cwe.mitre.org/data/definitions/190.html), [CWE-416](https://cwe.mitre.org/data/definitions/416.html) | Errores de límites, enteros y lifetime |
+| R232 | OWASP [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Invariantes de autorización y pruebas de control |
+| R233 | [Semantic Versioning 2.0.0](https://semver.org/) | Precedencia y metadata |
+| R234 | Python Packaging [Version specifiers](https://packaging.python.org/en/latest/specifications/version-specifiers/) | Semántica PEP 440, no implementada por comparador de aula |
+| R235 | OpenSSF [OSV schema 1.9.3](https://ossf.github.io/osv-schema/) (30-11-2026) | Rangos, eventos, ecosistema y aliases |
+| R236 | Debian [Policy 4.7.4.1, control fields §5.6.12](https://www.debian.org/doc/debian-policy/ch-controlfields.html) | Epoch, versión upstream y revisión |
+| R237 | Canonical [Ubuntu Security Notices](https://ubuntu.com/security/notices), Debian [Security FAQ](https://www.debian.org/security/faq) | Avisos por release y backports |
+| R238 | [CycloneDX](https://cyclonedx.org/specification/overview/), [SPDX](https://spdx.dev/specifications/) | SBOM y metadatos |
+| R239 | [Package URL](https://www.packageurl.org/), OCI [Descriptor](https://github.com/opencontainers/image-spec/blob/main/descriptor.md) | Identidad y digest de artefacto |
+| R240 | CISA [Minimum requirements for VEX](https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf) | Estados y requisitos de comunicación |
+| R241 | OASIS [CSAF 2.0 Errata 01](https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html) (26-01-2024) | Formato de información y perfil VEX |
+| R242 | [OpenVEX specification](https://github.com/openvex/spec) | Alternativa de formato VEX |
+| R243 | FIRST [CVSS v3.1 Specification](https://www.first.org/cvss/v3.1/specification-document) §7 y apéndice A | Métricas, ecuaciones y redondeo |
+| R244 | FIRST [CVSS 3.1 Examples](https://www.first.org/cvss/v3.1/examples), [Calculator](https://www.first.org/cvss/calculator/3.1) | Comparación de puntuaciones publicadas 6.4 y 3.1; calculador UI no ejecutado |
+| R245 | FIRST [CVSS v4.0 Specification](https://www.first.org/cvss/v4.0/specification-document), [Calculator](https://www.first.org/cvss/calculator/4.0) | Grupos, MacroVectors e interpolación; score no implementado |
+| R246 | FIRST [CVSS v4.0 User Guide](https://www.first.org/cvss/v4.0/user-guide), [Examples](https://www.first.org/cvss/v4.0/examples) | Interpretación, nomenclatura y límites |
+| R247 | FIRST [EPSS FAQ](https://www.first.org/epss/faq) | Probabilidad de 30 días y percentil |
+| R248 | FIRST [EPSS How it works](https://www.first.org/epss/how-it-works) | Calibración, evaluación, cobertura, precisión, esfuerzo |
+| R249 | CISA [KEV Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [CPG checklist](https://www.cisa.gov/sites/default/files/publications/CISA_CPG_CHECKLIST_12052022.pdf) | Concepto de evidencia conocida; catálogo no accesible al abrir, no se consultaron entradas |
+| R250 | CISA [SSVC guide](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf) | Árbol categórico de decisiones; política de aula no SSVC |
+| R251 | NIST [SP 800-40 Rev. 4](https://csrc.nist.gov/pubs/sp/800/40/r4/final) (abril 2022) | Gestión empresarial de parches y verificación |
+| R252 | PostgreSQL [Upgrading a PostgreSQL Cluster](https://www.postgresql.org/docs/current/upgrading.html) y Python [unittest](https://docs.python.org/3.12/library/unittest.html), [decimal](https://docs.python.org/3.12/library/decimal.html) | Cambio, continuidad, regresión y números decimales |
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

@@ -90,4 +90,4 @@ python3 -B codigo/integrador.py
 
 142 pruebas aprobadas sin saltos, 17 scripts y bloques guiados ejecutados. La única práctica de observación real corresponde a sockets propios. Docker, AWS, Nginx, PostgreSQL, Windows y macOS no fueron ejecutados en esta edición; se enseña su interpretación con modelos y referencias. No se certifica conformidad con NIST/CIS.
 
-**Siguiente unidad planificada:** módulo 15 — según [programa](../../docs/programa.md).
+**Siguiente unidad:** [módulo 15 — Vulnerabilidades, CVE/CWE, CVSS y EPSS](../15-vulnerabilidades/README.md).

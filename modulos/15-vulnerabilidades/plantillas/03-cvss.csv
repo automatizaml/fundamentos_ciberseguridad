@@ -1,0 +1,2 @@
+aviso,version_cvss,vector,tipo,score,severidad,fuente,corte_utc,justificacion
+LAB-0001,3.1,CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N,base,6.1,media,modelo-aula,2026-12-20T12:00:00Z,hipotesis sintetica

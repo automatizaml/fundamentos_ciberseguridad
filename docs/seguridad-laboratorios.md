@@ -14,3 +14,7 @@ Cada práctica futura especificará productos, versiones, aislamiento, resultado
 ## Alcance específico del módulo 14
 
 Los ejercicios trabajan con inventarios preidentificados de aula, registros sintéticos y modelos simbólicos, sin descubrimiento de destinos ni búsqueda de infraestructura real. El laboratorio D crea sockets TCP/UDP propios sobre 127.0.0.1 con puertos efímeros asignados por el kernel; no conecta ni intercambia datos. La evidencia se limita a esos sockets: fila propia por inode y filtro de endpoint exacto en ss. No recolectar tablas completas del host, no sustituir los fixtures por redes reales, secretos o cuentas cloud. Las consultas de plataforma son referencias no ejecutadas en recursos aislados hipotéticos; no extrapolar resultados de los modelos a producción.
+
+## Alcance específico del módulo 15
+
+Vulnerabilidades, avisos y señales de actividad son sintéticos (IDs LAB), y las prácticas se limitan a validar invariantes, comparar versiones, calcular severidad y analizar evidencia/decisiones en memoria; seis pares fijos comparados por dpkg, sin consulta de paquetes ni instalación. No se usan CVE reales, feeds en vivo, pruebas ofensivas, escáneres, destinos externos, datos privados ni cambios de infraestructura. CVSS 3.1 es implementación de aula; CVSS 4.0 solo parser y MacroVector, no score. Los modelos VEX, EPSS, KEV, SSVC y priorización no certifican resultados operativos.
