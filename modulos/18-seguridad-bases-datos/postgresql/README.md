@@ -1,0 +1,17 @@
+# Laboratorio nativo PostgreSQL 17 — preparado, no ejecutado en la edición
+
+[Índice](../README.md)
+
+No se instaló PostgreSQL, Docker, psycopg ni SQLAlchemy en la edición. Los resultados de Python/SQLite no acreditan RLS de PostgreSQL. Este complemento se ha revisado estáticamente; el script de shell pasa bash -n. Requiere una máquina propia de aula con binarios PostgreSQL 17.x (initdb, pg_ctl, psql) en PATH, usuario normal no root, espacio temporal, Bash y sin servicios externos. No usar URL de conexión ni un clúster existente.
+
+Desde el módulo: bash postgresql/ejecutar-local.sh. Crea un directorio privado bajo /tmp, inicializa un clúster nuevo, deshabilita TCP y usa exclusivamente su socket Unix privado (0700), arranca y ejecuta un archivo fijo; el trap detiene el servidor y borra sólo su directorio generado. El método trust se usa únicamente en ese socket aislado, jamás como baseline productiva; otros procesos del mismo usuario local son parte del entorno de confianza. No ejecutar en una máquina compartida hostil. Ante fallo de parada, conserva el directorio para revisión. No se añaden credenciales reales, puertos ni cambios globales.
+
+01-controles.sql crea roles NOLOGIN en una única transacción, tablas y políticas, concede permisos de columnas, activa y fuerza RLS, y comprueba condiciones con DO bajo cada rol efectivo. El administrador de aula puede hacer SET ROLE para representar A y B: esa facultad **no** se concede a runtime. El rol de cada tenant en producción debe provenir de credenciales/servicio con autorización fuera de SQL arbitrario. No confundir el SET ROLE administrativo de aula con autenticación de una organización real.
+
+Resultados esperados (pendientes de corroboración): A ve dos filas de A; B ve dos de B; la inserción con tenant B bajo A es rechazada con 42501; la FK compuesta rechaza A/4 con 23503; no hay acceso a filas por defecto para lab_sin; FORCE restringe al propietario bajo su rol efectivo; vista invocadora conserva alcance. Se prueba actualización optimista y permisos de esquema/columna. El SQL termina ROLLBACK; se espera ORACULOS_SQL_COMPLETADOS. Un mensaje de error aborta el comando por ON_ERROR_STOP; no declarar aprobado si no se ejecutó o no terminó. El directorio temporal se elimina si la parada es exitosa.
+
+El laboratorio no establece TLS/HBA productivos, no ensaya roles LOGIN reales, RAG con pgvector, PgBouncer, réplica, PITR ni concurrencia PG. Consultar lecciones y catálogos para diseñar esas verificaciones separadas.
+
+02-contexto-transaccional.sql usa una segunda variante que confía en la aplicación para decidir el ámbito. Comprueba ausencia de contexto antes, después de COMMIT y ROLLBACK, y alcance de A y B (una sesión, varias transacciones; no es un pool real). La variable no autentica: un cliente con SQL arbitrario y el mismo rol no queda aislado por esa variable. 03-funciones-privilegios.sql verifica una función invocadora con search_path explícito, EXECUTE por rol y SELECT de columnas, sin SELECT de nota. Esperar CONTEXTO_TRANSACCIONAL_COMPLETADO y FUNCIONES_COMPLETADAS, respectivamente. El segundo script confirma DDL sólo dentro del clúster efímero; la limpieza del clúster elimina sus objetos. Todos los oráculos de PostgreSQL están pendientes de ejecución.
+
+Se fuerza puerto lógico 5432 sólo en el socket Unix privado y se ejecuta psql con entorno limpio (PATH, HOME temporal y LC_ALL=C), para no heredar destino o parámetros de libpq. No se abre TCP. La inspección de Bash sólo confirma sintaxis.

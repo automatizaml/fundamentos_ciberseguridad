@@ -1,0 +1,3 @@
+control,esperado,observado,fuente,evidencia,estado
+tls_tcp,verify-full,,config_efectiva,,NO_EJECUTADO
+hba,alcance_minimo,,config_efectiva,,NO_EJECUTADO

@@ -351,6 +351,46 @@ Consulta de las referencias de documentación: 20-12-2026; versiones fijas indic
 
 Consulta de documentación primaria: 20-12-2026. Complementos: R255–R268 y R270–R271 para requisitos, pruebas, hashes, HTTP y Git. No se distribuyen textos ajenos.
 
+## Módulo 18 — Inyección SQL y seguridad de bases de datos
+
+| ID | Fuente primaria | Alcance |
+|---|---|---|
+| R293 | OWASP [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) | Separación datos/estructura, privilegio mínimo |
+| R294 | PostgreSQL 17 [Message Flow](https://www.postgresql.org/docs/17/protocol-flow.html) | Parse/Bind/Execute y protocolo |
+| R295 | PostgreSQL 17 [PREPARE](https://www.postgresql.org/docs/17/sql-prepare.html), [EXPLAIN](https://www.postgresql.org/docs/17/sql-explain.html) | Plan genérico/personalizado, estimación frente a ejecución |
+| R296 | OWASP [Query Parameterization](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html) | Parámetros y APIs |
+| R297 | psycopg 3 [Passing parameters](https://www.psycopg.org/psycopg3/docs/basic/params.html), Python 3.12 [sqlite3](https://docs.python.org/3.12/library/sqlite3.html) | Bind, marcadores distintos y DB-API; psycopg no instalado |
+| R298 | psycopg 3 [SQL string composition](https://www.psycopg.org/psycopg3/docs/api/sql.html) | Identifier y composición controlada |
+| R299 | PostgreSQL 17 [Constraints](https://www.postgresql.org/docs/17/ddl-constraints.html) | PK, UNIQUE, FK, NULL y CHECK |
+| R300 | PostgreSQL 17 [Row Security Policies](https://www.postgresql.org/docs/17/ddl-rowsecurity.html) | RLS efectiva, propietario, bypass, integridad |
+| R301 | OWASP [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Identidad, denegación, autorización por recurso |
+| R302 | PostgreSQL 17 [Privileges](https://www.postgresql.org/docs/17/ddl-priv.html), [Role Membership](https://www.postgresql.org/docs/17/role-membership.html) | ACL, ownership, membresías |
+| R303 | PostgreSQL 17 [Schemas](https://www.postgresql.org/docs/17/ddl-schemas.html), [ALTER DEFAULT PRIVILEGES](https://www.postgresql.org/docs/17/sql-alterdefaultprivileges.html) | Resolución y defaults de ACL |
+| R304 | PostgreSQL 17 [CREATE POLICY](https://www.postgresql.org/docs/17/sql-createpolicy.html) | Permisivas/restrictivas, USING, WITH CHECK |
+| R305 | PostgreSQL 17 [System Information Functions](https://www.postgresql.org/docs/17/functions-info.html), [CREATE FUNCTION](https://www.postgresql.org/docs/17/sql-createfunction.html) | Contexto de seguridad, permisos y evaluación |
+| R306 | PostgreSQL 17 [SET](https://www.postgresql.org/docs/17/sql-set.html), [System Administration Functions](https://www.postgresql.org/docs/17/functions-admin.html) | Variables y alcance transaccional |
+| R307 | [PgBouncer Features](https://www.pgbouncer.org/features.html), psycopg 3 [Pool](https://www.psycopg.org/psycopg3/docs/api/pool.html) | Pool por modo, restricciones y API; no ejecutados |
+| R308 | PostgreSQL 17 [Transaction Isolation](https://www.postgresql.org/docs/17/transaction-iso.html), psycopg 3 [Transactions](https://www.psycopg.org/psycopg3/docs/basic/transactions.html) | Niveles, transacción, reintentos |
+| R309 | PostgreSQL 17 [Explicit Locking](https://www.postgresql.org/docs/17/explicit-locking.html) | Locks, conflictos y deadlocks |
+| R310 | PostgreSQL 17 [Write-Ahead Logging](https://www.postgresql.org/docs/17/wal-intro.html) | Persistencia y recuperación |
+| R311 | PostgreSQL 17 [CREATE VIEW](https://www.postgresql.org/docs/17/sql-createview.html) | Vista invocadora, barrier y check option |
+| R312 | SQLAlchemy 2.0 [Column Elements and Expressions](https://docs.sqlalchemy.org/en/20/core/sqlelement.html), [Transactions](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html) | Bind, Session y unidad de trabajo (no ejecutado) |
+| R313 | Odoo 18.0 [Security](https://www.odoo.com/documentation/18.0/developer/reference/backend/security.html), [Restrict access to data](https://www.odoo.com/documentation/18.0/developer/tutorials/restrict_data_access.html), [ORM API](https://www.odoo.com/documentation/18.0/developer/reference/backend/orm.html) | ACL, record rules, multi-company, sudo y SQL directo; resultados de documentación indexada (apertura directa de Security no disponible) |
+| R314 | PostgreSQL 17 [pg_hba.conf](https://www.postgresql.org/docs/17/auth-pg-hba-conf.html) | Primera coincidencia, métodos |
+| R315 | PostgreSQL 17 [libpq SSL Support](https://www.postgresql.org/docs/17/libpq-ssl.html) | Modos TLS, CA y nombre |
+| R316 | PostgreSQL 17 [Password Authentication](https://www.postgresql.org/docs/17/auth-password.html) | SCRAM y secretos |
+| R317 | PostgreSQL 17 [Client Connection Defaults](https://www.postgresql.org/docs/17/runtime-config-client.html) | Timeouts y parámetros |
+| R318 | PostgreSQL 17 [CREATE FUNCTION](https://www.postgresql.org/docs/17/sql-createfunction.html) | Invoker, definer, búsqueda |
+| R319 | PostgreSQL 17 [Error Reporting and Logging](https://www.postgresql.org/docs/17/runtime-config-logging.html), R264 | Logging, parámetros y redacción |
+| R320 | PostgreSQL 17 [Cumulative Statistics](https://www.postgresql.org/docs/17/monitoring-stats.html) | Actividad, métricas y visibilidad |
+| R321 | PostgreSQL 17 [pg_stat_statements](https://www.postgresql.org/docs/17/pgstatstatements.html) | Estadísticas de consultas, extensión |
+| R322 | PostgreSQL 17 [pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html) | Alcance del backup lógico, RLS y restore |
+| R323 | PostgreSQL 17 [Continuous Archiving and PITR](https://www.postgresql.org/docs/17/continuous-archiving.html) | Copia física, WAL y recuperación |
+| R324 | PostgreSQL 17 [JSON Types](https://www.postgresql.org/docs/17/datatype-json.html), [Partitioning](https://www.postgresql.org/docs/17/ddl-partitioning.html), [INSERT](https://www.postgresql.org/docs/17/sql-insert.html), [Full Text Search](https://www.postgresql.org/docs/17/textsearch.html) | Tipos, particiones, UPSERT y FTS |
+| R325 | PostgreSQL 17 [psql](https://www.postgresql.org/docs/17/app-psql.html) | Cliente, meta-comandos y ON_ERROR_STOP |
+
+Consulta de documentación primaria: 21-12-2026. PostgreSQL 17 se fija como versión de referencia de este módulo, no se declara la última versión. La documentación psycopg 3 consultada reportaba 3.4 dev; se usan APIs clásicas de 3.x, no funciones nuevas de desarrollo. Los motores, bibliotecas y herramientas externas no se ejecutaron; Python 3.12.16 y SQLite 3.55.0 sí se verificaron. Complementos de módulos 10 (criptografía), 16 (evidencia) y 17 (arquitectura). No se distribuyen textos ajenos.
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

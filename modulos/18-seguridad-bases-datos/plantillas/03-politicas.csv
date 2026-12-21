@@ -1,0 +1,2 @@
+tabla,rol,comando,permisiva_restrictiva,using,with_check,rls_enabled,force,caso_pos,caso_neg,estado
+documento,api,SELECT,por_definir,por_definir,no_aplica,,,P01,N01,NO_EJECUTADO

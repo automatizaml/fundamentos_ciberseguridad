@@ -1,0 +1,5 @@
+nombre,tenant,rol,activo
+ana,A,autor,true
+bea,B,autor,true
+leo,A,lector,true
+rev,A,autor,false

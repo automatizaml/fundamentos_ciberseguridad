@@ -1,0 +1,2 @@
+id,servicio,origen_dato,sql_fijo,argumentos,opciones_estructura,rol,tenant_autorizado,limite,evidencia
+Q01,api,HTTP,por_revisar,por_revisar,allowlist,api,por_revisar,por_definir,no_ejecutada

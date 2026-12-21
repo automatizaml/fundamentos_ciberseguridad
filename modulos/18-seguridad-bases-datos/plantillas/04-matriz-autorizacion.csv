@@ -1,0 +1,3 @@
+caso,actor,tenant_actor,tenant_recurso,operacion,estado_recurso,esperado,observado,evidencia,resultado
+P01,actor_A,A,A,lectura,borrador,permitir,,,NO_EJECUTADO
+N01,actor_A,A,B,lectura,borrador,denegar,,,NO_EJECUTADO

@@ -87,4 +87,4 @@ python3 -B codigo/integrador.py
 
 [Evaluación](evaluacion.md) · [Soluciones](soluciones.md) · [Glosario](glosario.md) · [Registro de pruebas](registro-pruebas.md) · [Referencias R273–R292](../../docs/referencias.md)
 
-**Siguiente unidad:** módulo 18 — Inyección SQL y seguridad de bases de datos (planificado).
+**Siguiente unidad:** [módulo 18 — Inyección SQL y seguridad de bases de datos](../18-seguridad-bases-datos/README.md).

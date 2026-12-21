@@ -1,0 +1,22 @@
+{
+  "controles": {
+    "alcance": "PASA_LOCAL",
+    "cas": "PASA_LOCAL",
+    "config_modelo": "PASA_LOCAL",
+    "estructura": "PASA_LOCAL",
+    "firma": "PASA_LOCAL",
+    "fk_compuesta": "PASA_LOCAL",
+    "parametros": "PASA_LOCAL",
+    "pitr": "NO_EJECUTADO",
+    "pool_modelo": "PASA_LOCAL",
+    "pool_real": "NO_EJECUTADO",
+    "rag": "PASA_LOCAL",
+    "respaldo": "PASA_LOCAL",
+    "rls_postgresql": "NO_EJECUTADO",
+    "roles_postgresql": "NO_EJECUTADO",
+    "tls_hba": "NO_EJECUTADO"
+  },
+  "gate": "PENDIENTE",
+  "locales_pasan": 10,
+  "total": 15
+}

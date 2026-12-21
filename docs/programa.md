@@ -21,7 +21,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | [15](../modulos/15-vulnerabilidades/README.md) | Vulnerabilidades, CWE/CVE, comparadores, backport, SBOM, VEX, CVSS 3.1/4.0, EPSS, KEV, SSVC, triage y remediación | 19 laboratorios, 171 pruebas; fórmulas 3.1, cálculo trazable 4.0 con tablas externas, contraste con FIRST, gestión de cartera sintética |
 | [16](../modulos/16-validacion-remediacion/README.md) | Validación controlada, oráculos, aislamiento, transacciones, pruebas negativas, evidencia y remediación | 18 laboratorios, 130 pruebas; SQLite en memoria, 12 contratos, rollback, retest con baseline simulado, gate pendiente |
 | [17](../modulos/17-arquitectura-devsecops/README.md) | Arquitectura web, DFD/STRIDE, origen, proxy, DTO, tenant, segmentación, SAST/SCA/SBOM, build, procedencia, CI, gate y canary | 21 laboratorios, 175 pruebas; HTTP propio, ZIP reproducible, 5/10 requisitos verificados en modelo, gate pendiente |
-| 18 | Inyección SQL y seguridad de bases de datos | Consultas parametrizadas y aislamiento de datos |
+| [18](../modulos/18-seguridad-bases-datos/README.md) | SQL parametrizado, multitenancy, roles, RLS, pool, FK, MVCC, transacciones, ORM, HBA/TLS, backup/PITR, RAG/BI y seguridad operacional | 24 laboratorios, 132 pruebas; SQLite real, CAS y restore; 3 scripts PostgreSQL 17 nativos preparados no ejecutados, 10/15 controles locales, gate pendiente |
 | 19 | XSS, CSRF, SSRF, archivos y control de acceso | Pruebas de controles y correcciones locales |
 | 20 | APIs, autenticación/autorización, sesiones e IA | API con autorización por recurso, permisos RAG y agentes |
 | 21 | Hardening Linux, SSH, sudo, systemd y auditoría | Baseline reproducible y verificación |

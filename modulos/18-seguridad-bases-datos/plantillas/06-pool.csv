@@ -1,0 +1,2 @@
+caso,actor,evento_previo,estado_sesion,contexto_esperado,resultado_esperado,observado,estado
+P01,B,rollback_A,limpio,B,solo_B,,NO_EJECUTADO
