@@ -1,0 +1,131 @@
+{
+  "flujos": [
+    {
+      "canal": "https",
+      "dato": "solicitud",
+      "destino": "edge",
+      "id": "F01",
+      "origen": "browser"
+    },
+    {
+      "canal": "https",
+      "dato": "solicitud",
+      "destino": "web",
+      "id": "F02",
+      "origen": "edge"
+    },
+    {
+      "canal": "https",
+      "dato": "contexto",
+      "destino": "api",
+      "id": "F03",
+      "origen": "web"
+    },
+    {
+      "canal": "sql-tls",
+      "dato": "documento",
+      "destino": "db",
+      "id": "F04",
+      "origen": "api"
+    },
+    {
+      "canal": "tls",
+      "dato": "tarea",
+      "destino": "cola",
+      "id": "F05",
+      "origen": "api"
+    },
+    {
+      "canal": "tls",
+      "dato": "tarea",
+      "destino": "worker",
+      "id": "F06",
+      "origen": "cola"
+    },
+    {
+      "canal": "sql-tls",
+      "dato": "documento",
+      "destino": "db",
+      "id": "F07",
+      "origen": "worker"
+    },
+    {
+      "canal": "https",
+      "dato": "fuente",
+      "destino": "ci",
+      "id": "F08",
+      "origen": "repo"
+    },
+    {
+      "canal": "https",
+      "dato": "artefacto",
+      "destino": "registry",
+      "id": "F09",
+      "origen": "ci"
+    },
+    {
+      "canal": "https",
+      "dato": "artefacto",
+      "destino": "release",
+      "id": "F10",
+      "origen": "registry"
+    }
+  ],
+  "nodos": [
+    {
+      "id": "browser",
+      "tipo": "actor",
+      "zona": "externa"
+    },
+    {
+      "id": "edge",
+      "tipo": "proceso",
+      "zona": "borde"
+    },
+    {
+      "id": "web",
+      "tipo": "proceso",
+      "zona": "app"
+    },
+    {
+      "id": "api",
+      "tipo": "proceso",
+      "zona": "app"
+    },
+    {
+      "id": "db",
+      "tipo": "almacen",
+      "zona": "datos"
+    },
+    {
+      "id": "cola",
+      "tipo": "almacen",
+      "zona": "datos"
+    },
+    {
+      "id": "worker",
+      "tipo": "proceso",
+      "zona": "app"
+    },
+    {
+      "id": "repo",
+      "tipo": "almacen",
+      "zona": "desarrollo"
+    },
+    {
+      "id": "ci",
+      "tipo": "proceso",
+      "zona": "build"
+    },
+    {
+      "id": "registry",
+      "tipo": "almacen",
+      "zona": "artefactos"
+    },
+    {
+      "id": "release",
+      "tipo": "proceso",
+      "zona": "operacion"
+    }
+  ]
+}

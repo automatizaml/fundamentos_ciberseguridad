@@ -324,6 +324,33 @@ Referencias primarias de base para la edición 20-12-2026. Se utilizan mecanismo
 
 Consulta de las referencias de documentación: 20-12-2026; versiones fijas indicadas cuando corresponde. Complemento: R192 y R251 de unidades previas. No se distribuyen textos ajenos.
 
+## Módulo 17 — Arquitectura web, amenazas y DevSecOps
+
+| ID | Fuente primaria | Alcance |
+|---|---|---|
+| R273 | OWASP [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), [Threat Modeling Process](https://owasp.org/www-community/Threat_Modeling_Process) (histórico) | DFD, límites y validación del modelo |
+| R274 | Microsoft [Threat Modeling Tool threats](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) | Categorías STRIDE |
+| R275 | OWASP [ASVS](https://owasp.org/www-project-application-security-verification-standard/), [Top 10](https://owasp.org/www-project-top-ten/) | Requisitos y riesgos, propósitos diferentes; no certificación |
+| R276 | OWASP [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Autorización por solicitud, denegación y mínimo privilegio; complemento R257 |
+| R277 | OWASP [SAMM](https://owasp.org/projects/samm) y NIST SSDF (R255) | Mejora de prácticas y requisitos |
+| R278 | MDN [Same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy) | Esquema, host, puerto, aislamiento de navegador |
+| R279 | MDN [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) | Intercambio de respuestas, credenciales y preflight |
+| R280 | Next.js [Data Security](https://nextjs.org/docs/app/guides/data-security) | Límites servidor/cliente, DTO y acceso a datos |
+| R281 | FastAPI [Behind a Proxy](https://fastapi.tiangolo.com/advanced/behind-a-proxy/) | Cabeceras reenviadas y prefijos |
+| R282 | Nginx [HTTP proxy module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) | Semántica proxy, reescritura y cabeceras |
+| R283 | PostgreSQL [Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) | Políticas de filas y privilegios; no se ejecuta PostgreSQL |
+| R284 | Docker [Building best practices](https://docs.docker.com/build/building/best-practices/) | Imágenes base, construcción y límites |
+| R285 | OWASP [HTTP Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html), Python [http.server](https://docs.python.org/3.12/library/http.server.html) | Contrato y laboratorio loopback (servidor no productivo) |
+| R286 | Docker [Use secrets in Compose](https://docs.docker.com/compose/how-tos/use-secrets/) | Entrega explícita de secretos; no se usa Compose |
+| R287 | Python [ast](https://docs.python.org/3.12/library/ast.html) | Árbol sintáctico, análisis limitado |
+| R288 | CycloneDX [Specification overview](https://cyclonedx.org/specification/overview/), OWASP [Dependency-Check](https://owasp.org/www-project-dependency-check/) | Inventario, grafo y avisos; formato de aula no certificado |
+| R289 | Python [zipfile](https://docs.python.org/3.12/library/zipfile.html) y hashlib (R267) | ZIP, metadatos fijos, verificación de bytes |
+| R290 | SLSA [v1.2](https://slsa.dev/spec/v1.2/), [Build track basics](https://slsa.dev/spec/v1.2/build-track-basics), [Requirements](https://slsa.dev/spec/v1.2/build-requirements), [Provenance](https://slsa.dev/spec/v1.2/build-provenance) | Identidad, autenticidad y procedencia; no se acredita ningún nivel |
+| R291 | GitHub [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use) | Privilegios, acciones fijadas, entradas y aislamiento; plan de aula no operativo |
+| R292 | Google SRE [Canarying releases](https://sre.google/workbook/canarying-releases/) | Progresión y métricas; umbrales locales ilustrativos |
+
+Consulta de documentación primaria: 20-12-2026. Complementos: R255–R268 y R270–R271 para requisitos, pruebas, hashes, HTTP y Git. No se distribuyen textos ajenos.
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

@@ -1,0 +1,16 @@
+{
+  "bytes": 1049,
+  "declaracion": {
+    "builder": "builder-lab-v1",
+    "fuentes": "47670507d10af95314f3de043d1c9c65ca7afe408baac1da7230deb674d81bb1",
+    "materiales": {
+      "README.txt": "35c0d791e3e3b845d19e075e2761819593e70ef18c99cbfdef22c71f289604f6",
+      "app.py": "99b9c60db83a34e6901e741f06f644f6305501aeb9a2bb1c4ccf1fea5d48bf6a",
+      "deps.json": "09ca7262537ad129bc7ed14e7e7e18ece661cf2048ff8e23909782601ca5732d",
+      "sbom.json": "861f65004674c3764a4303d1aa9ff46c5317d9d29d2c7baa472c030594582d01"
+    },
+    "subject": "0fd44e625e3b6773eaef11ac1ee5c0fee8c416af7122cea5355a6bdbe6c01163",
+    "tipo": "ZIP_STORED"
+  },
+  "entorno": "CPython 3.12.16"
+}

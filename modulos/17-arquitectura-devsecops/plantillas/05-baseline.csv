@@ -1,0 +1,2 @@
+id,componente,propiedad,esperado,observado,fuente,revision,estado
+B-001,worker,privilegios,minimos,,declaracion no efectiva,,PENDIENTE

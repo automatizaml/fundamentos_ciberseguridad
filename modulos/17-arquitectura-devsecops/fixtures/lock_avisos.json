@@ -1,0 +1,39 @@
+{
+  "avisos": [
+    {
+      "afectadas": [
+        "1.1.0"
+      ],
+      "id": "LAB-001",
+      "paquete": "lab-util",
+      "severidad": "ALTA"
+    },
+    {
+      "afectadas": [
+        "1.9.0"
+      ],
+      "id": "LAB-002",
+      "paquete": "lab-parser",
+      "severidad": "MEDIA"
+    }
+  ],
+  "grafo": {
+    "app": [
+      "lab-util"
+    ],
+    "lab-parser": [],
+    "lab-util": [
+      "lab-parser"
+    ]
+  },
+  "lock": {
+    "lab-parser": {
+      "sha256": "e115a36fbba842ea43c09343a175ff5f30182388dacd13fd57783a1550a6fd94",
+      "version": "2.0.0"
+    },
+    "lab-util": {
+      "sha256": "e7b2945b24f0c440d49bb18615b64db5e5ca36e116722324eedc535a1bed4f85",
+      "version": "1.2.0"
+    }
+  }
+}

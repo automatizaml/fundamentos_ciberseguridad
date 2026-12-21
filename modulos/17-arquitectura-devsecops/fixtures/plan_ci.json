@@ -1,0 +1,30 @@
+{
+  "build": {
+    "acciones": [],
+    "confianza": "revisada",
+    "deps": [
+      "verify"
+    ],
+    "permisos": [
+      "contents:read"
+    ]
+  },
+  "gate": {
+    "acciones": [],
+    "confianza": "revisada",
+    "deps": [
+      "build"
+    ],
+    "permisos": [
+      "contents:read"
+    ]
+  },
+  "verify": {
+    "acciones": [],
+    "confianza": "externa",
+    "deps": [],
+    "permisos": [
+      "contents:read"
+    ]
+  }
+}

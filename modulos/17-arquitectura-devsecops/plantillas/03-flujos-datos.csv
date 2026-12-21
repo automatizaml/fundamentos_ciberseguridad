@@ -1,0 +1,2 @@
+id,origen,destino,zona_origen,zona_destino,canal,clase,finalidad,retencion,autoridad,evidencia
+F-001,N-001,N-002,app,datos,por_definir,confidencial,por_definir,por_definir,por_definir,no ejecutada

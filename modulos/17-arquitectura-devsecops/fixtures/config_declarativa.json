@@ -1,0 +1,17 @@
+{
+  "cap_drop": [
+    "ALL"
+  ],
+  "healthcheck": true,
+  "imagen": "lab-app@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "privilegiado": false,
+  "publicaciones": [],
+  "redes": [
+    "app"
+  ],
+  "rootfs_lectura": true,
+  "secretos_ref": [
+    "DB_REF_LAB"
+  ],
+  "uid": 10001
+}

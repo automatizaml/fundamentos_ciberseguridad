@@ -1,0 +1,2 @@
+id,amenaza,criterio_positivo,criterio_negativo,prueba,revision,artefacto,estado,responsable
+R-001,T-001,accesible en ambito,denegado fuera de ambito,P-001,,,NO_EJECUTADO,por_asignar

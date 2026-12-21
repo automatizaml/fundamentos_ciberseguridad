@@ -24,3 +24,7 @@ La extensión del módulo 15 (R/S) utiliza tablas públicas de FIRST previamente
 ## Alcance específico módulo 16
 
 Los 18 programas operan sobre datos ficticios y funciones locales. SQLite real exclusivamente en memoria, incluida copia/restore a otra conexión de memoria. Identidad de sujeto de fixture, no autenticación real. No servidor HTTP, red, exploits ni escaneos, consultas a terceros, instalación, bases o respaldos de producción, cambios de configuración o despliegue. Se prueba una excepción operativa de aula dentro de la transacción y restricciones sobre filas ficticias; no se ejecuta una versión vulnerable previa. El baseline de seguridad es simulado y el expediente conserva DEMOSTRACION/PENDIENTE; no certifica correcciones reales. No adaptar a pruebas genéricas sobre sistemas ajenos.
+
+## Alcance específico del módulo 17
+
+Modelos y fixtures locales de arquitectura, amenazas, políticas, inventario y proceso de liberación; 20 programas sin sockets y uno exclusivamente HTTP propio en 127.0.0.1, puerto efímero y tres rutas fijas. No se permite sustituir destinos ni usar redes, repositorios de terceros, credenciales o servicios reales en ejercicios. ZIP de fuentes mínimas en memoria, sin extracción ni ejecución, metadatos de dependencia sintéticos; ninguna instalación ni escaneo. Configuración y CI declarativas no desplegables; procedencia sin autenticidad verificada y gate pendiente. No se acredita ASVS, SLSA ni seguridad operacional.

@@ -1,0 +1,2 @@
+fase,criterio_entrada,metrica,umbral,ventana,decision,dueno,evidencia
+canary,compatibilidad y restauracion verificadas,tasa de errores,por_definir,por_definir,NO_INICIAR,por_asignar,
