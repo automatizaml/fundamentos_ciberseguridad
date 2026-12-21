@@ -1,0 +1,2 @@
+correlacion,actor,sujeto,tenant,accion,tipo_evento,resultado,politica
+C01,s1,u1,A,rag,decision,DENEGADO,1

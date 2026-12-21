@@ -1,0 +1,2 @@
+perfil,claim,tipo,requerido,oraculo,fuente,estado
+access,aud,string,si,portal-api,emisor,PENDIENTE

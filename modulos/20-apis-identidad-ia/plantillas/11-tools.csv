@@ -1,0 +1,2 @@
+tool,version,permiso,objeto,efecto,aprobacion,limite,estado
+consultar_documento,1,rag:read,doc ACL,lectura,no,2,PENDIENTE

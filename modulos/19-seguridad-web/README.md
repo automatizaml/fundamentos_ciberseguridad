@@ -117,4 +117,4 @@ python3 -B codigo/integrador.py
 
 Se verificaron 178 métodos Python y 9 pruebas Node; tres métodos de matriz comprueban 95 subcasos (no se suman al total). ASGI real en memoria, 14 solicitudes HTTPX con destinos ficticios y sin conexión externa. El integrador pasa 14/20 controles locales, con seis NO_EJECUTADO; gate PENDIENTE. No se probó un navegador real, TLS/DNS de egreso, antivirus/CDR, autenticación real, almacenamiento de producción ni bases de datos o servicios RAG reales. El resultado no certifica seguridad de una aplicación desplegada.
 
-**Siguiente:** módulo 20, APIs, autenticación y autorización, sesiones e IA (planificado).
+**Siguiente:** [Módulo 20 — APIs, autenticación y autorización, sesiones e IA](../20-apis-identidad-ia/README.md).

@@ -1,0 +1,27 @@
+{
+  "otro": false,
+  "firmado": false,
+  "permitido": true,
+  "version_antigua": false,
+  "baja": false,
+  "docs": [
+    [
+      "A",
+      1,
+      2,
+      "A-v2"
+    ],
+    [
+      "A",
+      2,
+      1,
+      "A-final"
+    ],
+    [
+      "B",
+      1,
+      1,
+      "B-v1"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "estados": [
+    "REUSO",
+    "ROTADO"
+  ],
+  "familia_revocada": true,
+  "sucesor": "INVALIDO",
+  "tokens": 2
+}

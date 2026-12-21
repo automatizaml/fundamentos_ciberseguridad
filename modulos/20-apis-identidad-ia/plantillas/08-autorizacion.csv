@@ -1,0 +1,2 @@
+actor,tenant,scope,doc,accion,estado,esperado,observado
+u1,A,doc:edit,B-1,editar,borrador,DENEGAR,PENDIENTE

@@ -449,6 +449,72 @@ Consulta de documentación primaria: 21-12-2026. PostgreSQL 17 se fija como vers
 
 Consulta de documentación primaria: 21-12-2026. Python 3.12 y Node 24 como referencias de aula; los sitios de frameworks y MDN documentan versiones o plataformas cambiantes. No afirmar que los snippets sirven para cualquier versión. OWASP API Security 2023 como taxonomía de referencia. Ejemplos originales y modelos con límites; no se reproduce material de terceros.
 
+## Módulo 20 — APIs, identidad, autorización, sesiones e IA
+
+| ID | Fuente | Alcance |
+|---|---|---|
+| R377 | NIST [SP 800-63-4 Digital Identity Guidelines](https://pages.nist.gov/800-63-4/) | Terminología y marco de identidad |
+| R378 | NIST [SP 800-63C-4 Federation and Assertions](https://pages.nist.gov/800-63-4/sp800-63c.html) | Federación y ciclo de identidad |
+| R379 | [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Identidad, decisión, relación |
+| R380 | [OWASP ASVS](https://asvs.owasp.org/) | Criterios de verificación, no certificación |
+| R381 | [OWASP API Security Top 10 2023](https://owasp.org/www-project-api-security/) | Taxonomía API |
+| R382 | [RFC 9110](https://www.rfc-editor.org/info/rfc9110/) | HTTP semántica, métodos y códigos |
+| R383 | [OWASP REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) | Validación de API y datos |
+| R384 | [FastAPI Security](https://fastapi.tiangolo.com/tutorial/security/) | Contratos de seguridad de framework |
+| R385 | NIST [SP 800-63B-4 Authentication and Authenticator Management](https://pages.nist.gov/800-63-4/sp800-63b.html) | Autenticación, factores, passwords, reauth |
+| R386 | [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | KDF, salt, pepper y costo |
+| R387 | [Python 3.12 hashlib](https://docs.python.org/3.12/library/hashlib.html) | scrypt, digest |
+| R388 | [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) | Login y respuestas |
+| R389 | [OWASP Denial of Service](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html) | Presupuesto y disponibilidad |
+| R390 | [OWASP Multifactor Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) | Factores, alta y recambio |
+| R391 | [RFC 6238](https://www.rfc-editor.org/info/rfc6238/) | TOTP y vector público |
+| R392 | [OWASP Forgot Password](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) | Recuperación y token de un uso |
+| R393 | [W3C Web Authentication Level 3](https://www.w3.org/TR/webauthn-3/) | Ceremonias, RP, crypto y validación; revisar estado del documento |
+| R394 | [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) | Sesión, cookies y revocación |
+| R395 | [RFC 9470](https://www.rfc-editor.org/info/rfc9470/) | Step-up Authentication Challenge |
+| R396 | [OIDC Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | auth_time, acr/amr y max_age |
+| R397 | [OIDC Core 1.0 incorporating errata set 2](https://openid.net/specs/openid-connect-core-1_0.html) | Identidad federada, ID token |
+| R398 | [OIDC Discovery 1.0 incorporating errata set 2](https://openid.net/specs/openid-connect-discovery-1_0.html) | Issuer y metadata de confianza |
+| R399 | [RFC 9700](https://www.rfc-editor.org/info/rfc9700/) | BCP OAuth 2.0 Security, enero 2025 |
+| R400 | [RFC 6749](https://www.rfc-editor.org/info/rfc6749/) | Framework OAuth 2.0, leer con BCP 9700 |
+| R401 | [RFC 6750](https://www.rfc-editor.org/info/rfc6750/) | Bearer token usage |
+| R402 | [RFC 7636](https://www.rfc-editor.org/info/rfc7636/) | PKCE S256 y apéndice B |
+| R403 | [RFC 9207](https://www.rfc-editor.org/info/rfc9207/), [RFC 9126](https://www.rfc-editor.org/info/rfc9126/) | Identificación de AS en respuesta, PAR |
+| R404 | [OIDC Core, ID Token Validation](https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation) | Perfil de ID token |
+| R405 | [RFC 7517](https://www.rfc-editor.org/info/rfc7517/) | JWK y JWKS |
+| R406 | [RFC 8725](https://www.rfc-editor.org/info/rfc8725/) | JWT Best Current Practices |
+| R407 | [RFC 7519](https://www.rfc-editor.org/info/rfc7519/) | JWT y claims |
+| R408 | [RFC 7515](https://www.rfc-editor.org/info/rfc7515/), [RFC 7516](https://www.rfc-editor.org/info/rfc7516/) | JWS y JWE, distinguir firmas/cifrado |
+| R409 | [RFC 9068](https://www.rfc-editor.org/info/rfc9068/) | Perfil JWT de access tokens |
+| R410 | [PyJWT API](https://pyjwt.readthedocs.io/en/stable/api.html) | Validación JWT, versión de aula 2.13.0; docs stable pueden diferir |
+| R411 | [RFC 7662](https://www.rfc-editor.org/info/rfc7662/) | OAuth introspection |
+| R412 | [RFC 7009](https://www.rfc-editor.org/info/rfc7009/) | OAuth token revocation |
+| R413 | [OWASP Cross-Site Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) | Cookies ambientales y CSRF |
+| R414 | [RFC 9449](https://www.rfc-editor.org/info/rfc9449/) | DPoP, sender-constraining |
+| R415 | [RFC 8705](https://www.rfc-editor.org/info/rfc8705/) | mTLS client auth y tokens vinculados |
+| R416 | [OWASP REST Security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), [RFC 6749](https://www.rfc-editor.org/info/rfc6749/) | API keys y client credentials |
+| R417 | [OWASP Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | RBAC, ABAC, acceso de recurso |
+| R418 | [PostgreSQL 17 Row Security](https://www.postgresql.org/docs/17/ddl-rowsecurity.html) | RLS y roles |
+| R419 | [Next.js Authentication](https://nextjs.org/docs/app/guides/authentication) | BFF/servidor, auth y sesiones |
+| R420 | [RFC 8693](https://www.rfc-editor.org/info/rfc8693/) | OAuth Token Exchange |
+| R421 | [Python 3.12 hmac](https://docs.python.org/3.12/library/hmac.html) | HMAC y compare_digest |
+| R422 | [Python 3.12 sqlite3](https://docs.python.org/3.12/library/sqlite3.html) | Transacciones y motor local; no PostgreSQL |
+| R423 | [RFC 7643](https://www.rfc-editor.org/info/rfc7643/), [RFC 7644](https://www.rfc-editor.org/info/rfc7644/) | SCIM core schema/protocol |
+| R424 | [OWASP GenAI LLM Top 10](https://genai.owasp.org/llm-top-10/) | Riesgos IA, capacidades y costo |
+| R425 | [OWASP RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) | Ingestión, retrieval y permisos |
+| R426 | [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) | Gobernanza y evaluación IA |
+| R427 | [OWASP LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | Separar instrucciones y datos |
+| R428 | [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) | Herramientas, memoria, aprobación y límites |
+| R429 | [MCP Authorization, edición 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) | Perfil de autorización HTTP; versión de referencia, no afirmar última |
+| R430 | [MCP Specification 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25) | Arquitectura y fronteras de protocolo |
+| R431 | [OWASP Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | Auditoría y redacción |
+| R432 | [FastAPI Security](https://fastapi.tiangolo.com/tutorial/security/) | Aplicación ASGI y dependencias; no IdP |
+| R433 | [HTTPX ASGITransport](https://www.python-httpx.org/advanced/transports/) | Transporte in-process |
+| R434 | [NIST SSDF SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final) | Desarrollo seguro y verificación |
+| R435 | [RFC 8628](https://www.rfc-editor.org/info/rfc8628/) | Device Authorization Grant |
+
+Consulta: 21-12-2026. OAuth 2.0 se estudia junto al BCP RFC 9700; las referencias de WebAuthn, frameworks y MCP pueden evolucionar. OIDC Core/Discovery con errata set 2; MCP 2025-11-25 como edición de referencia. PyJWT en aula 2.13.0, la documentación stable consultada anunciaba versión posterior; no se emplean APIs nuevas sin prueba. Se consultaron referencias primarias; se explican mecanismos y ejemplos originales, no se reproducen documentos ni se acredita cumplimiento.
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

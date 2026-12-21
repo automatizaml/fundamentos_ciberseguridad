@@ -1,0 +1,2 @@
+cliente,tipo,issuer,aud,redirect,flujo,mfa,estado
+portal,confidencial,https://id.lab.test,portal-api,https://portal.lab.test/retorno,code PKCE,definir,PENDIENTE

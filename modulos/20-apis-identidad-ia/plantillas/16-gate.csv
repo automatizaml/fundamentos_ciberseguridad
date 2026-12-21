@@ -1,0 +1,2 @@
+control,revision,tipo_evidencia,positivo,negativo,oraculo_estado,resultado,responsable
+webauthn,aula,staging,pendiente,pendiente,no acceso,NO_EJECUTADO,definir
