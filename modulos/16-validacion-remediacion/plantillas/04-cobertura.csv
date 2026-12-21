@@ -1,0 +1,3 @@
+caso,requisito,criticidad,revision,estado,motivo,referencia_evidencia
+C-01,R-01,alta,lab-v2,PASA,observacion_de_aula,
+C-03,R-01,alta,lab-v2,NO_EJECUTADO,ejemplo_de_plan,

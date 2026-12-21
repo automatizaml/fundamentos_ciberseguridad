@@ -1,0 +1,2 @@
+caso,requisito,fixture,revision,actor_sintetico,tenant,estado_inicial,operacion,version_esperada,status_esperado,filas_cambio,eventos,campos_respuesta,resultado_esperado
+C-01,R-01,F-PORTAL-1,lab-v2,CLARA,A,borrador,leer,,404,0,1,error,PASA

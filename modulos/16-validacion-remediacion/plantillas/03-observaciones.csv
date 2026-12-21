@@ -1,0 +1,2 @@
+caso,revision,fecha_utc,procedencia,oraculo,status_observado,cambios_observados,eventos_observados,dictamen,motivo,sha256_observacion,limitaciones
+C-01,lab-v2,,observado,R-01,404,0,1,PASA,oraculo_de_aula,,sin_HTTP_ni_autenticacion_real

@@ -299,6 +299,31 @@ Referencias primarias de base para la edición 20-12-2026. Se utilizan mecanismo
 | R253 | FIRST [CVSS 4.0 Implementation Guide](https://www.first.org/cvss/v4.0/implementation-guide), [FAQ](https://www.first.org/cvss/v4.0/faq) | Implementación, nomenclatura y equivalencia de tres ejemplos con score 8.7 |
 | R254 | FIRST [CVSS v4.0 calculator, revisión c5b0d409ae9f57c44264c6ce5f27d89298e1d32a](https://github.com/FIRSTdotorg/cvss-v4-calculator/tree/c5b0d409ae9f57c44264c6ce5f27d89298e1d32a), [licencia](https://github.com/FIRSTdotorg/cvss-v4-calculator/blob/c5b0d409ae9f57c44264c6ce5f27d89298e1d32a/LICENSE) | Tablas externas identificadas por blob; referencia de contraste local; no redistribuidas |
 
+## Módulo 16 — Validación controlada y remediación
+
+| ID | Fuente primaria | Alcance |
+|---|---|---|
+| R255 | NIST [SP 800-218 SSDF v1.1](https://csrc.nist.gov/pubs/sp/800/218/final), febrero 2022 | Desarrollo seguro, verificar y remediar causas |
+| R256 | OWASP [Application Security Verification Standard 5.0.0](https://owasp.org/www-project-application-security-verification-standard/) | Marco de requisitos y pruebas; módulo no equivale a certificación |
+| R257 | OWASP [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | Denegar por defecto, permisos por petición |
+| R258 | OWASP [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) | Validación sintáctica/semántica, independencia de otros controles |
+| R259 | Python [json](https://docs.python.org/3.12/library/json.html), [unicodedata](https://docs.python.org/3.12/library/unicodedata.html), 3.12 | Parsers, normalización y tipos |
+| R260 | Python [unittest](https://docs.python.org/3.12/library/unittest.html), 3.12 | Fixtures, casos, subtests y aserciones |
+| R261 | Python [sqlite3](https://docs.python.org/3.12/library/sqlite3.html), 3.12 | Parámetros DB-API, control de transacción y backup |
+| R262 | SQLite [Transaction](https://www.sqlite.org/lang_transaction.html) | BEGIN, COMMIT, ROLLBACK, restricciones de la demostración secuencial |
+| R263 | SQLite [Foreign Key Support](https://www.sqlite.org/foreignkeys.html) | FK compuesta, activación por conexión |
+| R264 | OWASP [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | Datos de evento, exclusión de secretos, fallas de logging |
+| R265 | IETF [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html), junio 2022 | Semántica HTTP; analogía de estados, idempotencia, precondiciones |
+| R266 | OWASP [Authorization Patterns](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Patterns_Cheat_Sheet.html) | PEP, PDP, aplicación contextual |
+| R267 | Python [hashlib](https://docs.python.org/3.12/library/hashlib.html), 3.12 | Digests y límites de evidencia |
+| R268 | IETF [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html), junio 2022 | Caché HTTP; no implementada en el modelo |
+| R269 | SQLite [Online Backup API](https://www.sqlite.org/backup.html) | Copia y restauración de bases; laboratorio en memoria |
+| R270 | Git [documentación de diff](https://git-scm.com/docs/git-diff) y [referencia](https://git-scm.com/docs) | Revisión de cambios y artefacto; comandos de referencia E |
+| R271 | Microsoft [Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash) | Hash de archivo de aula (PowerShell no ejecutado) |
+| R272 | SQLite [Command Line Shell](https://www.sqlite.org/cli.html) | CLI, memoria y consulta de versión (no ejecutada) |
+
+Consulta de las referencias de documentación: 20-12-2026; versiones fijas indicadas cuando corresponde. Complemento: R192 y R251 de unidades previas. No se distribuyen textos ajenos.
+
 Fuentes de consulta para módulos posteriores (no sustituyen la investigación específica): [OWASP](https://owasp.org/), [MITRE ATT&CK](https://attack.mitre.org/), [IETF RFC Editor](https://www.rfc-editor.org/), [NIST CSRC](https://csrc.nist.gov/), [SEED Labs](https://seedsecuritylabs.org/) y documentación oficial de cada herramienta.
 
 Los tutoriales de comunidades y repositorios en español son referencias secundarias: verificar exactitud, vigencia, licencias y resultados independientemente. No inferir permiso de reutilización de la visibilidad de un repositorio.

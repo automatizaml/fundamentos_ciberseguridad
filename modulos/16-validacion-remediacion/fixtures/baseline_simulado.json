@@ -1,0 +1,12 @@
+{
+  "procedencia": "simulado",
+  "descripcion": "Escenarios ficticios de fallo de contrato, no ejecución anterior ni incidentes reales.",
+  "revision": "lab-v1-simulado",
+  "fixture": "F-PORTAL-1",
+  "alcance": "portal-documental-lab",
+  "casos": [
+    {"caso": "C-01", "contrato": "C-01", "observacion": {"estado": 404, "cambios": 0, "eventos": 0}, "resultado": "FALLA", "motivo": "falta evento de denegación"},
+    {"caso": "C-03", "contrato": "C-03", "observacion": {"estado": 404, "cambios": 0, "eventos": 0}, "resultado": "FALLA", "motivo": "falta evento de denegación por ámbito"},
+    {"caso": "C-06", "contrato": "C-06", "observacion": {"estado": 503, "cambios": 0, "eventos": 1}, "resultado": "FALLA", "motivo": "evento no consistente con rollback"}
+  ]
+}

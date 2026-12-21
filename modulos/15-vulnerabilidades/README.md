@@ -102,4 +102,4 @@ python3 -B codigo/cvss40.py
 python3 -B codigo/integrador.py
 ```
 
-**Siguiente unidad planificada:** módulo 16 — según [programa](../../docs/programa.md).
+**Siguiente unidad:** [módulo 16 — Validación controlada de vulnerabilidades y remediación](../16-validacion-remediacion/README.md).
