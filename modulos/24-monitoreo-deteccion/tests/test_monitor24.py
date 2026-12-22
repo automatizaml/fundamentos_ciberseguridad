@@ -1,0 +1,274 @@
+import sys,json,tempfile,math,copy
+from pathlib import Path
+import unittest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"codigo"))
+import evento,reloj,syslog,redaccion,rotacion,spool,dedup,integridad,fim,nginx,db,windows,proc,counter,histograma,exposicion,cardinalidad,slo,alerta,agrupacion,ventana,consulta,trazas,auth,sigma,flujo,calidad,capacidad,watchdog,evaluacion,pipeline,gate
+class Evento(unittest.TestCase):
+    def test_valid(self):self.assertEqual(evento.validate(evento.BASE),evento.BASE)
+    def test_json(self):self.assertEqual(json.loads(evento.serialize(evento.BASE)),evento.BASE)
+    def test_extra(self):
+        with self.assertRaises(ValueError):evento.validate(evento.BASE|{"secret":"fixture"})
+    def test_missing(self):
+        with self.assertRaises(ValueError):evento.validate({})
+    def test_outcome(self):
+        with self.assertRaises(ValueError):evento.validate(evento.BASE|{"outcome":"bad"})
+    def test_newline(self):
+        with self.assertRaises(ValueError):evento.validate(evento.BASE|{"actor":"a\nb"})
+    def test_timezone(self):
+        with self.assertRaises(ValueError):evento.validate(evento.BASE|{"event_time":"2026-12-22T07:00:00"})
+class Reloj(unittest.TestCase):
+    def test_utc(self):self.assertEqual(reloj.utc("2026-12-22T07:00:00-03:00"),reloj.utc("2026-12-22T10:00:00Z"))
+    def test_no_tz(self):
+        with self.assertRaises(ValueError):reloj.utc("2026-12-22T10:00:00")
+    def test_before(self):
+        a=reloj.interval("2026-12-22T10:00:00Z",0,20);b=reloj.interval("2026-12-22T10:00:01Z",0,20);self.assertEqual(reloj.relation(a,b),"A_ANTES")
+    def test_reverse(self):
+        a=reloj.interval("2026-12-22T10:00:00Z",0,20);b=reloj.interval("2026-12-22T10:00:01Z",0,20);self.assertEqual(reloj.relation(b,a),"B_ANTES")
+    def test_overlap(self):self.assertEqual(reloj.demo()["orden"],"INDETERMINADO")
+    def test_uncertainty(self):
+        with self.assertRaises(ValueError):reloj.interval("2026-12-22T10:00:00Z",0,-1)
+class Syslog(unittest.TestCase):
+    def test_facility(self):self.assertEqual(syslog.decode(syslog.LINE)["facility"],4)
+    def test_severity(self):self.assertEqual(syslog.decode(syslog.LINE)["severity"],2)
+    def test_bad_pri(self):
+        with self.assertRaises(ValueError):syslog.decode(syslog.LINE.replace("<34>","<192>"))
+    def test_newline(self):
+        with self.assertRaises(ValueError):syslog.decode(syslog.LINE+"\n")
+    def test_sd(self):
+        with self.assertRaises(ValueError):syslog.decode(syslog.LINE.replace(" - "," [test x=\"1\"] "))
+class Redaccion(unittest.TestCase):
+    key=b"x"*32
+    def test_allowlist(self):self.assertNotIn("document",redaccion.minimize(evento.BASE|{"document":"fixture"},self.key))
+    def test_hidden(self):self.assertFalse({"actor","tenant"} & set(redaccion.minimize(evento.BASE,self.key)))
+    def test_stability(self):self.assertEqual(redaccion.minimize(evento.BASE,self.key),redaccion.minimize(evento.BASE,self.key))
+    def test_tenant(self):self.assertNotEqual(redaccion.pseudonym(self.key,"tenant-a","actor-a"),redaccion.pseudonym(self.key,"tenant-b","actor-a"))
+    def test_key(self):
+        with self.assertRaises(ValueError):redaccion.pseudonym(b"x","tenant-a","actor-a")
+    def test_delimiter(self):
+        with self.assertRaises(ValueError):redaccion.pseudonym(self.key,"a|b","c")
+class Rotacion(unittest.TestCase):
+    def test_first(self):self.assertEqual(rotacion.demo()["primero"],"evt-1")
+    def test_old_fd(self):self.assertEqual(rotacion.demo()["viejo"],"evt-2")
+    def test_new(self):self.assertEqual(rotacion.demo()["nuevo"],"evt-3")
+    def test_inode(self):self.assertTrue(rotacion.demo()["inode_viejo"])
+    def test_inode_new(self):self.assertTrue(rotacion.demo()["inode_nuevo"])
+class Spool(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.q=spool.Queue(Path(self.tmp.name)/"q.db",2)
+    def tearDown(self):self.q.close();self.tmp.cleanup()
+    def test_accept(self):self.assertEqual(self.q.put("a","one"),"ACCEPT")
+    def test_duplicate(self):self.q.put("a","one");self.assertEqual(self.q.put("a","one"),"DUPLICATE")
+    def test_conflict(self):self.q.put("a","one");self.assertEqual(self.q.put("a","two"),"CONFLICT")
+    def test_full(self):self.q.put("a","one");self.q.put("b","two");self.assertEqual(self.q.put("c","three"),"FULL")
+    def test_ack(self):self.q.put("a","one");self.assertTrue(self.q.ack("a"));self.assertEqual(self.q.pending(),[])
+    def test_ack_missing(self):self.assertFalse(self.q.ack("x"))
+    def test_reopen(self):self.assertEqual(spool.demo()["replay"],[("a","uno"),("b","dos")])
+class Dedup(unittest.TestCase):
+    def test_new(self):self.assertEqual(dedup.Dedup().add("s","e",{}),"NEW")
+    def test_duplicate(self):d=dedup.Dedup();d.add("s","e",{});self.assertEqual(d.add("s","e",{}),"DUPLICATE")
+    def test_conflict(self):d=dedup.Dedup();d.add("s","e",{});self.assertEqual(d.add("s","e",{"x":1}),"CONFLICT")
+    def test_source(self):d=dedup.Dedup();d.add("s","e",{});self.assertEqual(d.add("t","e",{}),"NEW")
+    def test_canonical(self):d=dedup.Dedup();d.add("s","e",{"x":1,"y":2});self.assertEqual(d.add("s","e",{"y":2,"x":1}),"DUPLICATE")
+class Integridad(unittest.TestCase):
+    def setUp(self):self.rows,self.cp=integridad.make(["a","b","c"])
+    def test_intact(self):self.assertTrue(integridad.verify(self.rows,self.cp))
+    def test_truncate(self):self.assertFalse(integridad.verify(self.rows[:-1],self.cp))
+    def test_reorder(self):self.assertFalse(integridad.verify(self.rows[::-1],self.cp))
+    def test_alter(self):self.assertFalse(integridad.verify([self.rows[0][:2]+("z",)+self.rows[0][3:]]+self.rows[1:],self.cp))
+    def test_rebuild(self):self.assertFalse(integridad.verify(integridad.make(["x","b","c"])[0],self.cp))
+    def test_empty(self):self.assertTrue(integridad.verify(*integridad.make([])))
+class Fim(unittest.TestCase):
+    def test_change(self):self.assertEqual(fim.demo()["cambiados"],["config.txt","policy.txt"])
+    def test_missing(self):self.assertEqual(fim.demo()["policy"],"MISSING")
+    def test_identical(self):self.assertEqual(fim.diff({"config.txt":"a"},{"config.txt":"a"}),[])
+    def test_symlink(self):
+        with tempfile.TemporaryDirectory() as x:
+            p=Path(x);(p/"policy.txt").write_text("a");(p/"config.txt").symlink_to(p/"policy.txt");self.assertEqual(fim.manifest(p)["config.txt"],"SYMLINK")
+    def test_size(self):
+        with tempfile.TemporaryDirectory() as x:
+            p=Path(x);(p/"config.txt").write_text("a"*4097);self.assertEqual(fim.manifest(p)["config.txt"],"UNSUPPORTED")
+class Nginx(unittest.TestCase):
+    def test_status(self):self.assertEqual(nginx.demo()["class"],"5xx")
+    def test_ms(self):self.assertEqual(nginx.demo()["total_ms"],900)
+    def test_upstream(self):self.assertEqual(nginx.demo()["upstream_ms"],800)
+    def test_null(self):self.assertIsNone(nginx.parse(nginx.LINE.replace("0.8","null"))["upstream_ms"])
+    def test_raw_route(self):
+        with self.assertRaises(ValueError):nginx.parse(nginx.LINE.replace("/query","/docs/123"))
+    def test_nan(self):
+        with self.assertRaises(ValueError):nginx.parse(nginx.LINE.replace("0.9","NaN"))
+class Db(unittest.TestCase):
+    def test_calls(self):self.assertEqual(db.demo()["actual"]["calls_s"],2)
+    def test_mean(self):self.assertEqual(db.demo()["actual"]["mean_ms"],80)
+    def test_rows(self):self.assertEqual(db.demo()["actual"]["rows"],30)
+    def test_reset(self):self.assertEqual(db.demo()["reset"]["status"],"RESET")
+    def test_zero(self):self.assertIsNone(db.delta((1,1,1),(1,1,1),1)["mean_ms"])
+    def test_time(self):
+        with self.assertRaises(ValueError):db.delta((1,1,1),(1,1,1),0)
+class Windows(unittest.TestCase):
+    def row(self,eid):return dict(provider="Microsoft-Windows-Security-Auditing",event_id=eid,host="lab",record=1)
+    def test_success(self):self.assertEqual(windows.normalize(self.row(4624))["kind"],"logon_success")
+    def test_failure(self):self.assertEqual(windows.normalize(self.row(4625))["kind"],"logon_failure")
+    def test_cleared(self):self.assertEqual(windows.normalize(self.row(1102))["kind"],"audit_log_cleared")
+    def test_provider(self):
+        with self.assertRaises(ValueError):windows.normalize(self.row(4624)|{"provider":"other"})
+    def test_unknown(self):
+        with self.assertRaises(ValueError):windows.normalize(self.row(999))
+class Proc(unittest.TestCase):
+    def test_units(self):self.assertEqual(proc.parse("VmRSS: 2 kB\nThreads: 1\n"),{"rss_bytes":2048,"threads":1})
+    def test_bad_unit(self):
+        with self.assertRaises(ValueError):proc.parse("VmRSS: 2 MB")
+    def test_own(self):self.assertTrue(all(proc.demo().values()))
+    def test_ignore(self):self.assertEqual(proc.parse("Name: aula\n"),{})
+class Counter(unittest.TestCase):
+    def test_rate(self):self.assertEqual(counter.observed([(0,1),(10,31)])["rate_observed"],3)
+    def test_reset(self):self.assertEqual(counter.demo()["resets"],1)
+    def test_total(self):self.assertEqual(counter.demo()["increase_observed"],32)
+    def test_single(self):
+        with self.assertRaises(ValueError):counter.observed([(0,1)])
+    def test_outorder(self):
+        with self.assertRaises(ValueError):counter.observed([(0,1),(0,2)])
+    def test_nan(self):
+        with self.assertRaises(ValueError):counter.observed([(0,1),(1,float("nan"))])
+class Histograma(unittest.TestCase):
+    def test_cumulative(self):self.assertEqual(histograma.buckets([.1,.2,.9],[.1,.5]),[(.1,1),(.5,2),(math.inf,3)])
+    def test_p80(self):self.assertEqual(histograma.demo()["p80"],.2)
+    def test_infinite_tail(self):self.assertIsNone(histograma.quantile(.9,histograma.buckets([1,20],[2])))
+    def test_unsorted(self):
+        with self.assertRaises(ValueError):histograma.buckets([1],[2,1])
+    def test_no_samples(self):
+        with self.assertRaises(ValueError):histograma.quantile(.5,histograma.buckets([],[1]))
+    def test_nonmonotone(self):
+        with self.assertRaises(ValueError):histograma.quantile(.5,[(1,3),(2,1),(math.inf,4)])
+class Exposicion(unittest.TestCase):
+    def test_roundtrip(self):self.assertEqual(exposicion.read(exposicion.exposition(100,3)),{"success":97,"error":3})
+    def test_bad_count(self):
+        with self.assertRaises(ValueError):exposicion.exposition(1,2)
+    def test_missing(self):
+        with self.assertRaises(ValueError):exposicion.read('aula_requests_total{outcome="success"} 1')
+    def test_duplicate(self):
+        with self.assertRaises(ValueError):exposicion.read(exposicion.exposition(1,0)*2)
+    def test_newline(self):self.assertTrue(exposicion.exposition(0,0).endswith("\n"))
+class Cardinalidad(unittest.TestCase):
+    def test_product(self):self.assertEqual(cardinalidad.demo()["product"],12)
+    def test_bounded(self):self.assertEqual(cardinalidad.demo()["bounded"],1)
+    def test_unbounded(self):self.assertEqual(cardinalidad.demo()["unbounded"],100)
+    def test_duplicate(self):
+        with self.assertRaises(ValueError):cardinalidad.theoretical({"x":["a","a"]})
+    def test_empty(self):
+        with self.assertRaises(ValueError):cardinalidad.theoretical({})
+class Slo(unittest.TestCase):
+    def test_sli(self):self.assertEqual(slo.evaluate(99,100,.99)["sli"],.99)
+    def test_burn(self):self.assertAlmostEqual(slo.evaluate(99,100,.999)["burn"],10)
+    def test_zero(self):self.assertIsNone(slo.evaluate(0,0,.999)["sli"])
+    def test_two(self):self.assertEqual(slo.multiwindow(10,10,6),"FIRING")
+    def test_one(self):self.assertEqual(slo.multiwindow(10,1,6),"OK")
+    def test_unknown(self):self.assertEqual(slo.multiwindow(None,10,6),"UNKNOWN")
+    def test_bad(self):
+        with self.assertRaises(ValueError):slo.evaluate(101,100,.99)
+class Alerta(unittest.TestCase):
+    def test_pending(self):self.assertEqual(alerta.Alert(60).step(0,True),"PENDING")
+    def test_fire(self):a=alerta.Alert(60);a.step(0,True);self.assertEqual(a.step(60,True),"FIRING")
+    def test_reset(self):a=alerta.Alert(60);a.step(0,True);a.step(59,False);self.assertEqual(a.step(60,True),"PENDING")
+    def test_no_data(self):self.assertEqual(alerta.Alert(60).step(0,None),"NO_DATA")
+    def test_recover(self):a=alerta.Alert(0);a.step(0,True);self.assertEqual(a.step(1,False),"INACTIVE")
+    def test_clock(self):
+        a=alerta.Alert(0);a.step(0,True)
+        with self.assertRaises(ValueError):a.step(0,False)
+class Agrupacion(unittest.TestCase):
+    def test_suppressed(self):self.assertEqual(agrupacion.demo()["suppressed"],["2"])
+    def test_other_env(self):self.assertEqual(agrupacion.demo()["groups"]["dev|api"],["3"])
+    def test_root(self):self.assertEqual(agrupacion.demo()["groups"]["prod|api"],["1"])
+    def test_maintenance(self):self.assertEqual(agrupacion.route([dict(id="a",env="dev",service="api",name="Latency")],{("dev","api")})["suppressed"],["a"])
+    def test_empty(self):self.assertEqual(agrupacion.route([],set()),{"groups":{},"suppressed":[]})
+class Ventana(unittest.TestCase):
+    def test_ok(self):self.assertEqual(ventana.Window(60,15).put(1),"OK")
+    def test_late(self):w=ventana.Window(60,15);w.put(100);self.assertEqual(w.put(80),"LATE")
+    def test_boundary(self):w=ventana.Window(60,15);w.put(100);self.assertEqual(w.put(85),"OK")
+    def test_closed(self):self.assertEqual(ventana.demo()["closed"],{0:2})
+    def test_empty(self):self.assertEqual(ventana.Window(60,15).closed(),{})
+    def test_invalid(self):
+        with self.assertRaises(ValueError):ventana.Window(0,1)
+class Consulta(unittest.TestCase):
+    def test_a(self):self.assertEqual(consulta.query("tenant-a"),[("api",1),("auth",1)])
+    def test_b(self):self.assertEqual(consulta.query("tenant-b"),[])
+    def test_unknown(self):self.assertEqual(consulta.query("tenant-x"),[])
+    def test_literal(self):self.assertEqual(consulta.query("tenant-a literal"),[])
+class Trazas(unittest.TestCase):
+    def test_duration(self):self.assertEqual(trazas.demo()["duration_ms"],120)
+    def test_parallel(self):self.assertEqual(trazas.demo()["spans"],3)
+    def test_orphan(self):
+        s=copy.deepcopy(trazas.SPANS);s[2]["parent"]="missing"
+        with self.assertRaises(ValueError):trazas.check(s)
+    def test_cycle(self):
+        s=copy.deepcopy(trazas.SPANS);s[1]["parent"]="b";s[2]["parent"]="a"
+        with self.assertRaises(ValueError):trazas.check(s)
+    def test_trace(self):
+        s=copy.deepcopy(trazas.SPANS);s[2]["trace"]="other"
+        with self.assertRaises(ValueError):trazas.check(s)
+    def test_duration_bad(self):
+        s=copy.deepcopy(trazas.SPANS);s[2]["end"]=-1
+        with self.assertRaises(ValueError):trazas.check(s)
+class Auth(unittest.TestCase):
+    def test_alert(self):self.assertEqual(auth.detect(auth.EVENTS)[0]["failures"],3)
+    def test_min(self):self.assertEqual(auth.detect(auth.EVENTS[1:]),[])
+    def test_expired(self):self.assertEqual(auth.detect(auth.EVENTS,window=20),[])
+    def test_tenant(self):self.assertEqual(auth.detect(auth.EVENTS[:-1]+[auth.EVENTS[-1]|{"tenant":"tenant-b"}]),[])
+    def test_actor(self):self.assertEqual(auth.detect(auth.EVENTS[:-1]+[auth.EVENTS[-1]|{"actor":"actor-b"}]),[])
+    def test_order(self):self.assertEqual(auth.detect(auth.EVENTS[::-1]),auth.detect(auth.EVENTS))
+class Sigma(unittest.TestCase):
+    def test_positive(self):self.assertTrue(sigma.demo()["yes"])
+    def test_negative(self):self.assertFalse(sigma.demo()["no"])
+    def test_missing(self):self.assertFalse(sigma.matches(sigma.load(sigma.RULE),{}))
+    def test_condition(self):
+        with self.assertRaises(ValueError):sigma.load(sigma.RULE.replace("condition: selection","condition: 1 of them"))
+    def test_modifier(self):
+        with self.assertRaises(ValueError):sigma.load(sigma.RULE.replace("action:","action|contains:"))
+class Flujo(unittest.TestCase):
+    def test_expected(self):self.assertEqual(flujo.demo()[0]["status"],"EXPECTED")
+    def test_unexpected(self):self.assertEqual(flujo.demo()[1]["status"],"REVIEW")
+    def test_direction(self):self.assertEqual(flujo.review([dict(id="x",src="db",dst="api",port=5432)])[0]["status"],"REVIEW")
+    def test_port(self):self.assertEqual(flujo.review([dict(id="x",src="api",dst="db",port=443)])[0]["status"],"REVIEW")
+class Calidad(unittest.TestCase):
+    def test_coverage(self):self.assertEqual(calidad.demo()["coverage"],.5)
+    def test_duplicates(self):self.assertEqual(calidad.demo()["duplicates"],1)
+    def test_fresh(self):self.assertTrue(calidad.demo()["fresh"])
+    def test_stale(self):self.assertFalse(calidad.measure(1,[("a",0)],100,10)["fresh"])
+    def test_no_data(self):self.assertIsNone(calidad.measure(0,[],100,10)["coverage"])
+    def test_future(self):
+        with self.assertRaises(ValueError):calidad.measure(1,[("a",101)],100,10)
+class Capacidad(unittest.TestCase):
+    def test_raw(self):self.assertEqual(capacidad.demo()["raw_gb"],129.6)
+    def test_stored(self):self.assertAlmostEqual(capacidad.demo()["stored_gb"],103.68)
+    def test_zero(self):self.assertEqual(capacidad.estimate(0,500,30,.4,1)["raw_gb"],0)
+    def test_compression(self):
+        with self.assertRaises(ValueError):capacidad.estimate(1,500,30,2,1)
+    def test_replicas(self):
+        with self.assertRaises(ValueError):capacidad.estimate(1,500,30,.4,0)
+class Watchdog(unittest.TestCase):
+    def test_ok(self):self.assertEqual(watchdog.check(100,98,96,10),"OK")
+    def test_heart(self):self.assertEqual(watchdog.check(100,80,96,10),"COLLECTOR_STALE")
+    def test_probe(self):self.assertEqual(watchdog.check(100,99,70,10),"PIPELINE_STALE")
+    def test_missing(self):self.assertEqual(watchdog.check(100,None,90,10),"COLLECTOR_STALE")
+    def test_future(self):
+        with self.assertRaises(ValueError):watchdog.check(100,110,90,10)
+class Evaluacion(unittest.TestCase):
+    def test_matrix(self):self.assertEqual({k:evaluacion.demo()[k] for k in ["tp","fp","fn","tn"]},{"tp":1,"fp":1,"fn":1,"tn":2})
+    def test_precision(self):self.assertEqual(evaluacion.demo()["precision"],.5)
+    def test_recall(self):self.assertEqual(evaluacion.demo()["recall"],.5)
+    def test_fpr(self):self.assertAlmostEqual(evaluacion.demo()["fpr"],1/3)
+    def test_zero(self):self.assertIsNone(evaluacion.metrics([False],[False])["precision"])
+    def test_length(self):
+        with self.assertRaises(ValueError):evaluacion.metrics([True],[])
+class Pipeline(unittest.TestCase):
+    def test_states(self):self.assertEqual(pipeline.demo()["states"],["ACCEPT","DUPLICATE","CONFLICT","ACCEPT","INVALID"])
+    def test_alerts(self):self.assertEqual(pipeline.demo()["alerts"],1)
+    def test_queue(self):self.assertEqual(pipeline.demo()["queued"],2)
+    def test_minimized(self):self.assertTrue(pipeline.demo()["minimized"])
+    def test_empty(self):self.assertEqual(pipeline.process([])["queued"],0)
+class Gate(unittest.TestCase):
+    def test_local(self):self.assertEqual(gate.demo()["local"],31)
+    def test_total(self):self.assertEqual(gate.demo()["total"],63)
+    def test_pending(self):self.assertEqual(gate.demo()["gate"],"PENDIENTE")
+    def test_no_claim(self):self.assertEqual(gate.demo()["checks"]["promql_engine"],"NO_EJECUTADO")
+    def test_all_local(self):self.assertNotIn("FALLA",gate.demo()["checks"].values())
+if __name__=="__main__":unittest.main()

@@ -1,0 +1,4 @@
+# HELP aula_requests_total Solicitudes ficticias
+# TYPE aula_requests_total counter
+aula_requests_total{outcome="success"} 97
+aula_requests_total{outcome="error"} 3

@@ -1,0 +1,22 @@
+// Referencia sin ejecutar. Rutas relativas a directorio propio desechable.
+loki.source.file "aula" {
+  targets = [
+    { __path__ = "./aula-events.jsonl", env = "lab", service = "api" },
+  ]
+  forward_to = [loki.process.aula.receiver]
+}
+loki.process "aula" {
+  stage.json {
+    expressions = {
+      outcome = "outcome",
+      action = "action",
+    }
+  }
+  // No convertir actor, tenant, trace_id ni request_id en labels.
+  forward_to = [loki.write.aula.receiver]
+}
+loki.write "aula" {
+  endpoint {
+    url = "http://127.0.0.1:13100/loki/api/v1/push"
+  }
+}

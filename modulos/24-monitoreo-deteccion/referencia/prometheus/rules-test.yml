@@ -1,0 +1,46 @@
+# Referencia no ejecutada con promtool.
+rule_files:
+  - rules.yml
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="aula-api",env="lab",instance="aula"}'
+        values: '0+0x12'
+    alert_rule_test:
+      - eval_time: 1m45s
+        alertname: AulaTargetDown
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: AulaTargetDown
+        exp_alerts:
+          - exp_labels:
+              job: aula-api
+              env: lab
+              instance: aula
+              severity: page
+            exp_annotations:
+              summary: "Target de aula no responde"
+  - interval: 15s
+    input_series:
+      - series: 'up{job="aula-api",env="lab",instance="aula"}'
+        values: '1+0x12'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: AulaTargetDown
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: AulaTargetMissing
+        exp_alerts: []
+  - interval: 15s
+    input_series: []
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: AulaTargetMissing
+        exp_alerts:
+          - exp_labels:
+              job: aula-api
+              env: lab
+              severity: page
+            exp_annotations:
+              summary: "Sin serie up del job de aula"

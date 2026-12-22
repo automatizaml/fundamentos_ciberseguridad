@@ -27,7 +27,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 21 | [Hardening Linux, SSH, sudo, systemd y auditoría](../modulos/21-hardening-linux/README.md) | 51 lecciones, 38 laboratorios, 170 pruebas; permisos/NNP/RLIMIT propios, SSH cliente/keygen, validación unit y dpkg reales, restore local, gate pendiente |
 | 22 | [Docker, cgroups, namespaces, virtualización, SBOM y CI/CD](../modulos/22-seguridad-contenedores/README.md) | 47 lecciones, 29 laboratorios, 160 pruebas; OCI layout de datos, YAML, firma Ed25519, Git, CAS/rollback SQLite y sonda C estática; Docker runtime pendiente |
 | 23 | [Cloud/VPS, IAM, secretos y responsabilidad compartida](../modulos/23-seguridad-cloud/README.md) | 46 lecciones, 32 laboratorios, 153 pruebas; diseño, cifrado de sobre, backup SQLite, gate local/staging |
-| 24 | Monitoreo, logs, sincronización y detección | Registros estructurados y alertas verificadas |
+| 24 | [Monitoreo, logs, sincronización y detección](../modulos/24-monitoreo-deteccion/README.md) | 48 lecciones, 32 laboratorios, 176 pruebas; registros, métricas, detección, gate local/staging |
 | 25 | SOC, EDR/XDR e inteligencia de amenazas | Matriz de capacidades defensivas |
 | 26 | SIEM, IDS/IPS, Wazuh y Suricata | Correlación de eventos sintéticos |
 | 27 | Respuesta a incidentes, forense y restauración | Informe cronológico, hashes y recuperación comprobada |
@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 24–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 25–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 

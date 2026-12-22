@@ -1,0 +1,450 @@
+[
+  {
+    "n": 1,
+    "categoria": "Versiones",
+    "comando": "python3 --version",
+    "objetivo": "Intérprete",
+    "codigo": 0,
+    "salida": "Python 3.12.16"
+  },
+  {
+    "n": 2,
+    "categoria": "Versiones",
+    "comando": "jq --version",
+    "objetivo": "Parser JSON",
+    "codigo": 0,
+    "salida": "jq-1.7"
+  },
+  {
+    "n": 3,
+    "categoria": "Versiones",
+    "comando": "awk -W version",
+    "objetivo": "AWK disponible",
+    "codigo": 0,
+    "salida": "mawk 1.3.4 20250131\nCopyright 2008-2024,2025, Thomas E. Dickey\nCopyright 1991-1996,2014, Michael D. Brennan\n\nrandom-funcs:       srandom/random\nregex-funcs:        internal\n\ncompiled limits:\nsprintf buffer      8192\nmaximum-integer     9223372036854775808"
+  },
+  {
+    "n": 4,
+    "categoria": "Versiones",
+    "comando": "gzip --version",
+    "objetivo": "Compresión",
+    "codigo": 0,
+    "salida": "gzip 1.13\nCopyright (C) 2023 Free Software Foundation, Inc.\nCopyright (C) 1993 Jean-loup Gailly.\nThis is free software.  You may redistribute copies of it under the terms of\nthe GNU General Public License <https://www.gnu.org/licenses/gpl.html>.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Jean-loup Gailly."
+  },
+  {
+    "n": 5,
+    "categoria": "Versiones",
+    "comando": "sha256sum --version",
+    "objetivo": "Hash local",
+    "codigo": 0,
+    "salida": "sha256sum (GNU coreutils) 9.7\nPackaged by Debian (9.7-3)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Ulrich Drepper, Scott Miller, and David Madore."
+  },
+  {
+    "n": 6,
+    "categoria": "Versiones",
+    "comando": "date --version",
+    "objetivo": "Fecha GNU",
+    "codigo": 0,
+    "salida": "date (GNU coreutils) 9.7\nPackaged by Debian (9.7-3)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by David MacKenzie."
+  },
+  {
+    "n": 7,
+    "categoria": "Versiones",
+    "comando": "journalctl --version",
+    "objetivo": "Cliente journal; no lectura de registro",
+    "codigo": 0,
+    "salida": "systemd 257 (257.13-1~deb13u1)\n+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE"
+  },
+  {
+    "n": 8,
+    "categoria": "Versiones",
+    "comando": "systemd-analyze --version",
+    "objetivo": "Cliente systemd",
+    "codigo": 0,
+    "salida": "systemd 257 (257.13-1~deb13u1)\n+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE"
+  },
+  {
+    "n": 9,
+    "categoria": "Versiones",
+    "comando": "curl --version",
+    "objetivo": "Cliente HTTP; no conexión",
+    "codigo": 0,
+    "salida": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10\nRelease-Date: 2025-06-04, security patched: 8.14.1-2+deb13u7\nProtocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns ldap ldaps mqtt pop3 pop3s rtmp rtsp scp sftp smb smbs smtp smtps telnet tftp ws wss\nFeatures: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTP3 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets zstd"
+  },
+  {
+    "n": 10,
+    "categoria": "Versiones",
+    "comando": "openssl version",
+    "objetivo": "Biblioteca/CLI",
+    "codigo": 0,
+    "salida": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
+  },
+  {
+    "n": 11,
+    "categoria": "JSON",
+    "comando": "jq -c . fixtures/aula-events.jsonl",
+    "objetivo": "JSONL válido",
+    "codigo": 0,
+    "salida": "{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-1\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"denied\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}\n{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-2\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"success\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}\n{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-3\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"error\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}"
+  },
+  {
+    "n": 12,
+    "categoria": "JSON",
+    "comando": "jq -s 'length' fixtures/aula-events.jsonl",
+    "objetivo": "Cantidad de eventos",
+    "codigo": 0,
+    "salida": "3"
+  },
+  {
+    "n": 13,
+    "categoria": "JSON",
+    "comando": "jq -s 'map(.outcome)' fixtures/aula-events.jsonl",
+    "objetivo": "Resultados",
+    "codigo": 0,
+    "salida": "[\n  \"denied\",\n  \"success\",\n  \"error\"\n]"
+  },
+  {
+    "n": 14,
+    "categoria": "JSON",
+    "comando": "jq -c 'select(.outcome==\"denied\")' fixtures/aula-events.jsonl",
+    "objetivo": "Denegaciones sintéticas",
+    "codigo": 0,
+    "salida": "{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-1\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"denied\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}"
+  },
+  {
+    "n": 15,
+    "categoria": "JSON",
+    "comando": "jq -c 'select(.outcome==\"success\")' fixtures/aula-events.jsonl",
+    "objetivo": "Éxitos",
+    "codigo": 0,
+    "salida": "{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-2\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"success\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}"
+  },
+  {
+    "n": 16,
+    "categoria": "JSON",
+    "comando": "jq -c 'select(.outcome==\"error\")' fixtures/aula-events.jsonl",
+    "objetivo": "Errores",
+    "codigo": 0,
+    "salida": "{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-3\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"error\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}"
+  },
+  {
+    "n": 17,
+    "categoria": "JSON",
+    "comando": "jq -r '.event_id' fixtures/aula-events.jsonl",
+    "objetivo": "Identidades ficticias",
+    "codigo": 0,
+    "salida": "evt-1\nevt-2\nevt-3"
+  },
+  {
+    "n": 18,
+    "categoria": "JSON",
+    "comando": "jq -r '.source' fixtures/aula-events.jsonl",
+    "objetivo": "Fuente",
+    "codigo": 0,
+    "salida": "api\napi\napi"
+  },
+  {
+    "n": 19,
+    "categoria": "JSON",
+    "comando": "jq -r '.event_time' fixtures/aula-events.jsonl",
+    "objetivo": "Hora origen UTC",
+    "codigo": 0,
+    "salida": "2026-12-22T10:00:00Z\n2026-12-22T10:00:00Z\n2026-12-22T10:00:00Z"
+  },
+  {
+    "n": 20,
+    "categoria": "JSON",
+    "comando": "jq -r '.ingest_time' fixtures/aula-events.jsonl",
+    "objetivo": "Hora recepción UTC",
+    "codigo": 0,
+    "salida": "2026-12-22T10:00:02Z\n2026-12-22T10:00:02Z\n2026-12-22T10:00:02Z"
+  },
+  {
+    "n": 21,
+    "categoria": "JSON",
+    "comando": "jq -s 'group_by(.outcome) | map({outcome:.[0].outcome,count:length})' fixtures/aula-events.jsonl",
+    "objetivo": "Agrupación",
+    "codigo": 0,
+    "salida": "[\n  {\n    \"outcome\": \"denied\",\n    \"count\": 1\n  },\n  {\n    \"outcome\": \"error\",\n    \"count\": 1\n  },\n  {\n    \"outcome\": \"success\",\n    \"count\": 1\n  }\n]"
+  },
+  {
+    "n": 22,
+    "categoria": "JSON",
+    "comando": "jq -s 'map(.event_id) | unique | length' fixtures/aula-events.jsonl",
+    "objetivo": "Identidad distinta",
+    "codigo": 0,
+    "salida": "3"
+  },
+  {
+    "n": 23,
+    "categoria": "JSON",
+    "comando": "jq -s 'all(.[]; has(\"trace_id\"))' fixtures/aula-events.jsonl",
+    "objetivo": "Cobertura campo",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 24,
+    "categoria": "JSON",
+    "comando": "jq -s 'all(.[]; (.event_time | endswith(\"Z\")))' fixtures/aula-events.jsonl",
+    "objetivo": "Contrato UTC",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 25,
+    "categoria": "JSON",
+    "comando": "jq -c '{source,action,outcome}' fixtures/aula-events.jsonl",
+    "objetivo": "Proyección segura",
+    "codigo": 0,
+    "salida": "{\"source\":\"api\",\"action\":\"document.read\",\"outcome\":\"denied\"}\n{\"source\":\"api\",\"action\":\"document.read\",\"outcome\":\"success\"}\n{\"source\":\"api\",\"action\":\"document.read\",\"outcome\":\"error\"}"
+  },
+  {
+    "n": 26,
+    "categoria": "JSON",
+    "comando": "jq -s 'map(select(.outcome==\"denied\")) | length' fixtures/aula-events.jsonl",
+    "objetivo": "Conteo",
+    "codigo": 0,
+    "salida": "1"
+  },
+  {
+    "n": 27,
+    "categoria": "JSON",
+    "comando": "jq -s 'sort_by(.event_time,.event_id) | map(.event_id)' fixtures/aula-events.jsonl",
+    "objetivo": "Orden con desempate de fixture",
+    "codigo": 0,
+    "salida": "[\n  \"evt-1\",\n  \"evt-2\",\n  \"evt-3\"\n]"
+  },
+  {
+    "n": 28,
+    "categoria": "JSON",
+    "comando": "jq -s 'map(keys) | unique | length' fixtures/aula-events.jsonl",
+    "objetivo": "Uniformidad de esquema",
+    "codigo": 0,
+    "salida": "1"
+  },
+  {
+    "n": 29,
+    "categoria": "JSON",
+    "comando": "jq -s 'map(.source) | unique' fixtures/aula-events.jsonl",
+    "objetivo": "Dominios",
+    "codigo": 0,
+    "salida": "[\n  \"api\"\n]"
+  },
+  {
+    "n": 30,
+    "categoria": "Texto",
+    "comando": "wc -l fixtures/aula-events.jsonl",
+    "objetivo": "Líneas",
+    "codigo": 0,
+    "salida": "3 fixtures/aula-events.jsonl"
+  },
+  {
+    "n": 31,
+    "categoria": "Texto",
+    "comando": "wc -c fixtures/aula-events.jsonl",
+    "objetivo": "Bytes",
+    "codigo": 0,
+    "salida": "636 fixtures/aula-events.jsonl"
+  },
+  {
+    "n": 32,
+    "categoria": "Texto",
+    "comando": "head -n 1 fixtures/aula-events.jsonl",
+    "objetivo": "Primer evento",
+    "codigo": 0,
+    "salida": "{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-1\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"denied\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}"
+  },
+  {
+    "n": 33,
+    "categoria": "Texto",
+    "comando": "tail -n 1 fixtures/aula-events.jsonl",
+    "objetivo": "Último evento",
+    "codigo": 0,
+    "salida": "{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-3\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"error\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}"
+  },
+  {
+    "n": 34,
+    "categoria": "Texto",
+    "comando": "grep -c '\"outcome\":\"denied\"' fixtures/aula-events.jsonl",
+    "objetivo": "Conteo substring limitado",
+    "codigo": 0,
+    "salida": "1"
+  },
+  {
+    "n": 35,
+    "categoria": "Texto",
+    "comando": "grep -c '^#' fixtures/aula-metrics.txt",
+    "objetivo": "Líneas metadata",
+    "codigo": 0,
+    "salida": "2"
+  },
+  {
+    "n": 36,
+    "categoria": "Texto",
+    "comando": "grep '^aula_requests_total' fixtures/aula-metrics.txt",
+    "objetivo": "Muestras",
+    "codigo": 0,
+    "salida": "aula_requests_total{outcome=\"success\"} 97\naula_requests_total{outcome=\"error\"} 3"
+  },
+  {
+    "n": 37,
+    "categoria": "Texto",
+    "comando": "awk '/^aula_requests_total/{s+=$2} END {print s}' fixtures/aula-metrics.txt",
+    "objetivo": "Suma sólo perfil fijo",
+    "codigo": 0,
+    "salida": "100"
+  },
+  {
+    "n": 38,
+    "categoria": "Texto",
+    "comando": "awk '/^aula_requests_total/{n++} END {print n}' fixtures/aula-metrics.txt",
+    "objetivo": "Cantidad de series",
+    "codigo": 0,
+    "salida": "2"
+  },
+  {
+    "n": 39,
+    "categoria": "Texto",
+    "comando": "wc -l fixtures/aula-metrics.txt",
+    "objetivo": "Líneas de exposición",
+    "codigo": 0,
+    "salida": "4 fixtures/aula-metrics.txt"
+  },
+  {
+    "n": 40,
+    "categoria": "Hash",
+    "comando": "sha256sum fixtures/aula-events.jsonl",
+    "objetivo": "Integridad registro sintético",
+    "codigo": 0,
+    "salida": "ee2bf9894867b332f8be6e85b988b35f72bd039432a010951936e092f99716e1  fixtures/aula-events.jsonl"
+  },
+  {
+    "n": 41,
+    "categoria": "Hash",
+    "comando": "sha256sum fixtures/aula-metrics.txt",
+    "objetivo": "Integridad exposición",
+    "codigo": 0,
+    "salida": "1f3b980e87fb0ff5469e94fd0c694c70ad3f9a1c2a5bfd6fa0434950428e1fb1  fixtures/aula-metrics.txt"
+  },
+  {
+    "n": 42,
+    "categoria": "Hash",
+    "comando": "openssl dgst -sha256 fixtures/aula-events.jsonl",
+    "objetivo": "Contraste SHA256",
+    "codigo": 0,
+    "salida": "SHA2-256(fixtures/aula-events.jsonl)= ee2bf9894867b332f8be6e85b988b35f72bd039432a010951936e092f99716e1"
+  },
+  {
+    "n": 43,
+    "categoria": "Tiempo",
+    "comando": "date -u -d '2026-12-22T07:00:00-03:00' '+%Y-%m-%dT%H:%M:%SZ'",
+    "objetivo": "Normalización UTC",
+    "codigo": 0,
+    "salida": "2026-12-22T10:00:00Z"
+  },
+  {
+    "n": 44,
+    "categoria": "Tiempo",
+    "comando": "date -u -d '2026-12-22T10:00:00Z' +%s",
+    "objetivo": "Epoch",
+    "codigo": 0,
+    "salida": "1797933600"
+  },
+  {
+    "n": 45,
+    "categoria": "Config",
+    "comando": "jq -e '.panels | length == 4' referencia/grafana/dashboard.json",
+    "objetivo": "Estructura cuatro paneles",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 46,
+    "categoria": "Config",
+    "comando": "jq -r '.panels[].title' referencia/grafana/dashboard.json",
+    "objetivo": "Nombres",
+    "codigo": 0,
+    "salida": "Solicitudes por segundo\nTasa error\nDisponibilidad del scrape\nTargets ausentes"
+  },
+  {
+    "n": 47,
+    "categoria": "Config",
+    "comando": "jq -r '.panels[].targets[].expr' referencia/grafana/dashboard.json",
+    "objetivo": "Consultas sin ejecutar",
+    "codigo": 0,
+    "salida": "sum(rate(aula_requests_total{env=\"lab\"}[5m]))\nsum(rate(aula_requests_total{env=\"lab\",outcome=\"error\"}[5m])) / sum(rate(aula_requests_total{env=\"lab\"}[5m]))\nup{job=\"aula-api\",env=\"lab\"}\nabsent(up{job=\"aula-api\",env=\"lab\"})"
+  },
+  {
+    "n": 48,
+    "categoria": "Config",
+    "comando": "jq -r '.panels[].datasource.uid' referencia/grafana/dashboard.json",
+    "objetivo": "UID ficticio",
+    "codigo": 0,
+    "salida": "AULA_PROM\nAULA_PROM\nAULA_PROM\nAULA_PROM"
+  },
+  {
+    "n": 49,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import yaml; print(list(yaml.safe_load(open(\"referencia/prometheus/prometheus.yml\"))))'",
+    "objetivo": "Parsing YAML, no promtool",
+    "codigo": 0,
+    "salida": "['global', 'rule_files', 'scrape_configs']"
+  },
+  {
+    "n": 50,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import yaml; print(len(yaml.safe_load(open(\"referencia/prometheus/rules.yml\"))[\"groups\"][0][\"rules\"]))'",
+    "objetivo": "Cantidad de rules, no engine",
+    "codigo": 0,
+    "salida": "5"
+  },
+  {
+    "n": 51,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import yaml; print(len(yaml.safe_load(open(\"referencia/prometheus/rules-test.yml\"))[\"tests\"]))'",
+    "objetivo": "Cantidad de escenarios YAML",
+    "codigo": 0,
+    "salida": "3"
+  },
+  {
+    "n": 52,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import yaml; print(yaml.safe_load(open(\"referencia/prometheus/alertmanager.yml\"))[\"route\"][\"receiver\"])'",
+    "objetivo": "Receiver vacío",
+    "codigo": 0,
+    "salida": "aula-sin-entrega"
+  },
+  {
+    "n": 53,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import yaml; print(yaml.safe_load(open(\"referencia/loki/config.yml\"))[\"server\"][\"http_listen_address\"])'",
+    "objetivo": "Loopback",
+    "codigo": 0,
+    "salida": "127.0.0.1"
+  },
+  {
+    "n": 54,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import yaml; print(list(yaml.safe_load(open(\"referencia/otel/collector.yml\"))[\"service\"][\"pipelines\"]))'",
+    "objetivo": "Pipeline declarado",
+    "codigo": 0,
+    "salida": "['traces']"
+  },
+  {
+    "n": 55,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import yaml; print(yaml.safe_load(open(\"referencia/sigma/aula.yml\"))[\"detection\"][\"condition\"])'",
+    "objetivo": "Condición declarada",
+    "codigo": 0,
+    "salida": "selection"
+  },
+  {
+    "n": 56,
+    "categoria": "Config",
+    "comando": "python3 -B -c 'import xml.etree.ElementTree as E; print(E.parse(\"referencia/wazuh/rules-aula.xml\").getroot().tag)'",
+    "objetivo": "XML bien formado, no Wazuh",
+    "codigo": 0,
+    "salida": "group"
+  }
+]

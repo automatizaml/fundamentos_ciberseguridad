@@ -137,3 +137,5 @@ python3 -B -m unittest discover -s tests -p test_cloud23.py -v
 ~~~
 
 Resultado observado: 153 pruebas OK. Matrices IAM y de flujos incluyen 116 subcasos internos (no contados como pruebas adicionales). Gate: 31/57 PASA_LOCAL, 26 NO_EJECUTADO, PENDIENTE. Estos resultados **no** equivalen a controles verificados en AWS, Azure, GCP, OCI o cualquier VPS. Se verificaron criptografía de biblioteca, cálculo IP, datos y mecanismos locales; el resto son modelos acotados. No se conectó, modificó ni facturó ningún recurso cloud.
+
+**Siguiente unidad:** [módulo 24 — Monitoreo, logs, sincronización y detección](../24-monitoreo-deteccion/README.md).

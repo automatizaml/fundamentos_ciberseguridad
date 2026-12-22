@@ -1,0 +1,457 @@
+[
+  {
+    "grupo": "A",
+    "programa": "pipeline",
+    "comando": "python3 -B codigo/pipeline.py",
+    "codigo": 0,
+    "salida": "{'states': ['ACCEPT', 'DUPLICATE', 'CONFLICT', 'ACCEPT', 'INVALID'], 'alerts': 1, 'queued': 2, 'minimized': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "pipeline",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Pipeline -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "evento",
+    "comando": "python3 -B codigo/evento.py",
+    "codigo": 0,
+    "salida": "{'evento': '{\"action\":\"document.read\",\"actor\":\"actor-a\",\"event_id\":\"evt-1\",\"event_time\":\"2026-12-22T10:00:00Z\",\"ingest_time\":\"2026-12-22T10:00:02Z\",\"outcome\":\"denied\",\"source\":\"api\",\"tenant\":\"tenant-a\",\"trace_id\":\"trace-a\"}', 'latencia_seg': 2.0}"
+  },
+  {
+    "grupo": "A",
+    "programa": "evento",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Evento -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "reloj",
+    "comando": "python3 -B codigo/reloj.py",
+    "codigo": 0,
+    "salida": "{'utc': '2026-12-22T10:00:00+00:00', 'orden': 'INDETERMINADO'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "reloj",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Reloj -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "rotacion",
+    "comando": "python3 -B codigo/rotacion.py",
+    "codigo": 0,
+    "salida": "{'primero': 'evt-1', 'viejo': 'evt-2', 'nuevo': 'evt-3', 'inode_viejo': True, 'inode_nuevo': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "rotacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Rotacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "syslog",
+    "comando": "python3 -B codigo/syslog.py",
+    "codigo": 0,
+    "salida": "{'facility': 4, 'severity': 2, 'time': '2026-12-22T10:00:00Z', 'host': 'aula-host', 'app': 'auth', 'pid': '42', 'msgid': 'ID47', 'message': 'login denied'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "syslog",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Syslog -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "redaccion",
+    "comando": "python3 -B codigo/redaccion.py",
+    "codigo": 0,
+    "salida": "{'campos': ['action', 'actor_ref', 'event_id', 'event_time', 'ingest_time', 'outcome', 'source', 'tenant_ref', 'trace_id'], 'misma_referencia': True, 'cruce_distinto': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "redaccion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Redaccion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "spool",
+    "comando": "python3 -B codigo/spool.py",
+    "codigo": 0,
+    "salida": "{'full': 'FULL', 'replay': [('a', 'uno'), ('b', 'dos')], 'ack': True, 'restante': [('b', 'dos')]}"
+  },
+  {
+    "grupo": "A",
+    "programa": "spool",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Spool -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 7 tests in 0.005s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "dedup",
+    "comando": "python3 -B codigo/dedup.py",
+    "codigo": 0,
+    "salida": "['NEW', 'DUPLICATE', 'CONFLICT', 'NEW']"
+  },
+  {
+    "grupo": "A",
+    "programa": "dedup",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Dedup -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "integridad",
+    "comando": "python3 -B codigo/integridad.py",
+    "codigo": 0,
+    "salida": "{'intacto': True, 'truncado': False, 'reconstruido': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "integridad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Integridad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "auth",
+    "comando": "python3 -B codigo/auth.py",
+    "codigo": 0,
+    "salida": "{'alerts': [{'tenant': 'tenant-a', 'actor': 'actor-a', 'failures': 3, 't': 200}], 'few': [], 'expired': []}"
+  },
+  {
+    "grupo": "A",
+    "programa": "auth",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Auth -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "fim",
+    "comando": "python3 -B codigo/fim.py",
+    "codigo": 0,
+    "salida": "{'cambiados': ['config.txt', 'policy.txt'], 'policy': 'MISSING'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "fim",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Fim -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "nginx",
+    "comando": "python3 -B codigo/nginx.py",
+    "codigo": 0,
+    "salida": "{'route': '/query', 'class': '5xx', 'total_ms': 900.0, 'upstream_ms': 800.0}"
+  },
+  {
+    "grupo": "A",
+    "programa": "nginx",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Nginx -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "db",
+    "comando": "python3 -B codigo/db.py",
+    "codigo": 0,
+    "salida": "{'actual': {'status': 'OK', 'calls_s': 2.0, 'mean_ms': 80.0, 'rows': 30}, 'reset': {'status': 'RESET'}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "db",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Db -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "windows",
+    "comando": "python3 -B codigo/windows.py",
+    "codigo": 0,
+    "salida": "{'source': 'windows-security', 'kind': 'logon_failure', 'host': 'lab-win', 'record': 12}"
+  },
+  {
+    "grupo": "A",
+    "programa": "windows",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Windows -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "exposicion",
+    "comando": "python3 -B codigo/exposicion.py",
+    "codigo": 0,
+    "salida": "{'text': '# HELP aula_requests_total Solicitudes ficticias\\n# TYPE aula_requests_total counter\\naula_requests_total{outcome=\"success\"} 97\\naula_requests_total{outcome=\"error\"} 3\\n', 'samples': {'success': 97, 'error': 3}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "exposicion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Exposicion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "counter",
+    "comando": "python3 -B codigo/counter.py",
+    "codigo": 0,
+    "salida": "{'increase_observed': 32, 'rate_observed': 1.0666666666666667, 'resets': 1}"
+  },
+  {
+    "grupo": "A",
+    "programa": "counter",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Counter -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "slo",
+    "comando": "python3 -B codigo/slo.py",
+    "codigo": 0,
+    "salida": "{'sli': 0.99, 'burn': 10.0, 'alerta': 'FIRING', 'no_data': 'UNKNOWN'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "slo",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Slo -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "histograma",
+    "comando": "python3 -B codigo/histograma.py",
+    "codigo": 0,
+    "salida": "{'buckets': [('0.1', 2), ('0.2', 4), ('0.5', 5), ('inf', 5)], 'p80': 0.2}"
+  },
+  {
+    "grupo": "A",
+    "programa": "histograma",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Histograma -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "cardinalidad",
+    "comando": "python3 -B codigo/cardinalidad.py",
+    "codigo": 0,
+    "salida": "{'bounded': 1, 'unbounded': 100, 'product': 12}"
+  },
+  {
+    "grupo": "A",
+    "programa": "cardinalidad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Cardinalidad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "proc",
+    "comando": "python3 -B codigo/proc.py",
+    "codigo": 0,
+    "salida": "{'rss_positive': True, 'threads_positive': True, 'monotonic_nonnegative': True, 'cpu_nonnegative': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "proc",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Proc -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "alerta",
+    "comando": "python3 -B codigo/alerta.py",
+    "codigo": 0,
+    "salida": "['PENDING', 'PENDING', 'FIRING', 'NO_DATA', 'PENDING', 'FIRING', 'INACTIVE']"
+  },
+  {
+    "grupo": "A",
+    "programa": "alerta",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Alerta -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "agrupacion",
+    "comando": "python3 -B codigo/agrupacion.py",
+    "codigo": 0,
+    "salida": "{'groups': {'prod|api': ['1'], 'dev|api': ['3']}, 'suppressed': ['2']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "agrupacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Agrupacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "consulta",
+    "comando": "python3 -B codigo/consulta.py",
+    "codigo": 0,
+    "salida": "{'a': [('api', 1), ('auth', 1)], 'b': [], 'unknown': []}"
+  },
+  {
+    "grupo": "A",
+    "programa": "consulta",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Consulta -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "trazas",
+    "comando": "python3 -B codigo/trazas.py",
+    "codigo": 0,
+    "salida": "{'duration_ms': 120, 'spans': 3}"
+  },
+  {
+    "grupo": "A",
+    "programa": "trazas",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Trazas -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "sigma",
+    "comando": "python3 -B codigo/sigma.py",
+    "codigo": 0,
+    "salida": "{'yes': True, 'no': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "sigma",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Sigma -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "ventana",
+    "comando": "python3 -B codigo/ventana.py",
+    "codigo": 0,
+    "salida": "{'status': ['OK', 'OK', 'OK', 'OK', 'LATE', 'OK'], 'closed': {0: 2}, 'open': {0: 2, 60: 3}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "ventana",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Ventana -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "flujo",
+    "comando": "python3 -B codigo/flujo.py",
+    "codigo": 0,
+    "salida": "[{'id': 'f1', 'status': 'EXPECTED'}, {'id': 'f2', 'status': 'REVIEW'}]"
+  },
+  {
+    "grupo": "A",
+    "programa": "flujo",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Flujo -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "calidad",
+    "comando": "python3 -B codigo/calidad.py",
+    "codigo": 0,
+    "salida": "{'coverage': 0.5, 'duplicates': 1, 'missing': 2, 'fresh': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "calidad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Calidad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "evaluacion",
+    "comando": "python3 -B codigo/evaluacion.py",
+    "codigo": 0,
+    "salida": "{'tp': 1, 'fp': 1, 'fn': 1, 'tn': 2, 'precision': 0.5, 'recall': 0.5, 'fpr': 0.3333333333333333}"
+  },
+  {
+    "grupo": "A",
+    "programa": "evaluacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Evaluacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "capacidad",
+    "comando": "python3 -B codigo/capacidad.py",
+    "codigo": 0,
+    "salida": "{'raw_gb': 129.6, 'stored_gb': 103.68}"
+  },
+  {
+    "grupo": "A",
+    "programa": "capacidad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Capacidad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "watchdog",
+    "comando": "python3 -B codigo/watchdog.py",
+    "codigo": 0,
+    "salida": "{'ok': 'OK', 'collector': 'COLLECTOR_STALE', 'pipeline': 'PIPELINE_STALE'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "watchdog",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Watchdog -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "gate",
+    "comando": "python3 -B codigo/gate.py",
+    "codigo": 0,
+    "salida": "{'local': 31, 'total': 63, 'checks': {'evento': 'PASA_LOCAL', 'reloj': 'PASA_LOCAL', 'syslog': 'PASA_LOCAL', 'redaccion': 'PASA_LOCAL', 'rotacion': 'PASA_LOCAL', 'spool': 'PASA_LOCAL', 'dedup': 'PASA_LOCAL', 'integridad': 'PASA_LOCAL', 'fim': 'PASA_LOCAL', 'nginx': 'PASA_LOCAL', 'db': 'PASA_LOCAL', 'windows': 'PASA_LOCAL', 'proc': 'PASA_LOCAL', 'counter': 'PASA_LOCAL', 'histograma': 'PASA_LOCAL', 'exposicion': 'PASA_LOCAL', 'cardinalidad': 'PASA_LOCAL', 'slo': 'PASA_LOCAL', 'alerta': 'PASA_LOCAL', 'agrupacion': 'PASA_LOCAL', 'ventana': 'PASA_LOCAL', 'consulta': 'PASA_LOCAL', 'trazas': 'PASA_LOCAL', 'auth': 'PASA_LOCAL', 'sigma': 'PASA_LOCAL', 'flujo': 'PASA_LOCAL', 'calidad': 'PASA_LOCAL', 'capacidad': 'PASA_LOCAL', 'watchdog': 'PASA_LOCAL', 'evaluacion': 'PASA_LOCAL', 'pipeline': 'PASA_LOCAL', 'clock_sync': 'NO_EJECUTADO', 'journald': 'NO_EJECUTADO', 'rsyslog_tls': 'NO_EJECUTADO', 'auditd': 'NO_EJECUTADO', 'windows_events': 'NO_EJECUTADO', 'docker_logs': 'NO_EJECUTADO', 'nginx_real': 'NO_EJECUTADO', 'postgres_real': 'NO_EJECUTADO', 'agent_buffer': 'NO_EJECUTADO', 'prometheus_scrape': 'NO_EJECUTADO', 'promql_engine': 'NO_EJECUTADO', 'prometheus_rules': 'NO_EJECUTADO', 'exporter_node': 'NO_EJECUTADO', 'exporter_blackbox': 'NO_EJECUTADO', 'alertmanager': 'NO_EJECUTADO', 'grafana': 'NO_EJECUTADO', 'loki': 'NO_EJECUTADO', 'alloy': 'NO_EJECUTADO', 'otel': 'NO_EJECUTADO', 'tempo': 'NO_EJECUTADO', 'wazuh': 'NO_EJECUTADO', 'sigma_backend': 'NO_EJECUTADO', 'ids_network': 'NO_EJECUTADO', 'multi_tenant_auth': 'NO_EJECUTADO', 'retention': 'NO_EJECUTADO', 'log_integrity': 'NO_EJECUTADO', 'backup_restore': 'NO_EJECUTADO', 'tls_delivery': 'NO_EJECUTADO', 'notification': 'NO_EJECUTADO', 'end_to_end': 'NO_EJECUTADO', 'cost_capacity': 'NO_EJECUTADO', 'incident_drill': 'NO_EJECUTADO'}, 'gate': 'PENDIENTE'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "gate",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -k Gate -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "suite",
+    "comando": "python3 -B -m unittest discover -s tests -p test_monitor24.py -v",
+    "codigo": 0,
+    "salida": "test_empty (test_monitor24.Agrupacion.test_empty) ... ok\ntest_maintenance (test_monitor24.Agrupacion.test_maintenance) ... ok\ntest_other_env (test_monitor24.Agrupacion.test_other_env) ... ok\ntest_root (test_monitor24.Agrupacion.test_root) ... ok\ntest_suppressed (test_monitor24.Agrupacion.test_suppressed) ... ok\ntest_clock (test_monitor24.Alerta.test_clock) ... ok\ntest_fire (test_monitor24.Alerta.test_fire) ... ok\ntest_no_data (test_monitor24.Alerta.test_no_data) ... ok\ntest_pending (test_monitor24.Alerta.test_pending) ... ok\ntest_recover (test_monitor24.Alerta.test_recover) ... ok\ntest_reset (test_monitor24.Alerta.test_reset) ... ok\ntest_actor (test_monitor24.Auth.test_actor) ... ok\ntest_alert (test_monitor24.Auth.test_alert) ... ok\ntest_expired (test_monitor24.Auth.test_expired) ... ok\ntest_min (test_monitor24.Auth.test_min) ... ok\ntest_order (test_monitor24.Auth.test_order) ... ok\ntest_tenant (test_monitor24.Auth.test_tenant) ... ok\ntest_coverage (test_monitor24.Calidad.test_coverage) ... ok\ntest_duplicates (test_monitor24.Calidad.test_duplicates) ... ok\ntest_fresh (test_monitor24.Calidad.test_fresh) ... ok\ntest_future (test_monitor24.Calidad.test_future) ... ok\ntest_no_data (test_monitor24.Calidad.test_no_data) ... ok\ntest_stale (test_monitor24.Calidad.test_stale) ... ok\ntest_compression (test_monitor24.Capacidad.test_compression) ... ok\ntest_raw (test_monitor24.Capacidad.test_raw) ... ok\ntest_replicas (test_monitor24.Capacidad.test_replicas) ... ok\ntest_stored (test_monitor24.Capacidad.test_stored) ... ok\ntest_zero (test_monitor24.Capacidad.test_zero) ... ok\ntest_bounded (test_monitor24.Cardinalidad.test_bounded) ... ok\ntest_duplicate (test_monitor24.Cardinalidad.test_duplicate) ... ok\ntest_empty (test_monitor24.Cardinalidad.test_empty) ... ok\ntest_product (test_monitor24.Cardinalidad.test_product) ... ok\ntest_unbounded (test_monitor24.Cardinalidad.test_unbounded) ... ok\ntest_a (test_monitor24.Consulta.test_a) ... ok\ntest_b (test_monitor24.Consulta.test_b) ... ok\ntest_literal (test_monitor24.Consulta.test_literal) ... ok\ntest_unknown (test_monitor24.Consulta.test_unknown) ... ok\ntest_nan (test_monitor24.Counter.test_nan) ... ok\ntest_outorder (test_monitor24.Counter.test_outorder) ... ok\ntest_rate (test_monitor24.Counter.test_rate) ... ok\ntest_reset (test_monitor24.Counter.test_reset) ... ok\ntest_single (test_monitor24.Counter.test_single) ... ok\ntest_total (test_monitor24.Counter.test_total) ... ok\ntest_calls (test_monitor24.Db.test_calls) ... ok\ntest_mean (test_monitor24.Db.test_mean) ... ok\ntest_reset (test_monitor24.Db.test_reset) ... ok\ntest_rows (test_monitor24.Db.test_rows) ... ok\ntest_time (test_monitor24.Db.test_time) ... ok\ntest_zero (test_monitor24.Db.test_zero) ... ok\ntest_canonical (test_monitor24.Dedup.test_canonical) ... ok\ntest_conflict (test_monitor24.Dedup.test_conflict) ... ok\ntest_duplicate (test_monitor24.Dedup.test_duplicate) ... ok\ntest_new (test_monitor24.Dedup.test_new) ... ok\ntest_source (test_monitor24.Dedup.test_source) ... ok\ntest_fpr (test_monitor24.Evaluacion.test_fpr) ... ok\ntest_length (test_monitor24.Evaluacion.test_length) ... ok\ntest_matrix (test_monitor24.Evaluacion.test_matrix) ... ok\ntest_precision (test_monitor24.Evaluacion.test_precision) ... ok\ntest_recall (test_monitor24.Evaluacion.test_recall) ... ok\ntest_zero (test_monitor24.Evaluacion.test_zero) ... ok\ntest_extra (test_monitor24.Evento.test_extra) ... ok\ntest_json (test_monitor24.Evento.test_json) ... ok\ntest_missing (test_monitor24.Evento.test_missing) ... ok\ntest_newline (test_monitor24.Evento.test_newline) ... ok\ntest_outcome (test_monitor24.Evento.test_outcome) ... ok\ntest_timezone (test_monitor24.Evento.test_timezone) ... ok\ntest_valid (test_monitor24.Evento.test_valid) ... ok\ntest_bad_count (test_monitor24.Exposicion.test_bad_count) ... ok\ntest_duplicate (test_monitor24.Exposicion.test_duplicate) ... ok\ntest_missing (test_monitor24.Exposicion.test_missing) ... ok\ntest_newline (test_monitor24.Exposicion.test_newline) ... ok\ntest_roundtrip (test_monitor24.Exposicion.test_roundtrip) ... ok\ntest_change (test_monitor24.Fim.test_change) ... ok\ntest_identical (test_monitor24.Fim.test_identical) ... ok\ntest_missing (test_monitor24.Fim.test_missing) ... ok\ntest_size (test_monitor24.Fim.test_size) ... ok\ntest_symlink (test_monitor24.Fim.test_symlink) ... ok\ntest_direction (test_monitor24.Flujo.test_direction) ... ok\ntest_expected (test_monitor24.Flujo.test_expected) ... ok\ntest_port (test_monitor24.Flujo.test_port) ... ok\ntest_unexpected (test_monitor24.Flujo.test_unexpected) ... ok\ntest_all_local (test_monitor24.Gate.test_all_local) ... ok\ntest_local (test_monitor24.Gate.test_local) ... ok\ntest_no_claim (test_monitor24.Gate.test_no_claim) ... ok\ntest_pending (test_monitor24.Gate.test_pending) ... ok\ntest_total (test_monitor24.Gate.test_total) ... ok\ntest_cumulative (test_monitor24.Histograma.test_cumulative) ... ok\ntest_infinite_tail (test_monitor24.Histograma.test_infinite_tail) ... ok\ntest_no_samples (test_monitor24.Histograma.test_no_samples) ... ok\ntest_nonmonotone (test_monitor24.Histograma.test_nonmonotone) ... ok\ntest_p80 (test_monitor24.Histograma.test_p80) ... ok\ntest_unsorted (test_monitor24.Histograma.test_unsorted) ... ok\ntest_alter (test_monitor24.Integridad.test_alter) ... ok\ntest_empty (test_monitor24.Integridad.test_empty) ... ok\ntest_intact (test_monitor24.Integridad.test_intact) ... ok\ntest_rebuild (test_monitor24.Integridad.test_rebuild) ... ok\ntest_reorder (test_monitor24.Integridad.test_reorder) ... ok\ntest_truncate (test_monitor24.Integridad.test_truncate) ... ok\ntest_ms (test_monitor24.Nginx.test_ms) ... ok\ntest_nan (test_monitor24.Nginx.test_nan) ... ok\ntest_null (test_monitor24.Nginx.test_null) ... ok\ntest_raw_route (test_monitor24.Nginx.test_raw_route) ... ok\ntest_status (test_monitor24.Nginx.test_status) ... ok\ntest_upstream (test_monitor24.Nginx.test_upstream) ... ok\ntest_alerts (test_monitor24.Pipeline.test_alerts) ... ok\ntest_empty (test_monitor24.Pipeline.test_empty) ... ok\ntest_minimized (test_monitor24.Pipeline.test_minimized) ... ok\ntest_queue (test_monitor24.Pipeline.test_queue) ... ok\ntest_states (test_monitor24.Pipeline.test_states) ... ok\ntest_bad_unit (test_monitor24.Proc.test_bad_unit) ... ok\ntest_ignore (test_monitor24.Proc.test_ignore) ... ok\ntest_own (test_monitor24.Proc.test_own) ... ok\ntest_units (test_monitor24.Proc.test_units) ... ok\ntest_allowlist (test_monitor24.Redaccion.test_allowlist) ... ok\ntest_delimiter (test_monitor24.Redaccion.test_delimiter) ... ok\ntest_hidden (test_monitor24.Redaccion.test_hidden) ... ok\ntest_key (test_monitor24.Redaccion.test_key) ... ok\ntest_stability (test_monitor24.Redaccion.test_stability) ... ok\ntest_tenant (test_monitor24.Redaccion.test_tenant) ... ok\ntest_before (test_monitor24.Reloj.test_before) ... ok\ntest_no_tz (test_monitor24.Reloj.test_no_tz) ... ok\ntest_overlap (test_monitor24.Reloj.test_overlap) ... ok\ntest_reverse (test_monitor24.Reloj.test_reverse) ... ok\ntest_uncertainty (test_monitor24.Reloj.test_uncertainty) ... ok\ntest_utc (test_monitor24.Reloj.test_utc) ... ok\ntest_first (test_monitor24.Rotacion.test_first) ... ok\ntest_inode (test_monitor24.Rotacion.test_inode) ... ok\ntest_inode_new (test_monitor24.Rotacion.test_inode_new) ... ok\ntest_new (test_monitor24.Rotacion.test_new) ... ok\ntest_old_fd (test_monitor24.Rotacion.test_old_fd) ... ok\ntest_condition (test_monitor24.Sigma.test_condition) ... ok\ntest_missing (test_monitor24.Sigma.test_missing) ... ok\ntest_modifier (test_monitor24.Sigma.test_modifier) ... ok\ntest_negative (test_monitor24.Sigma.test_negative) ... ok\ntest_positive (test_monitor24.Sigma.test_positive) ... ok\ntest_bad (test_monitor24.Slo.test_bad) ... ok\ntest_burn (test_monitor24.Slo.test_burn) ... ok\ntest_one (test_monitor24.Slo.test_one) ... ok\ntest_sli (test_monitor24.Slo.test_sli) ... ok\ntest_two (test_monitor24.Slo.test_two) ... ok\ntest_unknown (test_monitor24.Slo.test_unknown) ... ok\ntest_zero (test_monitor24.Slo.test_zero) ... ok\ntest_accept (test_monitor24.Spool.test_accept) ... ok\ntest_ack (test_monitor24.Spool.test_ack) ... ok\ntest_ack_missing (test_monitor24.Spool.test_ack_missing) ... ok\ntest_conflict (test_monitor24.Spool.test_conflict) ... ok\ntest_duplicate (test_monitor24.Spool.test_duplicate) ... ok\ntest_full (test_monitor24.Spool.test_full) ... ok\ntest_reopen (test_monitor24.Spool.test_reopen) ... ok\ntest_bad_pri (test_monitor24.Syslog.test_bad_pri) ... ok\ntest_facility (test_monitor24.Syslog.test_facility) ... ok\ntest_newline (test_monitor24.Syslog.test_newline) ... ok\ntest_sd (test_monitor24.Syslog.test_sd) ... ok\ntest_severity (test_monitor24.Syslog.test_severity) ... ok\ntest_cycle (test_monitor24.Trazas.test_cycle) ... ok\ntest_duration (test_monitor24.Trazas.test_duration) ... ok\ntest_duration_bad (test_monitor24.Trazas.test_duration_bad) ... ok\ntest_orphan (test_monitor24.Trazas.test_orphan) ... ok\ntest_parallel (test_monitor24.Trazas.test_parallel) ... ok\ntest_trace (test_monitor24.Trazas.test_trace) ... ok\ntest_boundary (test_monitor24.Ventana.test_boundary) ... ok\ntest_closed (test_monitor24.Ventana.test_closed) ... ok\ntest_empty (test_monitor24.Ventana.test_empty) ... ok\ntest_invalid (test_monitor24.Ventana.test_invalid) ... ok\ntest_late (test_monitor24.Ventana.test_late) ... ok\ntest_ok (test_monitor24.Ventana.test_ok) ... ok\ntest_future (test_monitor24.Watchdog.test_future) ... ok\ntest_heart (test_monitor24.Watchdog.test_heart) ... ok\ntest_missing (test_monitor24.Watchdog.test_missing) ... ok\ntest_ok (test_monitor24.Watchdog.test_ok) ... ok\ntest_probe (test_monitor24.Watchdog.test_probe) ... ok\ntest_cleared (test_monitor24.Windows.test_cleared) ... ok\ntest_failure (test_monitor24.Windows.test_failure) ... ok\ntest_provider (test_monitor24.Windows.test_provider) ... ok\ntest_success (test_monitor24.Windows.test_success) ... ok\ntest_unknown (test_monitor24.Windows.test_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 176 tests in 0.040s\n\nOK"
+  }
+]

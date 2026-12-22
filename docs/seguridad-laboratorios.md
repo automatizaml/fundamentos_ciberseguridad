@@ -52,3 +52,7 @@ Laboratorios propios locales sin privilegios, red, daemon Docker, registry, runt
 ## Alcance específico del módulo 23
 
 Datos sintéticos, Python sin privilegios, criptografía de biblioteca con claves efímeras, SQLite propio temporal y memoria, cálculos IP y modelos cerrados. No login, cuenta cloud, consulta de recursos externos, credenciales, extracción metadata, servicios reales, CLI cloud, Terraform/OpenTofu, red o cambios al host. HCL de intención con provider integrado no ejecutado. No guardar tokens, claves, URLs firmadas, state o identificadores reales. Referencias de consultas y staging solamente en cuenta/sandbox propio autorizado, explícito, costo evaluado, datos ficticios, permiso mínimo y seguimiento de cambios. Gate 31/57 local, 26 pendientes, no autoriza producción.
+
+## Alcance específico del módulo 24
+
+Fixtures sintéticos, Python sin privilegios, JSON/YAML/XML, HMAC efímera, reloj y proceso propio, rotación/hash de archivos temporales fijos, SQLite temporal y memoria, modelos cerrados de consultas, alertas y detección. No lectura de logs reales, captura, conexión, credenciales, escaneo, instalación, cambio global, envío avisos, daemon Docker, motores Prometheus/LogQL, Grafana/Wazuh, agente real u OTel/Tempo. Configuraciones y CLI de referencia no ejecutadas; no desplegar en producción, sólo sandbox propio autorizado con red aislada, datos ficticios y destino de notificaciones no real. No publicar tokens, PII, documentos, prompts, SQL, identificadores reales ni evidencia sensible. Gate 31/63 local y 32 pendientes, no habilita producción.

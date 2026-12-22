@@ -1,0 +1,22 @@
+# Plantillas de trabajo (18 CSV)
+
+[Índice](../README.md). Cabeceras para expedientes con datos ficticios; no pegar logs, consultas reales, identificación personal, tokens, URLs firmadas ni credenciales. Indicar evidencia redactada y alcance.
+
+- [fuentes](fuentes.csv)
+- [contrato_eventos](contrato_eventos.csv)
+- [minimizacion](minimizacion.csv)
+- [reloj](reloj.csv)
+- [cola](cola.csv)
+- [integridad](integridad.csv)
+- [fim](fim.csv)
+- [metricas](metricas.csv)
+- [slo](slo.csv)
+- [dashboard](dashboard.csv)
+- [alertas](alertas.csv)
+- [correlacion](correlacion.csv)
+- [calidad](calidad.csv)
+- [deteccion](deteccion.csv)
+- [notificacion](notificacion.csv)
+- [capacidad](capacidad.csv)
+- [incidente](incidente.csv)
+- [gate](gate.csv)

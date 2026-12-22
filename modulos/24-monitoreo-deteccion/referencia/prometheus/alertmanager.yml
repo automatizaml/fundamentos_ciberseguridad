@@ -1,0 +1,9 @@
+# No enviar avisos ni crear receptores reales. Receiver vacío de referencia.
+route:
+  receiver: aula-sin-entrega
+  group_by: [env, job, alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+receivers:
+  - name: aula-sin-entrega

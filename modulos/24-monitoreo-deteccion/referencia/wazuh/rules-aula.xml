@@ -1,0 +1,9 @@
+<!-- Fragmento orientativo NO validado. No instalar en manager de producción. -->
+<group name="aula24,">
+  <rule id="100240" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="action">^document\.read$</field>
+    <field name="outcome">^denied$</field>
+    <description>Aula 24: denegación de lectura de documento sintético</description>
+  </rule>
+</group>

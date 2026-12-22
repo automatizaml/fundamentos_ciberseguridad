@@ -1,0 +1,13 @@
+title: Aula 24 - lectura de documento denegada
+status: experimental
+description: Evento sintético de aula, no incidente confirmado
+logsource:
+  product: aula
+detection:
+  selection:
+    action: document.read
+    outcome: denied
+  condition: selection
+falsepositives:
+  - Prueba autorizada o denegación correcta de la política
+level: low

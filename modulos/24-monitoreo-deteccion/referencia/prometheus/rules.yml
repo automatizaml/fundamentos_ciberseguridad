@@ -1,0 +1,29 @@
+groups:
+  - name: aula24
+    interval: 15s
+    rules:
+      - record: job:aula_requests:rate5m
+        expr: sum by (job, env) (rate(aula_requests_total{env="lab"}[5m]))
+      - record: job:aula_errors:rate5m
+        expr: sum by (job, env) (rate(aula_requests_total{env="lab",outcome="error"}[5m]))
+      - alert: AulaTargetDown
+        expr: up{job="aula-api",env="lab"} == 0
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "Target de aula no responde"
+      - alert: AulaTargetMissing
+        expr: absent(up{job="aula-api",env="lab"})
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "Sin serie up del job de aula"
+      - alert: AulaHighErrorRatio
+        expr: (job:aula_errors:rate5m / job:aula_requests:rate5m > 0.05) and (job:aula_requests:rate5m > 1)
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Ratio de error sostenido en aula con volumen"

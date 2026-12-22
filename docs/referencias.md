@@ -795,3 +795,75 @@ Consulta: 21-12-2026. Documentación de estudio (varía con edición). OCI Image
 | R691 | [Terraform terraform_data](https://developer.hashicorp.com/terraform/language/resources/terraform-data) | Provider integrado local |
 
 Consulta: 21-12-2026. Guías de proveedores cambian según versión, servicio y región. Fuentes legales: consultar texto consolidado y vigencia efectiva (incluidas modificaciones y textos diferidos); no se emite conclusión jurídica. No se consultan cuentas o precios reales ni se certifica cumplimiento. Terraform CLI, AWS/Azure/GCP/OCI CLI y servicios cloud no ejecutados.
+
+
+## Módulo 24 — fuentes técnicas (22-12-2026)
+
+| ID | Fuente | Alcance/versión |
+|---|---|---|
+| R692 | [NIST SP 800-92](https://csrc.nist.gov/pubs/sp/800/92/final) | Gestión de logs, 2006 |
+| R693 | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) | Respuesta a incidentes, 2025 |
+| R694 | [OpenTelemetry observability primer](https://opentelemetry.io/docs/concepts/observability-primer/) | Señales y observabilidad |
+| R695 | [OpenTelemetry signals](https://opentelemetry.io/docs/concepts/signals/) | Métricas, logs y trazas |
+| R696 | [OpenTelemetry logs](https://opentelemetry.io/docs/concepts/signals/logs/) | Estructura y modelo |
+| R697 | [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339.html) | Formato fecha y hora, 2002 |
+| R698 | [chronyc(1)](https://chrony-project.org/doc/latest/chronyc.html) | Tracking y fuentes |
+| R699 | [systemd journal fields](https://www.freedesktop.org/software/systemd/man/249/systemd.journal-fields.html) | Campos journal, referencia v249 |
+| R700 | [journald.conf](https://www.freedesktop.org/software/systemd/man/247/journald.conf.html) | Persistencia y límites, referencia v247 |
+| R701 | [RFC 5424](https://www.rfc-editor.org/rfc/rfc5424.html) | Syslog, 2009 |
+| R702 | [RFC 9662](https://www.rfc-editor.org/rfc/rfc9662.html) | Actualización TLS syslog, 2024 |
+| R703 | [Docker logging drivers](https://docs.docker.com/engine/logging/configure/) | Drivers y rotación |
+| R704 | [NGINX log module](https://nginx.org/en/docs/http/ngx_http_log_module.html) | log_format y escape |
+| R705 | [PostgreSQL error reporting and logging](https://www.postgresql.org/docs/current/runtime-config-logging.html) | Logs, documentación current |
+| R706 | [PostgreSQL cumulative statistics](https://www.postgresql.org/docs/current/monitoring-stats.html) | Estadísticas, documentación current |
+| R707 | [PostgreSQL pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html) | Agregados, documentación current |
+| R708 | [Microsoft Audit Logon](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-logon) | Eventos 4624 y 4625 |
+| R709 | [Microsoft event 4625](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625) | Campos de fallo Windows |
+| R710 | [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) | Telemetría endpoint |
+| R711 | [Prometheus metric types](https://prometheus.io/docs/concepts/metric_types/) | Counter, gauge, histogram, summary |
+| R712 | [Prometheus exposition formats](https://prometheus.io/docs/instrumenting/exposition_formats/) | Formato de muestras |
+| R713 | [Prometheus querying basics](https://prometheus.io/docs/prometheus/latest/querying/basics/) | Vectores y selectores |
+| R714 | [Prometheus functions](https://next.prometheus.io/docs/prometheus/latest/querying/functions/) | rate, absent, histogram_quantile; rama docs next |
+| R715 | [Prometheus operators](https://next.prometheus.io/docs/prometheus/latest/querying/operators/) | Agregación y matching; rama docs next |
+| R716 | [Prometheus histograms and summaries](https://prometheus.io/docs/practices/histograms/) | Cuantiles y agregación |
+| R717 | [Prometheus configuration](https://next.prometheus.io/docs/prometheus/latest/configuration/configuration/) | scrape y relabeling; rama docs next |
+| R718 | [Prometheus storage](https://prometheus.io/docs/prometheus/latest/storage/) | TSDB y almacenamiento |
+| R719 | [Prometheus security model](https://prometheus.io/docs/operating/security/) | Fronteras y riesgos |
+| R720 | [Node exporter guide](https://github.com/prometheus/docs/blob/main/docs/guides/node-exporter.md) | Exportador Linux |
+| R721 | [Blackbox exporter](https://github.com/prometheus/blackbox_exporter) | Sondas autorizadas |
+| R722 | [cAdvisor](https://github.com/google/cadvisor) | Métricas de contenedores |
+| R723 | [Prometheus recording rules](https://prometheus.io/docs/practices/rules/) | Convenciones |
+| R724 | [Prometheus alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) | for y evaluación |
+| R725 | [Prometheus unit testing rules](https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/) | promtool test rules |
+| R726 | [Prometheus alerting practices](https://prometheus.io/docs/practices/alerting/) | Alertas accionables |
+| R727 | [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) | Agrupación, inhibición y silencios |
+| R728 | [Google SRE workbook: alerting on SLOs](https://sre.google/workbook/alerting-on-slos/?hl=ca) | Burn-rate y ventanas |
+| R729 | [Grafana provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/) | Datasources y dashboards |
+| R730 | [Grafana alerting no data/error](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rule-evaluation/nodata-and-error-states/) | No Data y Error |
+| R731 | [Loki overview](https://grafana.com/docs/loki/latest/get-started/overview/) | Streams e índice |
+| R732 | [Loki cardinality](https://grafana.com/docs/loki/latest/get-started/labels/cardinality/) | Cardinalidad de streams |
+| R733 | [Loki structured metadata](https://grafana.com/docs/loki/latest/get-started/labels/structured-metadata/) | Schema y metadata |
+| R734 | [Loki LogQL](https://grafana.com/docs/loki/latest/query/) | Selectores y pipeline |
+| R735 | [Loki metric queries](https://grafana.com/docs/loki/latest/query/metric_queries/) | Conteo y tasas |
+| R736 | [Loki authentication](https://grafana.com/docs/loki/latest/operations/authentication/) | Proxy y autenticación |
+| R737 | [Loki storage](https://grafana.com/docs/loki/latest/operations/storage/) | Almacenamiento |
+| R738 | [Alloy send data to Loki](https://grafana.com/docs/loki/latest/send-data/alloy/) | Recolector |
+| R739 | [Alloy loki.source.file](https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.file/) | Lectura de archivo |
+| R740 | [Alloy loki.process](https://grafana.com/docs/grafana-cloud/send-data/alloy/reference/components/loki/loki.process/) | Parsing |
+| R741 | [Alloy loki.write](https://grafana.com/docs/alloy/latest/reference/components/loki/loki.write/) | Entrega |
+| R742 | [OpenTelemetry context propagation](https://opentelemetry.io/docs/concepts/context-propagation/) | Contexto distribuido |
+| R743 | [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/) | Spans |
+| R744 | [OpenTelemetry Collector configuration](https://opentelemetry.io/docs/collector/configuration/) | Receivers, processors, exporters |
+| R745 | [OpenTelemetry sampling](https://opentelemetry.io/docs/concepts/sampling/) | Head/tail sampling |
+| R746 | [Grafana Tempo](https://grafana.com/docs/tempo/latest/) | Backend de trazas |
+| R747 | [Wazuh architecture](https://documentation.wazuh.com/current/getting-started/architecture.html) | Agente, servidor, indexer y dashboard |
+| R748 | [Wazuh log data collection](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/) | Recolección |
+| R749 | [Wazuh log data analysis](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/log-data-analysis.html) | Análisis |
+| R750 | [Wazuh file integrity monitoring](https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/index.html) | FIM |
+| R751 | [Sigma rules](https://sigmahq.io/docs/basics/rules) | Especificación de consultas |
+| R752 | [MITRE ATT&CK detection strategies](https://attack.mitre.org/detectionstrategies/) | Estrategias y telemetría |
+| R753 | [Suricata EVE](https://docs.suricata.io/en/latest/output/eve/) | Registros JSON, docs rama en desarrollo |
+| R754 | [Zeek conn](https://docs.zeek.org/en/current/scripts/base/protocols/conn/main.zeek.html) | Conexiones |
+| R755 | [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/concepts/semantic-conventions/) | Convenciones de señales |
+
+Consulta: 22-12-2026. Documentación dinámica latest/current/next refleja rama consultada; verificar edición y versión exactas antes de usar. Las fuentes históricas RFC y NIST se citan por concepto; no se afirma vigencia universal ni conformidad. CLI, motores y plataformas no ejecutados.

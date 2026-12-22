@@ -1,0 +1,30 @@
+# Perfil de referencia exclusivamente loopback, desechable. No producción.
+# auth_enabled false NO proporciona autenticación. No exponer puerto ni usar datos reales.
+auth_enabled: false
+server:
+  http_listen_address: 127.0.0.1
+  http_listen_port: 13100
+  grpc_listen_address: 127.0.0.1
+  grpc_listen_port: 19095
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: ./aula-loki-data
+  storage:
+    filesystem:
+      chunks_directory: ./aula-loki-data/chunks
+      rules_directory: ./aula-loki-data/rules
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+schema_config:
+  configs:
+    - from: 2024-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: aula_index_
+        period: 24h
+analytics:
+  reporting_enabled: false
