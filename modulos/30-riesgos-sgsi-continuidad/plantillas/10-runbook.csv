@@ -1,0 +1,2 @@
+paso;precondicion;responsable;accion_conceptual;resultado_esperado;aborto;retorno;observado
+01;Entorno aislado autorizado;TI aula;Validar copia sintética;Manifiesto íntegro;Copia incoherente;Mantener espera;NO_EJECUTADO

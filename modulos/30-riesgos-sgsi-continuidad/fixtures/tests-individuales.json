@@ -1,0 +1,926 @@
+[
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_backlog' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_backlog (test_modelos.Continuity.test_backlog) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_backlog"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_backlog_insufficient' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_backlog_insufficient (test_modelos.Continuity.test_backlog_insufficient) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_backlog_insufficient"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_capacity' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_capacity (test_modelos.Continuity.test_capacity) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_capacity"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_case_trace' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_case_trace (test_modelos.Continuity.test_case_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nOK",
+    "test": "Continuity.test_case_trace"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_curve_2' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_curve_2 (test_modelos.Continuity.test_curve_2) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_curve_2"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_curve_8' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_curve_8 (test_modelos.Continuity.test_curve_8) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_curve_8"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_curve_invalid' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_curve_invalid (test_modelos.Continuity.test_curve_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_curve_invalid"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_curve_order' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_curve_order (test_modelos.Continuity.test_curve_order) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_curve_order"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_exercise' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_exercise (test_modelos.Continuity.test_exercise) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_exercise"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_exercise_complete' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_exercise_complete (test_modelos.Continuity.test_exercise_complete) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_exercise_complete"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_exercise_critical_na' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_exercise_critical_na (test_modelos.Continuity.test_exercise_critical_na) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_exercise_critical_na"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_graph_cycle' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_graph_cycle (test_modelos.Continuity.test_graph_cycle) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_graph_cycle"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_graph_missing' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_graph_missing (test_modelos.Continuity.test_graph_missing) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_graph_missing"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_graph_path' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_graph_path (test_modelos.Continuity.test_graph_path) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_graph_path"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_graph_serial' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_graph_serial (test_modelos.Continuity.test_graph_serial) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_graph_serial"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_graph_time' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_graph_time (test_modelos.Continuity.test_graph_time) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_graph_time"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_integrator' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_integrator (test_modelos.Continuity.test_integrator) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.039s\n\nOK",
+    "test": "Continuity.test_integrator"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_objectives_capacity' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_objectives_capacity (test_modelos.Continuity.test_objectives_capacity) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_objectives_capacity"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_objectives_late' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_objectives_late (test_modelos.Continuity.test_objectives_late) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_objectives_late"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_objectives_pass' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_objectives_pass (test_modelos.Continuity.test_objectives_pass) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_objectives_pass"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_objectives_unknown' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_objectives_unknown (test_modelos.Continuity.test_objectives_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_objectives_unknown"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_objectives_wrong_time' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_objectives_wrong_time (test_modelos.Continuity.test_objectives_wrong_time) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_objectives_wrong_time"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_queue' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_queue (test_modelos.Continuity.test_queue) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_queue"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_queue_negative' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_queue_negative (test_modelos.Continuity.test_queue_negative) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_queue_negative"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_restore_changed' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_restore_changed (test_modelos.Continuity.test_restore_changed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Continuity.test_restore_changed"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_restore_good' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_restore_good (test_modelos.Continuity.test_restore_good) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Continuity.test_restore_good"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_restore_missing' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_restore_missing (test_modelos.Continuity.test_restore_missing) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Continuity.test_restore_missing"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_restore_rows' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_restore_rows (test_modelos.Continuity.test_restore_rows) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Continuity.test_restore_rows"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Continuity.test_strategies' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_strategies (test_modelos.Continuity.test_strategies) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Continuity.test_strategies"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_bad_probability' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_bad_probability (test_modelos.Frequency.test_bad_probability) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_bad_probability"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_binomial_empty' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_binomial_empty (test_modelos.Frequency.test_binomial_empty) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_binomial_empty"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_binomial_zero' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_binomial_zero (test_modelos.Frequency.test_binomial_zero) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_binomial_zero"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_common' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_common (test_modelos.Frequency.test_common) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_common"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_detection' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_detection (test_modelos.Frequency.test_detection) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_detection"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_detection_zero' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_detection_zero (test_modelos.Frequency.test_detection_zero) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_detection_zero"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_half' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_half (test_modelos.Frequency.test_half) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_half"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_independent' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_independent (test_modelos.Frequency.test_independent) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_independent"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_inverse' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_inverse (test_modelos.Frequency.test_inverse) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_inverse"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_negative' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_negative (test_modelos.Frequency.test_negative) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_negative"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_nonfinite' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_nonfinite (test_modelos.Frequency.test_nonfinite) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_nonfinite"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_one' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_one (test_modelos.Frequency.test_one) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_one"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_period' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_period (test_modelos.Frequency.test_period) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_period"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_poisson_bound' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_poisson_bound (test_modelos.Frequency.test_poisson_bound) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_poisson_bound"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_poisson_zero' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_poisson_zero (test_modelos.Frequency.test_poisson_zero) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_poisson_zero"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_posterior' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_posterior (test_modelos.Frequency.test_posterior) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_posterior"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_posterior_invalid' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_posterior_invalid (test_modelos.Frequency.test_posterior_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_posterior_invalid"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_zero_obs' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_zero_obs (test_modelos.Frequency.test_zero_obs) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_zero_obs"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Frequency.test_zero_rate' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_zero_rate (test_modelos.Frequency.test_zero_rate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Frequency.test_zero_rate"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_accept_candidate' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_accept_candidate (test_modelos.Governance.test_accept_candidate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_accept_candidate"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_accept_expired' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_accept_expired (test_modelos.Governance.test_accept_expired) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_accept_expired"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_accept_unauthorized' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_accept_unauthorized (test_modelos.Governance.test_accept_unauthorized) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_accept_unauthorized"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_accept_unknown' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_accept_unknown (test_modelos.Governance.test_accept_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_accept_unknown"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_action_closed' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_action_closed (test_modelos.Governance.test_action_closed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_action_closed"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_action_false_closed' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_action_false_closed (test_modelos.Governance.test_action_false_closed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_action_false_closed"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_action_overdue' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_action_overdue (test_modelos.Governance.test_action_overdue) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_action_overdue"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_coverage' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_coverage (test_modelos.Governance.test_coverage) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_coverage"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_coverage_empty' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_coverage_empty (test_modelos.Governance.test_coverage_empty) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_coverage_empty"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_coverage_invalid' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_coverage_invalid (test_modelos.Governance.test_coverage_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_coverage_invalid"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_docs_due' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_docs_due (test_modelos.Governance.test_docs_due) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_docs_due"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_docs_duplicates' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_docs_duplicates (test_modelos.Governance.test_docs_duplicates) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_docs_duplicates"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_kri_bad_n' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_kri_bad_n (test_modelos.Governance.test_kri_bad_n) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_kri_bad_n"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_kri_boundary' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_kri_boundary (test_modelos.Governance.test_kri_boundary) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_kri_boundary"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_kri_breach' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_kri_breach (test_modelos.Governance.test_kri_breach) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_kri_breach"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_kri_na' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_kri_na (test_modelos.Governance.test_kri_na) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_kri_na"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_kri_unknown' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_kri_unknown (test_modelos.Governance.test_kri_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_kri_unknown"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_ledger_invalid' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_ledger_invalid (test_modelos.Governance.test_ledger_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Governance.test_ledger_invalid"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_ledger_rollback' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_ledger_rollback (test_modelos.Governance.test_ledger_rollback) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Governance.test_ledger_rollback"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_ledger_stale' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_ledger_stale (test_modelos.Governance.test_ledger_stale) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Governance.test_ledger_stale"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_ledger_version' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_ledger_version (test_modelos.Governance.test_ledger_version) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Governance.test_ledger_version"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_matrix_bad' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_matrix_bad (test_modelos.Governance.test_matrix_bad) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_matrix_bad"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_matrix_boundary' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_matrix_boundary (test_modelos.Governance.test_matrix_boundary) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_matrix_boundary"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_matrix_critical' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_matrix_critical (test_modelos.Governance.test_matrix_critical) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_matrix_critical"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_matrix_good' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_matrix_good (test_modelos.Governance.test_matrix_good) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_matrix_good"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_matrix_half' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_matrix_half (test_modelos.Governance.test_matrix_half) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_matrix_half"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_matrix_impact' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_matrix_impact (test_modelos.Governance.test_matrix_impact) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_matrix_impact"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_matrix_unknown' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_matrix_unknown (test_modelos.Governance.test_matrix_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_matrix_unknown"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_soa_exclusion' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_soa_exclusion (test_modelos.Governance.test_soa_exclusion) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_soa_exclusion"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_soa_unmapped' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_soa_unmapped (test_modelos.Governance.test_soa_unmapped) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_soa_unmapped"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_soa_unproven' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_soa_unproven (test_modelos.Governance.test_soa_unproven) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_soa_unproven"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_trace_duplicate' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_trace_duplicate (test_modelos.Governance.test_trace_duplicate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_trace_duplicate"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_trace_good' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_trace_good (test_modelos.Governance.test_trace_good) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_trace_good"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_trace_missing' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_trace_missing (test_modelos.Governance.test_trace_missing) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_trace_missing"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_vendor_all' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_vendor_all (test_modelos.Governance.test_vendor_all) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_vendor_all"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_vendor_hold' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_vendor_hold (test_modelos.Governance.test_vendor_hold) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_vendor_hold"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_vendor_score' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_vendor_score (test_modelos.Governance.test_vendor_score) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_vendor_score"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Governance.test_vendor_zero' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_vendor_zero (test_modelos.Governance.test_vendor_zero) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Governance.test_vendor_zero"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_ale' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_ale (test_modelos.Quantitative.test_ale) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_ale"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_ale_negative' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_ale_negative (test_modelos.Quantitative.test_ale_negative) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_ale_negative"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_alpha_one' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_alpha_one (test_modelos.Quantitative.test_alpha_one) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_alpha_one"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_common_portfolio' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_common_portfolio (test_modelos.Quantitative.test_common_portfolio) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_common_portfolio"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_compound_var' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_compound_var (test_modelos.Quantitative.test_compound_var) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_compound_var"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_convergence_se' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_convergence_se (test_modelos.Quantitative.test_convergence_se) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK",
+    "test": "Quantitative.test_convergence_se"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_cost' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_cost (test_modelos.Quantitative.test_cost) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_cost"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_cost_wrong_p' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_cost_wrong_p (test_modelos.Quantitative.test_cost_wrong_p) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_cost_wrong_p"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_discrete_mean' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_discrete_mean (test_modelos.Quantitative.test_discrete_mean) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_discrete_mean"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_discrete_wrong_sum' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_discrete_wrong_sum (test_modelos.Quantitative.test_discrete_wrong_sum) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_discrete_wrong_sum"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_empty_tail' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_empty_tail (test_modelos.Quantitative.test_empty_tail) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_empty_tail"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_es_fraction' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_es_fraction (test_modelos.Quantitative.test_es_fraction) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_es_fraction"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_independent_portfolio' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_independent_portfolio (test_modelos.Quantitative.test_independent_portfolio) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_independent_portfolio"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_invalid_common' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_invalid_common (test_modelos.Quantitative.test_invalid_common) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_invalid_common"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_lognormal' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_lognormal (test_modelos.Quantitative.test_lognormal) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_lognormal"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_lognormal_bad' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_lognormal_bad (test_modelos.Quantitative.test_lognormal_bad) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_lognormal_bad"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_marginal' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_marginal (test_modelos.Quantitative.test_marginal) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_marginal"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_mc_bad_severity' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_mc_bad_severity (test_modelos.Quantitative.test_mc_bad_severity) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_mc_bad_severity"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_mc_const' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_mc_const (test_modelos.Quantitative.test_mc_const) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_mc_const"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_mc_mean' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_mc_mean (test_modelos.Quantitative.test_mc_mean) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nOK",
+    "test": "Quantitative.test_mc_mean"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_mc_pzero' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_mc_pzero (test_modelos.Quantitative.test_mc_pzero) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nOK",
+    "test": "Quantitative.test_mc_pzero"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_mc_seed' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_mc_seed (test_modelos.Quantitative.test_mc_seed) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "test": "Quantitative.test_mc_seed"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_mc_size' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_mc_size (test_modelos.Quantitative.test_mc_size) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_mc_size"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_mc_zero' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_mc_zero (test_modelos.Quantitative.test_mc_zero) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_mc_zero"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_negative_loss' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_negative_loss (test_modelos.Quantitative.test_negative_loss) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_negative_loss"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_no_lost_margin' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_no_lost_margin (test_modelos.Quantitative.test_no_lost_margin) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_no_lost_margin"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_one_elem' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_one_elem (test_modelos.Quantitative.test_one_elem) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_one_elem"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_portfolio_constraint' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_portfolio_constraint (test_modelos.Quantitative.test_portfolio_constraint) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_portfolio_constraint"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_portfolio_duplicate' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_portfolio_duplicate (test_modelos.Quantitative.test_portfolio_duplicate) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_portfolio_duplicate"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_portfolio_infeasible' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_portfolio_infeasible (test_modelos.Quantitative.test_portfolio_infeasible) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_portfolio_infeasible"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_sensitivity_base' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_sensitivity_base (test_modelos.Quantitative.test_sensitivity_base) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_sensitivity_base"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_sensitivity_rank' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_sensitivity_rank (test_modelos.Quantitative.test_sensitivity_rank) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_sensitivity_rank"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_threshold_strict' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_threshold_strict (test_modelos.Quantitative.test_threshold_strict) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_threshold_strict"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_ties' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_ties (test_modelos.Quantitative.test_ties) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_ties"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_transfer' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_transfer (test_modelos.Quantitative.test_transfer) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_transfer"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_transfer_below_deductible' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_transfer_below_deductible (test_modelos.Quantitative.test_transfer_below_deductible) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_transfer_below_deductible"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_treatment' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_treatment (test_modelos.Quantitative.test_treatment) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_treatment"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_treatment_bad' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_treatment_bad (test_modelos.Quantitative.test_treatment_bad) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_treatment_bad"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_triangle' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_triangle (test_modelos.Quantitative.test_triangle) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_triangle"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_triangle_constant' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_triangle_constant (test_modelos.Quantitative.test_triangle_constant) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_triangle_constant"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_triangle_order' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_triangle_order (test_modelos.Quantitative.test_triangle_order) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_triangle_order"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_uncertainty_types' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_uncertainty_types (test_modelos.Quantitative.test_uncertainty_types) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_uncertainty_types"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_var' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_var (test_modelos.Quantitative.test_var) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_var"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_wilson' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_wilson (test_modelos.Quantitative.test_wilson) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_wilson"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_wilson_invalid' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_wilson_invalid (test_modelos.Quantitative.test_wilson_invalid) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_wilson_invalid"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Quantitative.test_wilson_zero' -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_wilson_zero (test_modelos.Quantitative.test_wilson_zero) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "test": "Quantitative.test_wilson_zero"
+  }
+]

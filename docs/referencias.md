@@ -1055,3 +1055,7 @@ Consulta: 26-12-2026. Algunas referencias históricas y de versión; no ejecutar
 | R908 | [NIST SP 800-184 (2016)](https://csrc.nist.gov/pubs/sp/800/184/final) | Plan y verificación de recuperación |
 
 Consulta: 26-12-2026. ISO ficha pública; criterios locales no son mapeo formal ni certificación. Versionar marcos y comprobar aplicabilidad.
+
+## Módulo 30 · Gestión de riesgos, SGSI y continuidad
+
+[Fuentes y alcance de consulta](../modulos/30-riesgos-sgsi-continuidad/referencia/fuentes.md). IDs R909–R925, fichas oficiales ISO 31000, 27001, 27002, 27005, 22301 y enmiendas 2024; NIST CSF 2.0, SP 800-30, IR 8286 serie revisada/actualizada, SP 800-34, 800-184, 800-161. Consulta 26-12-2026; no reproducción normativa. Los cálculos, controles locales y plantillas son ejemplos originales no equivalentes a certificación o evaluación de activos reales.

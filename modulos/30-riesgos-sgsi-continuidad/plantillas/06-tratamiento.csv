@@ -1,0 +1,2 @@
+id;riesgo;opcion;control;dueno;costo;fecha;target;prueba;estado
+TR01;R02;Reducir;Backup consistente;TI aula;1000000 CLP/año;2027-01-15;RPO 15 min;Restore completo;Planificado

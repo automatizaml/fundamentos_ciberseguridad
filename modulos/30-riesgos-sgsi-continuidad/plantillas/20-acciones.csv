@@ -1,0 +1,2 @@
+id;criterio;hecho;causa;correccion;accion;dueno;vence;evidencia;retest;estado
+AC01;Restore consistente;Objeto faltante fixture;Runbook incompleto;Reconciliar copia;Prueba integral y actualizar;TI aula;2027-01-15;Fixture;UNKNOWN;OPEN

@@ -1,0 +1,2 @@
+id;moneda;horizonte;frecuencia;severidad;seed;n;fuente;supuestos;estado
+R02;CLP;1 año;0.6 eventos/año;Triangular 2/5/20 M;30;20000;Hipótesis aula;Poisson independiente;Modelo

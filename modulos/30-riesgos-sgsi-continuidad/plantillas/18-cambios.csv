@@ -1,0 +1,2 @@
+id;objetivo;alcance;riesgos;pruebas;rollback;autoridad;actualizacion;estado
+CH01;Cambiar proveedor ficticio;Staging;R03;Entrega y reanudación;Revertir fixture;Dueño servicio;BIA y riesgos;Pendiente

@@ -1,0 +1,294 @@
+{
+  "local": 33,
+  "pending": 38,
+  "failed": 0,
+  "total": 71,
+  "decision": "PENDIENTE",
+  "rows": [
+    {
+      "id": "trazabilidad",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "matriz",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "barreras",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "frecuencia",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "cero-observados",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "bayes",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "perdidas",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "ale",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "distribuciones",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "monte-carlo",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "cola",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "convergencia",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "dependencia",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "sensibilidad",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "incertidumbre",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "tratamiento",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "cartera",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "transferencia",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "aceptacion",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "ledger",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "curva-bia",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "objetivos",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "grafo",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "backlog",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "estrategias",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "restore",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "ejercicio",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "kri",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "cobertura",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "terceros",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "soa",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "documentos",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "acciones",
+      "state": "PASA_LOCAL"
+    },
+    {
+      "id": "S01",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S02",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S03",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S04",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S05",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S06",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S07",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S08",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S09",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S10",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S11",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S12",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S13",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S14",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S15",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S16",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S17",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S18",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S19",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S20",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S21",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S22",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S23",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S24",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S25",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S26",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S27",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S28",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S29",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S30",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S31",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S32",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S33",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S34",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S35",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S36",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S37",
+      "state": "NO_EJECUTADO"
+    },
+    {
+      "id": "S38",
+      "state": "NO_EJECUTADO"
+    }
+  ],
+  "limits": "Repetición exacta de resultados de aula con misma versión; no verificación operativa."
+}

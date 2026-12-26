@@ -1,0 +1,2 @@
+nodo;requisito;tipo;duracion_h;recurso;prueba;estado
+api;db;AND;0.5;Operador;Prueba API propia;Modelo

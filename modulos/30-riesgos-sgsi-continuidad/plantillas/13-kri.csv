@@ -1,0 +1,2 @@
+id;indicador;numerador;denominador;unidad;ventana;umbral;direccion;dueno;frescura;dato;estado
+K01;Accesos revisados;Revisados;Activos;proporción;corte;1;min;Dueño acceso;7 días;UNKNOWN;UNKNOWN

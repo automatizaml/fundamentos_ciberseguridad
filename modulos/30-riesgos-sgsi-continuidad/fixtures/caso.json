@@ -1,0 +1,17 @@
+{
+  "label": "EMPRESA DE AULA — datos completamente hipotéticos",
+  "as_of": "2026-12-26",
+  "horizon_years": 1,
+  "currency": "CLP",
+  "loss_model": {"rate": 0.6, "a": 2000000, "m": 5000000, "b": 20000000, "n": 20000, "seed": 30, "threshold": 20000000, "limit": 0.05},
+  "treatment": {"reduce_rate": 0.4, "reduce_severity": 0.3, "annual_cost": 1000000, "initial": 3000000, "years": 3, "discount": 0.1},
+  "assets": [{"id":"A01","name":"Documento de aula"},{"id":"A02","name":"Recuperación consistente"},{"id":"A03","name":"Correo hipotético"},{"id":"A04","name":"Índice RAG"}],
+  "risks": [{"id":"R01","asset":"A01","owner":"dueño documental","critical":true},{"id":"R02","asset":"A02","owner":"dueño plataforma","critical":true},{"id":"R03","asset":"A03","owner":"dueño comunicaciones","critical":false},{"id":"R04","asset":"A04","owner":"dueño IA","critical":true}],
+  "controls":[{"id":"C01","included":true,"reason":"separación","state":"UNKNOWN","evidence":""},{"id":"C02","included":true,"reason":"consistencia","state":"PARTIAL","evidence":"modelo SQLite local"},{"id":"C03","included":true,"reason":"continuidad correo","state":"UNKNOWN","evidence":""},{"id":"C04","included":true,"reason":"permisos RAG","state":"UNKNOWN","evidence":""},{"id":"C05","included":false,"reason":"","state":"NA","evidence":""}],
+  "mapping":[["R01","C01"],["R02","C02"],["R03","C03"],["R04","C04"]],
+  "nodes":{"red":{"hours":0.5,"deps":[]},"identidad":{"hours":1,"deps":["red"]},"db":{"hours":2,"deps":["red"]},"objetos":{"hours":1.5,"deps":["red"]},"api":{"hours":0.5,"deps":["identidad","db","objetos"]},"validacion":{"hours":0.5,"deps":["api"]}},
+  "criteria":[{"id":"T01","critical":true,"state":"UNKNOWN"},{"id":"T02","critical":true,"state":"PARTIAL"},{"id":"T03","critical":false,"state":"PASS"},{"id":"T04","critical":true,"state":"UNKNOWN"},{"id":"T05","critical":false,"state":"FAIL"}],
+  "vendors":[{"id":"evidencia continuidad","weight":3,"score":0.9,"mandatory":false},{"id":"responsabilidad crítica","weight":2,"score":null,"mandatory":true},{"id":"soporte","weight":1,"score":1,"mandatory":false}],
+  "bia":{"failure":600,"point":590,"ready":750,"capacity":120,"rto":240,"rpo":15,"mbco":100,"proof":"UNKNOWN"},
+  "queue":{"arrival":100,"capacity":120,"downtime":4}
+}

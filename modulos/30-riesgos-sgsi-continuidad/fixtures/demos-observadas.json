@@ -1,0 +1,485 @@
+{
+  "acciones": {
+    "bad": "INVALID_CLOSURE",
+    "overdue": "OVERDUE",
+    "verified": "CLOSED_VERIFIED"
+  },
+  "aceptacion": {
+    "eligible": {
+      "reasons": [],
+      "result": "CANDIDATO_A_REVISION"
+    },
+    "expired": {
+      "reasons": [
+        "vigencia"
+      ],
+      "result": "HOLD"
+    },
+    "unknown": {
+      "reasons": [
+        "crítico no probado"
+      ],
+      "result": "HOLD"
+    }
+  },
+  "ale": {
+    "ale": 5400000.0,
+    "severity_mean": 9000000.0,
+    "severity_variance": 15500000000000.0,
+    "variance": 57900000000000.0
+  },
+  "backlog": {
+    "extra": {
+      "clear_hours": 4.0,
+      "pending": 400
+    },
+    "insufficient": {
+      "clear_hours": null,
+      "pending": 400
+    },
+    "intervals": [
+      {
+        "pending": 300,
+        "processed": 200
+      },
+      {
+        "pending": 100,
+        "processed": 300
+      },
+      {
+        "pending": 0,
+        "processed": 200
+      }
+    ],
+    "needed_4h": 200.0,
+    "normal": {
+      "clear_hours": 20.0,
+      "pending": 400
+    }
+  },
+  "barreras": {
+    "common": 0.069,
+    "independent": 0.020000000000000004
+  },
+  "bayes": {
+    "posterior_p_gt_10pct": 0.10941898913151242,
+    "prior_2_8": {
+      "a": 2,
+      "b": 28,
+      "mean": 0.06666666666666667,
+      "sd": 0.04480143366881647
+    },
+    "uniform": {
+      "a": 1,
+      "b": 21,
+      "mean": 0.045454545454545456,
+      "sd": 0.04343332208663223
+    }
+  },
+  "cartera": {
+    "infeasible": null,
+    "with_constraint": {
+      "benefit": 5,
+      "chosen": [
+        "obligatorio",
+        "A"
+      ],
+      "cost": 5
+    },
+    "without_constraint": {
+      "benefit": 10,
+      "chosen": [
+        "A",
+        "B"
+      ],
+      "cost": 5
+    }
+  },
+  "cero-observados": {
+    "binomial_100": 0.029513049607039932,
+    "poisson_3yr": 0.9985774245179969,
+    "poisson_half": 1.9971548490359938
+  },
+  "cobertura": {
+    "applicable": 100,
+    "conclusive": 10,
+    "coverage": 0.1,
+    "pass_applicable": 0.08,
+    "pass_conclusive": 0.8,
+    "passed": 8
+  },
+  "cola": {
+    "es": 7.666666666666667,
+    "exceedance": 0.2,
+    "mean": 2.8,
+    "n": 5,
+    "var": 3,
+    "zero": 0.4
+  },
+  "convergencia": [
+    {
+      "es95": 27110778.58443766,
+      "mean": 5333179.218502916,
+      "n": 1000,
+      "p_exceed": 0.056,
+      "se_mean": 243866.7246546341,
+      "var95": 20735513.117148645,
+      "wilson": [
+        0.043374813385442,
+        0.07202334814973096
+      ]
+    },
+    {
+      "es95": 26540575.373331472,
+      "mean": 5284103.61800109,
+      "n": 5000,
+      "p_exceed": 0.052,
+      "se_mean": 106320.0757863848,
+      "var95": 20277796.852482215,
+      "wilson": [
+        0.04618252452365877,
+        0.058505336419112416
+      ]
+    },
+    {
+      "es95": 26901852.869874522,
+      "mean": 5338344.4629214145,
+      "n": 20000,
+      "p_exceed": 0.05445,
+      "se_mean": 53767.31501991192,
+      "var95": 20712901.1075794,
+      "wilson": [
+        0.05139003546491438,
+        0.05768108786468045
+      ]
+    }
+  ],
+  "curva-bia": {
+    "at_2h": 300000.0,
+    "at_8h": 2700000.0
+  },
+  "dependencia": {
+    "0": {
+      "both": 0.010000000000000002,
+      "conditional": 0.1,
+      "mean": 2000000.0,
+      "none": 0.81,
+      "one": 0.18
+    },
+    "0.06": {
+      "both": 0.06170212765957447,
+      "conditional": 0.042553191489361715,
+      "mean": 2000000.0,
+      "none": 0.8617021276595744,
+      "one": 0.07659574468085108
+    },
+    "0.1": {
+      "both": 0.1,
+      "conditional": 0.0,
+      "mean": 2000000.0,
+      "none": 0.9,
+      "one": 0.0
+    }
+  },
+  "distribuciones": {
+    "discrete_mean": 7.2,
+    "lognormal": {
+      "mean": 8.243362936252268,
+      "mu_log": 1.6094379124341003,
+      "sigma_log": 0.9999704711232145
+    },
+    "triangle": [
+      9.0,
+      15.5
+    ]
+  },
+  "documentos": {
+    "due": [
+      "P1"
+    ],
+    "missing_owner_or_approval": [
+      "P1"
+    ],
+    "multiple_active": [
+      "P1"
+    ]
+  },
+  "ejercicio": {
+    "applicable": 5,
+    "blockers": [
+      "T01",
+      "T02",
+      "T04"
+    ],
+    "conclusive": 2,
+    "coverage": 0.4,
+    "decision": "HOLD",
+    "pass_applicable": 0.2,
+    "pass_conclusive": 0.5,
+    "passed": 1
+  },
+  "estrategias": [
+    {
+      "cost": 5,
+      "id": "warm",
+      "independent": true,
+      "rpo": 0.25,
+      "rto": 3
+    }
+  ],
+  "frecuencia": {
+    "invalid": "p=1 no tiene tasa finita",
+    "lambda_p20": 0.22314355131420976,
+    "p_lambda_half": 0.3934693402873666,
+    "p_quarter": 0.05425839099682419
+  },
+  "grafo": {
+    "finish": {
+      "api": 3.0,
+      "db": 2.5,
+      "identidad": 1.5,
+      "objetos": 2.0,
+      "red": 0.5,
+      "validacion": 3.5
+    },
+    "hours": 3.5,
+    "order": [
+      "red",
+      "db",
+      "identidad",
+      "objetos",
+      "api",
+      "validacion"
+    ],
+    "path": [
+      "red",
+      "db",
+      "api",
+      "validacion"
+    ],
+    "serial_hours": 6.0
+  },
+  "incertidumbre": {
+    "conditional_ale": {
+      "es": 9799630.16472277,
+      "exceedance": 0.015,
+      "mean": 5984696.066687303,
+      "n": 2000,
+      "var": 9232735.092184793,
+      "zero": 0.0
+    },
+    "predictive": {
+      "es": 26100000.0,
+      "exceedance": 0.147,
+      "mean": 5886000.0,
+      "n": 2000,
+      "var": 18000000.0,
+      "zero": 0.538
+    }
+  },
+  "kri": {
+    "breach": {
+      "state": "BREACH",
+      "value": 0.99
+    },
+    "na": {
+      "state": "NA",
+      "value": null
+    },
+    "ok": {
+      "state": "OK",
+      "value": 1.0
+    },
+    "unknown": {
+      "state": "UNKNOWN",
+      "value": null
+    }
+  },
+  "ledger": {
+    "conflict": "conflicto de versión",
+    "events": [
+      [
+        "R01",
+        2,
+        "IDENTIFICADO",
+        "EVALUADO",
+        "actor_aula",
+        "criterio"
+      ]
+    ],
+    "invalid": "transición inválida",
+    "risk": [
+      [
+        "R01",
+        2,
+        "EVALUADO"
+      ]
+    ]
+  },
+  "matriz": {
+    "cases": [
+      {
+        "p_class": 1,
+        "priority": "A"
+      },
+      {
+        "p_class": 2,
+        "priority": "A"
+      },
+      {
+        "p_class": 5,
+        "priority": "A"
+      },
+      {
+        "p_class": null,
+        "priority": "UNKNOWN"
+      },
+      {
+        "p_class": 1,
+        "priority": "HOLD"
+      }
+    ],
+    "invalid": false,
+    "matrix": [
+      "BBBMM",
+      "BBMMA",
+      "BMMAA",
+      "MAACC",
+      "AACCC"
+    ],
+    "valid": true
+  },
+  "monte-carlo": {
+    "es": 26901852.869874522,
+    "exceedance": 0.05445,
+    "expected": 5400000.0,
+    "mean": 5338344.4629214145,
+    "n": 20000,
+    "pzero_theory": 0.5488116360940265,
+    "seed": 30,
+    "var": 20712901.1075794,
+    "zero": 0.55615
+  },
+  "objetivos": {
+    "late": {
+      "capacity": 120,
+      "rpo": 10,
+      "rto": 200,
+      "state": "FAIL"
+    },
+    "pass": {
+      "capacity": 120,
+      "rpo": 10,
+      "rto": 150,
+      "state": "PASS"
+    },
+    "unknown": {
+      "capacity": 120,
+      "rpo": null,
+      "rto": 150,
+      "state": "UNKNOWN"
+    }
+  },
+  "perdidas": {
+    "external": 750000,
+    "extra_labor": 432000,
+    "lost_margin": 360000.0,
+    "penalty": 500000,
+    "total": 2042000.0
+  },
+  "restore": {
+    "changed_object": {
+      "integrity": "ok",
+      "mismatched": [
+        "B"
+      ],
+      "missing": [],
+      "state": "FAIL"
+    },
+    "coherent": {
+      "integrity": "ok",
+      "mismatched": [],
+      "missing": [],
+      "state": "PASS"
+    },
+    "missing_object": {
+      "integrity": "ok",
+      "mismatched": [],
+      "missing": [
+        "B"
+      ],
+      "state": "FAIL"
+    },
+    "restored_rows": 2,
+    "source_rows": 3
+  },
+  "sensibilidad": [
+    {
+      "factor": "rate",
+      "high": 10800000.0,
+      "low": 1800000.0
+    },
+    {
+      "factor": "severity",
+      "high": 9000000.0,
+      "low": 3600000.0
+    }
+  ],
+  "soa": {
+    "invalid_links": [],
+    "unjustified_exclusion": [
+      "C05"
+    ],
+    "unmapped": [],
+    "unproven": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ]
+  },
+  "terceros": {
+    "coverage": 0.6666666666666666,
+    "critical": [
+      "responsabilidad crítica"
+    ],
+    "observed_score": 0.925,
+    "state": "HOLD",
+    "unknown": [
+      "responsabilidad crítica"
+    ]
+  },
+  "transferencia": {
+    "loss_0": {
+      "payout": 0,
+      "retained_plus_premium": 300000.0
+    },
+    "loss_8": {
+      "payout": 5000000.0,
+      "retained_plus_premium": 3300000.0
+    }
+  },
+  "tratamiento": {
+    "annual_net": 2132000.0,
+    "current_ale": 5400000.0,
+    "npv": 2301968.4447783614,
+    "target_ale": 2268000.0
+  },
+  "trazabilidad": {
+    "invalid": {
+      "invalid_risks": [
+        "R99"
+      ],
+      "unmapped_assets": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ]
+    },
+    "valid": {
+      "invalid_risks": [],
+      "unmapped_assets": []
+    }
+  }
+}

@@ -1,0 +1,2 @@
+id;riesgo;autoridad;justificacion;criterio;estado_evidencia;inicio;vence;disparador;decision
+AC01;R01;Dirección ficticia;No hay prueba crítica;Separación;UNKNOWN;2026-12-26;2027-01-26;Cambio de permisos;HOLD

@@ -1,0 +1,691 @@
+[
+  {
+    "command": "python3 -B codigo/demo.py trazabilidad",
+    "exit": 0,
+    "stdout": "{\n  \"invalid\": {\n    \"invalid_risks\": [\n      \"R99\"\n    ],\n    \"unmapped_assets\": [\n      \"A01\",\n      \"A02\",\n      \"A03\",\n      \"A04\"\n    ]\n  },\n  \"valid\": {\n    \"invalid_risks\": [],\n    \"unmapped_assets\": []\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Mapa de activos y riesgos",
+    "lab": "L01-trazabilidad"
+  },
+  {
+    "command": "python3 -B codigo/demo.py matriz",
+    "exit": 0,
+    "stdout": "{\n  \"cases\": [\n    {\n      \"p_class\": 1,\n      \"priority\": \"A\"\n    },\n    {\n      \"p_class\": 2,\n      \"priority\": \"A\"\n    },\n    {\n      \"p_class\": 5,\n      \"priority\": \"A\"\n    },\n    {\n      \"p_class\": null,\n      \"priority\": \"UNKNOWN\"\n    },\n    {\n      \"p_class\": 1,\n      \"priority\": \"HOLD\"\n    }\n  ],\n  \"invalid\": false,\n  \"matrix\": [\n    \"BBBMM\",\n    \"BBMMA\",\n    \"BMMAA\",\n    \"MAACC\",\n    \"AACCC\"\n  ],\n  \"valid\": true\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Matriz ordinal y fronteras",
+    "lab": "L02-matriz"
+  },
+  {
+    "command": "python3 -B codigo/demo.py barreras",
+    "exit": 0,
+    "stdout": "{\n  \"common\": 0.069,\n  \"independent\": 0.020000000000000004\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Fallas independientes y causa común",
+    "lab": "L03-barreras"
+  },
+  {
+    "command": "python3 -B codigo/demo.py frecuencia",
+    "exit": 0,
+    "stdout": "{\n  \"invalid\": \"p=1 no tiene tasa finita\",\n  \"lambda_p20\": 0.22314355131420976,\n  \"p_lambda_half\": 0.3934693402873666,\n  \"p_quarter\": 0.05425839099682419\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Probabilidad y tasa",
+    "lab": "L04-frecuencia"
+  },
+  {
+    "command": "python3 -B codigo/demo.py cero-observados",
+    "exit": 0,
+    "stdout": "{\n  \"binomial_100\": 0.029513049607039932,\n  \"poisson_3yr\": 0.9985774245179969,\n  \"poisson_half\": 1.9971548490359938\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Cero eventos no es cero riesgo",
+    "lab": "L05-cero-observados"
+  },
+  {
+    "command": "python3 -B codigo/demo.py bayes",
+    "exit": 0,
+    "stdout": "{\n  \"posterior_p_gt_10pct\": 0.10941898913151242,\n  \"prior_2_8\": {\n    \"a\": 2,\n    \"b\": 28,\n    \"mean\": 0.06666666666666667,\n    \"sd\": 0.04480143366881647\n  },\n  \"uniform\": {\n    \"a\": 1,\n    \"b\": 21,\n    \"mean\": 0.045454545454545456,\n    \"sd\": 0.04343332208663223\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Actualización Beta-Binomial",
+    "lab": "L06-bayes"
+  },
+  {
+    "command": "python3 -B codigo/demo.py perdidas",
+    "exit": 0,
+    "stdout": "{\n  \"external\": 750000,\n  \"extra_labor\": 432000,\n  \"lost_margin\": 360000.0,\n  \"penalty\": 500000,\n  \"total\": 2042000.0\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Componentes de pérdida CLP",
+    "lab": "L07-perdidas"
+  },
+  {
+    "command": "python3 -B codigo/demo.py ale",
+    "exit": 0,
+    "stdout": "{\n  \"ale\": 5400000.0,\n  \"severity_mean\": 9000000.0,\n  \"severity_variance\": 15500000000000.0,\n  \"variance\": 57900000000000.0\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Esperanza y varianza compuesta",
+    "lab": "L08-ale"
+  },
+  {
+    "command": "python3 -B codigo/demo.py distribuciones",
+    "exit": 0,
+    "stdout": "{\n  \"discrete_mean\": 7.2,\n  \"lognormal\": {\n    \"mean\": 8.243362936252268,\n    \"mu_log\": 1.6094379124341003,\n    \"sigma_log\": 0.9999704711232145\n  },\n  \"triangle\": [\n    9.0,\n    15.5\n  ]\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Familias de severidad",
+    "lab": "L09-distribuciones"
+  },
+  {
+    "command": "python3 -B codigo/demo.py monte-carlo",
+    "exit": 0,
+    "stdout": "{\n  \"es\": 26901852.869874522,\n  \"exceedance\": 0.05445,\n  \"expected\": 5400000.0,\n  \"mean\": 5338344.4629214145,\n  \"n\": 20000,\n  \"pzero_theory\": 0.5488116360940265,\n  \"seed\": 30,\n  \"var\": 20712901.1075794,\n  \"zero\": 0.55615\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Simulador compuesto",
+    "lab": "L10-monte-carlo"
+  },
+  {
+    "command": "python3 -B codigo/demo.py cola",
+    "exit": 0,
+    "stdout": "{\n  \"es\": 7.666666666666667,\n  \"exceedance\": 0.2,\n  \"mean\": 2.8,\n  \"n\": 5,\n  \"var\": 3,\n  \"zero\": 0.4\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "VaR y Expected Shortfall",
+    "lab": "L11-cola"
+  },
+  {
+    "command": "python3 -B codigo/demo.py convergencia",
+    "exit": 0,
+    "stdout": "[\n  {\n    \"es95\": 27110778.58443766,\n    \"mean\": 5333179.218502916,\n    \"n\": 1000,\n    \"p_exceed\": 0.056,\n    \"se_mean\": 243866.7246546341,\n    \"var95\": 20735513.117148645,\n    \"wilson\": [\n      0.043374813385442,\n      0.07202334814973096\n    ]\n  },\n  {\n    \"es95\": 26540575.373331472,\n    \"mean\": 5284103.61800109,\n    \"n\": 5000,\n    \"p_exceed\": 0.052,\n    \"se_mean\": 106320.0757863848,\n    \"var95\": 20277796.852482215,\n    \"wilson\": [\n      0.04618252452365877,\n      0.058505336419112416\n    ]\n  },\n  {\n    \"es95\": 26901852.869874522,\n    \"mean\": 5338344.4629214145,\n    \"n\": 20000,\n    \"p_exceed\": 0.05445,\n    \"se_mean\": 53767.31501991192,\n    \"var95\": 20712901.1075794,\n    \"wilson\": [\n      0.05139003546491438,\n      0.05768108786468045\n    ]\n  }\n]",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Error numérico y Wilson",
+    "lab": "L12-convergencia"
+  },
+  {
+    "command": "python3 -B codigo/demo.py dependencia",
+    "exit": 0,
+    "stdout": "{\n  \"0\": {\n    \"both\": 0.010000000000000002,\n    \"conditional\": 0.1,\n    \"mean\": 2000000.0,\n    \"none\": 0.81,\n    \"one\": 0.18\n  },\n  \"0.06\": {\n    \"both\": 0.06170212765957447,\n    \"conditional\": 0.042553191489361715,\n    \"mean\": 2000000.0,\n    \"none\": 0.8617021276595744,\n    \"one\": 0.07659574468085108\n  },\n  \"0.1\": {\n    \"both\": 0.1,\n    \"conditional\": 0.0,\n    \"mean\": 2000000.0,\n    \"none\": 0.9,\n    \"one\": 0.0\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Pérdidas de cartera con causa común",
+    "lab": "L13-dependencia"
+  },
+  {
+    "command": "python3 -B codigo/demo.py sensibilidad",
+    "exit": 0,
+    "stdout": "[\n  {\n    \"factor\": \"rate\",\n    \"high\": 10800000.0,\n    \"low\": 1800000.0\n  },\n  {\n    \"factor\": \"severity\",\n    \"high\": 9000000.0,\n    \"low\": 3600000.0\n  }\n]",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Tornado y límites",
+    "lab": "L14-sensibilidad"
+  },
+  {
+    "command": "python3 -B codigo/demo.py incertidumbre",
+    "exit": 0,
+    "stdout": "{\n  \"conditional_ale\": {\n    \"es\": 9799630.16472277,\n    \"exceedance\": 0.015,\n    \"mean\": 5984696.066687303,\n    \"n\": 2000,\n    \"var\": 9232735.092184793,\n    \"zero\": 0.0\n  },\n  \"predictive\": {\n    \"es\": 26100000.0,\n    \"exceedance\": 0.147,\n    \"mean\": 5886000.0,\n    \"n\": 2000,\n    \"var\": 18000000.0,\n    \"zero\": 0.538\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Parámetros y predictiva",
+    "lab": "L15-incertidumbre"
+  },
+  {
+    "command": "python3 -B codigo/demo.py tratamiento",
+    "exit": 0,
+    "stdout": "{\n  \"annual_net\": 2132000.0,\n  \"current_ale\": 5400000.0,\n  \"npv\": 2301968.4447783614,\n  \"target_ale\": 2268000.0\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Costo y VAN hipotético",
+    "lab": "L16-tratamiento"
+  },
+  {
+    "command": "python3 -B codigo/demo.py cartera",
+    "exit": 0,
+    "stdout": "{\n  \"infeasible\": null,\n  \"with_constraint\": {\n    \"benefit\": 5,\n    \"chosen\": [\n      \"obligatorio\",\n      \"A\"\n    ],\n    \"cost\": 5\n  },\n  \"without_constraint\": {\n    \"benefit\": 10,\n    \"chosen\": [\n      \"A\",\n      \"B\"\n    ],\n    \"cost\": 5\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Enumeración bajo restricciones",
+    "lab": "L17-cartera"
+  },
+  {
+    "command": "python3 -B codigo/demo.py transferencia",
+    "exit": 0,
+    "stdout": "{\n  \"loss_0\": {\n    \"payout\": 0,\n    \"retained_plus_premium\": 300000.0\n  },\n  \"loss_8\": {\n    \"payout\": 5000000.0,\n    \"retained_plus_premium\": 3300000.0\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Deducible, cobertura y prima",
+    "lab": "L18-transferencia"
+  },
+  {
+    "command": "python3 -B codigo/demo.py aceptacion",
+    "exit": 0,
+    "stdout": "{\n  \"eligible\": {\n    \"reasons\": [],\n    \"result\": \"CANDIDATO_A_REVISION\"\n  },\n  \"expired\": {\n    \"reasons\": [\n      \"vigencia\"\n    ],\n    \"result\": \"HOLD\"\n  },\n  \"unknown\": {\n    \"reasons\": [\n      \"crítico no probado\"\n    ],\n    \"result\": \"HOLD\"\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Autoridad, plazo y evidencia",
+    "lab": "L19-aceptacion"
+  },
+  {
+    "command": "python3 -B codigo/demo.py ledger",
+    "exit": 0,
+    "stdout": "{\n  \"conflict\": \"conflicto de versión\",\n  \"events\": [\n    [\n      \"R01\",\n      2,\n      \"IDENTIFICADO\",\n      \"EVALUADO\",\n      \"actor_aula\",\n      \"criterio\"\n    ]\n  ],\n  \"invalid\": \"transición inválida\",\n  \"risk\": [\n    [\n      \"R01\",\n      2,\n      \"EVALUADO\"\n    ]\n  ]\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Versiones y transacciones SQLite",
+    "lab": "L20-ledger"
+  },
+  {
+    "command": "python3 -B codigo/demo.py curva-bia",
+    "exit": 0,
+    "stdout": "{\n  \"at_2h\": 300000.0,\n  \"at_8h\": 2700000.0\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Impacto por tramos",
+    "lab": "L21-curva-bia"
+  },
+  {
+    "command": "python3 -B codigo/demo.py objetivos",
+    "exit": 0,
+    "stdout": "{\n  \"late\": {\n    \"capacity\": 120,\n    \"rpo\": 10,\n    \"rto\": 200,\n    \"state\": \"FAIL\"\n  },\n  \"pass\": {\n    \"capacity\": 120,\n    \"rpo\": 10,\n    \"rto\": 150,\n    \"state\": \"PASS\"\n  },\n  \"unknown\": {\n    \"capacity\": 120,\n    \"rpo\": null,\n    \"rto\": 150,\n    \"state\": \"UNKNOWN\"\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Medición RTO, RPO y capacidad",
+    "lab": "L22-objetivos"
+  },
+  {
+    "command": "python3 -B codigo/demo.py grafo",
+    "exit": 0,
+    "stdout": "{\n  \"finish\": {\n    \"api\": 3.0,\n    \"db\": 2.5,\n    \"identidad\": 1.5,\n    \"objetos\": 2.0,\n    \"red\": 0.5,\n    \"validacion\": 3.5\n  },\n  \"hours\": 3.5,\n  \"order\": [\n    \"red\",\n    \"db\",\n    \"identidad\",\n    \"objetos\",\n    \"api\",\n    \"validacion\"\n  ],\n  \"path\": [\n    \"red\",\n    \"db\",\n    \"api\",\n    \"validacion\"\n  ],\n  \"serial_hours\": 6.0\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Ruta crítica y dependencias",
+    "lab": "L23-grafo"
+  },
+  {
+    "command": "python3 -B codigo/demo.py backlog",
+    "exit": 0,
+    "stdout": "{\n  \"extra\": {\n    \"clear_hours\": 4.0,\n    \"pending\": 400\n  },\n  \"insufficient\": {\n    \"clear_hours\": null,\n    \"pending\": 400\n  },\n  \"intervals\": [\n    {\n      \"pending\": 300,\n      \"processed\": 200\n    },\n    {\n      \"pending\": 100,\n      \"processed\": 300\n    },\n    {\n      \"pending\": 0,\n      \"processed\": 200\n    }\n  ],\n  \"needed_4h\": 200.0,\n  \"normal\": {\n    \"clear_hours\": 20.0,\n    \"pending\": 400\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Recuperación del atraso",
+    "lab": "L24-backlog"
+  },
+  {
+    "command": "python3 -B codigo/demo.py estrategias",
+    "exit": 0,
+    "stdout": "[\n  {\n    \"cost\": 5,\n    \"id\": \"warm\",\n    \"independent\": true,\n    \"rpo\": 0.25,\n    \"rto\": 3\n  }\n]",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Filtro de alternativas de continuidad",
+    "lab": "L25-estrategias"
+  },
+  {
+    "command": "python3 -B codigo/demo.py restore",
+    "exit": 0,
+    "stdout": "{\n  \"changed_object\": {\n    \"integrity\": \"ok\",\n    \"mismatched\": [\n      \"B\"\n    ],\n    \"missing\": [],\n    \"state\": \"FAIL\"\n  },\n  \"coherent\": {\n    \"integrity\": \"ok\",\n    \"mismatched\": [],\n    \"missing\": [],\n    \"state\": \"PASS\"\n  },\n  \"missing_object\": {\n    \"integrity\": \"ok\",\n    \"mismatched\": [],\n    \"missing\": [\n      \"B\"\n    ],\n    \"state\": \"FAIL\"\n  },\n  \"restored_rows\": 2,\n  \"source_rows\": 3\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Consistencia DB-objetos, SQLite real",
+    "lab": "L26-restore"
+  },
+  {
+    "command": "python3 -B codigo/demo.py ejercicio",
+    "exit": 0,
+    "stdout": "{\n  \"applicable\": 5,\n  \"blockers\": [\n    \"T01\",\n    \"T02\",\n    \"T04\"\n  ],\n  \"conclusive\": 2,\n  \"coverage\": 0.4,\n  \"decision\": \"HOLD\",\n  \"pass_applicable\": 0.2,\n  \"pass_conclusive\": 0.5,\n  \"passed\": 1\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Gate de ejercicio y cobertura",
+    "lab": "L27-ejercicio"
+  },
+  {
+    "command": "python3 -B codigo/demo.py kri",
+    "exit": 0,
+    "stdout": "{\n  \"breach\": {\n    \"state\": \"BREACH\",\n    \"value\": 0.99\n  },\n  \"na\": {\n    \"state\": \"NA\",\n    \"value\": null\n  },\n  \"ok\": {\n    \"state\": \"OK\",\n    \"value\": 1.0\n  },\n  \"unknown\": {\n    \"state\": \"UNKNOWN\",\n    \"value\": null\n  }\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Semáforo, frescura y denominador",
+    "lab": "L28-kri"
+  },
+  {
+    "command": "python3 -B codigo/demo.py cobertura",
+    "exit": 0,
+    "stdout": "{\n  \"applicable\": 100,\n  \"conclusive\": 10,\n  \"coverage\": 0.1,\n  \"pass_applicable\": 0.08,\n  \"pass_conclusive\": 0.8,\n  \"passed\": 8\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Indicadores separados",
+    "lab": "L29-cobertura"
+  },
+  {
+    "command": "python3 -B codigo/demo.py terceros",
+    "exit": 0,
+    "stdout": "{\n  \"coverage\": 0.6666666666666666,\n  \"critical\": [\n    \"responsabilidad crítica\"\n  ],\n  \"observed_score\": 0.925,\n  \"state\": \"HOLD\",\n  \"unknown\": [\n    \"responsabilidad crítica\"\n  ]\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Score, cobertura y criterio obligatorio",
+    "lab": "L30-terceros"
+  },
+  {
+    "command": "python3 -B codigo/demo.py soa",
+    "exit": 0,
+    "stdout": "{\n  \"invalid_links\": [],\n  \"unjustified_exclusion\": [\n    \"C05\"\n  ],\n  \"unmapped\": [],\n  \"unproven\": [\n    \"C01\",\n    \"C02\",\n    \"C03\",\n    \"C04\"\n  ]\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Trazabilidad de SoA local",
+    "lab": "L31-soa"
+  },
+  {
+    "command": "python3 -B codigo/demo.py documentos",
+    "exit": 0,
+    "stdout": "{\n  \"due\": [\n    \"P1\"\n  ],\n  \"missing_owner_or_approval\": [\n    \"P1\"\n  ],\n  \"multiple_active\": [\n    \"P1\"\n  ]\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Control de versiones de registros",
+    "lab": "L32-documentos"
+  },
+  {
+    "command": "python3 -B codigo/demo.py acciones",
+    "exit": 0,
+    "stdout": "{\n  \"bad\": \"INVALID_CLOSURE\",\n  \"overdue\": \"OVERDUE\",\n  \"verified\": \"CLOSED_VERIFIED\"\n}",
+    "stderr": "",
+    "category": "Demo",
+    "meaning": "Estado y retest de acciones",
+    "lab": "L33-acciones"
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import any_event; print(any_event(3))'",
+    "exit": 0,
+    "stdout": "0.950212931632136",
+    "stderr": "",
+    "category": "Frecuencia",
+    "meaning": "λ=3: probabilidad de al menos uno, no 300%."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import rate_for; print(rate_for(.2))'",
+    "exit": 0,
+    "stdout": "0.22314355131420976",
+    "stderr": "",
+    "category": "Frecuencia",
+    "meaning": "Tasa anual bajo Poisson."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import any_event,rate_for; print(any_event(rate_for(.2),.25))'",
+    "exit": 0,
+    "stdout": "0.05425839099682419",
+    "stderr": "",
+    "category": "Frecuencia",
+    "meaning": "Probabilidad trimestral."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import any_event; print(any_event(.2*12))'",
+    "exit": 0,
+    "stdout": "0.9092820467105875",
+    "stderr": "",
+    "category": "Frecuencia",
+    "meaning": "Tasa mensual convertida al año."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import zero_poisson; print(zero_poisson(10))'",
+    "exit": 0,
+    "stdout": "0.2995732273553991",
+    "stderr": "",
+    "category": "Incertidumbre",
+    "meaning": "Límite unilateral con cero eventos y 10 años."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import zero_binomial; print(zero_binomial(1000))'",
+    "exit": 0,
+    "stdout": "0.002991249545095296",
+    "stderr": "",
+    "category": "Incertidumbre",
+    "meaning": "Cero fallos en 1000 ensayos iid."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import beta_update; print(beta_update(1,1,20,2))'",
+    "exit": 0,
+    "stdout": "{'a': 3, 'b': 19, 'mean': 0.13636363636363635, 'sd': 0.07155678652265483}",
+    "stderr": "",
+    "category": "Incertidumbre",
+    "meaning": "Media posterior con dos fallas."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import cost_event; print(cost_event(8,120,.9,1500,24,18000,750000))'",
+    "exit": 0,
+    "stdout": "{'lost_margin': 143999.99999999997, 'extra_labor': 432000, 'external': 750000, 'penalty': 0, 'total': 1326000.0}",
+    "stderr": "",
+    "category": "Impacto",
+    "meaning": "Margen perdido vs costos adicionales."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import triangle; print(triangle(2,5,40))'",
+    "exit": 0,
+    "stdout": "(15.666666666666666, 74.38888888888889)",
+    "stderr": "",
+    "category": "Impacto",
+    "meaning": "Efecto del máximo en severidad."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import lognormal_params; print(lognormal_params(5,25.9))'",
+    "exit": 0,
+    "stdout": "{'mu_log': 1.6094379124341003, 'sigma_log': 0.9999704711232145, 'mean': 8.243362936252268}",
+    "stderr": "",
+    "category": "Impacto",
+    "meaning": "Parámetros a partir de mediana y p95."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import discrete_mean; print(discrete_mean([(1,.7),(10,.25),(80,.05)]))'",
+    "exit": 0,
+    "stdout": "7.2",
+    "stderr": "",
+    "category": "Impacto",
+    "meaning": "Mezcla de pérdidas."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import compound_moments; print(compound_moments(.6,9e6,15.5e12))'",
+    "exit": 0,
+    "stdout": "{'ale': 5400000.0, 'variance': 57900000000000.0}",
+    "stderr": "",
+    "category": "ALE",
+    "meaning": "ALE y varianza CLP²."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import compound_moments; print(compound_moments(.6,9e6,0))'",
+    "exit": 0,
+    "stdout": "{'ale': 5400000.0, 'variance': 48600000000000.0}",
+    "stderr": "",
+    "category": "ALE",
+    "meaning": "Varianza por frecuencia aunque severidad fija."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import simulate,tail; print(tail(simulate(.6,2e6,5e6,20e6,20000,31)))'",
+    "exit": 0,
+    "stdout": "{'n': 20000, 'mean': 5447222.492135293, 'var': 20757613.21601124, 'es': 27049223.46749291, 'exceedance': 0.0549, 'zero': 0.54605}",
+    "stderr": "",
+    "category": "Monte Carlo",
+    "meaning": "Variación por seed."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import simulate,tail; print(tail(simulate(.36,1.4e6,3.5e6,14e6,20000,30),.95,20e6))'",
+    "exit": 0,
+    "stdout": "{'n': 20000, 'mean': 2254123.960901066, 'var': 10976062.705590669, 'es': 14393648.173198752, 'exceedance': 0.00385, 'zero': 0.69775}",
+    "stderr": "",
+    "category": "Monte Carlo",
+    "meaning": "Simulación objetivo de tratamiento."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import simulate,tail; print(tail(simulate(0,2,5,20,100,30)))'",
+    "exit": 0,
+    "stdout": "{'n': 100, 'mean': 0.0, 'var': 0, 'es': 0.0, 'exceedance': 0.0, 'zero': 1.0}",
+    "stderr": "",
+    "category": "Monte Carlo",
+    "meaning": "Todos ceros."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import tail; print(tail([0,0,1,3,10],.8,3))'",
+    "exit": 0,
+    "stdout": "{'n': 5, 'mean': 2.8, 'var': 3, 'es': 10.0, 'exceedance': 0.2, 'zero': 0.4}",
+    "stderr": "",
+    "category": "Cola",
+    "meaning": "VaR/ES con frontera exacta."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import tail; print(tail([0,0,1,3,10],.9,3))'",
+    "exit": 0,
+    "stdout": "{'n': 5, 'mean': 2.8, 'var': 10, 'es': 10.0, 'exceedance': 0.2, 'zero': 0.4}",
+    "stderr": "",
+    "category": "Cola",
+    "meaning": "Masa de cola fraccional."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import wilson; print(wilson(1089,20000))'",
+    "exit": 0,
+    "stdout": "[0.05139003546491438, 0.05768108786468045]",
+    "stderr": "",
+    "category": "Cola",
+    "meaning": "Intervalo numérico de excedencia."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import dependence; print(dependence(.1,.08))'",
+    "exit": 0,
+    "stdout": "{'conditional': 0.02173913043478261, 'none': 0.8804347826086957, 'one': 0.03913043478260869, 'both': 0.08043478260869566, 'mean': 2000000.0}",
+    "stderr": "",
+    "category": "Dependencia",
+    "meaning": "Causa común, misma marginal."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import common_failure; print(common_failure(.1,.2,.2))'",
+    "exit": 0,
+    "stdout": "0.21600000000000003",
+    "stderr": "",
+    "category": "Dependencia",
+    "meaning": "Barreras con 20% de causa común."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import sensitivity; print(sensitivity(.6,9e6,(.2,1.2),(2e6,25e6)))'",
+    "exit": 0,
+    "stdout": "[{'factor': 'severity', 'low': 1200000.0, 'high': 15000000.0}, {'factor': 'rate', 'low': 1800000.0, 'high': 10800000.0}]",
+    "stderr": "",
+    "category": "Sensibilidad",
+    "meaning": "Nueva amplitud de rangos."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import treatment; print(treatment(.6,9e6,.4,.3,2e6,3e6,3,.1))'",
+    "exit": 0,
+    "stdout": "{'current_ale': 5400000.0, 'target_ale': 2268000.0, 'annual_net': 1132000.0, 'npv': -184883.54620586056}",
+    "stderr": "",
+    "category": "Tratamiento",
+    "meaning": "Costo anual más alto."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from cuantitativo import transfer; print(transfer(15e6,1e6,5e6,.3e6))'",
+    "exit": 0,
+    "stdout": "{'payout': 5000000.0, 'retained_plus_premium': 10300000.0}",
+    "stderr": "",
+    "category": "Transferencia",
+    "meaning": "Pérdida por encima de cobertura."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from continuidad import bia_curve; print(bia_curve(4,[(1,100000),(4,200000),(24,500000)]))'",
+    "exit": 0,
+    "stdout": "700000.0",
+    "stderr": "",
+    "category": "Continuidad",
+    "meaning": "Impacto acumulado a 4h."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from continuidad import objectives; print(objectives(600,570,750,120,180,15,100,\"PASS\"))'",
+    "exit": 0,
+    "stdout": "{'rto': 150, 'rpo': 30, 'capacity': 120, 'state': 'FAIL'}",
+    "stderr": "",
+    "category": "Continuidad",
+    "meaning": "FAIL por RPO."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from continuidad import backlog; print(backlog(100,90,4))'",
+    "exit": 0,
+    "stdout": "{'pending': 400, 'clear_hours': None}",
+    "stderr": "",
+    "category": "Continuidad",
+    "meaning": "Capacidad menor que llegada."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from continuidad import capacity_needed; print(capacity_needed(400,100,2))'",
+    "exit": 0,
+    "stdout": "300.0",
+    "stderr": "",
+    "category": "Continuidad",
+    "meaning": "Capacidad necesaria para dos horas."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'print(120*1024/30/60)'",
+    "exit": 0,
+    "stdout": "68.26666666666667",
+    "stderr": "",
+    "category": "Continuidad",
+    "meaning": "Tiempo mínimo transferencia de 120 GiB a 30 MiB/s."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from gobierno import probability_class; print([probability_class(x) for x in [0,.0099,.01,.05,.2,.5,1,None]])'",
+    "exit": 0,
+    "stdout": "[1, 1, 2, 3, 4, 5, 5, None]",
+    "stderr": "",
+    "category": "Gobierno",
+    "meaning": "Fronteras ordinales."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from gobierno import coverage; print(coverage([\"PASS\"]*8+[\"FAIL\"]*2+[\"NA\"]*90))'",
+    "exit": 0,
+    "stdout": "{'applicable': 10, 'conclusive': 10, 'passed': 8, 'coverage': 1.0, 'pass_applicable': 0.8, 'pass_conclusive': 0.8}",
+    "stderr": "",
+    "category": "Gobierno",
+    "meaning": "Solo cuando NA está justificado."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from gobierno import kri; print(kri(0,0,.95,\"min\",\"2026-12-26\",\"2026-12-26\",7))'",
+    "exit": 0,
+    "stdout": "{'value': None, 'state': 'NA'}",
+    "stderr": "",
+    "category": "Gobierno",
+    "meaning": "Población vacía: NA."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'from gobierno import kri; print(kri(None,None,.95,\"min\",\"2026-12-26\",\"2026-12-26\",7))'",
+    "exit": 0,
+    "stdout": "{'value': None, 'state': 'UNKNOWN'}",
+    "stderr": "",
+    "category": "Gobierno",
+    "meaning": "Falta evidencia: UNKNOWN."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'import json; from pathlib import Path; x=json.loads(Path(\"fixtures/integrador-resultado.json\").read_text()); print(x[\"blockers\"])'",
+    "exit": 0,
+    "stdout": "['criterios críticos o no verificados', 'continuidad no demostrada', 'proveedor pendiente', 'SoA local incompleta', 'límite cuantitativo requiere revisión']",
+    "stderr": "",
+    "category": "Consultas",
+    "meaning": "Bloqueos del expediente observado."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'import json; from pathlib import Path; x=json.loads(Path(\"fixtures/caso.json\").read_text()); print([r[\"id\"] for r in x[\"risks\"] if r[\"critical\"]])'",
+    "exit": 0,
+    "stdout": "['R01', 'R02', 'R04']",
+    "stderr": "",
+    "category": "Consultas",
+    "meaning": "Riesgos críticos hipotéticos."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'import csv; print(list(csv.DictReader(open(\"plantillas/04-riesgos.csv\",encoding=\"utf8\"),delimiter=\";\")))'",
+    "exit": 0,
+    "stdout": "[{'id': 'R01', 'objetivo': 'Separación', 'causa': 'Error asociación', 'evento': 'Acceso cruzado', 'consecuencia': 'Exposición', 'horizonte': '12 meses', 'unidad': 'evento', 'inherente': 'Desconocido', 'actual': 'UNKNOWN', 'objetivo_riesgo': 'Sin acceso indebido', 'incertidumbre': 'No probado', 'dueno': 'Dueño documental', 'estado': 'Evaluado', 'revision': '2027-01-05'}]",
+    "stderr": "",
+    "category": "Consultas",
+    "meaning": "Leer CSV UTF-8 de aula."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'import csv; from pathlib import Path; print([(p.name,len(list(csv.reader(p.open(encoding=\"utf8\"),delimiter=\";\")))) for p in sorted(Path(\"plantillas\").glob(\"*.csv\"))])'",
+    "exit": 0,
+    "stdout": "[('01-alcance.csv', 2), ('02-raci.csv', 2), ('03-activos.csv', 2), ('04-riesgos.csv', 2), ('05-modelo-cuantitativo.csv', 2), ('06-tratamiento.csv', 2), ('07-aceptacion.csv', 2), ('08-bia.csv', 2), ('09-dependencias.csv', 2), ('10-runbook.csv', 2), ('11-ejercicio.csv', 2), ('12-decisiones-crisis.csv', 2), ('13-kri.csv', 2), ('14-terceros.csv', 2), ('15-soa.csv', 2), ('16-mapeo.csv', 2), ('17-documentos.csv', 2), ('18-cambios.csv', 2), ('19-revision-direccion.csv', 2), ('20-acciones.csv', 2)]",
+    "stderr": "",
+    "category": "Consultas",
+    "meaning": "Filas por plantilla."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'import hashlib; from pathlib import Path; print(hashlib.sha256(Path(\"fixtures/caso.json\").read_bytes()).hexdigest())'",
+    "exit": 0,
+    "stdout": "8d739073bc0fbb041a1363dc495501dbde5fa930deb3e579a95526f291ee9b83",
+    "stderr": "",
+    "category": "Consultas",
+    "meaning": "Huella del fixture, no autoría."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'import sqlite3; print(sqlite3.sqlite_version)'",
+    "exit": 0,
+    "stdout": "3.55.0",
+    "stderr": "",
+    "category": "Consultas",
+    "meaning": "Versión del motor realmente usado."
+  },
+  {
+    "command": "PYTHONPATH=codigo python3 -B -c 'import platform; print(platform.python_version())'",
+    "exit": 0,
+    "stdout": "3.12.16",
+    "stderr": "",
+    "category": "Consultas",
+    "meaning": "Versión de Python."
+  },
+  {
+    "command": "python3 --version",
+    "exit": 0,
+    "stdout": "Python 3.12.16",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Versión intérprete"
+  },
+  {
+    "command": "python3 -B codigo/demo.py --help",
+    "exit": 0,
+    "stdout": "usage: demo.py [-h]\n               {trazabilidad,matriz,barreras,frecuencia,cero-observados,bayes,perdidas,ale,distribuciones,monte-carlo,cola,convergencia,dependencia,sensibilidad,incertidumbre,tratamiento,cartera,transferencia,aceptacion,ledger,curva-bia,objetivos,grafo,backlog,estrategias,restore,ejercicio,kri,cobertura,terceros,soa,documentos,acciones,all}\n\n33 prácticas distintas; JSON reproducible. Ejecutar desde cualquier\ndirectorio.\n\npositional arguments:\n  {trazabilidad,matriz,barreras,frecuencia,cero-observados,bayes,perdidas,ale,distribuciones,monte-carlo,cola,convergencia,dependencia,sensibilidad,incertidumbre,tratamiento,cartera,transferencia,aceptacion,ledger,curva-bia,objetivos,grafo,backlog,estrategias,restore,ejercicio,kri,cobertura,terceros,soa,documentos,acciones,all}\n\noptions:\n  -h, --help            show this help message and exit",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Opciones válidas"
+  },
+  {
+    "command": "python3 -B codigo/demo.py all",
+    "exit": 0,
+    "stdout": "{\n  \"acciones\": {\n    \"bad\": \"INVALID_CLOSURE\",\n    \"overdue\": \"OVERDUE\",\n    \"verified\": \"CLOSED_VERIFIED\"\n  },\n  \"aceptacion\": {\n    \"eligible\": {\n      \"reasons\": [],\n      \"result\": \"CANDIDATO_A_REVISION\"\n    },\n    \"expired\": {\n      \"reasons\": [\n        \"vigencia\"\n      ],\n      \"result\": \"HOLD\"\n    },\n    \"unknown\": {\n      \"reasons\": [\n        \"crítico no probado\"\n      ],\n      \"result\": \"HOLD\"\n    }\n  },\n  \"ale\": {\n    \"ale\": 5400000.0,\n    \"severity_mean\": 9000000.0,\n    \"severity_variance\": 15500000000000.0,\n    \"variance\": 57900000000000.0\n  },\n  \"backlog\": {\n    \"extra\": {\n      \"clear_hours\": 4.0,\n      \"pending\": 400\n    },\n    \"insufficient\": {\n      \"clear_hours\": null,\n      \"pending\": 400\n    },\n    \"intervals\": [\n      {\n        \"pending\": 300,\n        \"processed\": 200\n      },\n      {\n        \"pending\": 100,\n        \"processed\": 300\n      },\n      {\n        \"pending\": 0,\n        \"processed\": 200\n      }\n    ],\n    \"needed_4h\": 200.0,\n    \"normal\": {\n      \"clear_hours\": 20.0,\n      \"pending\": 400\n    }\n  },\n  \"barreras\": {\n    \"common\": 0.069,\n    \"independent\": 0.020000000000000004\n  },\n  \"bayes\": {\n    \"posterior_p_gt_10pct\": 0.10941898913151242,\n    \"prior_2_8\": {\n      \"a\": 2,\n      \"b\": 28,\n      \"mean\": 0.06666666666666667,\n      \"sd\": 0.04480143366881647\n    },\n    \"uniform\": {\n      \"a\": 1,\n      \"b\": 21,\n      \"mean\": 0.045454545454545456,\n      \"sd\": 0.04343332208663223\n    }\n  },\n  \"cartera\": {\n    \"infeasible\": null,\n    \"with_constraint\": {\n      \"benefit\": 5,\n      \"chosen\": [\n        \"obligatorio\",\n        \"A\"\n      ],\n      \"cost\": 5\n    },\n    \"without_constraint\": {\n      \"benefit\": 10,\n      \"chosen\": [\n        \"A\",\n        \"B\"\n      ],\n      \"cost\": 5\n    }\n  },\n  \"cero-observados\": {\n    \"binomial_100\": 0.029513049607039932,\n    \"poisson_3yr\": 0.9985774245179969,\n    \"poisson_half\": 1.9971548490359938\n  },\n  \"cobertura\": {\n    \"applicable\": 100,\n    \"conclusive\": 10,\n    \"coverage\": 0.1,\n    \"pass_applicable\": 0.08,\n    \"pass_conclusive\": 0.8,\n    \"passed\": 8\n  },\n  \"cola\": {\n    \"es\": 7.666666666666667,\n    \"exceedance\": 0.2,\n    \"mean\": 2.8,\n    \"n\": 5,\n    \"var\": 3,\n    \"zero\": 0.4\n  },\n  \"convergencia\": [\n    {\n      \"es95\": 27110778.58443766,\n      \"mean\": 5333179.218502916,\n      \"n\": 1000,\n      \"p_exceed\": 0.056,\n      \"se_mean\": 243866.7246546341,\n      \"var95\": 20735513.117148645,\n      \"wilson\": [\n        0.043374813385442,\n        0.07202334814973096\n      ]\n    },\n    {\n      \"es95\": 26540575.373331472,\n      \"mean\": 5284103.61800109,\n      \"n\": 5000,\n      \"p_exceed\": 0.052,\n      \"se_mean\": 106320.0757863848,\n      \"var95\": 20277796.852482215,\n      \"wilson\": [\n        0.04618252452365877,\n        0.058505336419112416\n      ]\n    },\n    {\n      \"es95\": 26901852.869874522,\n      \"mean\": 5338344.4629214145,\n      \"n\": 20000,\n      \"p_exceed\": 0.05445,\n      \"se_mean\": 53767.31501991192,\n      \"var95\": 20712901.1075794,\n      \"wilson\": [\n        0.05139003546491438,\n        0.05768108786468045\n      ]\n    }\n  ],\n  \"curva-bia\": {\n    \"at_2h\": 300000.0,\n    \"at_8h\": 2700000.0\n  },\n  \"dependencia\": {\n    \"0\": {\n      \"both\": 0.010000000000000002,\n      \"conditional\": 0.1,\n      \"mean\": 2000000.0,\n      \"none\": 0.81,\n      \"one\": 0.18\n    },\n    \"0.06\": {\n      \"both\": 0.06170212765957447,\n      \"conditional\": 0.042553191489361715,\n      \"mean\": 2000000.0,\n      \"none\": 0.8617021276595744,\n      \"one\": 0.07659574468085108\n    },\n    \"0.1\": {\n      \"both\": 0.1,\n      \"conditional\": 0.0,\n      \"mean\": 2000000.0,\n      \"none\": 0.9,\n      \"one\": 0.0\n    }\n  },\n  \"distribuciones\": {\n    \"discrete_mean\": 7.2,\n    \"lognormal\": {\n      \"mean\": 8.243362936252268,\n      \"mu_log\": 1.6094379124341003,\n      \"sigma_log\": 0.9999704711232145\n    },\n    \"triangle\": [\n      9.0,\n      15.5\n    ]\n  },\n  \"documentos\": {\n    \"due\": [\n      \"P1\"\n    ],\n    \"missing_owner_or_approval\": [\n      \"P1\"\n    ],\n    \"multiple_active\": [\n      \"P1\"\n    ]\n  },\n  \"ejercicio\": {\n    \"applicable\": 5,\n    \"blockers\": [\n      \"T01\",\n      \"T02\",\n      \"T04\"\n    ],\n    \"conclusive\": 2,\n    \"coverage\": 0.4,\n    \"decision\": \"HOLD\",\n    \"pass_applicable\": 0.2,\n    \"pass_conclusive\": 0.5,\n    \"passed\": 1\n  },\n  \"estrategias\": [\n    {\n      \"cost\": 5,\n      \"id\": \"warm\",\n      \"independent\": true,\n      \"rpo\": 0.25,\n      \"rto\": 3\n    }\n  ],\n  \"frecuencia\": {\n    \"invalid\": \"p=1 no tiene tasa finita\",\n    \"lambda_p20\": 0.22314355131420976,\n    \"p_lambda_half\": 0.3934693402873666,\n    \"p_quarter\": 0.05425839099682419\n  },\n  \"grafo\": {\n    \"finish\": {\n      \"api\": 3.0,\n      \"db\": 2.5,\n      \"identidad\": 1.5,\n      \"objetos\": 2.0,\n      \"red\": 0.5,\n      \"validacion\": 3.5\n    },\n    \"hours\": 3.5,\n    \"order\": [\n      \"red\",\n      \"db\",\n      \"identidad\",\n      \"objetos\",\n      \"api\",\n      \"validacion\"\n    ],\n    \"path\": [\n      \"red\",\n      \"db\",\n      \"api\",\n      \"validacion\"\n    ],\n    \"serial_hours\": 6.0\n  },\n  \"incertidumbre\": {\n    \"conditional_ale\": {\n      \"es\": 9799630.16472277,\n      \"exceedance\": 0.015,\n      \"mean\": 5984696.066687303,\n      \"n\": 2000,\n      \"var\": 9232735.092184793,\n      \"zero\": 0.0\n    },\n    \"predictive\": {\n      \"es\": 26100000.0,\n      \"exceedance\": 0.147,\n      \"mean\": 5886000.0,\n      \"n\": 2000,\n      \"var\": 18000000.0,\n      \"zero\": 0.538\n    }\n  },\n  \"kri\": {\n    \"breach\": {\n      \"state\": \"BREACH\",\n      \"value\": 0.99\n    },\n    \"na\": {\n      \"state\": \"NA\",\n      \"value\": null\n    },\n    \"ok\": {\n      \"state\": \"OK\",\n      \"value\": 1.0\n    },\n    \"unknown\": {\n      \"state\": \"UNKNOWN\",\n      \"value\": null\n    }\n  },\n  \"ledger\": {\n    \"conflict\": \"conflicto de versión\",\n    \"events\": [\n      [\n        \"R01\",\n        2,\n        \"IDENTIFICADO\",\n        \"EVALUADO\",\n        \"actor_aula\",\n        \"criterio\"\n      ]\n    ],\n    \"invalid\": \"transición inválida\",\n    \"risk\": [\n      [\n        \"R01\",\n        2,\n        \"EVALUADO\"\n      ]\n    ]\n  },\n  \"matriz\": {\n    \"cases\": [\n      {\n        \"p_class\": 1,\n        \"priority\": \"A\"\n      },\n      {\n        \"p_class\": 2,\n        \"priority\": \"A\"\n      },\n      {\n        \"p_class\": 5,\n        \"priority\": \"A\"\n      },\n      {\n        \"p_class\": null,\n        \"priority\": \"UNKNOWN\"\n      },\n      {\n        \"p_class\": 1,\n        \"priority\": \"HOLD\"\n      }\n    ],\n    \"invalid\": false,\n    \"matrix\": [\n      \"BBBMM\",\n      \"BBMMA\",\n      \"BMMAA\",\n      \"MAACC\",\n      \"AACCC\"\n    ],\n    \"valid\": true\n  },\n  \"monte-carlo\": {\n    \"es\": 26901852.869874522,\n    \"exceedance\": 0.05445,\n    \"expected\": 5400000.0,\n    \"mean\": 5338344.4629214145,\n    \"n\": 20000,\n    \"pzero_theory\": 0.5488116360940265,\n    \"seed\": 30,\n    \"var\": 20712901.1075794,\n    \"zero\": 0.55615\n  },\n  \"objetivos\": {\n    \"late\": {\n      \"capacity\": 120,\n      \"rpo\": 10,\n      \"rto\": 200,\n      \"state\": \"FAIL\"\n    },\n    \"pass\": {\n      \"capacity\": 120,\n      \"rpo\": 10,\n      \"rto\": 150,\n      \"state\": \"PASS\"\n    },\n    \"unknown\": {\n      \"capacity\": 120,\n      \"rpo\": null,\n      \"rto\": 150,\n      \"state\": \"UNKNOWN\"\n    }\n  },\n  \"perdidas\": {\n    \"external\": 750000,\n    \"extra_labor\": 432000,\n    \"lost_margin\": 360000.0,\n    \"penalty\": 500000,\n    \"total\": 2042000.0\n  },\n  \"restore\": {\n    \"changed_object\": {\n      \"integrity\": \"ok\",\n      \"mismatched\": [\n        \"B\"\n      ],\n      \"missing\": [],\n      \"state\": \"FAIL\"\n    },\n    \"coherent\": {\n      \"integrity\": \"ok\",\n      \"mismatched\": [],\n      \"missing\": [],\n      \"state\": \"PASS\"\n    },\n    \"missing_object\": {\n      \"integrity\": \"ok\",\n      \"mismatched\": [],\n      \"missing\": [\n        \"B\"\n      ],\n      \"state\": \"FAIL\"\n    },\n    \"restored_rows\": 2,\n    \"source_rows\": 3\n  },\n  \"sensibilidad\": [\n    {\n      \"factor\": \"rate\",\n      \"high\": 10800000.0,\n      \"low\": 1800000.0\n    },\n    {\n      \"factor\": \"severity\",\n      \"high\": 9000000.0,\n      \"low\": 3600000.0\n    }\n  ],\n  \"soa\": {\n    \"invalid_links\": [],\n    \"unjustified_exclusion\": [\n      \"C05\"\n    ],\n    \"unmapped\": [],\n    \"unproven\": [\n      \"C01\",\n      \"C02\",\n      \"C03\",\n      \"C04\"\n    ]\n  },\n  \"terceros\": {\n    \"coverage\": 0.6666666666666666,\n    \"critical\": [\n      \"responsabilidad crítica\"\n    ],\n    \"observed_score\": 0.925,\n    \"state\": \"HOLD\",\n    \"unknown\": [\n      \"responsabilidad crítica\"\n    ]\n  },\n  \"transferencia\": {\n    \"loss_0\": {\n      \"payout\": 0,\n      \"retained_plus_premium\": 300000.0\n    },\n    \"loss_8\": {\n      \"payout\": 5000000.0,\n      \"retained_plus_premium\": 3300000.0\n    }\n  },\n  \"tratamiento\": {\n    \"annual_net\": 2132000.0,\n    \"current_ale\": 5400000.0,\n    \"npv\": 2301968.4447783614,\n    \"target_ale\": 2268000.0\n  },\n  \"trazabilidad\": {\n    \"invalid\": {\n      \"invalid_risks\": [\n        \"R99\"\n      ],\n      \"unmapped_assets\": [\n        \"A01\",\n        \"A02\",\n        \"A03\",\n        \"A04\"\n      ]\n    },\n    \"valid\": {\n      \"invalid_risks\": [],\n      \"unmapped_assets\": []\n    }\n  }\n}",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Repetición conjunta de 33 demos"
+  },
+  {
+    "command": "python3 -B codigo/integrador.py",
+    "exit": 0,
+    "stdout": "{\n  \"label\": \"EMPRESA DE AULA — datos completamente hipotéticos\",\n  \"loss\": {\n    \"n\": 20000,\n    \"mean\": 5338344.4629214145,\n    \"var\": 20712901.1075794,\n    \"es\": 26901852.869874522,\n    \"exceedance\": 0.05445,\n    \"zero\": 0.55615,\n    \"expected\": 5400000.0,\n    \"pzero_theory\": 0.5488116360940265,\n    \"seed\": 30,\n    \"wilson_mc\": [\n      0.05139003546491438,\n      0.05768108786468045\n    ],\n    \"limit\": 0.05,\n    \"status\": \"BREACH_MODEL\"\n  },\n  \"treatment\": {\n    \"current_ale\": 5400000.0,\n    \"target_ale\": 2268000.0,\n    \"annual_net\": 2132000.0,\n    \"npv\": 2301968.4447783614\n  },\n  \"critical_path\": {\n    \"order\": [\n      \"red\",\n      \"db\",\n      \"identidad\",\n      \"objetos\",\n      \"api\",\n      \"validacion\"\n    ],\n    \"finish\": {\n      \"red\": 0.5,\n      \"db\": 2.5,\n      \"identidad\": 1.5,\n      \"objetos\": 2.0,\n      \"api\": 3.0,\n      \"validacion\": 3.5\n    },\n    \"hours\": 3.5,\n    \"path\": [\n      \"red\",\n      \"db\",\n      \"api\",\n      \"validacion\"\n    ],\n    \"serial_hours\": 6.0\n  },\n  \"queue\": {\n    \"normal\": {\n      \"pending\": 400,\n      \"clear_hours\": 20.0\n    },\n    \"extra\": {\n      \"pending\": 400,\n      \"clear_hours\": 4.0\n    },\n    \"insufficient\": {\n      \"pending\": 400,\n      \"clear_hours\": null\n    },\n    \"needed_4h\": 200.0,\n    \"intervals\": [\n      {\n        \"processed\": 200,\n        \"pending\": 300\n      },\n      {\n        \"processed\": 300,\n        \"pending\": 100\n      },\n      {\n        \"processed\": 200,\n        \"pending\": 0\n      }\n    ]\n  },\n  \"continuity\": {\n    \"rto\": 150,\n    \"rpo\": 10,\n    \"capacity\": 120,\n    \"state\": \"UNKNOWN\"\n  },\n  \"exercise\": {\n    \"applicable\": 5,\n    \"conclusive\": 2,\n    \"passed\": 1,\n    \"coverage\": 0.4,\n    \"pass_applicable\": 0.2,\n    \"pass_conclusive\": 0.5,\n    \"blockers\": [\n      \"T01\",\n      \"T02\",\n      \"T04\"\n    ],\n    \"decision\": \"HOLD\"\n  },\n  \"vendor\": {\n    \"observed_score\": 0.925,\n    \"coverage\": 0.6666666666666666,\n    \"unknown\": [\n      \"responsabilidad crítica\"\n    ],\n    \"critical\": [\n      \"responsabilidad crítica\"\n    ],\n    \"state\": \"HOLD\"\n  },\n  \"soa\": {\n    \"invalid_links\": [],\n    \"unmapped\": [],\n    \"unjustified_exclusion\": [\n      \"C05\"\n    ],\n    \"unproven\": [\n      \"C01\",\n      \"C02\",\n      \"C03\",\n      \"C04\"\n    ]\n  },\n  \"trace\": {\n    \"invalid_risks\": [],\n    \"unmapped_assets\": []\n  },\n  \"blockers\": [\n    \"criterios críticos o no verificados\",\n    \"continuidad no demostrada\",\n    \"proveedor pendiente\",\n    \"SoA local incompleta\",\n    \"límite cuantitativo requiere revisión\"\n  ],\n  \"decision\": \"HOLD\",\n  \"limits\": \"resultados de modelo y SQLite local, no producción ni certificación\"\n}",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Expediente de caso de aula"
+  },
+  {
+    "command": "python3 -B codigo/gate.py",
+    "exit": 0,
+    "stdout": "{\n  \"local\": 33,\n  \"pending\": 38,\n  \"failed\": 0,\n  \"total\": 71,\n  \"decision\": \"PENDIENTE\",\n  \"rows\": [\n    {\n      \"id\": \"trazabilidad\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"matriz\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"barreras\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"frecuencia\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"cero-observados\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"bayes\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"perdidas\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"ale\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"distribuciones\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"monte-carlo\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"cola\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"convergencia\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"dependencia\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"sensibilidad\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"incertidumbre\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"tratamiento\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"cartera\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"transferencia\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"aceptacion\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"ledger\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"curva-bia\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"objetivos\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"grafo\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"backlog\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"estrategias\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"restore\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"ejercicio\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"kri\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"cobertura\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"terceros\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"soa\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"documentos\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"acciones\",\n      \"state\": \"PASA_LOCAL\"\n    },\n    {\n      \"id\": \"S01\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S02\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S03\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S04\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S05\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S06\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S07\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S08\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S09\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S10\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S11\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S12\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S13\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S14\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S15\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S16\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S17\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S18\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S19\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S20\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S21\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S22\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S23\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S24\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S25\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S26\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S27\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S28\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S29\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S30\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S31\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S32\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S33\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S34\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S35\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S36\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S37\",\n      \"state\": \"NO_EJECUTADO\"\n    },\n    {\n      \"id\": \"S38\",\n      \"state\": \"NO_EJECUTADO\"\n    }\n  ],\n  \"limits\": \"Repetición exacta de resultados de aula con misma versión; no verificación operativa.\"\n}",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Gate local vs staging"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_backlog (test_modelos.Continuity.test_backlog) ... ok\ntest_backlog_insufficient (test_modelos.Continuity.test_backlog_insufficient) ... ok\ntest_capacity (test_modelos.Continuity.test_capacity) ... ok\ntest_case_trace (test_modelos.Continuity.test_case_trace) ... ok\ntest_curve_2 (test_modelos.Continuity.test_curve_2) ... ok\ntest_curve_8 (test_modelos.Continuity.test_curve_8) ... ok\ntest_curve_invalid (test_modelos.Continuity.test_curve_invalid) ... ok\ntest_curve_order (test_modelos.Continuity.test_curve_order) ... ok\ntest_exercise (test_modelos.Continuity.test_exercise) ... ok\ntest_exercise_complete (test_modelos.Continuity.test_exercise_complete) ... ok\ntest_exercise_critical_na (test_modelos.Continuity.test_exercise_critical_na) ... ok\ntest_graph_cycle (test_modelos.Continuity.test_graph_cycle) ... ok\ntest_graph_missing (test_modelos.Continuity.test_graph_missing) ... ok\ntest_graph_path (test_modelos.Continuity.test_graph_path) ... ok\ntest_graph_serial (test_modelos.Continuity.test_graph_serial) ... ok\ntest_graph_time (test_modelos.Continuity.test_graph_time) ... ok\ntest_integrator (test_modelos.Continuity.test_integrator) ... ok\ntest_objectives_capacity (test_modelos.Continuity.test_objectives_capacity) ... ok\ntest_objectives_late (test_modelos.Continuity.test_objectives_late) ... ok\ntest_objectives_pass (test_modelos.Continuity.test_objectives_pass) ... ok\ntest_objectives_unknown (test_modelos.Continuity.test_objectives_unknown) ... ok\ntest_objectives_wrong_time (test_modelos.Continuity.test_objectives_wrong_time) ... ok\ntest_queue (test_modelos.Continuity.test_queue) ... ok\ntest_queue_negative (test_modelos.Continuity.test_queue_negative) ... ok\ntest_restore_changed (test_modelos.Continuity.test_restore_changed) ... ok\ntest_restore_good (test_modelos.Continuity.test_restore_good) ... ok\ntest_restore_missing (test_modelos.Continuity.test_restore_missing) ... ok\ntest_restore_rows (test_modelos.Continuity.test_restore_rows) ... ok\ntest_strategies (test_modelos.Continuity.test_strategies) ... ok\ntest_bad_probability (test_modelos.Frequency.test_bad_probability) ... ok\ntest_binomial_empty (test_modelos.Frequency.test_binomial_empty) ... ok\ntest_binomial_zero (test_modelos.Frequency.test_binomial_zero) ... ok\ntest_common (test_modelos.Frequency.test_common) ... ok\ntest_detection (test_modelos.Frequency.test_detection) ... ok\ntest_detection_zero (test_modelos.Frequency.test_detection_zero) ... ok\ntest_half (test_modelos.Frequency.test_half) ... ok\ntest_independent (test_modelos.Frequency.test_independent) ... ok\ntest_inverse (test_modelos.Frequency.test_inverse) ... ok\ntest_negative (test_modelos.Frequency.test_negative) ... ok\ntest_nonfinite (test_modelos.Frequency.test_nonfinite) ... ok\ntest_one (test_modelos.Frequency.test_one) ... ok\ntest_period (test_modelos.Frequency.test_period) ... ok\ntest_poisson_bound (test_modelos.Frequency.test_poisson_bound) ... ok\ntest_poisson_zero (test_modelos.Frequency.test_poisson_zero) ... ok\ntest_posterior (test_modelos.Frequency.test_posterior) ... ok\ntest_posterior_invalid (test_modelos.Frequency.test_posterior_invalid) ... ok\ntest_zero_obs (test_modelos.Frequency.test_zero_obs) ... ok\ntest_zero_rate (test_modelos.Frequency.test_zero_rate) ... ok\ntest_accept_candidate (test_modelos.Governance.test_accept_candidate) ... ok\ntest_accept_expired (test_modelos.Governance.test_accept_expired) ... ok\ntest_accept_unauthorized (test_modelos.Governance.test_accept_unauthorized) ... ok\ntest_accept_unknown (test_modelos.Governance.test_accept_unknown) ... ok\ntest_action_closed (test_modelos.Governance.test_action_closed) ... ok\ntest_action_false_closed (test_modelos.Governance.test_action_false_closed) ... ok\ntest_action_overdue (test_modelos.Governance.test_action_overdue) ... ok\ntest_coverage (test_modelos.Governance.test_coverage) ... ok\ntest_coverage_empty (test_modelos.Governance.test_coverage_empty) ... ok\ntest_coverage_invalid (test_modelos.Governance.test_coverage_invalid) ... ok\ntest_docs_due (test_modelos.Governance.test_docs_due) ... ok\ntest_docs_duplicates (test_modelos.Governance.test_docs_duplicates) ... ok\ntest_kri_bad_n (test_modelos.Governance.test_kri_bad_n) ... ok\ntest_kri_boundary (test_modelos.Governance.test_kri_boundary) ... ok\ntest_kri_breach (test_modelos.Governance.test_kri_breach) ... ok\ntest_kri_na (test_modelos.Governance.test_kri_na) ... ok\ntest_kri_unknown (test_modelos.Governance.test_kri_unknown) ... ok\ntest_ledger_invalid (test_modelos.Governance.test_ledger_invalid) ... ok\ntest_ledger_rollback (test_modelos.Governance.test_ledger_rollback) ... ok\ntest_ledger_stale (test_modelos.Governance.test_ledger_stale) ... ok\ntest_ledger_version (test_modelos.Governance.test_ledger_version) ... ok\ntest_matrix_bad (test_modelos.Governance.test_matrix_bad) ... ok\ntest_matrix_boundary (test_modelos.Governance.test_matrix_boundary) ... ok\ntest_matrix_critical (test_modelos.Governance.test_matrix_critical) ... ok\ntest_matrix_good (test_modelos.Governance.test_matrix_good) ... ok\ntest_matrix_half (test_modelos.Governance.test_matrix_half) ... ok\ntest_matrix_impact (test_modelos.Governance.test_matrix_impact) ... ok\ntest_matrix_unknown (test_modelos.Governance.test_matrix_unknown) ... ok\ntest_soa_exclusion (test_modelos.Governance.test_soa_exclusion) ... ok\ntest_soa_unmapped (test_modelos.Governance.test_soa_unmapped) ... ok\ntest_soa_unproven (test_modelos.Governance.test_soa_unproven) ... ok\ntest_trace_duplicate (test_modelos.Governance.test_trace_duplicate) ... ok\ntest_trace_good (test_modelos.Governance.test_trace_good) ... ok\ntest_trace_missing (test_modelos.Governance.test_trace_missing) ... ok\ntest_vendor_all (test_modelos.Governance.test_vendor_all) ... ok\ntest_vendor_hold (test_modelos.Governance.test_vendor_hold) ... ok\ntest_vendor_score (test_modelos.Governance.test_vendor_score) ... ok\ntest_vendor_zero (test_modelos.Governance.test_vendor_zero) ... ok\ntest_ale (test_modelos.Quantitative.test_ale) ... ok\ntest_ale_negative (test_modelos.Quantitative.test_ale_negative) ... ok\ntest_alpha_one (test_modelos.Quantitative.test_alpha_one) ... ok\ntest_common_portfolio (test_modelos.Quantitative.test_common_portfolio) ... ok\ntest_compound_var (test_modelos.Quantitative.test_compound_var) ... ok\ntest_convergence_se (test_modelos.Quantitative.test_convergence_se) ... ok\ntest_cost (test_modelos.Quantitative.test_cost) ... ok\ntest_cost_wrong_p (test_modelos.Quantitative.test_cost_wrong_p) ... ok\ntest_discrete_mean (test_modelos.Quantitative.test_discrete_mean) ... ok\ntest_discrete_wrong_sum (test_modelos.Quantitative.test_discrete_wrong_sum) ... ok\ntest_empty_tail (test_modelos.Quantitative.test_empty_tail) ... ok\ntest_es_fraction (test_modelos.Quantitative.test_es_fraction) ... ok\ntest_independent_portfolio (test_modelos.Quantitative.test_independent_portfolio) ... ok\ntest_invalid_common (test_modelos.Quantitative.test_invalid_common) ... ok\ntest_lognormal (test_modelos.Quantitative.test_lognormal) ... ok\ntest_lognormal_bad (test_modelos.Quantitative.test_lognormal_bad) ... ok\ntest_marginal (test_modelos.Quantitative.test_marginal) ... ok\ntest_mc_bad_severity (test_modelos.Quantitative.test_mc_bad_severity) ... ok\ntest_mc_const (test_modelos.Quantitative.test_mc_const) ... ok\ntest_mc_mean (test_modelos.Quantitative.test_mc_mean) ... ok\ntest_mc_pzero (test_modelos.Quantitative.test_mc_pzero) ... ok\ntest_mc_seed (test_modelos.Quantitative.test_mc_seed) ... ok\ntest_mc_size (test_modelos.Quantitative.test_mc_size) ... ok\ntest_mc_zero (test_modelos.Quantitative.test_mc_zero) ... ok\ntest_negative_loss (test_modelos.Quantitative.test_negative_loss) ... ok\ntest_no_lost_margin (test_modelos.Quantitative.test_no_lost_margin) ... ok\ntest_one_elem (test_modelos.Quantitative.test_one_elem) ... ok\ntest_portfolio_constraint (test_modelos.Quantitative.test_portfolio_constraint) ... ok\ntest_portfolio_duplicate (test_modelos.Quantitative.test_portfolio_duplicate) ... ok\ntest_portfolio_infeasible (test_modelos.Quantitative.test_portfolio_infeasible) ... ok\ntest_sensitivity_base (test_modelos.Quantitative.test_sensitivity_base) ... ok\ntest_sensitivity_rank (test_modelos.Quantitative.test_sensitivity_rank) ... ok\ntest_threshold_strict (test_modelos.Quantitative.test_threshold_strict) ... ok\ntest_ties (test_modelos.Quantitative.test_ties) ... ok\ntest_transfer (test_modelos.Quantitative.test_transfer) ... ok\ntest_transfer_below_deductible (test_modelos.Quantitative.test_transfer_below_deductible) ... ok\ntest_treatment (test_modelos.Quantitative.test_treatment) ... ok\ntest_treatment_bad (test_modelos.Quantitative.test_treatment_bad) ... ok\ntest_triangle (test_modelos.Quantitative.test_triangle) ... ok\ntest_triangle_constant (test_modelos.Quantitative.test_triangle_constant) ... ok\ntest_triangle_order (test_modelos.Quantitative.test_triangle_order) ... ok\ntest_uncertainty_types (test_modelos.Quantitative.test_uncertainty_types) ... ok\ntest_var (test_modelos.Quantitative.test_var) ... ok\ntest_wilson (test_modelos.Quantitative.test_wilson) ... ok\ntest_wilson_invalid (test_modelos.Quantitative.test_wilson_invalid) ... ok\ntest_wilson_zero (test_modelos.Quantitative.test_wilson_zero) ... ok\n\n----------------------------------------------------------------------\nRan 132 tests in 0.110s\n\nOK",
+    "category": "CLI",
+    "meaning": "Suite completa"
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/caso.json",
+    "exit": 0,
+    "stdout": "{\n    \"label\": \"EMPRESA DE AULA \\u2014 datos completamente hipot\\u00e9ticos\",\n    \"as_of\": \"2026-12-26\",\n    \"horizon_years\": 1,\n    \"currency\": \"CLP\",\n    \"loss_model\": {\n        \"rate\": 0.6,\n        \"a\": 2000000,\n        \"m\": 5000000,\n        \"b\": 20000000,\n        \"n\": 20000,\n        \"seed\": 30,\n        \"threshold\": 20000000,\n        \"limit\": 0.05\n    },\n    \"treatment\": {\n        \"reduce_rate\": 0.4,\n        \"reduce_severity\": 0.3,\n        \"annual_cost\": 1000000,\n        \"initial\": 3000000,\n        \"years\": 3,\n        \"discount\": 0.1\n    },\n    \"assets\": [\n        {\n            \"id\": \"A01\",\n            \"name\": \"Documento de aula\"\n        },\n        {\n            \"id\": \"A02\",\n            \"name\": \"Recuperaci\\u00f3n consistente\"\n        },\n        {\n            \"id\": \"A03\",\n            \"name\": \"Correo hipot\\u00e9tico\"\n        },\n        {\n            \"id\": \"A04\",\n            \"name\": \"\\u00cdndice RAG\"\n        }\n    ],\n    \"risks\": [\n        {\n            \"id\": \"R01\",\n            \"asset\": \"A01\",\n            \"owner\": \"due\\u00f1o documental\",\n            \"critical\": true\n        },\n        {\n            \"id\": \"R02\",\n            \"asset\": \"A02\",\n            \"owner\": \"due\\u00f1o plataforma\",\n            \"critical\": true\n        },\n        {\n            \"id\": \"R03\",\n            \"asset\": \"A03\",\n            \"owner\": \"due\\u00f1o comunicaciones\",\n            \"critical\": false\n        },\n        {\n            \"id\": \"R04\",\n            \"asset\": \"A04\",\n            \"owner\": \"due\\u00f1o IA\",\n            \"critical\": true\n        }\n    ],\n    \"controls\": [\n        {\n            \"id\": \"C01\",\n            \"included\": true,\n            \"reason\": \"separaci\\u00f3n\",\n            \"state\": \"UNKNOWN\",\n            \"evidence\": \"\"\n        },\n        {\n            \"id\": \"C02\",\n            \"included\": true,\n            \"reason\": \"consistencia\",\n            \"state\": \"PARTIAL\",\n            \"evidence\": \"modelo SQLite local\"\n        },\n        {\n            \"id\": \"C03\",\n            \"included\": true,\n            \"reason\": \"continuidad correo\",\n            \"state\": \"UNKNOWN\",\n            \"evidence\": \"\"\n        },\n        {\n            \"id\": \"C04\",\n            \"included\": true,\n            \"reason\": \"permisos RAG\",\n            \"state\": \"UNKNOWN\",\n            \"evidence\": \"\"\n        },\n        {\n            \"id\": \"C05\",\n            \"included\": false,\n            \"reason\": \"\",\n            \"state\": \"NA\",\n            \"evidence\": \"\"\n        }\n    ],\n    \"mapping\": [\n        [\n            \"R01\",\n            \"C01\"\n        ],\n        [\n            \"R02\",\n            \"C02\"\n        ],\n        [\n            \"R03\",\n            \"C03\"\n        ],\n        [\n            \"R04\",\n            \"C04\"\n        ]\n    ],\n    \"nodes\": {\n        \"red\": {\n            \"hours\": 0.5,\n            \"deps\": []\n        },\n        \"identidad\": {\n            \"hours\": 1,\n            \"deps\": [\n                \"red\"\n            ]\n        },\n        \"db\": {\n            \"hours\": 2,\n            \"deps\": [\n                \"red\"\n            ]\n        },\n        \"objetos\": {\n            \"hours\": 1.5,\n            \"deps\": [\n                \"red\"\n            ]\n        },\n        \"api\": {\n            \"hours\": 0.5,\n            \"deps\": [\n                \"identidad\",\n                \"db\",\n                \"objetos\"\n            ]\n        },\n        \"validacion\": {\n            \"hours\": 0.5,\n            \"deps\": [\n                \"api\"\n            ]\n        }\n    },\n    \"criteria\": [\n        {\n            \"id\": \"T01\",\n            \"critical\": true,\n            \"state\": \"UNKNOWN\"\n        },\n        {\n            \"id\": \"T02\",\n            \"critical\": true,\n            \"state\": \"PARTIAL\"\n        },\n        {\n            \"id\": \"T03\",\n            \"critical\": false,\n            \"state\": \"PASS\"\n        },\n        {\n            \"id\": \"T04\",\n            \"critical\": true,\n            \"state\": \"UNKNOWN\"\n        },\n        {\n            \"id\": \"T05\",\n            \"critical\": false,\n            \"state\": \"FAIL\"\n        }\n    ],\n    \"vendors\": [\n        {\n            \"id\": \"evidencia continuidad\",\n            \"weight\": 3,\n            \"score\": 0.9,\n            \"mandatory\": false\n        },\n        {\n            \"id\": \"responsabilidad cr\\u00edtica\",\n            \"weight\": 2,\n            \"score\": null,\n            \"mandatory\": true\n        },\n        {\n            \"id\": \"soporte\",\n            \"weight\": 1,\n            \"score\": 1,\n            \"mandatory\": false\n        }\n    ],\n    \"bia\": {\n        \"failure\": 600,\n        \"point\": 590,\n        \"ready\": 750,\n        \"capacity\": 120,\n        \"rto\": 240,\n        \"rpo\": 15,\n        \"mbco\": 100,\n        \"proof\": \"UNKNOWN\"\n    },\n    \"queue\": {\n        \"arrival\": 100,\n        \"capacity\": 120,\n        \"downtime\": 4\n    }\n}",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Sintaxis del fixture JSON"
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/integrador-resultado.json",
+    "exit": 0,
+    "stdout": "{\n    \"label\": \"EMPRESA DE AULA \\u2014 datos completamente hipot\\u00e9ticos\",\n    \"loss\": {\n        \"n\": 20000,\n        \"mean\": 5338344.4629214145,\n        \"var\": 20712901.1075794,\n        \"es\": 26901852.869874522,\n        \"exceedance\": 0.05445,\n        \"zero\": 0.55615,\n        \"expected\": 5400000.0,\n        \"pzero_theory\": 0.5488116360940265,\n        \"seed\": 30,\n        \"wilson_mc\": [\n            0.05139003546491438,\n            0.05768108786468045\n        ],\n        \"limit\": 0.05,\n        \"status\": \"BREACH_MODEL\"\n    },\n    \"treatment\": {\n        \"current_ale\": 5400000.0,\n        \"target_ale\": 2268000.0,\n        \"annual_net\": 2132000.0,\n        \"npv\": 2301968.4447783614\n    },\n    \"critical_path\": {\n        \"order\": [\n            \"red\",\n            \"db\",\n            \"identidad\",\n            \"objetos\",\n            \"api\",\n            \"validacion\"\n        ],\n        \"finish\": {\n            \"red\": 0.5,\n            \"db\": 2.5,\n            \"identidad\": 1.5,\n            \"objetos\": 2.0,\n            \"api\": 3.0,\n            \"validacion\": 3.5\n        },\n        \"hours\": 3.5,\n        \"path\": [\n            \"red\",\n            \"db\",\n            \"api\",\n            \"validacion\"\n        ],\n        \"serial_hours\": 6.0\n    },\n    \"queue\": {\n        \"normal\": {\n            \"pending\": 400,\n            \"clear_hours\": 20.0\n        },\n        \"extra\": {\n            \"pending\": 400,\n            \"clear_hours\": 4.0\n        },\n        \"insufficient\": {\n            \"pending\": 400,\n            \"clear_hours\": null\n        },\n        \"needed_4h\": 200.0,\n        \"intervals\": [\n            {\n                \"processed\": 200,\n                \"pending\": 300\n            },\n            {\n                \"processed\": 300,\n                \"pending\": 100\n            },\n            {\n                \"processed\": 200,\n                \"pending\": 0\n            }\n        ]\n    },\n    \"continuity\": {\n        \"rto\": 150,\n        \"rpo\": 10,\n        \"capacity\": 120,\n        \"state\": \"UNKNOWN\"\n    },\n    \"exercise\": {\n        \"applicable\": 5,\n        \"conclusive\": 2,\n        \"passed\": 1,\n        \"coverage\": 0.4,\n        \"pass_applicable\": 0.2,\n        \"pass_conclusive\": 0.5,\n        \"blockers\": [\n            \"T01\",\n            \"T02\",\n            \"T04\"\n        ],\n        \"decision\": \"HOLD\"\n    },\n    \"vendor\": {\n        \"observed_score\": 0.925,\n        \"coverage\": 0.6666666666666666,\n        \"unknown\": [\n            \"responsabilidad cr\\u00edtica\"\n        ],\n        \"critical\": [\n            \"responsabilidad cr\\u00edtica\"\n        ],\n        \"state\": \"HOLD\"\n    },\n    \"soa\": {\n        \"invalid_links\": [],\n        \"unmapped\": [],\n        \"unjustified_exclusion\": [\n            \"C05\"\n        ],\n        \"unproven\": [\n            \"C01\",\n            \"C02\",\n            \"C03\",\n            \"C04\"\n        ]\n    },\n    \"trace\": {\n        \"invalid_risks\": [],\n        \"unmapped_assets\": []\n    },\n    \"blockers\": [\n        \"criterios cr\\u00edticos o no verificados\",\n        \"continuidad no demostrada\",\n        \"proveedor pendiente\",\n        \"SoA local incompleta\",\n        \"l\\u00edmite cuantitativo requiere revisi\\u00f3n\"\n    ],\n    \"decision\": \"HOLD\",\n    \"limits\": \"resultados de modelo y SQLite local, no producci\\u00f3n ni certificaci\\u00f3n\"\n}",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Sintaxis del resultado JSON"
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/gate-resultado.json",
+    "exit": 0,
+    "stdout": "{\n    \"local\": 33,\n    \"pending\": 38,\n    \"failed\": 0,\n    \"total\": 71,\n    \"decision\": \"PENDIENTE\",\n    \"rows\": [\n        {\n            \"id\": \"trazabilidad\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"matriz\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"barreras\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"frecuencia\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"cero-observados\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"bayes\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"perdidas\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"ale\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"distribuciones\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"monte-carlo\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"cola\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"convergencia\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"dependencia\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"sensibilidad\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"incertidumbre\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"tratamiento\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"cartera\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"transferencia\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"aceptacion\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"ledger\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"curva-bia\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"objetivos\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"grafo\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"backlog\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"estrategias\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"restore\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"ejercicio\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"kri\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"cobertura\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"terceros\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"soa\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"documentos\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"acciones\",\n            \"state\": \"PASA_LOCAL\"\n        },\n        {\n            \"id\": \"S01\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S02\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S03\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S04\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S05\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S06\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S07\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S08\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S09\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S10\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S11\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S12\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S13\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S14\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S15\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S16\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S17\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S18\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S19\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S20\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S21\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S22\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S23\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S24\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S25\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S26\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S27\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S28\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S29\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S30\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S31\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S32\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S33\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S34\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S35\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S36\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S37\",\n            \"state\": \"NO_EJECUTADO\"\n        },\n        {\n            \"id\": \"S38\",\n            \"state\": \"NO_EJECUTADO\"\n        }\n    ],\n    \"limits\": \"Repetici\\u00f3n exacta de resultados de aula con misma versi\\u00f3n; no verificaci\\u00f3n operativa.\"\n}",
+    "stderr": "",
+    "category": "CLI",
+    "meaning": "Sintaxis del gate"
+  }
+]

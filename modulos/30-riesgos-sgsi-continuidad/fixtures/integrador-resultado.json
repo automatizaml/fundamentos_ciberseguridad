@@ -1,0 +1,138 @@
+{
+  "label": "EMPRESA DE AULA — datos completamente hipotéticos",
+  "loss": {
+    "n": 20000,
+    "mean": 5338344.4629214145,
+    "var": 20712901.1075794,
+    "es": 26901852.869874522,
+    "exceedance": 0.05445,
+    "zero": 0.55615,
+    "expected": 5400000.0,
+    "pzero_theory": 0.5488116360940265,
+    "seed": 30,
+    "wilson_mc": [
+      0.05139003546491438,
+      0.05768108786468045
+    ],
+    "limit": 0.05,
+    "status": "BREACH_MODEL"
+  },
+  "treatment": {
+    "current_ale": 5400000.0,
+    "target_ale": 2268000.0,
+    "annual_net": 2132000.0,
+    "npv": 2301968.4447783614
+  },
+  "critical_path": {
+    "order": [
+      "red",
+      "db",
+      "identidad",
+      "objetos",
+      "api",
+      "validacion"
+    ],
+    "finish": {
+      "red": 0.5,
+      "db": 2.5,
+      "identidad": 1.5,
+      "objetos": 2.0,
+      "api": 3.0,
+      "validacion": 3.5
+    },
+    "hours": 3.5,
+    "path": [
+      "red",
+      "db",
+      "api",
+      "validacion"
+    ],
+    "serial_hours": 6.0
+  },
+  "queue": {
+    "normal": {
+      "pending": 400,
+      "clear_hours": 20.0
+    },
+    "extra": {
+      "pending": 400,
+      "clear_hours": 4.0
+    },
+    "insufficient": {
+      "pending": 400,
+      "clear_hours": null
+    },
+    "needed_4h": 200.0,
+    "intervals": [
+      {
+        "processed": 200,
+        "pending": 300
+      },
+      {
+        "processed": 300,
+        "pending": 100
+      },
+      {
+        "processed": 200,
+        "pending": 0
+      }
+    ]
+  },
+  "continuity": {
+    "rto": 150,
+    "rpo": 10,
+    "capacity": 120,
+    "state": "UNKNOWN"
+  },
+  "exercise": {
+    "applicable": 5,
+    "conclusive": 2,
+    "passed": 1,
+    "coverage": 0.4,
+    "pass_applicable": 0.2,
+    "pass_conclusive": 0.5,
+    "blockers": [
+      "T01",
+      "T02",
+      "T04"
+    ],
+    "decision": "HOLD"
+  },
+  "vendor": {
+    "observed_score": 0.925,
+    "coverage": 0.6666666666666666,
+    "unknown": [
+      "responsabilidad crítica"
+    ],
+    "critical": [
+      "responsabilidad crítica"
+    ],
+    "state": "HOLD"
+  },
+  "soa": {
+    "invalid_links": [],
+    "unmapped": [],
+    "unjustified_exclusion": [
+      "C05"
+    ],
+    "unproven": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ]
+  },
+  "trace": {
+    "invalid_risks": [],
+    "unmapped_assets": []
+  },
+  "blockers": [
+    "criterios críticos o no verificados",
+    "continuidad no demostrada",
+    "proveedor pendiente",
+    "SoA local incompleta",
+    "límite cuantitativo requiere revisión"
+  ],
+  "decision": "HOLD",
+  "limits": "resultados de modelo y SQLite local, no producción ni certificación"
+}

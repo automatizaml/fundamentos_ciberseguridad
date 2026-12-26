@@ -1,0 +1,2 @@
+id;tipo;objetivo;criterio;critical;expected;observed;estado;dueno;retest
+EX01;Tabletop;Recuperación mínima;Flujo autorizado;Sí;PASS;No ensayado;UNKNOWN;Dueño servicio;2027-01-26

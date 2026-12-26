@@ -131,4 +131,4 @@ python3 -B codigo/gate.py
 
 100 tests aprobados, 182 invocaciones (154 Python +28 CLI). El caso hipotético tiene seis criterios: 2 PASS, 2 FAIL, 1 PARTIAL, 1 UNKNOWN; cobertura concluyente 4/6=66,7%, aprobación aplicables 2/6=33,3%, concluyentes 2/4=50%. Estados de caso declarados ficcionalmente. Evidencia local real: SQLite restore 2 filas exactas, origen posteriormente 3, integrity ok; acceso capa app a/b positivo y cruzado/rol denegado; CAS rollback. No se validó IdP, RLS PostgreSQL, SQL Server, AV, SIEM, Docker ni servicios. Gate del caso HOLD (críticos A29-02/04/06 no PASS y falta owner), gate técnico 26/62 PASA_LOCAL, 36 NO_EJECUTADO, PENDIENTE. No certificación, no evaluación de activos de AutomatizaML. 
 
-**Siguiente:** módulo 30 — Riesgos, ISO 27001, continuidad, métricas y terceros (planificado).
+**Siguiente:** [Módulo 30 — Libro de gestión de riesgos, SGSI y continuidad](../30-riesgos-sgsi-continuidad/README.md).

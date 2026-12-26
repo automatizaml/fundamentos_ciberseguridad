@@ -1,0 +1,12 @@
+# Registro de verificación técnica · 26-12-2026
+
+Entorno Linux; Python 3.12.16, SQLite 3.55.0. Biblioteca estándar; sin conexión de red, instalaciones, permisos especiales, sistemas externos, credenciales o datos reales.
+
+- [Suite](fixtures/regresion.txt): 132 pruebas aprobadas, incluyendo negativos, casos frontera, fórmulas, error de simulación, dependencia, transacción SQLite CAS y rollback inducido, snapshot con objetos de fixture y gate de decisiones.
+- [82 invocaciones](fixtures/comandos-ejecutados.json): 33 demos individuales, 40 expresiones adicionales y 9 CLI (incluida suite). [132 invocaciones individuales](fixtures/tests-individuales.json): exactamente una prueba por comando. Total registrado 214; otros comandos editoriales no contabilizados.
+- [33 resultados](fixtures/demos-observadas.json), [integrador](fixtures/integrador-resultado.json), [gate](fixtures/gate-resultado.json). Gate 33/71 PASA_LOCAL, 38 NO_EJECUTADO, PENDIENTE; reproducción exacta en versión de aula, no gate productivo.
+- Pruebas mecanísticas reales: SQLite memoria; transacción conflicto/rollback comprobado; snapshot de 2 filas mientras origen posteriormente tiene 3, integridad ok y detección de faltante/cambio en objeto sintético. No backup/restore Postgres/SQL Server, almacenamiento, IdP, proveedores o servicios SaaS reales.
+- Una primera ejecución de suite detectó clave de trazabilidad anidada en integrador; se corrigió para exponer únicamente el caso válido. Una primera ejecución individual coincidió con dos tests por substring; se corrigió usando patrón fnmatch con asterisco inicial y sufijo exacto, se exigió exactamente una prueba. Todos los resultados definitivos registrados fueron satisfactorios. 
+- [Catálogo de referencia](anexos/C-catalogo-referencia.md): 49 entradas (48 alternativas no ejecutadas, una referencia cruzada a test de B), no instalar otras herramientas ni consultar servidores. [38 comprobaciones](anexos/E-staging.md) pendientes.
+
+La simulación no está calibrada. Los modelos son deliberadamente pequeños: Poisson <=30 por componente, distribución triangular acotada por hipótesis, dependencia Bernoulli de dos riesgos, DAG AND sin recursos limitantes, cartera por enumeración disjunta, aceptación/SoA de consistencia, no motores normativos. El estudio no acredita conformidad ni nivel real de seguridad. El material ISO se limita a fichas y síntesis propia. Confirmar supuestos, vigencia y criterios antes de cualquier uso de negocio.
