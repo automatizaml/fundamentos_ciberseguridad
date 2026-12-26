@@ -1,0 +1,4 @@
+{"id": "a", "kind": "authorization", "result": "unexpected_allow", "tenant": "ta"}
+{"id": "b", "kind": "authorization", "result": "expected_deny", "tenant": "ta"}
+{"id": "c", "kind": "authorization", "result": "unexpected_allow", "tenant": "tb"}
+{"id": "d", "kind": "backup", "result": "unexpected_allow", "tenant": "ta"}

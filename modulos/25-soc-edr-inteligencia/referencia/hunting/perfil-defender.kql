@@ -1,0 +1,10 @@
+// NO ejecutado. Solo en workspace de staging propio aislado,
+// con dispositivo explícitamente autorizado e ID reemplazado.
+// No exportar DeviceId, mensajes ni nombres privados.
+// Confirmar tabla/campos y scope de rol antes. Devuelve solo agregados.
+DeviceProcessEvents
+| where Timestamp >= datetime(2026-12-25T10:00:00Z)
+    and Timestamp < datetime(2026-12-25T10:05:00Z)
+| where DeviceId == "AULA_DEVICE_ID"
+| summarize Eventos=count() by bin(Timestamp, 1m), ActionType
+| order by Timestamp asc

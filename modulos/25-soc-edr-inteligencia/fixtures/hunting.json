@@ -1,0 +1,30 @@
+[
+  {
+    "host": "lab-a",
+    "tenant": "tenant-a",
+    "time": 100,
+    "action": "permission_change",
+    "outcome": "unapproved"
+  },
+  {
+    "host": "lab-a",
+    "tenant": "tenant-a",
+    "time": 130,
+    "action": "document_read",
+    "outcome": "denied"
+  },
+  {
+    "host": "lab-a",
+    "tenant": "tenant-b",
+    "time": 140,
+    "action": "document_read",
+    "outcome": "success"
+  },
+  {
+    "host": "lab-b",
+    "tenant": "tenant-b",
+    "time": 150,
+    "action": "permission_change",
+    "outcome": "approved"
+  }
+]

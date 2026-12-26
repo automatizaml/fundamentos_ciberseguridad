@@ -1,0 +1,28 @@
+{
+  "start": {
+    "objects": [
+      {
+        "id": "indicator-a",
+        "modified": "t1",
+        "value": "fixture"
+      }
+    ],
+    "more": true,
+    "next": "p2"
+  },
+  "p2": {
+    "objects": [
+      {
+        "id": "indicator-a",
+        "modified": "t1",
+        "value": "fixture"
+      },
+      {
+        "id": "indicator-a",
+        "modified": "t2",
+        "value": "fixture-revised"
+      }
+    ],
+    "more": false
+  }
+}

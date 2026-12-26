@@ -142,4 +142,4 @@ python3 -B -m unittest discover -s tests -p test_monitor24.py -v
 
 **Resultado observado:** 176 pruebas OK; 241 ejecuciones Python y 56 utilidades sobre fixtures/versiones, total 297. Gate 31/63 PASA_LOCAL y 32 NO_EJECUTADO; PENDIENTE. Los motores y servicios de referencia no se ejecutaron. Pruebas reales de filesystem, SQLite, JSON/YAML/XML, hashes/HMAC, reloj y proc propio; modelos de detección/consulta/alertamiento no certificados ni validados en plataforma. Ninguna cuenta, aplicación, servidor, fuente de logs o sistema real fue evaluado.
 
-**Siguiente unidad:** módulo 25 — SOC, EDR/XDR e inteligencia de amenazas (planificado).
+**Siguiente unidad:** [módulo 25 — SOC, EDR/XDR e inteligencia de amenazas](../25-soc-edr-inteligencia/README.md).

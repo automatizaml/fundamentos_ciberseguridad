@@ -1,0 +1,7 @@
+// Tabla inventada; no es consulta nativa ejecutable en Defender XDR.
+AulaEvents
+| where EventTime >= datetime(2026-12-25T10:00:00Z)
+    and EventTime < datetime(2026-12-25T10:05:00Z)
+| where TenantRef == "tenant-a"
+| summarize Eventos=count() by Action, Outcome
+| order by Eventos desc

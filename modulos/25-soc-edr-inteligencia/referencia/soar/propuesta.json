@@ -1,0 +1,14 @@
+{
+  "id": "case-lab-01/proposal-v1",
+  "mode": "DRY_RUN_ONLY",
+  "kind": "containment_proposal",
+  "scope": "fixture-aula",
+  "target": "asset-a",
+  "requested_by": "analyst-a",
+  "approved_by": "reviewer-b",
+  "expires_utc": "2026-12-25T12:00:00Z",
+  "evidence_ref": "evidence-lab-01",
+  "owner": "owner-a",
+  "rollback_plan": "review-only",
+  "status": "PROPOSED"
+}

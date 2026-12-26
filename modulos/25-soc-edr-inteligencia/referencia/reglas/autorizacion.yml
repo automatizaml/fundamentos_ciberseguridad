@@ -1,0 +1,14 @@
+title: Aula 25 - autorización inesperada en evento sintético
+status: experimental
+description: Regla defensiva de fixture, no prueba de incidente.
+logsource:
+  product: aula25
+  service: authorization
+detection:
+  selection:
+    kind: authorization
+    result: unexpected_allow
+  condition: selection
+falsepositives:
+  - Ensayo autorizado de política con datos sintéticos
+level: high

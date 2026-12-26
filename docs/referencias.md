@@ -867,3 +867,51 @@ Consulta: 21-12-2026. Guías de proveedores cambian según versión, servicio y 
 | R755 | [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/concepts/semantic-conventions/) | Convenciones de señales |
 
 Consulta: 22-12-2026. Documentación dinámica latest/current/next refleja rama consultada; verificar edición y versión exactas antes de usar. Las fuentes históricas RFC y NIST se citan por concepto; no se afirma vigencia universal ni conformidad. CLI, motores y plataformas no ejecutados.
+
+## Módulo 25 — Operaciones SOC, EDR/XDR e inteligencia de amenazas
+
+| ID | Fuente | Aplicación |
+|---|---|---|
+| R756 | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) | Integración respuesta y CSF, 2025 |
+| R757 | [NIST CSF 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final) | Gobierno y funciones, 2024 |
+| R758 | [CISA Federal Government incident and vulnerability response playbooks](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf) | Playbooks federales; adaptar, no obligación local |
+| R759 | [MITRE 11 Strategies of a World-Class SOC](https://www.mitre.org/sites/default/files/2022-04/11-strategies-of-a-world-class-cybersecurity-operations-center.pdf) | Diseño SOC, 2022 |
+| R760 | [MITRE ATT&CK Detection Strategies](https://attack.mitre.org/detectionstrategies/) | Estrategias de detección |
+| R761 | [MITRE ATT&CK Data Components](https://attack.mitre.org/datacomponents/) | Componentes de datos |
+| R762 | [MITRE ATT&CK Data & Tools](https://attack.mitre.org/resources/working-with-attack/) | Navigator y herramientas |
+| R763 | [Microsoft Defender XDR advanced hunting](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview) | Hunting autorizado |
+| R764 | [Microsoft DeviceProcessEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table) | Esquema plataforma |
+| R765 | [Microsoft DeviceNetworkEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table) | Esquema eventos red |
+| R766 | [Microsoft AlertInfo](https://learn.microsoft.com/defender-xdr/advanced-hunting-alertinfo-table) | Metadatos alerta |
+| R767 | [Microsoft AlertEvidence](https://learn.microsoft.com/en-gb/defender-xdr/advanced-hunting-alertevidence-table) | Evidencia relacionada |
+| R768 | [Microsoft Defender for Endpoint response actions](https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts) | Respuesta y restricciones según plataforma |
+| R769 | [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) | Sensor Windows, configuración |
+| R770 | [Microsoft Sysmon eventos](https://learn.microsoft.com/es-es/windows/security/operating-system-security/sysmon/sysmon-events) | Eventos, documentación ES |
+| R771 | [osquery configuration](https://osquery.readthedocs.io/en/latest/deployment/configuration/) | Consultas programadas y configuración |
+| R772 | [Wazuh system inventory](https://documentation.wazuh.com/current/user-manual/capabilities/system-inventory/index.html) | Inventario |
+| R773 | [Wazuh Active Response](https://documentation.wazuh.com/current/user-manual/capabilities/active-response/) | Capacidad, NO activar en aula |
+| R774 | [OASIS STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html) | Estándar 10 junio 2021 |
+| R775 | [OASIS TAXII 2.1](https://docs.oasis-open.org/cti/taxii/v2.1/os/taxii-v2.1-os.pdf) | Estándar 10 junio 2021 |
+| R776 | [FIRST TLP 2.0 en español](https://www.first.org/tlp/docs/v2/TLP-ESv4.pdf) | Semáforo de compartición 2.0 |
+| R777 | [FIRST EPSS FAQ](https://www.first.org/epss/faq) | Probabilidad estimada explotación 30 días |
+| R778 | [FIRST CVSS v4.0 spec](https://www.first.org/cvss/specification-document) | Severidad técnica v4.0 |
+| R779 | [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Catálogo dinámico; no se descarga |
+| R780 | [MISP documentation](https://misp-project.org/documentation/) | Enriquecimiento y compartición |
+| R781 | [OpenCTI enrichment](https://docs.opencti.io/latest/usage/enrichment/) | Conectores, versión latest |
+| R782 | [Microsoft Sentinel playbooks](https://learn.microsoft.com/en-us/azure/sentinel/automation/run-playbooks) | Automatización |
+| R783 | [Sigma rules](https://sigmahq.io/docs/basics/rules.html) | Detección portable |
+| R784 | [NIST SP 800-218 SSDF 1.1](https://csrc.nist.gov/Pubs/sp/800/218/Final) | Desarrollo seguro, 2022 |
+| R785 | [NCSC Logging and protective monitoring](https://www.ncsc.gov.uk/collection/device-security-guidance/managing-deployed-devices/logging-and-protective-monitoring) | Telemetría endpoint |
+| R786 | [CIS Control 8 Audit Log Management](https://cas.docs.cisecurity.org/en/latest/source/Controls8/) | CIS Controls v8.1 |
+| R787 | [SLSA provenance](https://slsa.dev/spec/v1.2/provenance) | Provenance v1.2 |
+| R788 | [CISA StopRansomware guide](https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C_.pdf) | Preparación y respuesta defensiva |
+| R789 | [YARA writing rules](https://yara.readthedocs.io/en/stable/writingrules.html) | Reglas sobre contenido, docs 4.4 |
+| R790 | [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html) | Autenticación y resistencia phishing |
+| R791 | [Elastic Endpoint response actions](https://www.elastic.co/docs/solutions/security/endpoint-response-actions) | Acciones de respuesta |
+| R792 | [Velociraptor artifacts](https://docs.velociraptor.app/docs/artifacts/) | Colección forense autorizada |
+| R793 | [MITRE D3FEND resources](https://next.d3fend.mitre.org/resources/D3FEND.pdf) | Técnicas defensivas |
+| R794 | [NIST SP 800-92](https://csrc.nist.gov/pubs/sp/800/92/final) | Gestión logs 2006, fundamentos |
+| R795 | [Wazuh architecture](https://documentation.wazuh.com/current/getting-started/architecture.html) | Agente, manager, indexer, dashboard |
+| R796 | [OpenTelemetry context propagation](https://opentelemetry.io/docs/concepts/context-propagation/) | Correlación contexto de operación |
+
+Consulta: 25-12-2026. Fuentes normativas y documentación de referencia; verificar versión/edición antes de aplicar. Los servicios y motores de plataforma no se ejecutaron.

@@ -1,0 +1,1668 @@
+[
+  {
+    "grupo": "A",
+    "programa": "backlog",
+    "comando": "python3 -B codigo/backlog.py",
+    "codigo": 0,
+    "salida": "{'series': [11, 15, 14], 'recovery': [6, 1, 0]}"
+  },
+  {
+    "grupo": "A",
+    "programa": "backlog",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Backlog -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "casos",
+    "comando": "python3 -B codigo/casos.py",
+    "codigo": 0,
+    "salida": "{'triage': 'TRIAGE', 'skip': 'INVALID_TRANSITION', 'missing': 'REVIEW_REQUIRED', 'closed': 'CLOSED'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "casos",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Casos -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "prioridad",
+    "comando": "python3 -B codigo/prioridad.py",
+    "codigo": 0,
+    "salida": "{'critical': {'score': 31, 'queue': 'P1'}, 'uncertain': {'score': 12, 'queue': 'P3'}, 'low': {'score': 3, 'queue': 'P4'}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "prioridad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Prioridad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "cola",
+    "comando": "python3 -B codigo/cola.py",
+    "codigo": 0,
+    "salida": "{'duplicate_accepted': False, 'first': 'urgent', 'second': 'low', 'empty': None}"
+  },
+  {
+    "grupo": "A",
+    "programa": "cola",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Cola -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "sla",
+    "comando": "python3 -B codigo/sla.py",
+    "codigo": 0,
+    "salida": "{'detect': 12, 'ack': 5, 'contain': 30, 'p95': 50, 'empty': None}"
+  },
+  {
+    "grupo": "A",
+    "programa": "sla",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Sla -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "cobertura",
+    "comando": "python3 -B codigo/cobertura.py",
+    "codigo": 0,
+    "salida": "{'ready': 'VERIFIED_FIXTURE', 'incomplete': 'UNTESTED', 'blind': 'NO_TELEMETRY'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "cobertura",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Cobertura -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "sensor",
+    "comando": "python3 -B codigo/sensor.py",
+    "codigo": 0,
+    "salida": "{'healthy': 'OK', 'blind': 'BLIND', 'drift': 'POLICY_DRIFT'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "sensor",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Sensor -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "procesos",
+    "comando": "python3 -B codigo/procesos.py",
+    "codigo": 0,
+    "salida": "{'lineage': {'chain': ['helper', 'worker', 'service'], 'complete': True}, 'missing': {'chain': ['helper', 'worker'], 'complete': False}, 'other_boot': {'chain': [], 'complete': False}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "procesos",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Procesos -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "normalizar",
+    "comando": "python3 -B codigo/normalizar.py",
+    "codigo": 0,
+    "salida": "{'equal_profile': True, 'kind': 'process_start'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "normalizar",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Normalizar -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "hashes",
+    "comando": "python3 -B codigo/hashes.py",
+    "codigo": 0,
+    "salida": "{'hash': '524507ce94c814182834e66cbea8110538f060ebc04d54f0af9b35d7730b9e65', 'same': 'APPROVED_BYTES', 'changed': 'REVIEW_BYTES'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "hashes",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Hashes -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "baseline",
+    "comando": "python3 -B codigo/baseline.py",
+    "codigo": 0,
+    "salida": "{'missing': ['agent'], 'extra': ['helper'], 'changed': ['api']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "baseline",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Baseline -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "correlacion",
+    "comando": "python3 -B codigo/correlacion.py",
+    "codigo": 0,
+    "salida": "{'correlated': True, 'other_tenant': False, 'wrong_order': False, 'late': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "correlacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Correlacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "hunting",
+    "comando": "python3 -B codigo/hunting.py",
+    "codigo": 0,
+    "salida": "{'a': [('document_read', 'denied', 1), ('permission_change', 'unapproved', 1)], 'b': [('document_read', 'success', 1), ('permission_change', 'approved', 1)], 'missing': []}"
+  },
+  {
+    "grupo": "A",
+    "programa": "hunting",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Hunting -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "agrupacion",
+    "comando": "python3 -B codigo/agrupacion.py",
+    "codigo": 0,
+    "salida": "{'ta|h1|policy': ['1', '2'], 'tb|h1|policy': ['3']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "agrupacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Agrupacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "hipotesis",
+    "comando": "python3 -B codigo/hipotesis.py",
+    "codigo": 0,
+    "salida": "{'incomplete': 'INCOMPLETE', 'conflict': 'REVIEW_CONTRADICTION', 'supported': 'SUPPORTED_NOT_CONFIRMED'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "hipotesis",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Hipotesis -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "evidencia",
+    "comando": "python3 -B codigo/evidencia.py",
+    "codigo": 0,
+    "salida": "{'intact': True, 'changed': False, 'manifest': '{\"length\": 11, \"name\": \"event.txt\", \"sha256\": \"f6ef7232ff38f10217a883aa3b3c2fc958e10ce895a176a9085955c1a9d2b50e\"}'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "evidencia",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Evidencia -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "cti",
+    "comando": "python3 -B codigo/cti.py",
+    "codigo": 0,
+    "salida": "{'confirmed_source': 'CORROBORATED', 'lead': 'LEAD_ONLY', 'stale': 'STALE', 'conflict': 'CONFLICT_REVIEW'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "cti",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Cti -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "indicadores",
+    "comando": "python3 -B codigo/indicadores.py",
+    "codigo": 0,
+    "salida": "{'match': True, 'expired': False, 'revoked': False}"
+  },
+  {
+    "grupo": "A",
+    "programa": "indicadores",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Indicadores -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "tlp",
+    "comando": "python3 -B codigo/tlp.py",
+    "codigo": 0,
+    "salida": "{'red': False, 'strict': False, 'amber': True, 'green': False, 'clear': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "tlp",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Tlp -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 8 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "stix",
+    "comando": "python3 -B codigo/stix.py",
+    "codigo": 0,
+    "salida": "{'accepted': '524507ce94c814182834e66cbea8110538f060ebc04d54f0af9b35d7730b9e65', 'profile': 'STIX subset local'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "stix",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Stix -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "taxii",
+    "comando": "python3 -B codigo/taxii.py",
+    "codigo": 0,
+    "salida": "{'versions': 2, 'last': 't2'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "taxii",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Taxii -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "intelstore",
+    "comando": "python3 -B codigo/intelstore.py",
+    "codigo": 0,
+    "salida": "{'all_latest': [('a', 2, 1), ('b', 1, 0)], 'active': ['b']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "intelstore",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Intelstore -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "vuln",
+    "comando": "python3 -B codigo/vuln.py",
+    "codigo": 0,
+    "salida": "{'kev': 'URGENT_REVIEW', 'unconfirmed': 'VERIFY_INVENTORY', 'critical': 'HIGH_REVIEW'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "vuln",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Vuln -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "tiempo",
+    "comando": "python3 -B codigo/tiempo.py",
+    "codigo": 0,
+    "salida": "{'selected': ['edge', 'in']}"
+  },
+  {
+    "grupo": "A",
+    "programa": "tiempo",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Tiempo -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "fixture_replay",
+    "comando": "python3 -B codigo/fixture_replay.py",
+    "codigo": 0,
+    "salida": "{'a': ['a'], 'b': ['c'], 'none': []}"
+  },
+  {
+    "grupo": "A",
+    "programa": "fixture_replay",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k FixtureReplay -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "medicion",
+    "comando": "python3 -B codigo/medicion.py",
+    "codigo": 0,
+    "salida": "{'tp': 1, 'fp': 1, 'tn': 1, 'fn': 1, 'unknown': 1, 'precision': 0.5, 'recall': 0.5}"
+  },
+  {
+    "grupo": "A",
+    "programa": "medicion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Medicion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "decision",
+    "comando": "python3 -B codigo/decision.py",
+    "codigo": 0,
+    "salida": "{'uncertain': 'COLLECT_MORE', 'critical': 'ESCALATE_CONTINUITY', 'review': 'REQUEST_APPROVAL', 'approved': 'PROPOSAL_ONLY'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "decision",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Decision -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "soar",
+    "comando": "python3 -B codigo/soar.py",
+    "codigo": 0,
+    "salida": "{'allowed': 'RECORDED_DRY_RUN', 'replay': 'DUPLICATE', 'bad': 'DENY_APPROVAL'}"
+  },
+  {
+    "grupo": "A",
+    "programa": "soar",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Soar -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "acciones",
+    "comando": "python3 -B codigo/acciones.py",
+    "codigo": 0,
+    "salida": "{'steps': ['UPDATED', 'STALE', 'UPDATED', 'UPDATED'], 'final': (4, 'REVIEWED')}"
+  },
+  {
+    "grupo": "A",
+    "programa": "acciones",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Acciones -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "segmentacion",
+    "comando": "python3 -B codigo/segmentacion.py",
+    "codigo": 0,
+    "salida": "{'bad': {'lost_required': [('api', 'db')], 'status': 'REVIEW_DEPENDENCIES'}, 'other': {'lost_required': [], 'status': 'PROPOSAL_ONLY'}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "segmentacion",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Segmentacion -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "privacidad",
+    "comando": "python3 -B codigo/privacidad.py",
+    "codigo": 0,
+    "salida": "{'fields': ['asset_ref', 'category', 'id', 'outcome', 'source', 'tenant_ref', 'time'], 'document_excluded': True, 'subject_excluded': True}"
+  },
+  {
+    "grupo": "A",
+    "programa": "privacidad",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Privacidad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "gate",
+    "comando": "python3 -B codigo/gate.py",
+    "codigo": 0,
+    "salida": "{'local': 31, 'total': 64, 'gate': 'PENDIENTE', 'checks': {'workflow': 'PASA_LOCAL', 'priority': 'PASA_LOCAL', 'queue': 'PASA_LOCAL', 'sla': 'PASA_LOCAL', 'coverage': 'PASA_LOCAL', 'sensor': 'PASA_LOCAL', 'process': 'PASA_LOCAL', 'normalize': 'PASA_LOCAL', 'hash': 'PASA_LOCAL', 'baseline': 'PASA_LOCAL', 'hunt': 'PASA_LOCAL', 'correlation': 'PASA_LOCAL', 'group': 'PASA_LOCAL', 'hypothesis': 'PASA_LOCAL', 'ioc': 'PASA_LOCAL', 'tlp': 'PASA_LOCAL', 'cti': 'PASA_LOCAL', 'stix': 'PASA_LOCAL', 'taxii': 'PASA_LOCAL', 'intelstore': 'PASA_LOCAL', 'vuln': 'PASA_LOCAL', 'time': 'PASA_LOCAL', 'evidence': 'PASA_LOCAL', 'decision': 'PASA_LOCAL', 'soar': 'PASA_LOCAL', 'ledger': 'PASA_LOCAL', 'dependencies': 'PASA_LOCAL', 'privacy': 'PASA_LOCAL', 'replay': 'PASA_LOCAL', 'metrics': 'PASA_LOCAL', 'backlog': 'PASA_LOCAL', 'soc_oncall': 'NO_EJECUTADO', 'escalation': 'NO_EJECUTADO', 'dr_case': 'NO_EJECUTADO', 'channel_delivery': 'NO_EJECUTADO', 'policy_access': 'NO_EJECUTADO', 'inventory_real': 'NO_EJECUTADO', 'edr_agent': 'NO_EJECUTADO', 'process_telemetry': 'NO_EJECUTADO', 'network_telemetry': 'NO_EJECUTADO', 'tamper_protection': 'NO_EJECUTADO', 'platform_isolation': 'NO_EJECUTADO', 'policy_rollback': 'NO_EJECUTADO', 'xdr_incident': 'NO_EJECUTADO', 'hunting_kql': 'NO_EJECUTADO', 'osquery': 'NO_EJECUTADO', 'sysmon': 'NO_EJECUTADO', 'wazuh_sensor': 'NO_EJECUTADO', 'yara_engine': 'NO_EJECUTADO', 'sigma_backend': 'NO_EJECUTADO', 'stix_validator': 'NO_EJECUTADO', 'taxii_endpoint': 'NO_EJECUTADO', 'misp': 'NO_EJECUTADO', 'opencti': 'NO_EJECUTADO', 'feed_kev': 'NO_EJECUTADO', 'feed_epss': 'NO_EJECUTADO', 'tlp_real': 'NO_EJECUTADO', 'sharing_contract': 'NO_EJECUTADO', 'endpoint_evidence': 'NO_EJECUTADO', 'evidence_chain': 'NO_EJECUTADO', 'tenant_scope': 'NO_EJECUTADO', 'response_approval': 'NO_EJECUTADO', 'soar_engine': 'NO_EJECUTADO', 'restore_test': 'NO_EJECUTADO'}}"
+  },
+  {
+    "grupo": "A",
+    "programa": "gate",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -k Gate -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nOK"
+  },
+  {
+    "grupo": "A",
+    "programa": "suite",
+    "comando": "python3 -B -m unittest discover -s tests -p test_soc25.py -v",
+    "codigo": 0,
+    "salida": "test_empty (test_soc25.Acciones.test_empty) ... ok\ntest_final (test_soc25.Acciones.test_final) ... ok\ntest_skip (test_soc25.Acciones.test_skip) ... ok\ntest_stale (test_soc25.Acciones.test_stale) ... ok\ntest_update (test_soc25.Acciones.test_update) ... ok\ntest_conflict (test_soc25.Agrupacion.test_conflict) ... ok\ntest_count (test_soc25.Agrupacion.test_count) ... ok\ntest_dedup (test_soc25.Agrupacion.test_dedup) ... ok\ntest_empty (test_soc25.Agrupacion.test_empty) ... ok\ntest_tenant (test_soc25.Agrupacion.test_tenant) ... ok\ntest_floor (test_soc25.Backlog.test_floor) ... ok\ntest_mismatch (test_soc25.Backlog.test_mismatch) ... ok\ntest_negative (test_soc25.Backlog.test_negative) ... ok\ntest_recovery (test_soc25.Backlog.test_recovery) ... ok\ntest_series (test_soc25.Backlog.test_series) ... ok\ntest_changed (test_soc25.Baseline.test_changed) ... ok\ntest_empty (test_soc25.Baseline.test_empty) ... ok\ntest_equal (test_soc25.Baseline.test_equal) ... ok\ntest_extra (test_soc25.Baseline.test_extra) ... ok\ntest_missing (test_soc25.Baseline.test_missing) ... ok\ntest_closed (test_soc25.Casos.test_closed) ... ok\ntest_dual (test_soc25.Casos.test_dual) ... ok\ntest_evidence (test_soc25.Casos.test_evidence) ... ok\ntest_reopen (test_soc25.Casos.test_reopen) ... ok\ntest_skip (test_soc25.Casos.test_skip) ... ok\ntest_triage (test_soc25.Casos.test_triage) ... ok\ntest_blind (test_soc25.Cobertura.test_blind) ... ok\ntest_na (test_soc25.Cobertura.test_na) ... ok\ntest_owner (test_soc25.Cobertura.test_owner) ... ok\ntest_parser (test_soc25.Cobertura.test_parser) ... ok\ntest_ready (test_soc25.Cobertura.test_ready) ... ok\ntest_untested (test_soc25.Cobertura.test_untested) ... ok\ntest_claim (test_soc25.Cola.test_claim) ... ok\ntest_duplicate (test_soc25.Cola.test_duplicate) ... ok\ntest_empty (test_soc25.Cola.test_empty) ... ok\ntest_fifo (test_soc25.Cola.test_fifo) ... ok\ntest_invalid (test_soc25.Cola.test_invalid) ... ok\ntest_priority (test_soc25.Cola.test_priority) ... ok\ntest_late (test_soc25.Correlacion.test_late) ... ok\ntest_match (test_soc25.Correlacion.test_match) ... ok\ntest_order (test_soc25.Correlacion.test_order) ... ok\ntest_session (test_soc25.Correlacion.test_session) ... ok\ntest_source (test_soc25.Correlacion.test_source) ... ok\ntest_tenant (test_soc25.Correlacion.test_tenant) ... ok\ntest_conflict (test_soc25.Cti.test_conflict) ... ok\ntest_corroborated (test_soc25.Cti.test_corroborated) ... ok\ntest_lead (test_soc25.Cti.test_lead) ... ok\ntest_scope (test_soc25.Cti.test_scope) ... ok\ntest_stale (test_soc25.Cti.test_stale) ... ok\ntest_approved (test_soc25.Decision.test_approved) ... ok\ntest_critical (test_soc25.Decision.test_critical) ... ok\ntest_review (test_soc25.Decision.test_review) ... ok\ntest_scope (test_soc25.Decision.test_scope) ... ok\ntest_uncertain (test_soc25.Decision.test_uncertain) ... ok\ntest_changed (test_soc25.Evidencia.test_changed) ... ok\ntest_empty (test_soc25.Evidencia.test_empty) ... ok\ntest_intact (test_soc25.Evidencia.test_intact) ... ok\ntest_length (test_soc25.Evidencia.test_length) ... ok\ntest_name (test_soc25.Evidencia.test_name) ... ok\ntest_a (test_soc25.FixtureReplay.test_a) ... ok\ntest_b (test_soc25.FixtureReplay.test_b) ... ok\ntest_benign (test_soc25.FixtureReplay.test_benign) ... ok\ntest_none (test_soc25.FixtureReplay.test_none) ... ok\ntest_other_kind (test_soc25.FixtureReplay.test_other_kind) ... ok\ntest_all_local (test_soc25.Gate.test_all_local) ... ok\ntest_local (test_soc25.Gate.test_local) ... ok\ntest_no_claim (test_soc25.Gate.test_no_claim) ... ok\ntest_pending (test_soc25.Gate.test_pending) ... ok\ntest_total (test_soc25.Gate.test_total) ... ok\ntest_changed (test_soc25.Hashes.test_changed) ... ok\ntest_empty (test_soc25.Hashes.test_empty) ... ok\ntest_length (test_soc25.Hashes.test_length) ... ok\ntest_no_approved (test_soc25.Hashes.test_no_approved) ... ok\ntest_same (test_soc25.Hashes.test_same) ... ok\ntest_conflict (test_soc25.Hipotesis.test_conflict) ... ok\ntest_incomplete (test_soc25.Hipotesis.test_incomplete) ... ok\ntest_invalid (test_soc25.Hipotesis.test_invalid) ... ok\ntest_supported (test_soc25.Hipotesis.test_supported) ... ok\ntest_unknown (test_soc25.Hipotesis.test_unknown) ... ok\ntest_a (test_soc25.Hunting.test_a) ... ok\ntest_b (test_soc25.Hunting.test_b) ... ok\ntest_bound (test_soc25.Hunting.test_bound) ... ok\ntest_missing (test_soc25.Hunting.test_missing) ... ok\ntest_window (test_soc25.Hunting.test_window) ... ok\ntest_bad_hash (test_soc25.Indicadores.test_bad_hash) ... ok\ntest_domain (test_soc25.Indicadores.test_domain) ... ok\ntest_expired (test_soc25.Indicadores.test_expired) ... ok\ntest_ip (test_soc25.Indicadores.test_ip) ... ok\ntest_match (test_soc25.Indicadores.test_match) ... ok\ntest_revoked (test_soc25.Indicadores.test_revoked) ... ok\ntest_active (test_soc25.Intelstore.test_active) ... ok\ntest_conflict (test_soc25.Intelstore.test_conflict) ... ok\ntest_invalid (test_soc25.Intelstore.test_invalid) ... ok\ntest_latest (test_soc25.Intelstore.test_latest) ... ok\ntest_older (test_soc25.Intelstore.test_older) ... ok\ntest_duplicates (test_soc25.Medicion.test_duplicates) ... ok\ntest_empty (test_soc25.Medicion.test_empty) ... ok\ntest_matrix (test_soc25.Medicion.test_matrix) ... ok\ntest_precision (test_soc25.Medicion.test_precision) ... ok\ntest_recall (test_soc25.Medicion.test_recall) ... ok\ntest_unknown (test_soc25.Medicion.test_unknown) ... ok\ntest_equivalent (test_soc25.Normalizar.test_equivalent) ... ok\ntest_extra (test_soc25.Normalizar.test_extra) ... ok\ntest_kind (test_soc25.Normalizar.test_kind) ... ok\ntest_missing (test_soc25.Normalizar.test_missing) ... ok\ntest_provider (test_soc25.Normalizar.test_provider) ... ok\ntest_critical (test_soc25.Prioridad.test_critical) ... ok\ntest_high (test_soc25.Prioridad.test_high) ... ok\ntest_invalid (test_soc25.Prioridad.test_invalid) ... ok\ntest_low (test_soc25.Prioridad.test_low) ... ok\ntest_weight (test_soc25.Prioridad.test_weight) ... ok\ntest_document (test_soc25.Privacidad.test_document) ... ok\ntest_fields (test_soc25.Privacidad.test_fields) ... ok\ntest_missing (test_soc25.Privacidad.test_missing) ... ok\ntest_no_extra (test_soc25.Privacidad.test_no_extra) ... ok\ntest_subject (test_soc25.Privacidad.test_subject) ... ok\ntest_boot (test_soc25.Procesos.test_boot) ... ok\ntest_chain (test_soc25.Procesos.test_chain) ... ok\ntest_cycle (test_soc25.Procesos.test_cycle) ... ok\ntest_duplicate (test_soc25.Procesos.test_duplicate) ... ok\ntest_missing (test_soc25.Procesos.test_missing) ... ok\ntest_time (test_soc25.Procesos.test_time) ... ok\ntest_bad (test_soc25.Segmentacion.test_bad) ... ok\ntest_dependency (test_soc25.Segmentacion.test_dependency) ... ok\ntest_empty (test_soc25.Segmentacion.test_empty) ... ok\ntest_multiple (test_soc25.Segmentacion.test_multiple) ... ok\ntest_other (test_soc25.Segmentacion.test_other) ... ok\ntest_blind (test_soc25.Sensor.test_blind) ... ok\ntest_drift (test_soc25.Sensor.test_drift) ... ok\ntest_future (test_soc25.Sensor.test_future) ... ok\ntest_healthy (test_soc25.Sensor.test_healthy) ... ok\ntest_offline (test_soc25.Sensor.test_offline) ... ok\ntest_ack (test_soc25.Sla.test_ack) ... ok\ntest_detect (test_soc25.Sla.test_detect) ... ok\ntest_empty (test_soc25.Sla.test_empty) ... ok\ntest_order (test_soc25.Sla.test_order) ... ok\ntest_p95 (test_soc25.Sla.test_p95) ... ok\ntest_quantile (test_soc25.Sla.test_quantile) ... ok\ntest_allowed (test_soc25.Soar.test_allowed) ... ok\ntest_dual (test_soc25.Soar.test_dual) ... ok\ntest_expiry (test_soc25.Soar.test_expiry) ... ok\ntest_replay (test_soc25.Soar.test_replay) ... ok\ntest_rollback (test_soc25.Soar.test_rollback) ... ok\ntest_scope (test_soc25.Soar.test_scope) ... ok\ntest_extra (test_soc25.Stix.test_extra) ... ok\ntest_fixture (test_soc25.Stix.test_fixture) ... ok\ntest_id (test_soc25.Stix.test_id) ... ok\ntest_pattern (test_soc25.Stix.test_pattern) ... ok\ntest_time (test_soc25.Stix.test_time) ... ok\ntest_type (test_soc25.Stix.test_type) ... ok\ntest_conflict (test_soc25.Taxii.test_conflict) ... ok\ntest_cycle (test_soc25.Taxii.test_cycle) ... ok\ntest_last (test_soc25.Taxii.test_last) ... ok\ntest_limit (test_soc25.Taxii.test_limit) ... ok\ntest_versions (test_soc25.Taxii.test_versions) ... ok\ntest_empty (test_soc25.Tiempo.test_empty) ... ok\ntest_invalid (test_soc25.Tiempo.test_invalid) ... ok\ntest_left (test_soc25.Tiempo.test_left) ... ok\ntest_right (test_soc25.Tiempo.test_right) ... ok\ntest_window (test_soc25.Tiempo.test_window) ... ok\ntest_amber (test_soc25.Tlp.test_amber) ... ok\ntest_clear (test_soc25.Tlp.test_clear) ... ok\ntest_green (test_soc25.Tlp.test_green) ... ok\ntest_invalid (test_soc25.Tlp.test_invalid) ... ok\ntest_need (test_soc25.Tlp.test_need) ... ok\ntest_original (test_soc25.Tlp.test_original) ... ok\ntest_red (test_soc25.Tlp.test_red) ... ok\ntest_strict (test_soc25.Tlp.test_strict) ... ok\ntest_critical (test_soc25.Vuln.test_critical) ... ok\ntest_epss (test_soc25.Vuln.test_epss) ... ok\ntest_invalid (test_soc25.Vuln.test_invalid) ... ok\ntest_kev (test_soc25.Vuln.test_kev) ... ok\ntest_unconfirmed (test_soc25.Vuln.test_unconfirmed) ... ok\n\n----------------------------------------------------------------------\nRan 173 tests in 0.030s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Casos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Casos.test_triage -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Casos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Casos.test_skip -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Casos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Casos.test_evidence -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Casos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Casos.test_dual -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Casos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Casos.test_closed -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Casos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Casos.test_reopen -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Prioridad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Prioridad.test_critical -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Prioridad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Prioridad.test_low -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Prioridad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Prioridad.test_weight -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Prioridad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Prioridad.test_high -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Prioridad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Prioridad.test_invalid -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cola",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cola.test_priority -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cola",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cola.test_claim -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cola",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cola.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cola",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cola.test_duplicate -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cola",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cola.test_fifo -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cola",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cola.test_invalid -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sla",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sla.test_detect -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sla",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sla.test_ack -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sla",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sla.test_p95 -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sla",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sla.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sla",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sla.test_order -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sla",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sla.test_quantile -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cobertura",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cobertura.test_ready -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cobertura",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cobertura.test_blind -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cobertura",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cobertura.test_untested -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cobertura",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cobertura.test_parser -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cobertura",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cobertura.test_owner -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cobertura",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cobertura.test_na -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sensor",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sensor.test_healthy -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sensor",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sensor.test_blind -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sensor",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sensor.test_drift -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sensor",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sensor.test_offline -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Sensor",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Sensor.test_future -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Procesos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Procesos.test_chain -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Procesos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Procesos.test_missing -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Procesos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Procesos.test_boot -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Procesos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Procesos.test_duplicate -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Procesos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Procesos.test_cycle -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Procesos",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Procesos.test_time -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Normalizar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Normalizar.test_equivalent -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Normalizar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Normalizar.test_kind -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Normalizar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Normalizar.test_provider -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Normalizar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Normalizar.test_extra -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Normalizar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Normalizar.test_missing -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hashes",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hashes.test_length -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hashes",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hashes.test_same -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hashes",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hashes.test_changed -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hashes",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hashes.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hashes",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hashes.test_no_approved -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Baseline",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Baseline.test_missing -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Baseline",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Baseline.test_extra -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Baseline",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Baseline.test_changed -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Baseline",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Baseline.test_equal -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Baseline",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Baseline.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hunting",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hunting.test_a -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hunting",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hunting.test_b -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hunting",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hunting.test_missing -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hunting",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hunting.test_bound -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hunting",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hunting.test_window -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Correlacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Correlacion.test_match -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Correlacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Correlacion.test_tenant -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Correlacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Correlacion.test_order -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Correlacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Correlacion.test_late -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Correlacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Correlacion.test_session -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Correlacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Correlacion.test_source -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Agrupacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Agrupacion.test_count -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Agrupacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Agrupacion.test_dedup -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Agrupacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Agrupacion.test_tenant -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Agrupacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Agrupacion.test_conflict -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Agrupacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Agrupacion.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hipotesis",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hipotesis.test_incomplete -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hipotesis",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hipotesis.test_conflict -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hipotesis",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hipotesis.test_supported -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hipotesis",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hipotesis.test_unknown -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Hipotesis",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Hipotesis.test_invalid -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Indicadores",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Indicadores.test_match -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Indicadores",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Indicadores.test_expired -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Indicadores",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Indicadores.test_revoked -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Indicadores",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Indicadores.test_ip -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Indicadores",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Indicadores.test_bad_hash -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Indicadores",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Indicadores.test_domain -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_red -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_strict -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_amber -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_need -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_green -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_clear -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_original -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tlp",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tlp.test_invalid -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cti",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cti.test_corroborated -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cti",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cti.test_lead -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cti",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cti.test_stale -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cti",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cti.test_conflict -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Cti",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Cti.test_scope -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Stix",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Stix.test_fixture -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Stix",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Stix.test_type -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Stix",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Stix.test_pattern -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Stix",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Stix.test_time -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Stix",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Stix.test_id -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Stix",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Stix.test_extra -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Taxii",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Taxii.test_versions -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Taxii",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Taxii.test_last -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Taxii",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Taxii.test_cycle -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Taxii",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Taxii.test_limit -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Taxii",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Taxii.test_conflict -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Intelstore",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Intelstore.test_active -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Intelstore",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Intelstore.test_latest -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Intelstore",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Intelstore.test_conflict -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Intelstore",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Intelstore.test_older -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Intelstore",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Intelstore.test_invalid -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Vuln",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Vuln.test_kev -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Vuln",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Vuln.test_unconfirmed -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Vuln",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Vuln.test_critical -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Vuln",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Vuln.test_epss -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Vuln",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Vuln.test_invalid -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tiempo",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tiempo.test_window -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tiempo",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tiempo.test_left -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tiempo",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tiempo.test_right -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tiempo",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tiempo.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Tiempo",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Tiempo.test_invalid -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Evidencia",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Evidencia.test_intact -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Evidencia",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Evidencia.test_changed -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Evidencia",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Evidencia.test_length -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Evidencia",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Evidencia.test_name -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Evidencia",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Evidencia.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Decision",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Decision.test_uncertain -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Decision",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Decision.test_critical -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Decision",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Decision.test_review -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Decision",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Decision.test_approved -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Decision",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Decision.test_scope -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Soar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Soar.test_allowed -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Soar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Soar.test_replay -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Soar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Soar.test_dual -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Soar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Soar.test_expiry -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Soar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Soar.test_scope -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Soar",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Soar.test_rollback -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Acciones",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Acciones.test_update -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Acciones",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Acciones.test_final -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Acciones",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Acciones.test_skip -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Acciones",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Acciones.test_stale -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Acciones",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Acciones.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Segmentacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Segmentacion.test_dependency -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Segmentacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Segmentacion.test_bad -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Segmentacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Segmentacion.test_other -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Segmentacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Segmentacion.test_multiple -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Segmentacion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Segmentacion.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Privacidad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Privacidad.test_document -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Privacidad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Privacidad.test_subject -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Privacidad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Privacidad.test_fields -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Privacidad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Privacidad.test_missing -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Privacidad",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Privacidad.test_no_extra -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "FixtureReplay",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.FixtureReplay.test_a -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "FixtureReplay",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.FixtureReplay.test_b -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "FixtureReplay",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.FixtureReplay.test_none -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "FixtureReplay",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.FixtureReplay.test_benign -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "FixtureReplay",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.FixtureReplay.test_other_kind -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Medicion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Medicion.test_matrix -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Medicion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Medicion.test_unknown -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Medicion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Medicion.test_precision -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Medicion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Medicion.test_recall -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Medicion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Medicion.test_empty -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Medicion",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Medicion.test_duplicates -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Backlog",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Backlog.test_series -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Backlog",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Backlog.test_recovery -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Backlog",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Backlog.test_floor -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Backlog",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Backlog.test_mismatch -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Backlog",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Backlog.test_negative -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Gate",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Gate.test_local -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Gate",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Gate.test_total -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Gate",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Gate.test_pending -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Gate",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Gate.test_no_claim -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+  },
+  {
+    "grupo": "B",
+    "programa": "Gate",
+    "comando": "PYTHONPATH=tests python3 -B -m unittest test_soc25.Gate.test_all_local -q",
+    "codigo": 0,
+    "salida": "----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK"
+  }
+]

@@ -1,0 +1,410 @@
+[
+  {
+    "n": 1,
+    "categoria": "Versiones",
+    "comando": "python3 --version",
+    "objetivo": "Intérprete",
+    "codigo": 0,
+    "salida": "Python 3.12.16"
+  },
+  {
+    "n": 2,
+    "categoria": "Versiones",
+    "comando": "jq --version",
+    "objetivo": "Parser",
+    "codigo": 0,
+    "salida": "jq-1.7"
+  },
+  {
+    "n": 3,
+    "categoria": "Versiones",
+    "comando": "openssl version",
+    "objetivo": "Biblioteca/CLI",
+    "codigo": 0,
+    "salida": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
+  },
+  {
+    "n": 4,
+    "categoria": "Versiones",
+    "comando": "sha256sum --version",
+    "objetivo": "Hash local",
+    "codigo": 0,
+    "salida": "sha256sum (GNU coreutils) 9.7\nPackaged by Debian (9.7-3)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by Ulrich Drepper, Scott Miller, and David Madore."
+  },
+  {
+    "n": 5,
+    "categoria": "Versiones",
+    "comando": "date --version",
+    "objetivo": "Fecha GNU",
+    "codigo": 0,
+    "salida": "date (GNU coreutils) 9.7\nPackaged by Debian (9.7-3)\nCopyright (C) 2025 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nWritten by David MacKenzie."
+  },
+  {
+    "n": 6,
+    "categoria": "Versiones",
+    "comando": "awk -W version",
+    "objetivo": "AWK",
+    "codigo": 0,
+    "salida": "mawk 1.3.4 20250131\nCopyright 2008-2024,2025, Thomas E. Dickey\nCopyright 1991-1996,2014, Michael D. Brennan\n\nrandom-funcs:       srandom/random\nregex-funcs:        internal\n\ncompiled limits:\nsprintf buffer      8192\nmaximum-integer     9223372036854775808"
+  },
+  {
+    "n": 7,
+    "categoria": "Eventos",
+    "comando": "jq -c . fixtures/autorizacion.jsonl",
+    "objetivo": "JSONL válido",
+    "codigo": 0,
+    "salida": "{\"id\":\"a\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\",\"tenant\":\"ta\"}\n{\"id\":\"b\",\"kind\":\"authorization\",\"result\":\"expected_deny\",\"tenant\":\"ta\"}\n{\"id\":\"c\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\",\"tenant\":\"tb\"}\n{\"id\":\"d\",\"kind\":\"backup\",\"result\":\"unexpected_allow\",\"tenant\":\"ta\"}"
+  },
+  {
+    "n": 8,
+    "categoria": "Eventos",
+    "comando": "jq -s 'length' fixtures/autorizacion.jsonl",
+    "objetivo": "Conteo",
+    "codigo": 0,
+    "salida": "4"
+  },
+  {
+    "n": 9,
+    "categoria": "Eventos",
+    "comando": "jq -c 'select(.tenant==\"ta\")' fixtures/autorizacion.jsonl",
+    "objetivo": "Scope fixture",
+    "codigo": 0,
+    "salida": "{\"id\":\"a\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\",\"tenant\":\"ta\"}\n{\"id\":\"b\",\"kind\":\"authorization\",\"result\":\"expected_deny\",\"tenant\":\"ta\"}\n{\"id\":\"d\",\"kind\":\"backup\",\"result\":\"unexpected_allow\",\"tenant\":\"ta\"}"
+  },
+  {
+    "n": 10,
+    "categoria": "Eventos",
+    "comando": "jq -c 'select(.result==\"unexpected_allow\")' fixtures/autorizacion.jsonl",
+    "objetivo": "Resultado de revisión",
+    "codigo": 0,
+    "salida": "{\"id\":\"a\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\",\"tenant\":\"ta\"}\n{\"id\":\"c\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\",\"tenant\":\"tb\"}\n{\"id\":\"d\",\"kind\":\"backup\",\"result\":\"unexpected_allow\",\"tenant\":\"ta\"}"
+  },
+  {
+    "n": 11,
+    "categoria": "Eventos",
+    "comando": "jq -c 'select(.tenant==\"ta\" and .kind==\"authorization\" and .result==\"unexpected_allow\")' fixtures/autorizacion.jsonl",
+    "objetivo": "Predicado completo",
+    "codigo": 0,
+    "salida": "{\"id\":\"a\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\",\"tenant\":\"ta\"}"
+  },
+  {
+    "n": 12,
+    "categoria": "Eventos",
+    "comando": "jq -r '.id' fixtures/autorizacion.jsonl",
+    "objetivo": "ID sintético",
+    "codigo": 0,
+    "salida": "a\nb\nc\nd"
+  },
+  {
+    "n": 13,
+    "categoria": "Eventos",
+    "comando": "jq -s 'map(.id) | unique | length' fixtures/autorizacion.jsonl",
+    "objetivo": "Unicidad",
+    "codigo": 0,
+    "salida": "4"
+  },
+  {
+    "n": 14,
+    "categoria": "Eventos",
+    "comando": "jq -s 'group_by(.tenant) | map({tenant:.[0].tenant,count:length})' fixtures/autorizacion.jsonl",
+    "objetivo": "Conteo por tenant ficticio",
+    "codigo": 0,
+    "salida": "[\n  {\n    \"tenant\": \"ta\",\n    \"count\": 3\n  },\n  {\n    \"tenant\": \"tb\",\n    \"count\": 1\n  }\n]"
+  },
+  {
+    "n": 15,
+    "categoria": "Eventos",
+    "comando": "jq -s 'group_by(.result) | map({result:.[0].result,count:length})' fixtures/autorizacion.jsonl",
+    "objetivo": "Resultados",
+    "codigo": 0,
+    "salida": "[\n  {\n    \"result\": \"expected_deny\",\n    \"count\": 1\n  },\n  {\n    \"result\": \"unexpected_allow\",\n    \"count\": 3\n  }\n]"
+  },
+  {
+    "n": 16,
+    "categoria": "Eventos",
+    "comando": "jq -s 'all(.[]; has(\"kind\") and has(\"result\"))' fixtures/autorizacion.jsonl",
+    "objetivo": "Cobertura campos",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 17,
+    "categoria": "Eventos",
+    "comando": "jq -c '{id,kind,result}' fixtures/autorizacion.jsonl",
+    "objetivo": "Proyección",
+    "codigo": 0,
+    "salida": "{\"id\":\"a\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\"}\n{\"id\":\"b\",\"kind\":\"authorization\",\"result\":\"expected_deny\"}\n{\"id\":\"c\",\"kind\":\"authorization\",\"result\":\"unexpected_allow\"}\n{\"id\":\"d\",\"kind\":\"backup\",\"result\":\"unexpected_allow\"}"
+  },
+  {
+    "n": 18,
+    "categoria": "Eventos",
+    "comando": "wc -l fixtures/autorizacion.jsonl",
+    "objetivo": "Líneas",
+    "codigo": 0,
+    "salida": "4 fixtures/autorizacion.jsonl"
+  },
+  {
+    "n": 19,
+    "categoria": "Eventos",
+    "comando": "grep -c 'expected_deny' fixtures/autorizacion.jsonl",
+    "objetivo": "Control negativo",
+    "codigo": 0,
+    "salida": "1"
+  },
+  {
+    "n": 20,
+    "categoria": "Hunting",
+    "comando": "jq -r '.[].action' fixtures/hunting.json",
+    "objetivo": "Acciones ficticias",
+    "codigo": 0,
+    "salida": "permission_change\ndocument_read\ndocument_read\npermission_change"
+  },
+  {
+    "n": 21,
+    "categoria": "Hunting",
+    "comando": "jq '[.[] | select(.tenant==\"tenant-a\")] | length' fixtures/hunting.json",
+    "objetivo": "Número de tenant-a",
+    "codigo": 0,
+    "salida": "2"
+  },
+  {
+    "n": 22,
+    "categoria": "Hunting",
+    "comando": "jq '[.[] | select(.time>=100 and .time<140)] | length' fixtures/hunting.json",
+    "objetivo": "Ventana medio abierta",
+    "codigo": 0,
+    "salida": "2"
+  },
+  {
+    "n": 23,
+    "categoria": "Hunting",
+    "comando": "jq 'group_by(.outcome) | map({outcome:.[0].outcome,count:length})' fixtures/hunting.json",
+    "objetivo": "Agregación",
+    "codigo": 0,
+    "salida": "[\n  {\n    \"outcome\": \"approved\",\n    \"count\": 1\n  },\n  {\n    \"outcome\": \"denied\",\n    \"count\": 1\n  },\n  {\n    \"outcome\": \"success\",\n    \"count\": 1\n  },\n  {\n    \"outcome\": \"unapproved\",\n    \"count\": 1\n  }\n]"
+  },
+  {
+    "n": 24,
+    "categoria": "Proceso",
+    "comando": "jq 'length' fixtures/procesos.json",
+    "objetivo": "Cantidad de filas",
+    "codigo": 0,
+    "salida": "3"
+  },
+  {
+    "n": 25,
+    "categoria": "Proceso",
+    "comando": "jq -r '.[]|[.host,.boot,.id,.parent,.pid]|@tsv' fixtures/procesos.json",
+    "objetivo": "Metadatos ficticios",
+    "codigo": 0,
+    "salida": "h1\tb1\tp1\t\t10\nh1\tb1\tp2\tp1\t11\nh1\tb1\tp3\tp2\t10"
+  },
+  {
+    "n": 26,
+    "categoria": "Proceso",
+    "comando": "jq '[.[]|select(.pid==10)]|length' fixtures/procesos.json",
+    "objetivo": "PID reutilizado",
+    "codigo": 0,
+    "salida": "2"
+  },
+  {
+    "n": 27,
+    "categoria": "Proceso",
+    "comando": "jq '[.[]|select(.parent==null)]|length' fixtures/procesos.json",
+    "objetivo": "Raíces",
+    "codigo": 0,
+    "salida": "1"
+  },
+  {
+    "n": 28,
+    "categoria": "Proceso",
+    "comando": "jq -r '.[].id' fixtures/procesos.json",
+    "objetivo": "Refs",
+    "codigo": 0,
+    "salida": "p1\np2\np3"
+  },
+  {
+    "n": 29,
+    "categoria": "Correlación",
+    "comando": "jq -e '.[0].tenant==.[1].tenant' fixtures/correlacion.json",
+    "objetivo": "Tenant igual en fixture",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 30,
+    "categoria": "Correlación",
+    "comando": "jq '.[1].t-.[0].t' fixtures/correlacion.json",
+    "objetivo": "Delta",
+    "codigo": 0,
+    "salida": "20"
+  },
+  {
+    "n": 31,
+    "categoria": "CTI",
+    "comando": "jq -r '.type,.spec_version' fixtures/indicator-aula.json",
+    "objetivo": "Tipo y versión",
+    "codigo": 0,
+    "salida": "indicator\n2.1"
+  },
+  {
+    "n": 32,
+    "categoria": "CTI",
+    "comando": "jq -r '.pattern' fixtures/indicator-aula.json",
+    "objetivo": "Patrón cerrado",
+    "codigo": 0,
+    "salida": "[file:hashes.'SHA-256' = '524507ce94c814182834e66cbea8110538f060ebc04d54f0af9b35d7730b9e65']"
+  },
+  {
+    "n": 33,
+    "categoria": "CTI",
+    "comando": "jq -r '.valid_from,.valid_until' fixtures/indicator-aula.json",
+    "objetivo": "Ventana temporal",
+    "codigo": 0,
+    "salida": "2026-12-25T00:00:00Z\n2026-12-26T00:00:00Z"
+  },
+  {
+    "n": 34,
+    "categoria": "CTI",
+    "comando": "jq -e '.revoked == false' fixtures/indicator-aula.json",
+    "objetivo": "No revocado fixture",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 35,
+    "categoria": "CTI",
+    "comando": "jq -r '.start.next' fixtures/taxii-paginas.json",
+    "objetivo": "Cursor simulado",
+    "codigo": 0,
+    "salida": "p2"
+  },
+  {
+    "n": 36,
+    "categoria": "CTI",
+    "comando": "jq -e '.p2.more==false' fixtures/taxii-paginas.json",
+    "objetivo": "Final página",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 37,
+    "categoria": "CTI",
+    "comando": "jq '.p2.objects|length' fixtures/taxii-paginas.json",
+    "objetivo": "Filas",
+    "codigo": 0,
+    "salida": "2"
+  },
+  {
+    "n": 38,
+    "categoria": "CTI",
+    "comando": "jq -r '.mode,.marking' referencia/cti/politica.json",
+    "objetivo": "Modo offline",
+    "codigo": 0,
+    "salida": "OFFLINE_FIXTURES_ONLY\nTLP:GREEN"
+  },
+  {
+    "n": 39,
+    "categoria": "CTI",
+    "comando": "jq -e '.external_export==false' referencia/cti/politica.json",
+    "objetivo": "No exportar",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 40,
+    "categoria": "Hash",
+    "comando": "sha256sum fixtures/documento-aula.txt",
+    "objetivo": "Huella del texto local",
+    "codigo": 0,
+    "salida": "524507ce94c814182834e66cbea8110538f060ebc04d54f0af9b35d7730b9e65  fixtures/documento-aula.txt"
+  },
+  {
+    "n": 41,
+    "categoria": "Hash",
+    "comando": "openssl dgst -sha256 fixtures/documento-aula.txt",
+    "objetivo": "Contraste SHA256",
+    "codigo": 0,
+    "salida": "SHA2-256(fixtures/documento-aula.txt)= 524507ce94c814182834e66cbea8110538f060ebc04d54f0af9b35d7730b9e65"
+  },
+  {
+    "n": 42,
+    "categoria": "Hash",
+    "comando": "wc -c fixtures/documento-aula.txt",
+    "objetivo": "Bytes",
+    "codigo": 0,
+    "salida": "15 fixtures/documento-aula.txt"
+  },
+  {
+    "n": 43,
+    "categoria": "Regla",
+    "comando": "grep -F 'AULA25_CONTROL_POSITIVO' fixtures/texto-regla.txt",
+    "objetivo": "Match texto simple, no YARA",
+    "codigo": 0,
+    "salida": "AULA25_CONTROL_POSITIVO"
+  },
+  {
+    "n": 44,
+    "categoria": "Regla",
+    "comando": "grep -F 'AULA25_CONTROL_NEGATIVO' fixtures/texto-negativo.txt",
+    "objetivo": "Negativo de YARA (marcador distinto)",
+    "codigo": 0,
+    "salida": "AULA25_CONTROL_NEGATIVO"
+  },
+  {
+    "n": 45,
+    "categoria": "Regla",
+    "comando": "python3 -B -c 'import yaml; print(yaml.safe_load(open(\"referencia/reglas/autorizacion.yml\"))[\"detection\"][\"selection\"])'",
+    "objetivo": "Parsing YAML no Sigma backend",
+    "codigo": 0,
+    "salida": "{'kind': 'authorization', 'result': 'unexpected_allow'}"
+  },
+  {
+    "n": 46,
+    "categoria": "Regla",
+    "comando": "python3 -B -c 'import yaml; print(yaml.safe_load(open(\"referencia/reglas/autorizacion.yml\"))[\"detection\"][\"condition\"])'",
+    "objetivo": "Condición",
+    "codigo": 0,
+    "salida": "selection"
+  },
+  {
+    "n": 47,
+    "categoria": "SOAR",
+    "comando": "jq -e '.mode==\"DRY_RUN_ONLY\"' referencia/soar/propuesta.json",
+    "objetivo": "Modo propuesto",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 48,
+    "categoria": "SOAR",
+    "comando": "jq -e '.approved_by!=.requested_by' referencia/soar/propuesta.json",
+    "objetivo": "Separación ficticia",
+    "codigo": 0,
+    "salida": "true"
+  },
+  {
+    "n": 49,
+    "categoria": "SOAR",
+    "comando": "jq -r '.status,.kind' referencia/soar/propuesta.json",
+    "objetivo": "Estado, no acción",
+    "codigo": 0,
+    "salida": "PROPOSED\ncontainment_proposal"
+  },
+  {
+    "n": 50,
+    "categoria": "Tiempo",
+    "comando": "date -u -d '2026-12-25T07:00:00-03:00' '+%Y-%m-%dT%H:%M:%SZ'",
+    "objetivo": "UTC",
+    "codigo": 0,
+    "salida": "2026-12-25T10:00:00Z"
+  },
+  {
+    "n": 51,
+    "categoria": "Tiempo",
+    "comando": "date -u -d '2026-12-25T10:00:00Z' +%s",
+    "objetivo": "Epoch",
+    "codigo": 0,
+    "salida": "1798192800"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "host": "h1",
+    "boot": "b1",
+    "id": "p1",
+    "parent": null,
+    "pid": 10,
+    "start": 1,
+    "kind": "service"
+  },
+  {
+    "host": "h1",
+    "boot": "b1",
+    "id": "p2",
+    "parent": "p1",
+    "pid": 11,
+    "start": 2,
+    "kind": "worker"
+  },
+  {
+    "host": "h1",
+    "boot": "b1",
+    "id": "p3",
+    "parent": "p2",
+    "pid": 10,
+    "start": 9,
+    "kind": "helper"
+  }
+]

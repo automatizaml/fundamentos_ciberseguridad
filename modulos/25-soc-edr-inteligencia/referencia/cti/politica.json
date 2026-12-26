@@ -1,0 +1,13 @@
+{
+  "mode": "OFFLINE_FIXTURES_ONLY",
+  "source": "fixture",
+  "collection_ref": "aula",
+  "marking": "TLP:GREEN",
+  "max_pages": 10,
+  "max_objects_per_page": 100,
+  "duplicate_key": ["id", "modified"],
+  "on_conflict": "review",
+  "on_revoked": "exclude_from_active",
+  "on_expired": "review_and_retain_history",
+  "external_export": false
+}

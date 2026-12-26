@@ -1,0 +1,16 @@
+[
+  {
+    "tenant": "ta",
+    "session": "s1",
+    "actor": "a1",
+    "source": "identity",
+    "t": 100
+  },
+  {
+    "tenant": "ta",
+    "session": "s1",
+    "actor": "a1",
+    "source": "api",
+    "t": 120
+  }
+]

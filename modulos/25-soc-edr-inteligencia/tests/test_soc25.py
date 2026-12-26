@@ -1,0 +1,254 @@
+import sys,unittest,copy,tempfile
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"codigo"))
+import casos,prioridad,cola,sla,cobertura,sensor,procesos,normalizar,hashes,baseline,hunting,correlacion,agrupacion,hipotesis,indicadores,tlp,cti,stix,taxii,intelstore,vuln,tiempo,evidencia,decision,soar,acciones,segmentacion,privacidad,fixture_replay,medicion,backlog,gate
+class Casos(unittest.TestCase):
+    def test_triage(self):self.assertEqual(casos.demo()["triage"],"TRIAGE")
+    def test_skip(self):self.assertEqual(casos.demo()["skip"],"INVALID_TRANSITION")
+    def test_evidence(self):self.assertEqual(casos.demo()["missing"],"REVIEW_REQUIRED")
+    def test_dual(self):self.assertEqual(casos.transition("RESOLVED","CLOSED","a","a",("ev",)),"REVIEW_REQUIRED")
+    def test_closed(self):self.assertEqual(casos.demo()["closed"],"CLOSED")
+    def test_reopen(self):self.assertEqual(casos.transition("CLOSED","INVESTIGATING","a"),"INVESTIGATING")
+class Prioridad(unittest.TestCase):
+    def test_critical(self):self.assertEqual(prioridad.demo()["critical"]["queue"],"P1")
+    def test_low(self):self.assertEqual(prioridad.demo()["low"]["queue"],"P4")
+    def test_weight(self):self.assertEqual(prioridad.score(1,1,1,1,False)["score"],8)
+    def test_high(self):self.assertEqual(prioridad.score(4,4,4,4,False)["queue"],"P2")
+    def test_invalid(self):
+        with self.assertRaises(ValueError):prioridad.score(5,0,0,0,False)
+class Cola(unittest.TestCase):
+    def test_priority(self):self.assertEqual(cola.demo()["first"],"urgent")
+    def test_claim(self):self.assertEqual(cola.demo()["second"],"low")
+    def test_empty(self):self.assertIsNone(cola.demo()["empty"])
+    def test_duplicate(self):self.assertFalse(cola.demo()["duplicate_accepted"])
+    def test_fifo(self):
+        with tempfile.TemporaryDirectory() as d:
+            q=cola.Queue(Path(d)/"q.db")
+            try:q.add("b",2,2);q.add("a",2,1);self.assertEqual(q.claim("x"),"a")
+            finally:q.close()
+    def test_invalid(self):
+        with tempfile.TemporaryDirectory() as d:
+            q=cola.Queue(Path(d)/"q.db")
+            try:
+                with self.assertRaises(ValueError):q.add("x",0,0)
+            finally:q.close()
+class Sla(unittest.TestCase):
+    def test_detect(self):self.assertEqual(sla.demo()["detect"],12)
+    def test_ack(self):self.assertEqual(sla.demo()["ack"],5)
+    def test_p95(self):self.assertEqual(sla.demo()["p95"],50)
+    def test_empty(self):self.assertIsNone(sla.demo()["empty"])
+    def test_order(self):
+        with self.assertRaises(ValueError):sla.elapsed(4,3)
+    def test_quantile(self):
+        with self.assertRaises(ValueError):sla.percentile([2],0)
+class Cobertura(unittest.TestCase):
+    def test_ready(self):self.assertEqual(cobertura.demo()["ready"],"VERIFIED_FIXTURE")
+    def test_blind(self):self.assertEqual(cobertura.demo()["blind"],"NO_TELEMETRY")
+    def test_untested(self):self.assertEqual(cobertura.demo()["incomplete"],"UNTESTED")
+    def test_parser(self):self.assertEqual(cobertura.status(True,True,False,True,True,True),"NO_PARSER")
+    def test_owner(self):self.assertEqual(cobertura.status(True,True,True,True,True,False),"UNOWNED")
+    def test_na(self):self.assertEqual(cobertura.status(False,True,True,True,True,True),"NOT_APPLICABLE")
+class Sensor(unittest.TestCase):
+    def test_healthy(self):self.assertEqual(sensor.demo()["healthy"],"OK")
+    def test_blind(self):self.assertEqual(sensor.demo()["blind"],"BLIND")
+    def test_drift(self):self.assertEqual(sensor.demo()["drift"],"POLICY_DRIFT")
+    def test_offline(self):self.assertEqual(sensor.check(100,None,98,"v1","v1",10),"OFFLINE")
+    def test_future(self):
+        with self.assertRaises(ValueError):sensor.check(100,101,99,"v1","v1",10)
+class Procesos(unittest.TestCase):
+    def test_chain(self):self.assertEqual(procesos.demo()["lineage"]["chain"],["helper","worker","service"])
+    def test_missing(self):self.assertFalse(procesos.demo()["missing"]["complete"])
+    def test_boot(self):self.assertFalse(procesos.demo()["other_boot"]["complete"])
+    def test_duplicate(self):
+        with self.assertRaises(ValueError):procesos.lineage(procesos.BASE+[procesos.BASE[0]],"h1","b1","p1")
+    def test_cycle(self):
+        r=copy.deepcopy(procesos.BASE);r[0]["parent"]="p1"
+        with self.assertRaises(ValueError):procesos.lineage(r,"h1","b1","p3")
+    def test_time(self):
+        r=copy.deepcopy(procesos.BASE);r[0]["start"]=100
+        with self.assertRaises(ValueError):procesos.lineage(r,"h1","b1","p3")
+class Normalizar(unittest.TestCase):
+    def test_equivalent(self):self.assertTrue(normalizar.demo()["equal_profile"])
+    def test_kind(self):self.assertEqual(normalizar.demo()["kind"],"process_start")
+    def test_provider(self):
+        with self.assertRaises(ValueError):normalizar.normalize(normalizar.WIN|{"provider":"other"})
+    def test_extra(self):
+        with self.assertRaises(ValueError):normalizar.normalize(normalizar.LIN|{"payload":"fixture"})
+    def test_missing(self):
+        r=normalizar.LIN.copy();del r["boot"]
+        with self.assertRaises(ValueError):normalizar.normalize(r)
+class Hashes(unittest.TestCase):
+    def test_length(self):self.assertEqual(len(hashes.demo()["hash"]),64)
+    def test_same(self):self.assertEqual(hashes.demo()["same"],"APPROVED_BYTES")
+    def test_changed(self):self.assertEqual(hashes.demo()["changed"],"REVIEW_BYTES")
+    def test_empty(self):self.assertEqual(hashes.sha256(b""),"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+    def test_no_approved(self):self.assertEqual(hashes.classify(b"a",set()),"REVIEW_BYTES")
+class Baseline(unittest.TestCase):
+    def test_missing(self):self.assertEqual(baseline.demo()["missing"],["agent"])
+    def test_extra(self):self.assertEqual(baseline.demo()["extra"],["helper"])
+    def test_changed(self):self.assertEqual(baseline.demo()["changed"],["api"])
+    def test_equal(self):self.assertEqual(baseline.diff({"a":"1"},{"a":"1"}),dict(missing=[],extra=[],changed=[]))
+    def test_empty(self):self.assertEqual(baseline.diff({},{"a":"1"})["extra"],["a"])
+class Hunting(unittest.TestCase):
+    def test_a(self):self.assertEqual(hunting.demo()["a"],[("document_read","denied",1),("permission_change","unapproved",1)])
+    def test_b(self):self.assertEqual(len(hunting.demo()["b"]),2)
+    def test_missing(self):self.assertEqual(hunting.demo()["missing"],[])
+    def test_bound(self):self.assertEqual(hunting.hunt("tenant-a",100,100),[("permission_change","unapproved",1)])
+    def test_window(self):
+        with self.assertRaises(ValueError):hunting.hunt("tenant-a",0,4000)
+class Correlacion(unittest.TestCase):
+    def test_match(self):self.assertTrue(correlacion.demo()["correlated"])
+    def test_tenant(self):self.assertFalse(correlacion.demo()["other_tenant"])
+    def test_order(self):self.assertFalse(correlacion.demo()["wrong_order"])
+    def test_late(self):self.assertFalse(correlacion.demo()["late"])
+    def test_session(self):self.assertFalse(correlacion.link(correlacion.A,correlacion.B|{"session":"s2"}))
+    def test_source(self):self.assertFalse(correlacion.link(correlacion.A,correlacion.B|{"source":"identity"}))
+class Agrupacion(unittest.TestCase):
+    def test_count(self):self.assertEqual(len(agrupacion.demo()),2)
+    def test_dedup(self):self.assertEqual(agrupacion.demo()["ta|h1|policy"],["1","2"])
+    def test_tenant(self):self.assertEqual(agrupacion.demo()["tb|h1|policy"],["3"])
+    def test_conflict(self):
+        with self.assertRaises(ValueError):agrupacion.group([agrupacion.A,agrupacion.A|{"asset":"h2"}])
+    def test_empty(self):self.assertEqual(agrupacion.group([]),{})
+class Hipotesis(unittest.TestCase):
+    def test_incomplete(self):self.assertEqual(hipotesis.demo()["incomplete"],"INCOMPLETE")
+    def test_conflict(self):self.assertEqual(hipotesis.demo()["conflict"],"REVIEW_CONTRADICTION")
+    def test_supported(self):self.assertEqual(hipotesis.demo()["supported"],"SUPPORTED_NOT_CONFIRMED")
+    def test_unknown(self):self.assertEqual(hipotesis.assess(["UNKNOWN"]),"UNKNOWN")
+    def test_invalid(self):
+        with self.assertRaises(ValueError):hipotesis.assess(["YES"])
+class Indicadores(unittest.TestCase):
+    def test_match(self):self.assertTrue(indicadores.demo()["match"])
+    def test_expired(self):self.assertFalse(indicadores.demo()["expired"])
+    def test_revoked(self):self.assertFalse(indicadores.demo()["revoked"])
+    def test_ip(self):self.assertEqual(indicadores.canonical("ip","2001:db8:0:0::1"),"2001:db8::1")
+    def test_bad_hash(self):
+        with self.assertRaises(ValueError):indicadores.canonical("sha256","abc")
+    def test_domain(self):
+        with self.assertRaises(ValueError):indicadores.canonical("domain","a..example")
+class Tlp(unittest.TestCase):
+    def test_red(self):self.assertFalse(tlp.demo()["red"])
+    def test_strict(self):self.assertFalse(tlp.demo()["strict"])
+    def test_amber(self):self.assertTrue(tlp.demo()["amber"])
+    def test_need(self):self.assertFalse(tlp.share("TLP:AMBER","client",False))
+    def test_green(self):self.assertFalse(tlp.demo()["green"])
+    def test_clear(self):self.assertTrue(tlp.demo()["clear"])
+    def test_original(self):self.assertTrue(tlp.share("TLP:RED","original",False))
+    def test_invalid(self):
+        with self.assertRaises(ValueError):tlp.share("TLP:WHITE","public",True)
+class Cti(unittest.TestCase):
+    def test_corroborated(self):self.assertEqual(cti.demo()["confirmed_source"],"CORROBORATED")
+    def test_lead(self):self.assertEqual(cti.demo()["lead"],"LEAD_ONLY")
+    def test_stale(self):self.assertEqual(cti.demo()["stale"],"STALE")
+    def test_conflict(self):self.assertEqual(cti.demo()["conflict"],"CONFLICT_REVIEW")
+    def test_scope(self):self.assertEqual(cti.assess("primary",True,True,False,False),"OUT_OF_SCOPE")
+class Stix(unittest.TestCase):
+    def test_fixture(self):self.assertEqual(len(stix.validate(stix.fixture())),64)
+    def test_type(self):
+        with self.assertRaises(ValueError):stix.validate(stix.fixture()|{"type":"malware"})
+    def test_pattern(self):
+        with self.assertRaises(ValueError):stix.validate(stix.fixture()|{"pattern":"unsupported"})
+    def test_time(self):
+        with self.assertRaises(ValueError):stix.validate(stix.fixture()|{"valid_until":"2026-12-24T00:00:00Z"})
+    def test_id(self):
+        with self.assertRaises(ValueError):stix.validate(stix.fixture()|{"id":"indicator--bad"})
+    def test_extra(self):
+        with self.assertRaises(ValueError):stix.validate(stix.fixture()|{"name":"fixture"})
+class Taxii(unittest.TestCase):
+    def test_versions(self):self.assertEqual(taxii.demo()["versions"],2)
+    def test_last(self):self.assertEqual(taxii.demo()["last"],"t2")
+    def test_cycle(self):
+        with self.assertRaises(ValueError):taxii.collect({"start":{"objects":[],"more":True,"next":"start"}})
+    def test_limit(self):
+        with self.assertRaises(ValueError):taxii.collect(taxii.PAGES,1)
+    def test_conflict(self):
+        with self.assertRaises(ValueError):taxii.collect({"start":{"objects":[taxii.O,taxii.O|{"value":"changed"}],"more":False}})
+class Intelstore(unittest.TestCase):
+    def test_active(self):self.assertEqual(intelstore.demo()["active"],["b"])
+    def test_latest(self):self.assertEqual(intelstore.demo()["all_latest"],[("a",2,1),("b",1,0)])
+    def test_conflict(self):
+        with self.assertRaises(ValueError):intelstore.store([("a",1,False),("a",1,True)])
+    def test_older(self):self.assertEqual(intelstore.store([("a",2,True),("a",1,False)])["active"],[])
+    def test_invalid(self):
+        with self.assertRaises(ValueError):intelstore.store([("a",0,False)])
+class Vuln(unittest.TestCase):
+    def test_kev(self):self.assertEqual(vuln.demo()["kev"],"URGENT_REVIEW")
+    def test_unconfirmed(self):self.assertEqual(vuln.demo()["unconfirmed"],"VERIFY_INVENTORY")
+    def test_critical(self):self.assertEqual(vuln.demo()["critical"],"HIGH_REVIEW")
+    def test_epss(self):self.assertEqual(vuln.prioritize(True,False,False,False,4,.6),"SCHEDULE_REVIEW")
+    def test_invalid(self):
+        with self.assertRaises(ValueError):vuln.prioritize(True,False,False,False,11,.1)
+class Tiempo(unittest.TestCase):
+    def test_window(self):self.assertEqual(tiempo.demo()["selected"],["edge","in"])
+    def test_left(self):self.assertEqual(tiempo.select([{"id":"x","time":10}],20,10),["x"])
+    def test_right(self):self.assertEqual(tiempo.select([{"id":"x","time":20}],20,10),[])
+    def test_empty(self):self.assertEqual(tiempo.select([],20,10),[])
+    def test_invalid(self):
+        with self.assertRaises(ValueError):tiempo.select([],20,0)
+class Evidencia(unittest.TestCase):
+    def test_intact(self):self.assertTrue(evidencia.demo()["intact"])
+    def test_changed(self):self.assertFalse(evidencia.demo()["changed"])
+    def test_length(self):self.assertEqual(evidencia.create(b"x")["length"],1)
+    def test_name(self):self.assertFalse(evidencia.verify(b"x",evidencia.create(b"x")|{"name":"other"}))
+    def test_empty(self):self.assertTrue(evidencia.verify(b"",evidencia.create(b"")))
+class Decision(unittest.TestCase):
+    def test_uncertain(self):self.assertEqual(decision.demo()["uncertain"],"COLLECT_MORE")
+    def test_critical(self):self.assertEqual(decision.demo()["critical"],"ESCALATE_CONTINUITY")
+    def test_review(self):self.assertEqual(decision.demo()["review"],"REQUEST_APPROVAL")
+    def test_approved(self):self.assertEqual(decision.demo()["approved"],"PROPOSAL_ONLY")
+    def test_scope(self):self.assertEqual(decision.propose(False,"high","low",False,True,True),"STOP_SCOPE")
+class Soar(unittest.TestCase):
+    def test_allowed(self):self.assertEqual(soar.demo()["allowed"],"RECORDED_DRY_RUN")
+    def test_replay(self):self.assertEqual(soar.demo()["replay"],"DUPLICATE")
+    def test_dual(self):self.assertEqual(soar.demo()["bad"],"DENY_APPROVAL")
+    def test_expiry(self):self.assertEqual(soar.Planner().plan(soar.REQ,100),"EXPIRED")
+    def test_scope(self):self.assertEqual(soar.Planner().plan(soar.REQ|{"scope":False},20),"DENY_SCOPE")
+    def test_rollback(self):self.assertEqual(soar.Planner().plan(soar.REQ|{"rollback":""},20),"DENY_RECOVERY")
+class Acciones(unittest.TestCase):
+    def test_update(self):self.assertEqual(acciones.demo()["steps"],["UPDATED","STALE","UPDATED","UPDATED"])
+    def test_final(self):self.assertEqual(acciones.demo()["final"],(4,"REVIEWED"))
+    def test_skip(self):self.assertEqual(acciones.demo_steps([(1,"PROPOSED","SIMULATED")])["steps"],["INVALID"])
+    def test_stale(self):self.assertEqual(acciones.demo_steps([(2,"PROPOSED","APPROVED")])["steps"],["STALE"])
+    def test_empty(self):self.assertEqual(acciones.demo_steps([])["final"],(1,"PROPOSED"))
+class Segmentacion(unittest.TestCase):
+    def test_dependency(self):self.assertEqual(segmentacion.demo()["bad"]["lost_required"],[("api","db")])
+    def test_bad(self):self.assertEqual(segmentacion.demo()["bad"]["status"],"REVIEW_DEPENDENCIES")
+    def test_other(self):self.assertEqual(segmentacion.demo()["other"]["status"],"PROPOSAL_ONLY")
+    def test_multiple(self):self.assertEqual(len(segmentacion.review(segmentacion.REQUIRED)["lost_required"]),3)
+    def test_empty(self):self.assertEqual(segmentacion.review([])["lost_required"],[])
+class Privacidad(unittest.TestCase):
+    def test_document(self):self.assertTrue(privacidad.demo()["document_excluded"])
+    def test_subject(self):self.assertTrue(privacidad.demo()["subject_excluded"])
+    def test_fields(self):self.assertEqual(set(privacidad.demo()["fields"]),privacidad.FIELDS)
+    def test_missing(self):
+        with self.assertRaises(ValueError):privacidad.project({})
+    def test_no_extra(self):self.assertNotIn("token",privacidad.project(dict.fromkeys(privacidad.FIELDS,"fixture")|{"token":"fixture"}))
+class FixtureReplay(unittest.TestCase):
+    def test_a(self):self.assertEqual(fixture_replay.demo()["a"],["a"])
+    def test_b(self):self.assertEqual(fixture_replay.demo()["b"],["c"])
+    def test_none(self):self.assertEqual(fixture_replay.demo()["none"],[])
+    def test_benign(self):self.assertEqual(fixture_replay.evaluate([fixture_replay.EVENTS[1]],"ta"),[])
+    def test_other_kind(self):self.assertEqual(fixture_replay.evaluate([fixture_replay.EVENTS[3]],"ta"),[])
+class Medicion(unittest.TestCase):
+    def test_matrix(self):self.assertEqual([medicion.demo()[k] for k in ("tp","fp","tn","fn")],[1,1,1,1])
+    def test_unknown(self):self.assertEqual(medicion.demo()["unknown"],1)
+    def test_precision(self):self.assertEqual(medicion.demo()["precision"],.5)
+    def test_recall(self):self.assertEqual(medicion.demo()["recall"],.5)
+    def test_empty(self):self.assertIsNone(medicion.metrics([])["precision"])
+    def test_duplicates(self):
+        with self.assertRaises(ValueError):medicion.metrics([("x",True,True),("x",False,False)])
+class Backlog(unittest.TestCase):
+    def test_series(self):self.assertEqual(backlog.demo()["series"],[11,15,14])
+    def test_recovery(self):self.assertEqual(backlog.demo()["recovery"],[6,1,0])
+    def test_floor(self):self.assertEqual(backlog.forecast(0,[1],[5]),[0])
+    def test_mismatch(self):
+        with self.assertRaises(ValueError):backlog.forecast(0,[1],[])
+    def test_negative(self):
+        with self.assertRaises(ValueError):backlog.forecast(0,[-1],[1])
+class Gate(unittest.TestCase):
+    def test_local(self):self.assertEqual(gate.demo()["local"],31)
+    def test_total(self):self.assertEqual(gate.demo()["total"],64)
+    def test_pending(self):self.assertEqual(gate.demo()["gate"],"PENDIENTE")
+    def test_no_claim(self):self.assertEqual(gate.demo()["checks"]["edr_agent"],"NO_EJECUTADO")
+    def test_all_local(self):self.assertNotIn("FALLA",gate.demo()["checks"].values())
+if __name__=="__main__":unittest.main()

@@ -56,3 +56,7 @@ Datos sintéticos, Python sin privilegios, criptografía de biblioteca con clave
 ## Alcance específico del módulo 24
 
 Fixtures sintéticos, Python sin privilegios, JSON/YAML/XML, HMAC efímera, reloj y proceso propio, rotación/hash de archivos temporales fijos, SQLite temporal y memoria, modelos cerrados de consultas, alertas y detección. No lectura de logs reales, captura, conexión, credenciales, escaneo, instalación, cambio global, envío avisos, daemon Docker, motores Prometheus/LogQL, Grafana/Wazuh, agente real u OTel/Tempo. Configuraciones y CLI de referencia no ejecutadas; no desplegar en producción, sólo sandbox propio autorizado con red aislada, datos ficticios y destino de notificaciones no real. No publicar tokens, PII, documentos, prompts, SQL, identificadores reales ni evidencia sensible. Gate 31/63 local y 32 pendientes, no habilita producción.
+
+## Alcance específico del módulo 25
+
+Python sin privilegios, datos ficticios, JSON/YAML, SQLite propio temporal y memoria, hash de archivos propios, modelos de procesos, CTI, políticas y propuestas dry-run. Ninguna cuenta, agente, endpoint, usuario, credencial o evento de producción; sin captura, escaneo, respuesta activa, cuarentena, aislamiento, instalación ni conexión a plataformas. No recolectar PII, documentos, prompts o secretos. Consultas de referencia y ensayos pendientes sólo en sandbox propio autorizado, con datos sintéticos, permisos mínimos, egress restringido y límites explícitos. STIX/TAXII de aula no sustituyen validador/servidor. Gate 31/64 PASA_LOCAL, 33 NO_EJECUTADO; PENDIENTE.

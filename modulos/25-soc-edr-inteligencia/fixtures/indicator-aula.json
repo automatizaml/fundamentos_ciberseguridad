@@ -1,0 +1,12 @@
+{
+  "type": "indicator",
+  "spec_version": "2.1",
+  "id": "indicator--12345678-1234-4234-8234-123456789abc",
+  "created": "2026-12-25T00:00:00Z",
+  "modified": "2026-12-25T00:00:00Z",
+  "pattern": "[file:hashes.'SHA-256' = '524507ce94c814182834e66cbea8110538f060ebc04d54f0af9b35d7730b9e65']",
+  "pattern_type": "stix",
+  "valid_from": "2026-12-25T00:00:00Z",
+  "valid_until": "2026-12-26T00:00:00Z",
+  "revoked": false
+}
