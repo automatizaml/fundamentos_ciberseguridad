@@ -151,4 +151,4 @@ Resultado de caso integrado: 9 entradas, 5 nuevas (tenant a:4), 1 duplicado, 1 c
 
 Sin agentes, servicios nativos, cuentas, logs reales, adquisición física/memoria, PostgreSQL, SQL Server, Wazuh o Docker. Las consultas de referencia se prepararon sin ejecución nativa, requieren entorno propio autorizado y versión revisada. No se evaluó ni modificó infraestructura de AutomatizaML. Los plazos de ley se revisan con responsable jurídico, no con el código de plazos internos. [Seguridad](../../docs/seguridad-laboratorios.md).
 
-**Siguiente unidad:** módulo 28 — Malware y ransomware desde perspectiva defensiva (planificado).
+**Siguiente unidad:** [módulo 28 — Malware y ransomware desde perspectiva defensiva](../28-malware-ransomware/README.md).
