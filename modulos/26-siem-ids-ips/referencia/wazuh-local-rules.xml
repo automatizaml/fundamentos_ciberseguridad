@@ -1,0 +1,20 @@
+<group name="lab26,">
+  <!-- Wazuh 4.14, perfil JSON de aula. Reservar IDs tras comprobar colisiones. -->
+  <rule id="100260" level="5">
+    <decoded_as>json</decoded_as>
+    <field name="lab26.event">^auth$</field>
+    <field name="lab26.result">^denied$</field>
+    <description>LAB26: decisión de autorización denegada</description>
+  </rule>
+  <rule id="100261" level="9" frequency="3" timeframe="60">
+    <if_matched_sid>100260</if_matched_sid>
+    <same_field>lab26.actor</same_field>
+    <description>LAB26: correlación temporal de denegaciones</description>
+  </rule>
+  <rule id="100262" level="4">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">^alert$</field>
+    <field name="alert.signature_id">^1000260$</field>
+    <description>LAB26: marcador Suricata observado</description>
+  </rule>
+</group>

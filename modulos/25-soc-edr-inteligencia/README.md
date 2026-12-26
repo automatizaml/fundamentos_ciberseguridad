@@ -140,4 +140,4 @@ python3 -B codigo/gate.py
 
 32 programas Python, 173 pruebas unitarias aprobadas y 289 invocaciones registradas en aula (238 Python y 51 adicionales). Gate 31/64 PASA_LOCAL, 33 NO_EJECUTADO: PENDIENTE. No se utilizaron endpoints ni cuentas reales. Las prácticas locales no certifican capacidades EDR/XDR, motores de detección o conformidad STIX/TAXII. Las configuraciones de referencia son material de aprendizaje, no despliegues. Consultar [normas](../../docs/seguridad-laboratorios.md) y [registro detallado](registro-pruebas.md).
 
-**Siguiente unidad:** módulo 26 — SIEM, IDS/IPS, Wazuh y Suricata (planificado).
+**Siguiente unidad:** [módulo 26 — SIEM, IDS/IPS, Wazuh y Suricata](../26-siem-ids-ips/README.md).

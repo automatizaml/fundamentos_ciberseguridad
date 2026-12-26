@@ -1,0 +1,1444 @@
+[
+  {
+    "tag": "eventos",
+    "command": "python3 -B codigo/demo.py eventos",
+    "exit": 0,
+    "stdout": "{\"record\": {\"asset\": \"host\", \"id\": \"ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516\", \"kind\": \"auth\", \"outcome\": \"denied\", \"payload_hash\": \"1ae0c832b162bb62e1e0821fb456a72b266cbb6c36d9a1827085216abb66e1c6\", \"received\": \"2026-12-26T12:00:00+00:00\", \"sensor\": \"s\", \"source\": \"app\", \"tenant\": \"a\", \"timestamp\": \"2026-12-26T12:00:00+00:00\"}, \"same_hash\": false, \"same_id\": true}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Eventos",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Eventos -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 7 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "ingesta",
+    "command": "python3 -B codigo/demo.py ingesta",
+    "exit": 0,
+    "stdout": "[[[1, {\"key\": 1}]], [[2, \"ValueError\"], [3, \"JSONDecodeError\"]]]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Ingesta",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Ingesta -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "almacen",
+    "command": "python3 -B codigo/demo.py almacen",
+    "exit": 0,
+    "stdout": "{\"a\": 1, \"b\": 0, \"states\": [\"INSERTED\", \"DUPLICATE\", \"CONFLICT\"]}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Almacen",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Almacen -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nOK\n"
+  },
+  {
+    "tag": "cola",
+    "command": "python3 -B codigo/demo.py cola",
+    "exit": 0,
+    "stdout": "[{\"lost\": 4, \"pending\": 3, \"processed\": 2}, {\"lost\": 4, \"pending\": 1, \"processed\": 4}, {\"lost\": 4, \"pending\": 0, \"processed\": 5}]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Cola",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Cola -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "capacidad",
+    "command": "python3 -B codigo/demo.py capacidad",
+    "exit": 0,
+    "stdout": "{\"indexed_gb\": 311.04, \"provisioned_gb\": 388.8, \"raw_gb\": 129.6}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Capacidad",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Capacidad -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "tiempo",
+    "command": "python3 -B codigo/demo.py tiempo",
+    "exit": 0,
+    "stdout": "{\"bucket\": 1798286400, \"lag\": 90.0, \"state\": \"LATE\"}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Tiempo",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Tiempo -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "mapping",
+    "command": "python3 -B codigo/demo.py mapping",
+    "exit": 0,
+    "stdout": "true\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Mapping",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Mapping -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "retencion",
+    "command": "python3 -B codigo/demo.py retencion",
+    "exit": 0,
+    "stdout": "[\"HOLD\", \"VERIFY_BACKUP\", \"REVIEW_DELETE\"]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Retencion",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Retencion -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "decodificador",
+    "command": "python3 -B codigo/demo.py decodificador",
+    "exit": 0,
+    "stdout": "[{\"actor\": \"aula\", \"event_type\": \"auth\", \"outcome\": \"denied\"}, null]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Decodificador",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Decodificador -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "reglas",
+    "command": "python3 -B codigo/demo.py reglas",
+    "exit": 0,
+    "stdout": "[{\"id\": 100260, \"level\": 5, \"reason\": \"denial observed\"}, null]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Reglas",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Reglas -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "ventanas",
+    "command": "python3 -B codigo/demo.py ventanas",
+    "exit": 0,
+    "stdout": "{\"window19\": [], \"window20\": [[[\"a\", \"x\"], 20, [\"0\", \"1\", \"2\"]]]}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Ventanas",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Ventanas -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "fim",
+    "command": "python3 -B codigo/demo.py fim",
+    "exit": 0,
+    "stdout": "{\"changed\": [\"a\"], \"missing\": [\"b\"], \"new\": [\"c\"]}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Fim",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Fim -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "salud",
+    "command": "python3 -B codigo/demo.py salud",
+    "exit": 0,
+    "stdout": "[\"UNKNOWN\", \"BLIND\", \"HEARTBEAT_OK\", \"CLOCK_REVIEW\"]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Salud",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Salud -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "pcap_aula",
+    "command": "python3 -B codigo/demo.py pcap_aula",
+    "exit": 0,
+    "stdout": "[\"LAB26-CANARY\", \"LAB26-CONTROL\"]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Pcap",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Pcap -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "eve",
+    "command": "python3 -B codigo/demo.py eve",
+    "exit": 0,
+    "stdout": "{\"action\": \"allowed\", \"dest_ip\": \"192.0.2.20\", \"event_type\": \"alert\", \"key\": [\"net\", \"boot1\", \"9007199254740993\"], \"sid\": 1000260, \"src_ip\": \"192.0.2.10\", \"timestamp\": \"2026-12-26T12:00:00+00:00\"}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Eve",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Eve -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 12 tests in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "flujo",
+    "command": "python3 -B codigo/demo.py flujo",
+    "exit": 0,
+    "stdout": "{\"same\": true}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Flujo",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Flujo -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "firma",
+    "command": "python3 -B codigo/demo.py firma",
+    "exit": 0,
+    "stdout": "[true, false]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Firma",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Firma -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "threshold",
+    "command": "python3 -B codigo/demo.py threshold",
+    "exit": 0,
+    "stdout": "[true, true, false, true]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Threshold",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Threshold -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "perdidas",
+    "command": "python3 -B codigo/demo.py perdidas",
+    "exit": 0,
+    "stdout": "{\"delta\": {\"n\": 5}, \"ratio\": 0.1, \"reset\": null}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Perdidas",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Perdidas -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "cobertura",
+    "command": "python3 -B codigo/demo.py cobertura",
+    "exit": 0,
+    "stdout": "{\"app\": \"VISIBLE\", \"db\": \"UNKNOWN\", \"net\": \"BLIND\"}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Cobertura",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Cobertura -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "correlacion",
+    "command": "python3 -B codigo/demo.py correlacion",
+    "exit": 0,
+    "stdout": "{\"other\": [], \"same\": [[\"h\", \"n\"]]}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Correlacion",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Correlacion -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "acceso",
+    "command": "python3 -B codigo/demo.py acceso",
+    "exit": 0,
+    "stdout": "[{\"id\": \"1\", \"tenant\": \"a\"}]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Acceso",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Acceso -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "privacidad",
+    "command": "python3 -B codigo/demo.py privacidad",
+    "exit": 0,
+    "stdout": "{\"event_id\": \"1\", \"request_id\": \"q\"}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Privacidad",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Privacidad -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "medicion",
+    "command": "python3 -B codigo/demo.py medicion",
+    "exit": 0,
+    "stdout": "{\"fn\": 1, \"fp\": 1, \"precision\": 0.5, \"recall\": 0.5, \"tn\": 1, \"tp\": 1, \"unknown\": 1}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Medicion",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Medicion -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "replay",
+    "command": "python3 -B codigo/demo.py replay",
+    "exit": 0,
+    "stdout": "[[2], 2]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Replay",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Replay -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "snapshot",
+    "command": "python3 -B codigo/demo.py snapshot",
+    "exit": 0,
+    "stdout": "{\"integrity\": true, \"rows\": [[42]]}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Snapshot",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Snapshot -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "ips",
+    "command": "python3 -B codigo/demo.py ips",
+    "exit": 0,
+    "stdout": "[\"IDS_ONLY\", \"HOLD\", \"REVIEW_ONLY\"]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Ips",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Ips -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "release",
+    "command": "python3 -B codigo/demo.py release",
+    "exit": 0,
+    "stdout": "[\"HOLD\", \"STAGING_CANDIDATE\"]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Release",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Release -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "alertas",
+    "command": "python3 -B codigo/demo.py alertas",
+    "exit": 0,
+    "stdout": "[{\"ids\": [\"e1\"], \"key\": [\"a\", \"h\", 1, \"12\"]}, {\"ids\": [\"e1\"], \"key\": [\"b\", \"h\", 1, \"12\"]}]\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Alertas",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Alertas -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "controles",
+    "command": "python3 -B codigo/demo.py controles",
+    "exit": 0,
+    "stdout": "{\"a\": \"PASS\", \"b\": \"FAIL\", \"c\": \"UNKNOWN\"}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Controles",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Controles -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "topologia",
+    "command": "python3 -B codigo/demo.py topologia",
+    "exit": 0,
+    "stdout": "{\"missing\": [\"manager-indexer\"], \"unexpected\": [\"public-index\"]}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Topologia",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Topologia -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "bulk",
+    "command": "python3 -B codigo/demo.py bulk",
+    "exit": 0,
+    "stdout": "{\"ok\": [\"a\"], \"reject\": [\"c\"], \"retry\": [\"b\"]}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Bulk",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Bulk -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "integrador",
+    "command": "python3 -B codigo/demo.py integrador",
+    "exit": 0,
+    "stdout": "{\"alerts\": 3, \"counts\": {\"CONFLICT\": 1, \"DUPLICATE\": 1, \"INSERTED\": 5, \"REJECTED\": 2}, \"groups\": 2, \"marker\": [true, false], \"pcap_packets\": 2, \"sensor_gap\": \"BLIND\", \"tenant_a_rows\": 4}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "Integrador",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Integrador -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n"
+  },
+  {
+    "tag": "Referencia",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k Referencia -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 7 tests in 0.002s\n\nOK\n"
+  },
+  {
+    "tag": "gate",
+    "command": "python3 -B codigo/gate.py",
+    "exit": 0,
+    "stdout": "{\n  \"checks\": {\n    \"acceso\": \"PASA_LOCAL\",\n    \"agent_enroll\": \"NO_EJECUTADO\",\n    \"agent_retire\": \"NO_EJECUTADO\",\n    \"alertas\": \"PASA_LOCAL\",\n    \"almacen\": \"PASA_LOCAL\",\n    \"atomic_rule\": \"NO_EJECUTADO\",\n    \"bulk\": \"PASA_LOCAL\",\n    \"bulk_native\": \"NO_EJECUTADO\",\n    \"capacidad\": \"PASA_LOCAL\",\n    \"cobertura\": \"PASA_LOCAL\",\n    \"cola\": \"PASA_LOCAL\",\n    \"controles\": \"PASA_LOCAL\",\n    \"correlacion\": \"PASA_LOCAL\",\n    \"dashboard\": \"NO_EJECUTADO\",\n    \"dashboard_filter\": \"NO_EJECUTADO\",\n    \"decodificador\": \"PASA_LOCAL\",\n    \"dls\": \"NO_EJECUTADO\",\n    \"eve\": \"PASA_LOCAL\",\n    \"eve_native\": \"NO_EJECUTADO\",\n    \"eve_wazuh\": \"NO_EJECUTADO\",\n    \"eventos\": \"PASA_LOCAL\",\n    \"fim\": \"PASA_LOCAL\",\n    \"firma\": \"PASA_LOCAL\",\n    \"flujo\": \"PASA_LOCAL\",\n    \"frequency\": \"NO_EJECUTADO\",\n    \"groups\": \"NO_EJECUTADO\",\n    \"health\": \"NO_EJECUTADO\",\n    \"host_fim\": \"NO_EJECUTADO\",\n    \"indexer\": \"NO_EJECUTADO\",\n    \"ingesta\": \"PASA_LOCAL\",\n    \"integrador\": \"PASA_LOCAL\",\n    \"ips\": \"PASA_LOCAL\",\n    \"ips_tabletop\": \"NO_EJECUTADO\",\n    \"json_decoder\": \"NO_EJECUTADO\",\n    \"logcollector\": \"NO_EJECUTADO\",\n    \"manager\": \"NO_EJECUTADO\",\n    \"manager_restore\": \"NO_EJECUTADO\",\n    \"mapping\": \"PASA_LOCAL\",\n    \"mapping_real\": \"NO_EJECUTADO\",\n    \"medicion\": \"PASA_LOCAL\",\n    \"opensearch_restore\": \"NO_EJECUTADO\",\n    \"pcap_aula\": \"PASA_LOCAL\",\n    \"pcap_offline\": \"NO_EJECUTADO\",\n    \"perdidas\": \"PASA_LOCAL\",\n    \"privacidad\": \"PASA_LOCAL\",\n    \"private_network\": \"NO_EJECUTADO\",\n    \"query\": \"NO_EJECUTADO\",\n    \"reglas\": \"PASA_LOCAL\",\n    \"release\": \"PASA_LOCAL\",\n    \"replay\": \"PASA_LOCAL\",\n    \"retencion\": \"PASA_LOCAL\",\n    \"retention_review\": \"NO_EJECUTADO\",\n    \"rotation\": \"NO_EJECUTADO\",\n    \"ruleset_change\": \"NO_EJECUTADO\",\n    \"saaS_go_no_go\": \"NO_EJECUTADO\",\n    \"salud\": \"PASA_LOCAL\",\n    \"sca\": \"NO_EJECUTADO\",\n    \"sizing\": \"NO_EJECUTADO\",\n    \"snapshot\": \"PASA_LOCAL\",\n    \"suricata_install\": \"NO_EJECUTADO\",\n    \"suricata_test\": \"NO_EJECUTADO\",\n    \"suricata_tuning\": \"NO_EJECUTADO\",\n    \"threshold\": \"PASA_LOCAL\",\n    \"tiempo\": \"PASA_LOCAL\",\n    \"tls\": \"NO_EJECUTADO\",\n    \"topologia\": \"PASA_LOCAL\",\n    \"transport\": \"NO_EJECUTADO\",\n    \"ventanas\": \"PASA_LOCAL\",\n    \"version\": \"NO_EJECUTADO\",\n    \"vuln\": \"NO_EJECUTADO\",\n    \"writer_scope\": \"NO_EJECUTADO\"\n  },\n  \"gate\": \"PENDIENTE\",\n  \"local\": 33,\n  \"total\": 71\n}\n",
+    "stderr": ""
+  },
+  {
+    "tag": "suite",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -v",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_drop_field (test_siem26.Acceso.test_drop_field) ... ok\ntest_reject (test_siem26.Acceso.test_reject) ... ok\ntest_tenant (test_siem26.Acceso.test_tenant) ... ok\ntest_dedup (test_siem26.Alertas.test_dedup) ... ok\ntest_scope (test_siem26.Alertas.test_scope) ... ok\ntest_conflict (test_siem26.Almacen.test_conflict) ... ok\ntest_duplicate (test_siem26.Almacen.test_duplicate) ... ok\ntest_injection_text (test_siem26.Almacen.test_injection_text) ... ok\ntest_insert (test_siem26.Almacen.test_insert) ... ok\ntest_reversed (test_siem26.Almacen.test_reversed) ... ok\ntest_scope (test_siem26.Almacen.test_scope) ... ok\ntest_bad (test_siem26.Bulk.test_bad) ... ok\ntest_conflict (test_siem26.Bulk.test_conflict) ... ok\ntest_partial (test_siem26.Bulk.test_partial) ... ok\ntest_calculation (test_siem26.Capacidad.test_calculation) ... ok\ntest_headroom (test_siem26.Capacidad.test_headroom) ... ok\ntest_replica (test_siem26.Capacidad.test_replica) ... ok\ntest_zero (test_siem26.Capacidad.test_zero) ... ok\ntest_blind (test_siem26.Cobertura.test_blind) ... ok\ntest_unknown (test_siem26.Cobertura.test_unknown) ... ok\ntest_visible (test_siem26.Cobertura.test_visible) ... ok\ntest_invalid (test_siem26.Cola.test_invalid) ... ok\ntest_loss (test_siem26.Cola.test_loss) ... ok\ntest_recovery (test_siem26.Cola.test_recovery) ... ok\ntest_zero (test_siem26.Cola.test_zero) ... ok\ntest_fail (test_siem26.Controles.test_fail) ... ok\ntest_pass (test_siem26.Controles.test_pass) ... ok\ntest_unknown (test_siem26.Controles.test_unknown) ... ok\ntest_no_binding (test_siem26.Correlacion.test_no_binding) ... ok\ntest_other_tenant (test_siem26.Correlacion.test_other_tenant) ... ok\ntest_same (test_siem26.Correlacion.test_same) ... ok\ntest_window (test_siem26.Correlacion.test_window) ... ok\ntest_len (test_siem26.Decodificador.test_len) ... ok\ntest_not_matching (test_siem26.Decodificador.test_not_matching) ... ok\ntest_trailing (test_siem26.Decodificador.test_trailing) ... ok\ntest_valid (test_siem26.Decodificador.test_valid) ... ok\ntest_action (test_siem26.Eve.test_action) ... ok\ntest_bad_id (test_siem26.Eve.test_bad_id) ... ok\ntest_payload (test_siem26.Eve.test_payload) ... ok\ntest_precision (test_siem26.Eve.test_precision) ... ok\ntest_scope (test_siem26.Eve.test_scope) ... ok\ntest_binding (test_siem26.Eventos.test_binding) ... ok\ntest_hash (test_siem26.Eventos.test_hash) ... ok\ntest_id (test_siem26.Eventos.test_id) ... ok\ntest_naive (test_siem26.Eventos.test_naive) ... ok\ntest_no_id (test_siem26.Eventos.test_no_id) ... ok\ntest_timestamp (test_siem26.Eventos.test_timestamp) ... ok\ntest_wrong_source (test_siem26.Eventos.test_wrong_source) ... ok\ntest_add (test_siem26.Fim.test_add) ... ok\ntest_change (test_siem26.Fim.test_change) ... ok\ntest_equal (test_siem26.Fim.test_equal) ... ok\ntest_missing (test_siem26.Fim.test_missing) ... ok\ntest_control (test_siem26.Firma.test_control) ... ok\ntest_empty (test_siem26.Firma.test_empty) ... ok\ntest_marker (test_siem26.Firma.test_marker) ... ok\ntest_bidirectional (test_siem26.Flujo.test_bidirectional) ... ok\ntest_family (test_siem26.Flujo.test_family) ... ok\ntest_port (test_siem26.Flujo.test_port) ... ok\ntest_protocol (test_siem26.Flujo.test_protocol) ... ok\ntest_bytes (test_siem26.Ingesta.test_bytes) ... ok\ntest_duplicate_key (test_siem26.Ingesta.test_duplicate_key) ... ok\ntest_good (test_siem26.Ingesta.test_good) ... ok\ntest_malformed (test_siem26.Ingesta.test_malformed) ... ok\ntest_nan (test_siem26.Ingesta.test_nan) ... ok\ntest_root (test_siem26.Ingesta.test_root) ... ok\ntest_alerts (test_siem26.Integrador.test_alerts) ... ok\ntest_counts (test_siem26.Integrador.test_counts) ... ok\ntest_groups (test_siem26.Integrador.test_groups) ... ok\ntest_pcap (test_siem26.Integrador.test_pcap) ... ok\ntest_tenant (test_siem26.Integrador.test_tenant) ... ok\ntest_hold (test_siem26.Ips.test_hold) ... ok\ntest_ids (test_siem26.Ips.test_ids) ... ok\ntest_policy (test_siem26.Ips.test_policy) ... ok\ntest_review (test_siem26.Ips.test_review) ... ok\ntest_boolean (test_siem26.Mapping.test_boolean) ... ok\ntest_ip (test_siem26.Mapping.test_ip) ... ok\ntest_overflow (test_siem26.Mapping.test_overflow) ... ok\ntest_unknown (test_siem26.Mapping.test_unknown) ... ok\ntest_valid (test_siem26.Mapping.test_valid) ... ok\ntest_wrong_type (test_siem26.Mapping.test_wrong_type) ... ok\ntest_empty (test_siem26.Medicion.test_empty) ... ok\ntest_fn (test_siem26.Medicion.test_fn) ... ok\ntest_matrix (test_siem26.Medicion.test_matrix) ... ok\ntest_unknown (test_siem26.Medicion.test_unknown) ... ok\ntest_bad_checksum (test_siem26.Pcap.test_bad_checksum) ... ok\ntest_checksum (test_siem26.Pcap.test_checksum) ... ok\ntest_roundtrip (test_siem26.Pcap.test_roundtrip) ... ok\ntest_truncated (test_siem26.Pcap.test_truncated) ... ok\ntest_write (test_siem26.Pcap.test_write) ... ok\ntest_delta (test_siem26.Perdidas.test_delta) ... ok\ntest_no_traffic (test_siem26.Perdidas.test_no_traffic) ... ok\ntest_ratio (test_siem26.Perdidas.test_ratio) ... ok\ntest_reset (test_siem26.Perdidas.test_reset) ... ok\ntest_allowed (test_siem26.Privacidad.test_allowed) ... ok\ntest_bool (test_siem26.Privacidad.test_bool) ... ok\ntest_nested (test_siem26.Privacidad.test_nested) ... ok\ntest_fim_scope (test_siem26.Referencia.test_fim_scope) ... ok\ntest_hex (test_siem26.Referencia.test_hex) ... ok\ntest_index (test_siem26.Referencia.test_index) ... ok\ntest_marker (test_siem26.Referencia.test_marker) ... ok\ntest_query_scope (test_siem26.Referencia.test_query_scope) ... ok\ntest_xml (test_siem26.Referencia.test_xml) ... ok\ntest_xml_paths (test_siem26.Referencia.test_xml_paths) ... ok\ntest_allowed (test_siem26.Reglas.test_allowed) ... ok\ntest_eve (test_siem26.Reglas.test_eve) ... ok\ntest_host (test_siem26.Reglas.test_host) ... ok\ntest_match (test_siem26.Reglas.test_match) ... ok\ntest_candidate (test_siem26.Release.test_candidate) ... ok\ntest_negative (test_siem26.Release.test_negative) ... ok\ntest_revision (test_siem26.Release.test_revision) ... ok\ntest_bad (test_siem26.Replay.test_bad) ... ok\ntest_end (test_siem26.Replay.test_end) ... ok\ntest_slice (test_siem26.Replay.test_slice) ... ok\ntest_backup (test_siem26.Retencion.test_backup) ... ok\ntest_hold (test_siem26.Retencion.test_hold) ... ok\ntest_keep (test_siem26.Retencion.test_keep) ... ok\ntest_ready (test_siem26.Retencion.test_ready) ... ok\ntest_blind (test_siem26.Salud.test_blind) ... ok\ntest_boundary (test_siem26.Salud.test_boundary) ... ok\ntest_future (test_siem26.Salud.test_future) ... ok\ntest_loss (test_siem26.Salud.test_loss) ... ok\ntest_missing (test_siem26.Salud.test_missing) ... ok\ntest_real (test_siem26.Snapshot.test_real) ... ok\ntest_boundary (test_siem26.Threshold.test_boundary) ... ok\ntest_invalid (test_siem26.Threshold.test_invalid) ... ok\ntest_limit (test_siem26.Threshold.test_limit) ... ok\ntest_clock (test_siem26.Tiempo.test_clock) ... ok\ntest_in (test_siem26.Tiempo.test_in) ... ok\ntest_invalid (test_siem26.Tiempo.test_invalid) ... ok\ntest_late (test_siem26.Tiempo.test_late) ... ok\ntest_missing (test_siem26.Topologia.test_missing) ... ok\ntest_unexpected (test_siem26.Topologia.test_unexpected) ... ok\ntest_actor (test_siem26.Ventanas.test_actor) ... ok\ntest_duplicate (test_siem26.Ventanas.test_duplicate) ... ok\ntest_match (test_siem26.Ventanas.test_match) ... ok\ntest_old (test_siem26.Ventanas.test_old) ... ok\ntest_tenant (test_siem26.Ventanas.test_tenant) ... ok\n\n----------------------------------------------------------------------\nRan 137 tests in 0.012s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Acceso.test_drop_field",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Acceso.test_drop_field' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Acceso.test_reject",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Acceso.test_reject' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Acceso.test_tenant",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Acceso.test_tenant' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Alertas.test_dedup",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Alertas.test_dedup' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Alertas.test_scope",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Alertas.test_scope' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Almacen.test_conflict",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Almacen.test_conflict' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Almacen.test_duplicate",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Almacen.test_duplicate' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Almacen.test_injection_text",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Almacen.test_injection_text' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Almacen.test_insert",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Almacen.test_insert' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Almacen.test_reversed",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Almacen.test_reversed' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Almacen.test_scope",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Almacen.test_scope' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Bulk.test_bad",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Bulk.test_bad' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Bulk.test_conflict",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Bulk.test_conflict' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Bulk.test_partial",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Bulk.test_partial' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Capacidad.test_calculation",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Capacidad.test_calculation' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Capacidad.test_headroom",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Capacidad.test_headroom' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Capacidad.test_replica",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Capacidad.test_replica' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Capacidad.test_zero",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Capacidad.test_zero' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Cobertura.test_blind",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Cobertura.test_blind' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Cobertura.test_unknown",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Cobertura.test_unknown' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Cobertura.test_visible",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Cobertura.test_visible' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Cola.test_invalid",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Cola.test_invalid' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Cola.test_loss",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Cola.test_loss' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Cola.test_recovery",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Cola.test_recovery' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Cola.test_zero",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Cola.test_zero' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Controles.test_fail",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Controles.test_fail' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Controles.test_pass",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Controles.test_pass' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Controles.test_unknown",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Controles.test_unknown' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Correlacion.test_no_binding",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Correlacion.test_no_binding' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Correlacion.test_other_tenant",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Correlacion.test_other_tenant' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Correlacion.test_same",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Correlacion.test_same' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Correlacion.test_window",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Correlacion.test_window' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Decodificador.test_len",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Decodificador.test_len' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Decodificador.test_not_matching",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Decodificador.test_not_matching' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Decodificador.test_trailing",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Decodificador.test_trailing' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Decodificador.test_valid",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Decodificador.test_valid' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eve.test_action",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eve.test_action' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eve.test_bad_id",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eve.test_bad_id' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eve.test_payload",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eve.test_payload' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eve.test_precision",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eve.test_precision' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eve.test_scope",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eve.test_scope' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eventos.test_binding",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eventos.test_binding' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eventos.test_hash",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eventos.test_hash' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eventos.test_id",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eventos.test_id' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eventos.test_naive",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eventos.test_naive' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eventos.test_no_id",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eventos.test_no_id' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eventos.test_timestamp",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eventos.test_timestamp' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Eventos.test_wrong_source",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Eventos.test_wrong_source' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Fim.test_add",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Fim.test_add' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Fim.test_change",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Fim.test_change' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Fim.test_equal",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Fim.test_equal' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Fim.test_missing",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Fim.test_missing' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Firma.test_control",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Firma.test_control' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Firma.test_empty",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Firma.test_empty' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Firma.test_marker",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Firma.test_marker' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Flujo.test_bidirectional",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Flujo.test_bidirectional' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Flujo.test_family",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Flujo.test_family' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Flujo.test_port",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Flujo.test_port' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Flujo.test_protocol",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Flujo.test_protocol' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ingesta.test_bytes",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ingesta.test_bytes' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ingesta.test_duplicate_key",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ingesta.test_duplicate_key' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ingesta.test_good",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ingesta.test_good' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ingesta.test_malformed",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ingesta.test_malformed' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ingesta.test_nan",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ingesta.test_nan' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ingesta.test_root",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ingesta.test_root' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Integrador.test_alerts",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Integrador.test_alerts' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Integrador.test_counts",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Integrador.test_counts' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Integrador.test_groups",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Integrador.test_groups' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Integrador.test_pcap",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Integrador.test_pcap' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Integrador.test_tenant",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Integrador.test_tenant' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ips.test_hold",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ips.test_hold' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ips.test_ids",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ips.test_ids' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ips.test_policy",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ips.test_policy' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ips.test_review",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ips.test_review' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Mapping.test_boolean",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Mapping.test_boolean' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Mapping.test_ip",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Mapping.test_ip' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Mapping.test_overflow",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Mapping.test_overflow' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Mapping.test_unknown",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Mapping.test_unknown' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Mapping.test_valid",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Mapping.test_valid' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Mapping.test_wrong_type",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Mapping.test_wrong_type' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Medicion.test_empty",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Medicion.test_empty' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Medicion.test_fn",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Medicion.test_fn' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Medicion.test_matrix",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Medicion.test_matrix' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Medicion.test_unknown",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Medicion.test_unknown' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Pcap.test_bad_checksum",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Pcap.test_bad_checksum' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Pcap.test_checksum",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Pcap.test_checksum' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Pcap.test_roundtrip",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Pcap.test_roundtrip' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Pcap.test_truncated",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Pcap.test_truncated' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Pcap.test_write",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Pcap.test_write' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Perdidas.test_delta",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Perdidas.test_delta' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Perdidas.test_no_traffic",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Perdidas.test_no_traffic' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Perdidas.test_ratio",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Perdidas.test_ratio' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Perdidas.test_reset",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Perdidas.test_reset' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Privacidad.test_allowed",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Privacidad.test_allowed' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Privacidad.test_bool",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Privacidad.test_bool' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Privacidad.test_nested",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Privacidad.test_nested' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Referencia.test_fim_scope",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Referencia.test_fim_scope' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Referencia.test_hex",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Referencia.test_hex' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Referencia.test_index",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Referencia.test_index' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Referencia.test_marker",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Referencia.test_marker' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Referencia.test_query_scope",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Referencia.test_query_scope' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Referencia.test_xml",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Referencia.test_xml' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Referencia.test_xml_paths",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Referencia.test_xml_paths' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Reglas.test_allowed",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Reglas.test_allowed' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Reglas.test_eve",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Reglas.test_eve' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Reglas.test_host",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Reglas.test_host' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Reglas.test_match",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Reglas.test_match' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Release.test_candidate",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Release.test_candidate' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Release.test_negative",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Release.test_negative' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Release.test_revision",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Release.test_revision' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Replay.test_bad",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Replay.test_bad' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Replay.test_end",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Replay.test_end' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Replay.test_slice",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Replay.test_slice' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Retencion.test_backup",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Retencion.test_backup' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Retencion.test_hold",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Retencion.test_hold' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Retencion.test_keep",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Retencion.test_keep' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Retencion.test_ready",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Retencion.test_ready' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Salud.test_blind",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Salud.test_blind' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Salud.test_boundary",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Salud.test_boundary' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Salud.test_future",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Salud.test_future' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Salud.test_loss",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Salud.test_loss' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Salud.test_missing",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Salud.test_missing' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Snapshot.test_real",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Snapshot.test_real' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Threshold.test_boundary",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Threshold.test_boundary' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Threshold.test_invalid",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Threshold.test_invalid' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Threshold.test_limit",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Threshold.test_limit' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Tiempo.test_clock",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Tiempo.test_clock' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Tiempo.test_in",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Tiempo.test_in' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Tiempo.test_invalid",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Tiempo.test_invalid' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Tiempo.test_late",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Tiempo.test_late' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Topologia.test_missing",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Topologia.test_missing' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Topologia.test_unexpected",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Topologia.test_unexpected' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ventanas.test_actor",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ventanas.test_actor' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ventanas.test_duplicate",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ventanas.test_duplicate' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ventanas.test_match",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ventanas.test_match' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ventanas.test_old",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ventanas.test_old' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  },
+  {
+    "tag": "test_siem26.Ventanas.test_tenant",
+    "command": "python3 -B -m unittest discover -s tests -p test_siem26.py -k '*test_siem26.Ventanas.test_tenant' -q",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  }
+]

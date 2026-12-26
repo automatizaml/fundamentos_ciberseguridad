@@ -1,0 +1,25 @@
+{
+  "index_patterns": ["lab26-events-*"],
+  "template": {
+    "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "id": {"type":"keyword"},
+        "tenant": {"type":"keyword"},
+        "asset": {"type":"keyword"},
+        "sensor": {"type":"keyword"},
+        "source": {"type":"keyword"},
+        "kind": {"type":"keyword"},
+        "outcome": {"type":"keyword"},
+        "timestamp": {"type":"date"},
+        "received": {"type":"date"},
+        "payload_hash": {"type":"keyword"},
+        "src_ip": {"type":"ip"},
+        "flow_id": {"type":"keyword"},
+        "rule_id": {"type":"long"}
+      }
+    }
+  },
+  "priority": 100
+}

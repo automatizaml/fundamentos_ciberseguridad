@@ -1,0 +1,2 @@
+# Suricata 8.0.7; marcador propio, sólo PCAP generado por el aula.
+alert udp 192.0.2.10 41000 -> 192.0.2.20 42626 (msg:"LAB26 synthetic marker"; content:"LAB26-CANARY"; sid:1000260; rev:1;)

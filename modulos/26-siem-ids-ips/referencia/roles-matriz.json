@@ -1,0 +1,10 @@
+{
+  "profile": "modelo didáctico, no API nativa",
+  "roles": {
+    "analyst-a": {"tenants":["a"],"operations":["read_redacted"]},
+    "analyst-b": {"tenants":["b"],"operations":["read_redacted"]},
+    "platform-admin": {"tenants":["a","b"],"operations":["manage_platform"],"separation_of_duties":true},
+    "writer-a": {"tenants":["a"],"operations":["write_events"]}
+  },
+  "negative": ["analyst-a reads b","writer-a modifies rules","platform-admin self-approves response"]
+}

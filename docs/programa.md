@@ -29,7 +29,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 23 | [Cloud/VPS, IAM, secretos y responsabilidad compartida](../modulos/23-seguridad-cloud/README.md) | 46 lecciones, 32 laboratorios, 153 pruebas; diseño, cifrado de sobre, backup SQLite, gate local/staging |
 | 24 | [Monitoreo, logs, sincronización y detección](../modulos/24-monitoreo-deteccion/README.md) | 48 lecciones, 32 laboratorios, 176 pruebas; registros, métricas, detección, gate local/staging |
 | 25 | [SOC, EDR/XDR e inteligencia de amenazas](../modulos/25-soc-edr-inteligencia/README.md) | 46 lecciones, 32 laboratorios, 173 pruebas; triage, endpoint, XDR, CTI, SOAR dry-run y gate pendiente |
-| 26 | SIEM, IDS/IPS, Wazuh y Suricata | Correlación de eventos sintéticos |
+| 26 | [SIEM, IDS/IPS, Wazuh y Suricata](../modulos/26-siem-ids-ips/README.md) | 44 lecciones, 33 laboratorios, 137 pruebas; pipeline SQLite, PCAP de dos datagramas offline, reglas/decoders y guías versionadas; gate pendiente |
 | 27 | Respuesta a incidentes, forense y restauración | Informe cronológico, hashes y recuperación comprobada |
 | 28 | Malware y ransomware desde una perspectiva defensiva | Análisis de artefactos inocuos y respuesta simulada |
 | 29 | Auditoría técnica y evaluación de controles | Informe con pruebas y retest |
@@ -37,7 +37,7 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 26–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 27–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 

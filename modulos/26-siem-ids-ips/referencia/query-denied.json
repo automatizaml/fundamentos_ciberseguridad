@@ -1,0 +1,13 @@
+{
+  "size": 0,
+  "query": {
+    "bool": {"filter": [
+      {"term": {"tenant": "a"}},
+      {"term": {"kind": "auth"}},
+      {"term": {"outcome": "denied"}},
+      {"range": {"timestamp": {"gte": "2026-12-26T00:00:00Z", "lt": "2026-12-27T00:00:00Z"}}}
+    ]}
+  },
+  "aggs": {"por_activo": {"terms": {"field":"asset","size":20}},
+    "serie":{"date_histogram":{"field":"timestamp","fixed_interval":"5m","min_doc_count":0}}}
+}

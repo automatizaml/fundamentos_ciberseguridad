@@ -1,0 +1,6 @@
+<ossec_config>
+  <!-- No usar directorio real ni activar report_changes. -->
+  <syscheck>
+    <directories check_all="yes" realtime="yes">/opt/lab26/fixtures</directories>
+  </syscheck>
+</ossec_config>

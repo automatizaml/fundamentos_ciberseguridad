@@ -1,0 +1,2 @@
+LAB26 event=auth result=denied actor=aula
+LAB26 event=auth result=allowed actor=aula

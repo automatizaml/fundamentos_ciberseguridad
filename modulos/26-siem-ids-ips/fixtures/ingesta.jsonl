@@ -1,0 +1,9 @@
+{"channel":"a-app","source":"app","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"e1","event_type":"auth","outcome":"denied"}}
+{"channel":"a-app","source":"app","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"e1","event_type":"auth","outcome":"denied"}}
+{"channel":"a-app","source":"app","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"e1","event_type":"auth","outcome":"allowed"}}
+{"channel":"a-app","source":"app","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"e2","event_type":"auth","outcome":"denied"}}
+{"channel":"b-app","source":"app","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"e1","event_type":"access","outcome":"allowed"}}
+{"channel":"a-app","source":"app","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"e3","event_type":"access","outcome":"allowed","tenant":"b"}}
+{"channel":"a-host","source":"wazuh","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"h1","rule":{"id":100260,"level":5}}}
+{"channel":"a-net","source":"eve","received":"2026-12-26T12:00:03Z","event":{"timestamp":"2026-12-26T12:00:00Z","event_id":"n1","event_type":"alert","flow_id":9007199254740993,"src_ip":"192.0.2.10","dest_ip":"192.0.2.20","alert":{"signature_id":1000260,"action":"allowed"}}}
+{"broken":

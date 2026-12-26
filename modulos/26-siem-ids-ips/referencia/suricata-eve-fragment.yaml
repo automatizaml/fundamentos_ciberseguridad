@@ -1,0 +1,13 @@
+# Fragmento conceptual a revisar en copia de suricata.yaml 8.0.7.
+# No sustituye configuración completa; no activa captura.
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      community-id: true
+      community-id-seed: 0
+      types:
+        - alert
+        - flow
+        - stats

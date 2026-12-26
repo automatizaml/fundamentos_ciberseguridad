@@ -915,3 +915,48 @@ Consulta: 22-12-2026. Documentación dinámica latest/current/next refleja rama 
 | R796 | [OpenTelemetry context propagation](https://opentelemetry.io/docs/concepts/context-propagation/) | Correlación contexto de operación |
 
 Consulta: 25-12-2026. Fuentes normativas y documentación de referencia; verificar versión/edición antes de aplicar. Los servicios y motores de plataforma no se ejecutaron.
+
+## Módulo 26 — SIEM, IDS/IPS, Wazuh y Suricata
+
+| ID | Fuente | Aplicación |
+|---|---|---|
+| R797 | [Wazuh 4.14 Architecture](https://documentation.wazuh.com/4.14/getting-started/architecture.html) | Arquitectura clásica y puertos |
+| R798 | [Wazuh 4.14 server](https://documentation.wazuh.com/4.14/getting-started/components/wazuh-server.html) | Componentes del manager |
+| R799 | [Wazuh 4.14 Quickstart](https://documentation.wazuh.com/4.14/quickstart.html) | Estimaciones por agentes y guía |
+| R800 | [Wazuh current architecture](https://documentation.wazuh.com/current/getting-started/architecture.html) | Rama current 5.x consultada; diferencias con 4.x |
+| R801 | [Wazuh 4.14 Rules Syntax](https://documentation.wazuh.com/4.14/user-manual/ruleset/ruleset-xml-syntax/rules.html) | Campos, IDs, frecuencia y relaciones |
+| R802 | [Wazuh 4.14 localfile](https://documentation.wazuh.com/4.14/user-manual/reference/ossec-conf/localfile.html) | Configuración de recolección |
+| R803 | [Wazuh 4.14 JSON decoder](https://documentation.wazuh.com/4.14/user-manual/ruleset/decoders/json-decoder.html) | Decodificación JSON |
+| R804 | [Wazuh 4.14 Testing decoders and rules](https://documentation.wazuh.com/4.14/user-manual/ruleset/testing.html) | Logtest y sesiones |
+| R805 | [Wazuh 4.14 log collection](https://documentation.wazuh.com/4.14/user-manual/capabilities/log-data-collection/index.html) | Recolección |
+| R806 | [Wazuh 4.14 agent grouping](https://documentation.wazuh.com/4.14/user-manual/agent/agent-management/grouping-agents.html) | Configuración por grupos |
+| R807 | [Wazuh 4.14 FIM](https://documentation.wazuh.com/4.14/user-manual/capabilities/file-integrity/index.html) | Integridad |
+| R808 | [Wazuh 4.14 SCA](https://documentation.wazuh.com/4.14/user-manual/capabilities/sec-config-assessment/index.html) | Configuración |
+| R809 | [Wazuh 4.14 vulnerability detection](https://documentation.wazuh.com/4.14/user-manual/capabilities/vulnerability-detection/index.html) | Inventario y vulnerabilidad |
+| R810 | [Suricata 8.0.7 rules format](https://docs.suricata.io/en/suricata-8.0.7/rules/intro.html) | Sintaxis firma |
+| R811 | [Suricata 8.0.7 CLI](https://docs.suricata.io/en/suricata-8.0.7/command-line-options.html) | Configuración, offline y -S |
+| R812 | [Suricata 8.0.7 thresholds](https://docs.suricata.io/en/suricata-8.0.7/rules/thresholding.html) | Rate limit de alertas y acción IPS |
+| R813 | [Suricata 8.0.7 EVE format](https://docs.suricata.io/en/suricata-8.0.7/output/eve/eve-json-format.html) | Tipos, flow_id |
+| R814 | [Suricata 8.0.7 EVE output](https://docs.suricata.io/en/suricata-8.0.7/output/eve/eve-json-output.html) | Configuración y community ID |
+| R815 | [Suricata 8.0.7 EVE index](https://docs.suricata.io/en/suricata-8.0.7/appendix/eve-index.html) | Campos de EVE |
+| R816 | [Suricata 8.0.7 packet capture](https://docs.suricata.io/en/suricata-8.0.7/performance/packet-capture.html) | Distribución de flujos |
+| R817 | [Suricata 8.0.7 performance analysis](https://docs.suricata.io/en/suricata-8.0.7/performance/analysis.html) | Salud, CPU y counters |
+| R818 | [Suricata 8.0.7 rule management](https://docs.suricata.io/en/suricata-8.0.7/rule-management/index.html) | Ciclo de reglas |
+| R819 | [OpenSearch mappings](https://docs.opensearch.org/latest/mappings/) | Tipos y mapping |
+| R820 | [OpenSearch ISM](https://docs.opensearch.org/latest/im-plugin/ism/index/) | Lifecycle |
+| R821 | [OpenSearch snapshot and restore](https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/) | Snapshots y recuperación |
+| R822 | [OpenSearch document-level security](https://docs.opensearch.org/latest/security/access-control/document-level-security/) | Permisos de documentos |
+| R823 | [OpenSearch Query DSL](https://docs.opensearch.org/latest/query-dsl/) | Búsqueda y filtros |
+| R824 | [OpenSearch Bulk API](https://docs.opensearch.org/latest/api-reference/document-apis/bulk/) | Estados por elemento |
+| R825 | [OpenSearch create index](https://docs.opensearch.org/latest/api-reference/index-apis/create-index/) | Settings y mappings |
+| R826 | [Wazuh 4.14 agent enrollment](https://documentation.wazuh.com/4.14/user-manual/agent/agent-enrollment/index.html) | Inscripción versionada |
+| R827 | [Suricata 8.0.7 IPS concept](https://docs.suricata.io/en/suricata-8.0.7/ips/ips-concept.html) | Modo IPS y arquitectura conceptual |
+| R828 | [Community ID specification](https://github.com/corelight/community-id-spec) | ID interoperable de flujos, no implementado |
+| R829 | [NIST SP 800-61r3 (2025)](https://csrc.nist.gov/pubs/sp/800/61/r3/final) | Respuesta integrada con gestión de riesgos |
+| R830 | [OpenSearch index templates](https://docs.opensearch.org/latest/api-reference/index-apis/index-templates/) | Plantillas |
+| R831 | [OpenSearch CAT indices](https://docs.opensearch.org/latest/api-reference/cat/cat-indices/) | Salud y uso índices |
+| R832 | [OpenSearch cluster health](https://docs.opensearch.org/latest/api-reference/cluster-api/cluster-health/) | Estado cluster |
+| R833 | [RFC 5737 (2010)](https://www.rfc-editor.org/info/rfc5737/) | Prefijos IPv4 para documentación |
+| R834 | [Wazuh current network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/network-ids-integration.html) | Rama current; no copiar a 4.14 sin adaptar |
+
+Consulta: 26-12-2026. Ejemplos de Wazuh 4.14 y Suricata 8.0.7 por versión; no asumir compatibilidad con current/latest. OpenSearch latest se cita como referencia conceptual/API y debe contrastarse con distribución Wazuh elegida. No se ejecutaron motores ni consultas a servicios.

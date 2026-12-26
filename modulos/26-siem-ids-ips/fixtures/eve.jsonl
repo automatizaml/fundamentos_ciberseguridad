@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-26T12:00:00Z", "event_type": "alert", "flow_id": 9007199254740993, "src_ip": "192.0.2.10", "dest_ip": "192.0.2.20", "src_port": 41000, "dest_port": 42626, "proto": "UDP", "alert": {"action": "allowed", "gid": 1, "signature_id": 1000260, "rev": 1, "signature": "LAB26 marker", "severity": 3}}
+{"timestamp": "2026-12-26T12:00:01Z", "event_type": "flow", "flow_id": 9007199254740993, "src_ip": "192.0.2.10", "dest_ip": "192.0.2.20", "src_port": 41000, "dest_port": 42626, "proto": "UDP", "flow": {"pkts_toserver": 1, "pkts_toclient": 0, "bytes_toserver": 54, "bytes_toclient": 0}}
+{"timestamp": "2026-12-26T12:00:05Z", "event_type": "stats", "stats": {"capture": {"kernel_packets": 1100, "kernel_drops": 10}}}

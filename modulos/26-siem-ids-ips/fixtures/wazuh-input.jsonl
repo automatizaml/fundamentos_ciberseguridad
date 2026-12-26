@@ -1,0 +1,3 @@
+{"lab26": {"event": "auth", "result": "denied", "actor": "aula"}}
+{"lab26": {"event": "auth", "result": "allowed", "actor": "aula"}}
+{"lab26": {"event": "auth", "result": "denied", "actor": "control"}}

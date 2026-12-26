@@ -1,0 +1,5 @@
+{
+  "size": 0,
+  "query": {"bool":{"filter":[{"term":{"tenant":"a"}},{"range":{"received":{"gte":"2026-12-26T12:00:00Z","lt":"2026-12-26T13:00:00Z"}}}]}},
+  "aggs":{"por_fuente":{"terms":{"field":"sensor","size":20},"aggs":{"ultimo":{"max":{"field":"received"}}}}}
+}

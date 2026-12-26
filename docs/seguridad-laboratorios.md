@@ -60,3 +60,7 @@ Fixtures sintéticos, Python sin privilegios, JSON/YAML/XML, HMAC efímera, relo
 ## Alcance específico del módulo 25
 
 Python sin privilegios, datos ficticios, JSON/YAML, SQLite propio temporal y memoria, hash de archivos propios, modelos de procesos, CTI, políticas y propuestas dry-run. Ninguna cuenta, agente, endpoint, usuario, credencial o evento de producción; sin captura, escaneo, respuesta activa, cuarentena, aislamiento, instalación ni conexión a plataformas. No recolectar PII, documentos, prompts o secretos. Consultas de referencia y ensayos pendientes sólo en sandbox propio autorizado, con datos sintéticos, permisos mínimos, egress restringido y límites explícitos. STIX/TAXII de aula no sustituyen validador/servidor. Gate 31/64 PASA_LOCAL, 33 NO_EJECUTADO; PENDIENTE.
+
+## Alcance específico del módulo 26
+
+Python sin privilegios, fixtures JSONL/XML/YAML, SQLite real memoria serial, backup entre conexiones de aula, PCAP Ethernet IPv4 UDP con dos datagramas sintéticos, parser cerrado y escritura exclusiva en temporal. Sin captura, transmisión, motor Suricata/Wazuh, OpenSearch, agente, API, servicio, instalación, red, cuentas, credenciales, datos reales, cambios de firewall o respuesta activa. Ejemplos nativos para VM/sandbox propio autorizado con configuración y versión verificadas, red aislada y sólo PCAP offline, sin payload de terceros ni datos PII; IPS exclusivamente tabletop. Revisión separada de aprovisionamiento, cambios de aula y restore; no tocar infraestructura productiva. Gate 33/71 PASA_LOCAL, 38 NO_EJECUTADO, PENDIENTE.

@@ -1,0 +1,288 @@
+{
+  "eventos": {
+    "record": {
+      "asset": "host",
+      "id": "ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516",
+      "kind": "auth",
+      "outcome": "denied",
+      "payload_hash": "1ae0c832b162bb62e1e0821fb456a72b266cbb6c36d9a1827085216abb66e1c6",
+      "received": "2026-12-26T12:00:00+00:00",
+      "sensor": "s",
+      "source": "app",
+      "tenant": "a",
+      "timestamp": "2026-12-26T12:00:00+00:00"
+    },
+    "same_hash": false,
+    "same_id": true
+  },
+  "ingesta": [
+    [
+      [
+        1,
+        {
+          "key": 1
+        }
+      ]
+    ],
+    [
+      [
+        2,
+        "ValueError"
+      ],
+      [
+        3,
+        "JSONDecodeError"
+      ]
+    ]
+  ],
+  "almacen": {
+    "a": 1,
+    "b": 0,
+    "states": [
+      "INSERTED",
+      "DUPLICATE",
+      "CONFLICT"
+    ]
+  },
+  "cola": [
+    {
+      "lost": 4,
+      "pending": 3,
+      "processed": 2
+    },
+    {
+      "lost": 4,
+      "pending": 1,
+      "processed": 4
+    },
+    {
+      "lost": 4,
+      "pending": 0,
+      "processed": 5
+    }
+  ],
+  "capacidad": {
+    "indexed_gb": 311.04,
+    "provisioned_gb": 388.8,
+    "raw_gb": 129.6
+  },
+  "tiempo": {
+    "bucket": 1798286400,
+    "lag": 90.0,
+    "state": "LATE"
+  },
+  "mapping": true,
+  "retencion": [
+    "HOLD",
+    "VERIFY_BACKUP",
+    "REVIEW_DELETE"
+  ],
+  "decodificador": [
+    {
+      "actor": "aula",
+      "event_type": "auth",
+      "outcome": "denied"
+    },
+    null
+  ],
+  "reglas": [
+    {
+      "id": 100260,
+      "level": 5,
+      "reason": "denial observed"
+    },
+    null
+  ],
+  "ventanas": {
+    "window19": [],
+    "window20": [
+      [
+        [
+          "a",
+          "x"
+        ],
+        20,
+        [
+          "0",
+          "1",
+          "2"
+        ]
+      ]
+    ]
+  },
+  "fim": {
+    "changed": [
+      "a"
+    ],
+    "missing": [
+      "b"
+    ],
+    "new": [
+      "c"
+    ]
+  },
+  "salud": [
+    "UNKNOWN",
+    "BLIND",
+    "HEARTBEAT_OK",
+    "CLOCK_REVIEW"
+  ],
+  "pcap_aula": [
+    "LAB26-CANARY",
+    "LAB26-CONTROL"
+  ],
+  "eve": {
+    "action": "allowed",
+    "dest_ip": "192.0.2.20",
+    "event_type": "alert",
+    "key": [
+      "net",
+      "boot1",
+      "9007199254740993"
+    ],
+    "sid": 1000260,
+    "src_ip": "192.0.2.10",
+    "timestamp": "2026-12-26T12:00:00+00:00"
+  },
+  "flujo": {
+    "same": true
+  },
+  "firma": [
+    true,
+    false
+  ],
+  "threshold": [
+    true,
+    true,
+    false,
+    true
+  ],
+  "perdidas": {
+    "delta": {
+      "n": 5
+    },
+    "ratio": 0.1,
+    "reset": null
+  },
+  "cobertura": {
+    "app": "VISIBLE",
+    "db": "UNKNOWN",
+    "net": "BLIND"
+  },
+  "correlacion": {
+    "other": [],
+    "same": [
+      [
+        "h",
+        "n"
+      ]
+    ]
+  },
+  "acceso": [
+    {
+      "id": "1",
+      "tenant": "a"
+    }
+  ],
+  "privacidad": {
+    "event_id": "1",
+    "request_id": "q"
+  },
+  "medicion": {
+    "fn": 1,
+    "fp": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "tn": 1,
+    "tp": 1,
+    "unknown": 1
+  },
+  "replay": [
+    [
+      2
+    ],
+    2
+  ],
+  "snapshot": {
+    "integrity": true,
+    "rows": [
+      [
+        42
+      ]
+    ]
+  },
+  "ips": [
+    "IDS_ONLY",
+    "HOLD",
+    "REVIEW_ONLY"
+  ],
+  "release": [
+    "HOLD",
+    "STAGING_CANDIDATE"
+  ],
+  "alertas": [
+    {
+      "ids": [
+        "e1"
+      ],
+      "key": [
+        "a",
+        "h",
+        1,
+        "12"
+      ]
+    },
+    {
+      "ids": [
+        "e1"
+      ],
+      "key": [
+        "b",
+        "h",
+        1,
+        "12"
+      ]
+    }
+  ],
+  "controles": {
+    "a": "PASS",
+    "b": "FAIL",
+    "c": "UNKNOWN"
+  },
+  "topologia": {
+    "missing": [
+      "manager-indexer"
+    ],
+    "unexpected": [
+      "public-index"
+    ]
+  },
+  "bulk": {
+    "ok": [
+      "a"
+    ],
+    "reject": [
+      "c"
+    ],
+    "retry": [
+      "b"
+    ]
+  },
+  "integrador": {
+    "alerts": 3,
+    "counts": {
+      "CONFLICT": 1,
+      "DUPLICATE": 1,
+      "INSERTED": 5,
+      "REJECTED": 2
+    },
+    "groups": 2,
+    "marker": [
+      true,
+      false
+    ],
+    "pcap_packets": 2,
+    "sensor_gap": "BLIND",
+    "tenant_a_rows": 4
+  }
+}

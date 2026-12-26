@@ -1,0 +1,17 @@
+{
+  "alerts": 3,
+  "counts": {
+    "CONFLICT": 1,
+    "DUPLICATE": 1,
+    "INSERTED": 5,
+    "REJECTED": 2
+  },
+  "groups": 2,
+  "marker": [
+    true,
+    false
+  ],
+  "pcap_packets": 2,
+  "sensor_gap": "BLIND",
+  "tenant_a_rows": 4
+}

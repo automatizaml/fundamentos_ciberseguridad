@@ -1,0 +1,26 @@
+{
+  "a-app": {
+    "tenant": "a",
+    "asset": "firma-a",
+    "sensor": "app-a",
+    "source": "app"
+  },
+  "b-app": {
+    "tenant": "b",
+    "asset": "rag-b",
+    "sensor": "app-b",
+    "source": "app"
+  },
+  "a-net": {
+    "tenant": "a",
+    "asset": "gateway-a",
+    "sensor": "net-a",
+    "source": "eve"
+  },
+  "a-host": {
+    "tenant": "a",
+    "asset": "firma-a",
+    "sensor": "host-a",
+    "source": "wazuh"
+  }
+}
