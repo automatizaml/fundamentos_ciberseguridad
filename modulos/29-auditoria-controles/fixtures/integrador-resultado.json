@@ -1,0 +1,61 @@
+{
+  "backup_lab": {
+    "actual": 2,
+    "exact": true,
+    "expected": 2,
+    "integrity": "ok",
+    "origin_later": 3
+  },
+  "controls": {
+    "A29-01": "PASS",
+    "A29-02": "FAIL",
+    "A29-03": "PASS",
+    "A29-04": "PARTIAL",
+    "A29-05": "UNKNOWN",
+    "A29-06": "FAIL"
+  },
+  "gate": {
+    "critical_not_pass": [
+      "A29-02",
+      "A29-04",
+      "A29-06"
+    ],
+    "state": "HOLD"
+  },
+  "metrics": {
+    "applicable": 6,
+    "conclusive_coverage": 0.6666666666666666,
+    "counts": {
+      "FAIL": 2,
+      "NA": 0,
+      "PARTIAL": 1,
+      "PASS": 2,
+      "UNKNOWN": 1
+    },
+    "pass_of_applicable": 0.3333333333333333,
+    "pass_of_conclusive": 0.5
+  },
+  "pairs": 6,
+  "tenant_lab": {
+    "a": [
+      "OK",
+      "signed"
+    ],
+    "b": [
+      "OK",
+      "pending"
+    ],
+    "cross": [
+      "DENY",
+      null
+    ],
+    "missing": [
+      "NOT_FOUND",
+      null
+    ],
+    "role": [
+      "DENY",
+      null
+    ]
+  }
+}

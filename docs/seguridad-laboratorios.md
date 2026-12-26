@@ -72,3 +72,7 @@ Python estándar sin privilegios, fixtures sintéticos, SHA/HMAC de aula, cadena
 ## Alcance específico del módulo 28
 
 Datos sintéticos, bytes en memoria, cabeceras parciales no ejecutables, texto de marcador inocuo y ZIP generado en memoria sin extracción. Compilación GCC de fuente C fija propia en temporal, ejecución únicamente de su salida benigna, sin parámetros de archivo externos; CLI lee sólo fixtures/ELF propio. Telemetría inventada, modelos AV/FIM/controles, SQLite real memoria/disco WAL y rollback. No se descarga, crea, conserva o ejecuta malware; no se simula cifrado destructivo o propagación, no se aborda evasión, no se adquieren logs/archivos de terceros, ni se cambian servicios, AV, identidad, retención, firewall o producción. YARA, ClamAV y demás guías nativas sólo para sandbox autorizado con datos inocuos, no ejecutadas. Gate 29/67 PASA_LOCAL, 38 NO_EJECUTADO, PENDIENTE.
+
+## Alcance específico módulo 29
+
+Python estándar, fixtures, muestra reproducible y cálculos, SHA de evidencia propia, cadena de registro, evaluación de criterios ficticios y SQLite memoria/disco de temporales propios, CAS y rollback. No hay escaneo, intrusión, auditoría productiva, certificación, datos personales, secretos, acceso a cuentas, cambios ni comunicación externa. Consultas de referencia solo sandbox separado autorizado con datos ficticios, identidad y versión comprobadas. Modelos no sustituyen motores ni evaluación nativa. Gate 26/62 PASA_LOCAL, 36 NO_EJECUTADO, PENDIENTE.

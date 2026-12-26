@@ -1,0 +1,36 @@
+S01|Autorización firmada y verificación de alcance de staging
+S02|Revisión independiente y conflicto de interés declarado
+S03|Inventario de VM, app y DB de aula aprobado
+S04|Criterios versionados y aplicabilidad revisada
+S05|Marco muestral completo y congelado
+S06|Evidencia de configuración SSH/systemd propia
+S07|Negativos de privilegio runtime Linux
+S08|Pruebas TLS/hostname/versión en loopback propio
+S09|Configuración Nginx verificada en VM propia
+S10|Docker usuario runtime y mounts propios
+S11|Artefactos/SBOM y versiones desplegadas de aula
+S12|PG roles y RLS nativos
+S13|PG negativos dos tenants y rol adecuado
+S14|API web positivo/negativo en staging
+S15|Autenticación MFA de aula
+S16|Revocación de sesión de aula
+S17|Storage objeto ACL positivo/negativo
+S18|Upload gate con AV de marcador benigno
+S19|Logs y privacidad de aplicación de aula
+S20|SIEM fuente/heartbeat/latencia
+S21|FIM marcador propio y negativo
+S22|Control cambios y aprobación humana
+S23|Backup PostgreSQL nativo
+S24|Restore SQL Server nativo y CHECKDB
+S25|Backup remoto independiente de aula
+S26|RPO/RTO y restore de servicio medidos
+S27|Firmatraza evidencia PDF ficticia y hash
+S28|Firmatraza negativos de tenant/OTP y egress
+S29|Deepquery ACL retrieval con corpus ficticio
+S30|Deepquery permisos agente y no egress
+S31|Odoo filestore/DB y multiempresa
+S32|Softland permisos y reconciliación de compañías ficticias
+S33|Privacidad, retención y custodia con owner
+S34|Retest de hallazgos nativos y regresión
+S35|Revisión de excepciones y compensatorios
+S36|Cierre formal, comunicación y aprobación del informe

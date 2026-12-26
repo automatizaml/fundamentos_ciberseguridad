@@ -1,0 +1,233 @@
+{
+  "admissible": "ADMISSIBLE",
+  "audit_gate": {
+    "critical_not_pass": [
+      "C2"
+    ],
+    "state": "HOLD"
+  },
+  "backup_contract": {
+    "actual": 2,
+    "exact": true,
+    "expected": 2,
+    "integrity": "ok",
+    "origin_later": 3
+  },
+  "chain": {
+    "head": "82805f173118fb25100fab272f988dba128564a06a88e4d503c7a1517271b77d",
+    "truncated": false,
+    "valid": true
+  },
+  "closure_ledger": {
+    "cross": 0,
+    "stale": 0,
+    "state": [
+      "RETESTED",
+      1
+    ],
+    "updated": 1
+  },
+  "config_diff": {
+    "logging": {
+      "expected": true,
+      "observed": null,
+      "state": "UNKNOWN"
+    },
+    "mfa": {
+      "expected": true,
+      "observed": false,
+      "state": "FAIL"
+    },
+    "scope": {
+      "expected": "sandbox",
+      "observed": "sandbox",
+      "state": "PASS"
+    }
+  },
+  "control_verdict": [
+    "PARTIAL",
+    "FAIL"
+  ],
+  "dashboard": {
+    "applicable": 6,
+    "conclusive_coverage": 0.6666666666666666,
+    "counts": {
+      "FAIL": 2,
+      "NA": 0,
+      "PARTIAL": 1,
+      "PASS": 2,
+      "UNKNOWN": 1
+    },
+    "pass_of_applicable": 0.3333333333333333,
+    "pass_of_conclusive": 0.5
+  },
+  "deadline": "OVERDUE",
+  "dependency_check": {
+    "drift": [
+      "app"
+    ],
+    "missing": [
+      "db"
+    ],
+    "unexpected": [
+      "other"
+    ]
+  },
+  "exception": "ACCEPTANCE_REVIEW",
+  "finding": {
+    "criterion": "C1",
+    "evidence": "e1",
+    "expected": "DENY",
+    "impact": "tenant exposure hypothetical",
+    "observed": "negative returned OK",
+    "owner": "owner",
+    "state": "OPEN_REVIEW"
+  },
+  "integrador": {
+    "backup_lab": {
+      "actual": 2,
+      "exact": true,
+      "expected": 2,
+      "integrity": "ok",
+      "origin_later": 3
+    },
+    "controls": {
+      "A29-01": "PASS",
+      "A29-02": "FAIL",
+      "A29-03": "PASS",
+      "A29-04": "PARTIAL",
+      "A29-05": "UNKNOWN",
+      "A29-06": "FAIL"
+    },
+    "gate": {
+      "critical_not_pass": [
+        "A29-02",
+        "A29-04",
+        "A29-06"
+      ],
+      "state": "HOLD"
+    },
+    "metrics": {
+      "applicable": 6,
+      "conclusive_coverage": 0.6666666666666666,
+      "counts": {
+        "FAIL": 2,
+        "NA": 0,
+        "PARTIAL": 1,
+        "PASS": 2,
+        "UNKNOWN": 1
+      },
+      "pass_of_applicable": 0.3333333333333333,
+      "pass_of_conclusive": 0.5
+    },
+    "pairs": 6,
+    "tenant_lab": {
+      "a": [
+        "OK",
+        "signed"
+      ],
+      "b": [
+        "OK",
+        "pending"
+      ],
+      "cross": [
+        "DENY",
+        null
+      ],
+      "missing": [
+        "NOT_FOUND",
+        null
+      ],
+      "role": [
+        "DENY",
+        null
+      ]
+    }
+  },
+  "manifest": {
+    "changed": [
+      "a"
+    ],
+    "extra": [
+      "c"
+    ],
+    "missing": [
+      "b"
+    ]
+  },
+  "matrix": [
+    [
+      "C1",
+      "app"
+    ]
+  ],
+  "minimize": {
+    "id": "f1",
+    "status": "FAIL",
+    "tenant": "a"
+  },
+  "permission_matrix": {
+    "coverage": "COMPLETE_MODEL",
+    "over": [
+      "b:read"
+    ],
+    "under": []
+  },
+  "priority": "P1",
+  "reconcile_assets": {
+    "matched": [
+      "api"
+    ],
+    "missing": [
+      "db"
+    ],
+    "unmanaged": [
+      "extra"
+    ]
+  },
+  "retest": "CLOSED_CANDIDATE",
+  "sample": [
+    "a1",
+    "a2"
+  ],
+  "scope": "PLAN_ONLY",
+  "stratified": {
+    "a": [
+      "a1"
+    ],
+    "b": [
+      "b2"
+    ]
+  },
+  "tenant_contract": {
+    "a": [
+      "OK",
+      "signed"
+    ],
+    "b": [
+      "OK",
+      "pending"
+    ],
+    "cross": [
+      "DENY",
+      null
+    ],
+    "missing": [
+      "NOT_FOUND",
+      null
+    ],
+    "role": [
+      "DENY",
+      null
+    ]
+  },
+  "test_verdict": [
+    "PASS",
+    "FAIL",
+    "UNKNOWN"
+  ],
+  "zero_upper": {
+    "n100": 0.029513049607039932,
+    "n30": 0.09503385285530408
+  }
+}

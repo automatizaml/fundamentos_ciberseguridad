@@ -1,0 +1,926 @@
+[
+  {
+    "command": "python3 -B codigo/demo.py scope",
+    "exit": 0,
+    "stdout": "\"PLAN_ONLY\"",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Scope.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py matrix",
+    "exit": 0,
+    "stdout": "[[\"C1\", \"app\"]]",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Matrix.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py sample",
+    "exit": 0,
+    "stdout": "[\"a1\", \"a2\"]",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Sample.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py stratified",
+    "exit": 0,
+    "stdout": "{\"a\": [\"a1\"], \"b\": [\"b2\"]}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Stratified.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py zero_upper",
+    "exit": 0,
+    "stdout": "{\"n100\": 0.029513049607039932, \"n30\": 0.09503385285530408}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ZeroUpper.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py deadline",
+    "exit": 0,
+    "stdout": "\"OVERDUE\"",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Deadline.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py manifest",
+    "exit": 0,
+    "stdout": "{\"changed\": [\"a\"], \"extra\": [\"c\"], \"missing\": [\"b\"]}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Manifest.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py admissible",
+    "exit": 0,
+    "stdout": "\"ADMISSIBLE\"",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Admissible.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py minimize",
+    "exit": 0,
+    "stdout": "{\"id\": \"f1\", \"status\": \"FAIL\", \"tenant\": \"a\"}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Minimize.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py chain",
+    "exit": 0,
+    "stdout": "{\"head\": \"82805f173118fb25100fab272f988dba128564a06a88e4d503c7a1517271b77d\", \"truncated\": false, \"valid\": true}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Chain.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py test_verdict",
+    "exit": 0,
+    "stdout": "[\"PASS\", \"FAIL\", \"UNKNOWN\"]",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TestVerdict.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py control_verdict",
+    "exit": 0,
+    "stdout": "[\"PARTIAL\", \"FAIL\"]",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ControlVerdict.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py dashboard",
+    "exit": 0,
+    "stdout": "{\"applicable\": 6, \"conclusive_coverage\": 0.6666666666666666, \"counts\": {\"FAIL\": 2, \"NA\": 0, \"PARTIAL\": 1, \"PASS\": 2, \"UNKNOWN\": 1}, \"pass_of_applicable\": 0.3333333333333333, \"pass_of_conclusive\": 0.5}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dashboard.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py priority",
+    "exit": 0,
+    "stdout": "\"P1\"",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Priority.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py finding",
+    "exit": 0,
+    "stdout": "{\"criterion\": \"C1\", \"evidence\": \"e1\", \"expected\": \"DENY\", \"impact\": \"tenant exposure hypothetical\", \"observed\": \"negative returned OK\", \"owner\": \"owner\", \"state\": \"OPEN_REVIEW\"}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Finding.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py retest",
+    "exit": 0,
+    "stdout": "\"CLOSED_CANDIDATE\"",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Retest.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py exception",
+    "exit": 0,
+    "stdout": "\"ACCEPTANCE_REVIEW\"",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Exception.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py config_diff",
+    "exit": 0,
+    "stdout": "{\"logging\": {\"expected\": true, \"observed\": null, \"state\": \"UNKNOWN\"}, \"mfa\": {\"expected\": true, \"observed\": false, \"state\": \"FAIL\"}, \"scope\": {\"expected\": \"sandbox\", \"observed\": \"sandbox\", \"state\": \"PASS\"}}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ConfigDiff.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py permission_matrix",
+    "exit": 0,
+    "stdout": "{\"coverage\": \"COMPLETE_MODEL\", \"over\": [\"b:read\"], \"under\": []}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Permission.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py reconcile_assets",
+    "exit": 0,
+    "stdout": "{\"matched\": [\"api\"], \"missing\": [\"db\"], \"unmanaged\": [\"extra\"]}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Assets.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py dependency_check",
+    "exit": 0,
+    "stdout": "{\"drift\": [\"app\"], \"missing\": [\"db\"], \"unexpected\": [\"other\"]}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependency.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py tenant_contract",
+    "exit": 0,
+    "stdout": "{\"a\": [\"OK\", \"signed\"], \"b\": [\"OK\", \"pending\"], \"cross\": [\"DENY\", null], \"missing\": [\"NOT_FOUND\", null], \"role\": [\"DENY\", null]}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Tenant.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py backup_contract",
+    "exit": 0,
+    "stdout": "{\"actual\": 2, \"exact\": true, \"expected\": 2, \"integrity\": \"ok\", \"origin_later\": 3}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py closure_ledger",
+    "exit": 0,
+    "stdout": "{\"cross\": 0, \"stale\": 0, \"state\": [\"RETESTED\", 1], \"updated\": 1}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Ledger.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py audit_gate",
+    "exit": 0,
+    "stdout": "{\"critical_not_pass\": [\"C2\"], \"state\": \"HOLD\"}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Gate.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/demo.py integrador",
+    "exit": 0,
+    "stdout": "{\"backup_lab\": {\"actual\": 2, \"exact\": true, \"expected\": 2, \"integrity\": \"ok\", \"origin_later\": 3}, \"controls\": {\"A29-01\": \"PASS\", \"A29-02\": \"FAIL\", \"A29-03\": \"PASS\", \"A29-04\": \"PARTIAL\", \"A29-05\": \"UNKNOWN\", \"A29-06\": \"FAIL\"}, \"gate\": {\"critical_not_pass\": [\"A29-02\", \"A29-04\", \"A29-06\"], \"state\": \"HOLD\"}, \"metrics\": {\"applicable\": 6, \"conclusive_coverage\": 0.6666666666666666, \"counts\": {\"FAIL\": 2, \"NA\": 0, \"PARTIAL\": 1, \"PASS\": 2, \"UNKNOWN\": 1}, \"pass_of_applicable\": 0.3333333333333333, \"pass_of_conclusive\": 0.5}, \"pairs\": 6, \"tenant_lab\": {\"a\": [\"OK\", \"signed\"], \"b\": [\"OK\", \"pending\"], \"cross\": [\"DENY\", null], \"missing\": [\"NOT_FOUND\", null], \"role\": [\"DENY\", null]}}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrator.*'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.004s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests",
+    "exit": 0,
+    "stdout": "",
+    "stderr": "....................................................................................................\n----------------------------------------------------------------------\nRan 100 tests in 0.010s\n\nOK"
+  },
+  {
+    "command": "python3 -B codigo/gate.py",
+    "exit": 0,
+    "stdout": "{\n  \"local\": {\n    \"admissible\": \"PASA_LOCAL\",\n    \"audit_gate\": \"PASA_LOCAL\",\n    \"backup_contract\": \"PASA_LOCAL\",\n    \"chain\": \"PASA_LOCAL\",\n    \"closure_ledger\": \"PASA_LOCAL\",\n    \"config_diff\": \"PASA_LOCAL\",\n    \"control_verdict\": \"PASA_LOCAL\",\n    \"dashboard\": \"PASA_LOCAL\",\n    \"deadline\": \"PASA_LOCAL\",\n    \"dependency_check\": \"PASA_LOCAL\",\n    \"exception\": \"PASA_LOCAL\",\n    \"finding\": \"PASA_LOCAL\",\n    \"integrador\": \"PASA_LOCAL\",\n    \"manifest\": \"PASA_LOCAL\",\n    \"matrix\": \"PASA_LOCAL\",\n    \"minimize\": \"PASA_LOCAL\",\n    \"permission_matrix\": \"PASA_LOCAL\",\n    \"priority\": \"PASA_LOCAL\",\n    \"reconcile_assets\": \"PASA_LOCAL\",\n    \"retest\": \"PASA_LOCAL\",\n    \"sample\": \"PASA_LOCAL\",\n    \"scope\": \"PASA_LOCAL\",\n    \"stratified\": \"PASA_LOCAL\",\n    \"tenant_contract\": \"PASA_LOCAL\",\n    \"test_verdict\": \"PASA_LOCAL\",\n    \"zero_upper\": \"PASA_LOCAL\"\n  },\n  \"local_pass\": 26,\n  \"staging\": {\n    \"S01\": \"NO_EJECUTADO\",\n    \"S02\": \"NO_EJECUTADO\",\n    \"S03\": \"NO_EJECUTADO\",\n    \"S04\": \"NO_EJECUTADO\",\n    \"S05\": \"NO_EJECUTADO\",\n    \"S06\": \"NO_EJECUTADO\",\n    \"S07\": \"NO_EJECUTADO\",\n    \"S08\": \"NO_EJECUTADO\",\n    \"S09\": \"NO_EJECUTADO\",\n    \"S10\": \"NO_EJECUTADO\",\n    \"S11\": \"NO_EJECUTADO\",\n    \"S12\": \"NO_EJECUTADO\",\n    \"S13\": \"NO_EJECUTADO\",\n    \"S14\": \"NO_EJECUTADO\",\n    \"S15\": \"NO_EJECUTADO\",\n    \"S16\": \"NO_EJECUTADO\",\n    \"S17\": \"NO_EJECUTADO\",\n    \"S18\": \"NO_EJECUTADO\",\n    \"S19\": \"NO_EJECUTADO\",\n    \"S20\": \"NO_EJECUTADO\",\n    \"S21\": \"NO_EJECUTADO\",\n    \"S22\": \"NO_EJECUTADO\",\n    \"S23\": \"NO_EJECUTADO\",\n    \"S24\": \"NO_EJECUTADO\",\n    \"S25\": \"NO_EJECUTADO\",\n    \"S26\": \"NO_EJECUTADO\",\n    \"S27\": \"NO_EJECUTADO\",\n    \"S28\": \"NO_EJECUTADO\",\n    \"S29\": \"NO_EJECUTADO\",\n    \"S30\": \"NO_EJECUTADO\",\n    \"S31\": \"NO_EJECUTADO\",\n    \"S32\": \"NO_EJECUTADO\",\n    \"S33\": \"NO_EJECUTADO\",\n    \"S34\": \"NO_EJECUTADO\",\n    \"S35\": \"NO_EJECUTADO\",\n    \"S36\": \"NO_EJECUTADO\"\n  },\n  \"staging_pending\": 36,\n  \"state\": \"PENDIENTE\",\n  \"suite\": \"PASS\"\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Scope.test_allow'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Scope.test_cross'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Scope.test_expired'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Scope.test_self'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Scope.test_owner_required'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Matrix.test_app'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Matrix.test_db'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Matrix.test_duplicate'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Sample.test_count'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Sample.test_repeat'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Sample.test_oversize'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Sample.test_duplicate'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Stratified.test_quota'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Stratified.test_repeat'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Stratified.test_missing'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ZeroUpper.test_n30'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ZeroUpper.test_decrease'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ZeroUpper.test_empty'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ZeroUpper.test_invalid'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Deadline.test_due'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Deadline.test_overdue'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Deadline.test_closed'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Manifest.test_sha'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Manifest.test_same'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Manifest.test_change'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Manifest.test_limit'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Admissible.test_ok'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Admissible.test_wrong_scope'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Admissible.test_old'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Admissible.test_version'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Admissible.test_future'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Minimize.test_secret'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Minimize.test_length'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Minimize.test_type'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Chain.test_valid'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Chain.test_truncate'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Chain.test_tamper'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Chain.test_duplicate'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TestVerdict.test_positive'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TestVerdict.test_negative'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TestVerdict.test_stale'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TestVerdict.test_type'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ControlVerdict.test_pass'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ControlVerdict.test_partial'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ControlVerdict.test_fail'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ControlVerdict.test_na'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ControlVerdict.test_na_unknown'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dashboard.test_coverage'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dashboard.test_pass_all'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dashboard.test_pass_concl'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dashboard.test_empty'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Priority.test_p1'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Priority.test_uncertain'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Priority.test_low'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Finding.test_state'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Finding.test_missing'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Finding.test_owner'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Retest.test_candidate'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Retest.test_cross'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Retest.test_stale'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Retest.test_missing'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Retest.test_owner'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Retest.test_missing_version'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Exception.test_expired'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Exception.test_review'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Exception.test_no_control'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ConfigDiff.test_exact'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ConfigDiff.test_type'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ConfigDiff.test_missing'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*ConfigDiff.test_drift'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Permission.test_over'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Permission.test_under'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Permission.test_gap'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Permission.test_type'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Assets.test_missing'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Assets.test_extra'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Assets.test_duplicate'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependency.test_drift'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependency.test_missing'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependency.test_unexpected'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Tenant.test_positive_a'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Tenant.test_positive_b'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Tenant.test_cross'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Tenant.test_role'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Tenant.test_not_found'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.test_exact'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.test_integrity'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.test_snapshot'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Ledger.test_update'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Ledger.test_stale'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Ledger.test_cross'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Ledger.test_rollback'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Gate.test_hold'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Gate.test_owner'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Gate.test_candidate'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Gate.test_no_critical'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrator.test_six'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrator.test_states'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrator.test_coverage'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrator.test_hold'",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
+  }
+]

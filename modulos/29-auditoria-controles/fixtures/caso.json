@@ -1,0 +1,7 @@
+{
+ "assets":[{"id":"api-a","type":"app"},{"id":"db-a","type":"db"},{"id":"backup-a","type":"storage"}],
+ "criteria":[{"id":"A29-01","types":["app"]},{"id":"A29-02","types":["app"]},{"id":"A29-03","types":["db"]},{"id":"A29-04","types":["storage"]},{"id":"A29-05","types":["app"]},{"id":"A29-06","types":["app"]}],
+ "required":{"A29-01":["role-positive","tenant-negative"],"A29-02":["revoked-negative"],"A29-03":["restore-query","integrity"],"A29-04":["restore-source","independent"],"A29-05":["log-health"],"A29-06":["upload-gate"]},
+ "tests":{"A29-01":{"role-positive":"PASS","tenant-negative":"PASS"},"A29-02":{"revoked-negative":"FAIL"},"A29-03":{"restore-query":"PASS","integrity":"PASS"},"A29-04":{"restore-source":"PASS","independent":"NOT_RUN"},"A29-05":{"log-health":"UNKNOWN"},"A29-06":{"upload-gate":"FAIL"}},
+ "critical":["A29-02","A29-04","A29-06"]
+}

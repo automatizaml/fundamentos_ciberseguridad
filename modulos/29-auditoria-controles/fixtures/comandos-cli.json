@@ -1,0 +1,198 @@
+[
+  {
+    "command": "python3 --version",
+    "purpose": "Versión",
+    "exit": 0,
+    "stdout": "Python 3.12.16",
+    "stderr": ""
+  },
+  {
+    "command": "openssl version",
+    "purpose": "OpenSSL",
+    "exit": 0,
+    "stdout": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import sqlite3; print(sqlite3.sqlite_version)'",
+    "purpose": "Motor real",
+    "exit": 0,
+    "stdout": "3.55.0",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import platform;print(platform.system(),platform.machine())'",
+    "purpose": "Plataforma",
+    "exit": 0,
+    "stdout": "Linux x86_64",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/caso.json",
+    "purpose": "Digest de fixture",
+    "exit": 0,
+    "stdout": "c374b7170183a56494067949ff65fda9ff27f7e54bc02420922349908b26e291  fixtures/caso.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/caso.json",
+    "purpose": "Tamaño de fixture",
+    "exit": 0,
+    "stdout": "863 fixtures/caso.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/demos-observadas.json",
+    "purpose": "Digest de fixture",
+    "exit": 0,
+    "stdout": "523495a66afcb64ffa24facf3c535662b03b6ffaac9cd2b9c0034a4ae80c6252  fixtures/demos-observadas.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/demos-observadas.json",
+    "purpose": "Tamaño de fixture",
+    "exit": 0,
+    "stdout": "3785 fixtures/demos-observadas.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/integrador-resultado.json",
+    "purpose": "Digest de fixture",
+    "exit": 0,
+    "stdout": "5770e1b587f2950c7780d4691e57527965eb449bbfb5c600db1e85352c1f67af  fixtures/integrador-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/integrador-resultado.json",
+    "purpose": "Tamaño de fixture",
+    "exit": 0,
+    "stdout": "951 fixtures/integrador-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/gate-resultado.json",
+    "purpose": "Digest de fixture",
+    "exit": 0,
+    "stdout": "629f107892546ca4823378dac76f828d6d49cc17c8d0536581f30047864187f7  fixtures/gate-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/gate-resultado.json",
+    "purpose": "Tamaño de fixture",
+    "exit": 0,
+    "stdout": "1937 fixtures/gate-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/staging-ids.txt",
+    "purpose": "Digest de fixture",
+    "exit": 0,
+    "stdout": "3d787e8b3b5189cf2120a7906fb25fb8e65fee70826797d3fe7bdba38d1ab590  fixtures/staging-ids.txt",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/staging-ids.txt",
+    "purpose": "Tamaño de fixture",
+    "exit": 0,
+    "stdout": "1608 fixtures/staging-ids.txt",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/regresion.txt",
+    "purpose": "Digest de fixture",
+    "exit": 0,
+    "stdout": "47ea17cfa15d1c941fb90441d0e83730740fd35631cbb9b4395d2bb123971a1b  fixtures/regresion.txt",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/regresion.txt",
+    "purpose": "Tamaño de fixture",
+    "exit": 0,
+    "stdout": "5641 fixtures/regresion.txt",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/caso.json",
+    "purpose": "JSON válido",
+    "exit": 0,
+    "stdout": "{\n    \"assets\": [\n        {\n            \"id\": \"api-a\",\n            \"type\": \"app\"\n        },\n        {\n            \"id\": \"db-a\",\n            \"type\": \"db\"\n        },\n        {\n            \"id\": \"backup-a\",\n            \"type\": \"storage\"\n        }\n    ],\n    \"criteria\": [\n        {\n            \"id\": \"A29-01\",\n            \"types\": [\n                \"app\"\n            ]\n        },\n        {\n            \"id\": \"A29-02\",\n            \"types\": [\n                \"app\"\n            ]\n        },\n        {\n            \"id\": \"A29-03\",\n            \"types\": [\n                \"db\"\n            ]\n        },\n        {\n            \"id\": \"A29-04\",\n            \"types\": [\n                \"storage\"\n            ]\n        },\n        {\n            \"id\": \"A29-05\",\n            \"types\": [\n                \"app\"\n            ]\n        },\n        {\n            \"id\": \"A29-06\",\n            \"types\": [\n                \"app\"\n            ]\n        }\n    ],\n    \"required\": {\n        \"A29-01\": [\n            \"role-positive\",\n            \"tenant-negative\"\n        ],\n        \"A29-02\": [\n            \"revoked-negative\"\n        ],\n        \"A29-03\": [\n            \"restore-query\",\n            \"integrity\"\n        ],\n        \"A29-04\": [\n            \"restore-source\",\n            \"independent\"\n        ],\n        \"A29-05\": [\n            \"log-health\"\n        ],\n        \"A29-06\": [\n            \"upload-gate\"\n        ]\n    },\n    \"tests\": {\n        \"A29-01\": {\n            \"role-positive\": \"PASS\",\n            \"tenant-negative\": \"PASS\"\n        },\n        \"A29-02\": {\n            \"revoked-negative\": \"FAIL\"\n        },\n        \"A29-03\": {\n            \"restore-query\": \"PASS\",\n            \"integrity\": \"PASS\"\n        },\n        \"A29-04\": {\n            \"restore-source\": \"PASS\",\n            \"independent\": \"NOT_RUN\"\n        },\n        \"A29-05\": {\n            \"log-health\": \"UNKNOWN\"\n        },\n        \"A29-06\": {\n            \"upload-gate\": \"FAIL\"\n        }\n    },\n    \"critical\": [\n        \"A29-02\",\n        \"A29-04\",\n        \"A29-06\"\n    ]\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/demos-observadas.json",
+    "purpose": "JSON válido",
+    "exit": 0,
+    "stdout": "{\n    \"admissible\": \"ADMISSIBLE\",\n    \"audit_gate\": {\n        \"critical_not_pass\": [\n            \"C2\"\n        ],\n        \"state\": \"HOLD\"\n    },\n    \"backup_contract\": {\n        \"actual\": 2,\n        \"exact\": true,\n        \"expected\": 2,\n        \"integrity\": \"ok\",\n        \"origin_later\": 3\n    },\n    \"chain\": {\n        \"head\": \"82805f173118fb25100fab272f988dba128564a06a88e4d503c7a1517271b77d\",\n        \"truncated\": false,\n        \"valid\": true\n    },\n    \"closure_ledger\": {\n        \"cross\": 0,\n        \"stale\": 0,\n        \"state\": [\n            \"RETESTED\",\n            1\n        ],\n        \"updated\": 1\n    },\n    \"config_diff\": {\n        \"logging\": {\n            \"expected\": true,\n            \"observed\": null,\n            \"state\": \"UNKNOWN\"\n        },\n        \"mfa\": {\n            \"expected\": true,\n            \"observed\": false,\n            \"state\": \"FAIL\"\n        },\n        \"scope\": {\n            \"expected\": \"sandbox\",\n            \"observed\": \"sandbox\",\n            \"state\": \"PASS\"\n        }\n    },\n    \"control_verdict\": [\n        \"PARTIAL\",\n        \"FAIL\"\n    ],\n    \"dashboard\": {\n        \"applicable\": 6,\n        \"conclusive_coverage\": 0.6666666666666666,\n        \"counts\": {\n            \"FAIL\": 2,\n            \"NA\": 0,\n            \"PARTIAL\": 1,\n            \"PASS\": 2,\n            \"UNKNOWN\": 1\n        },\n        \"pass_of_applicable\": 0.3333333333333333,\n        \"pass_of_conclusive\": 0.5\n    },\n    \"deadline\": \"OVERDUE\",\n    \"dependency_check\": {\n        \"drift\": [\n            \"app\"\n        ],\n        \"missing\": [\n            \"db\"\n        ],\n        \"unexpected\": [\n            \"other\"\n        ]\n    },\n    \"exception\": \"ACCEPTANCE_REVIEW\",\n    \"finding\": {\n        \"criterion\": \"C1\",\n        \"evidence\": \"e1\",\n        \"expected\": \"DENY\",\n        \"impact\": \"tenant exposure hypothetical\",\n        \"observed\": \"negative returned OK\",\n        \"owner\": \"owner\",\n        \"state\": \"OPEN_REVIEW\"\n    },\n    \"integrador\": {\n        \"backup_lab\": {\n            \"actual\": 2,\n            \"exact\": true,\n            \"expected\": 2,\n            \"integrity\": \"ok\",\n            \"origin_later\": 3\n        },\n        \"controls\": {\n            \"A29-01\": \"PASS\",\n            \"A29-02\": \"FAIL\",\n            \"A29-03\": \"PASS\",\n            \"A29-04\": \"PARTIAL\",\n            \"A29-05\": \"UNKNOWN\",\n            \"A29-06\": \"FAIL\"\n        },\n        \"gate\": {\n            \"critical_not_pass\": [\n                \"A29-02\",\n                \"A29-04\",\n                \"A29-06\"\n            ],\n            \"state\": \"HOLD\"\n        },\n        \"metrics\": {\n            \"applicable\": 6,\n            \"conclusive_coverage\": 0.6666666666666666,\n            \"counts\": {\n                \"FAIL\": 2,\n                \"NA\": 0,\n                \"PARTIAL\": 1,\n                \"PASS\": 2,\n                \"UNKNOWN\": 1\n            },\n            \"pass_of_applicable\": 0.3333333333333333,\n            \"pass_of_conclusive\": 0.5\n        },\n        \"pairs\": 6,\n        \"tenant_lab\": {\n            \"a\": [\n                \"OK\",\n                \"signed\"\n            ],\n            \"b\": [\n                \"OK\",\n                \"pending\"\n            ],\n            \"cross\": [\n                \"DENY\",\n                null\n            ],\n            \"missing\": [\n                \"NOT_FOUND\",\n                null\n            ],\n            \"role\": [\n                \"DENY\",\n                null\n            ]\n        }\n    },\n    \"manifest\": {\n        \"changed\": [\n            \"a\"\n        ],\n        \"extra\": [\n            \"c\"\n        ],\n        \"missing\": [\n            \"b\"\n        ]\n    },\n    \"matrix\": [\n        [\n            \"C1\",\n            \"app\"\n        ]\n    ],\n    \"minimize\": {\n        \"id\": \"f1\",\n        \"status\": \"FAIL\",\n        \"tenant\": \"a\"\n    },\n    \"permission_matrix\": {\n        \"coverage\": \"COMPLETE_MODEL\",\n        \"over\": [\n            \"b:read\"\n        ],\n        \"under\": []\n    },\n    \"priority\": \"P1\",\n    \"reconcile_assets\": {\n        \"matched\": [\n            \"api\"\n        ],\n        \"missing\": [\n            \"db\"\n        ],\n        \"unmanaged\": [\n            \"extra\"\n        ]\n    },\n    \"retest\": \"CLOSED_CANDIDATE\",\n    \"sample\": [\n        \"a1\",\n        \"a2\"\n    ],\n    \"scope\": \"PLAN_ONLY\",\n    \"stratified\": {\n        \"a\": [\n            \"a1\"\n        ],\n        \"b\": [\n            \"b2\"\n        ]\n    },\n    \"tenant_contract\": {\n        \"a\": [\n            \"OK\",\n            \"signed\"\n        ],\n        \"b\": [\n            \"OK\",\n            \"pending\"\n        ],\n        \"cross\": [\n            \"DENY\",\n            null\n        ],\n        \"missing\": [\n            \"NOT_FOUND\",\n            null\n        ],\n        \"role\": [\n            \"DENY\",\n            null\n        ]\n    },\n    \"test_verdict\": [\n        \"PASS\",\n        \"FAIL\",\n        \"UNKNOWN\"\n    ],\n    \"zero_upper\": {\n        \"n100\": 0.029513049607039932,\n        \"n30\": 0.09503385285530408\n    }\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/integrador-resultado.json",
+    "purpose": "JSON válido",
+    "exit": 0,
+    "stdout": "{\n    \"backup_lab\": {\n        \"actual\": 2,\n        \"exact\": true,\n        \"expected\": 2,\n        \"integrity\": \"ok\",\n        \"origin_later\": 3\n    },\n    \"controls\": {\n        \"A29-01\": \"PASS\",\n        \"A29-02\": \"FAIL\",\n        \"A29-03\": \"PASS\",\n        \"A29-04\": \"PARTIAL\",\n        \"A29-05\": \"UNKNOWN\",\n        \"A29-06\": \"FAIL\"\n    },\n    \"gate\": {\n        \"critical_not_pass\": [\n            \"A29-02\",\n            \"A29-04\",\n            \"A29-06\"\n        ],\n        \"state\": \"HOLD\"\n    },\n    \"metrics\": {\n        \"applicable\": 6,\n        \"conclusive_coverage\": 0.6666666666666666,\n        \"counts\": {\n            \"FAIL\": 2,\n            \"NA\": 0,\n            \"PARTIAL\": 1,\n            \"PASS\": 2,\n            \"UNKNOWN\": 1\n        },\n        \"pass_of_applicable\": 0.3333333333333333,\n        \"pass_of_conclusive\": 0.5\n    },\n    \"pairs\": 6,\n    \"tenant_lab\": {\n        \"a\": [\n            \"OK\",\n            \"signed\"\n        ],\n        \"b\": [\n            \"OK\",\n            \"pending\"\n        ],\n        \"cross\": [\n            \"DENY\",\n            null\n        ],\n        \"missing\": [\n            \"NOT_FOUND\",\n            null\n        ],\n        \"role\": [\n            \"DENY\",\n            null\n        ]\n    }\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/gate-resultado.json",
+    "purpose": "JSON válido",
+    "exit": 0,
+    "stdout": "{\n    \"local\": {\n        \"admissible\": \"PASA_LOCAL\",\n        \"audit_gate\": \"PASA_LOCAL\",\n        \"backup_contract\": \"PASA_LOCAL\",\n        \"chain\": \"PASA_LOCAL\",\n        \"closure_ledger\": \"PASA_LOCAL\",\n        \"config_diff\": \"PASA_LOCAL\",\n        \"control_verdict\": \"PASA_LOCAL\",\n        \"dashboard\": \"PASA_LOCAL\",\n        \"deadline\": \"PASA_LOCAL\",\n        \"dependency_check\": \"PASA_LOCAL\",\n        \"exception\": \"PASA_LOCAL\",\n        \"finding\": \"PASA_LOCAL\",\n        \"integrador\": \"PASA_LOCAL\",\n        \"manifest\": \"PASA_LOCAL\",\n        \"matrix\": \"PASA_LOCAL\",\n        \"minimize\": \"PASA_LOCAL\",\n        \"permission_matrix\": \"PASA_LOCAL\",\n        \"priority\": \"PASA_LOCAL\",\n        \"reconcile_assets\": \"PASA_LOCAL\",\n        \"retest\": \"PASA_LOCAL\",\n        \"sample\": \"PASA_LOCAL\",\n        \"scope\": \"PASA_LOCAL\",\n        \"stratified\": \"PASA_LOCAL\",\n        \"tenant_contract\": \"PASA_LOCAL\",\n        \"test_verdict\": \"PASA_LOCAL\",\n        \"zero_upper\": \"PASA_LOCAL\"\n    },\n    \"local_pass\": 26,\n    \"staging\": {\n        \"S01\": \"NO_EJECUTADO\",\n        \"S02\": \"NO_EJECUTADO\",\n        \"S03\": \"NO_EJECUTADO\",\n        \"S04\": \"NO_EJECUTADO\",\n        \"S05\": \"NO_EJECUTADO\",\n        \"S06\": \"NO_EJECUTADO\",\n        \"S07\": \"NO_EJECUTADO\",\n        \"S08\": \"NO_EJECUTADO\",\n        \"S09\": \"NO_EJECUTADO\",\n        \"S10\": \"NO_EJECUTADO\",\n        \"S11\": \"NO_EJECUTADO\",\n        \"S12\": \"NO_EJECUTADO\",\n        \"S13\": \"NO_EJECUTADO\",\n        \"S14\": \"NO_EJECUTADO\",\n        \"S15\": \"NO_EJECUTADO\",\n        \"S16\": \"NO_EJECUTADO\",\n        \"S17\": \"NO_EJECUTADO\",\n        \"S18\": \"NO_EJECUTADO\",\n        \"S19\": \"NO_EJECUTADO\",\n        \"S20\": \"NO_EJECUTADO\",\n        \"S21\": \"NO_EJECUTADO\",\n        \"S22\": \"NO_EJECUTADO\",\n        \"S23\": \"NO_EJECUTADO\",\n        \"S24\": \"NO_EJECUTADO\",\n        \"S25\": \"NO_EJECUTADO\",\n        \"S26\": \"NO_EJECUTADO\",\n        \"S27\": \"NO_EJECUTADO\",\n        \"S28\": \"NO_EJECUTADO\",\n        \"S29\": \"NO_EJECUTADO\",\n        \"S30\": \"NO_EJECUTADO\",\n        \"S31\": \"NO_EJECUTADO\",\n        \"S32\": \"NO_EJECUTADO\",\n        \"S33\": \"NO_EJECUTADO\",\n        \"S34\": \"NO_EJECUTADO\",\n        \"S35\": \"NO_EJECUTADO\",\n        \"S36\": \"NO_EJECUTADO\"\n    },\n    \"staging_pending\": 36,\n    \"state\": \"PENDIENTE\",\n    \"suite\": \"PASS\"\n}",
+    "stderr": ""
+  },
+  {
+    "command": "wc -l fixtures/staging-ids.txt",
+    "purpose": "Pendientes",
+    "exit": 0,
+    "stdout": "36 fixtures/staging-ids.txt",
+    "stderr": ""
+  },
+  {
+    "command": "openssl dgst -sha256 fixtures/caso.json",
+    "purpose": "Contraste hash",
+    "exit": 0,
+    "stdout": "SHA2-256(fixtures/caso.json)= c374b7170183a56494067949ff65fda9ff27f7e54bc02420922349908b26e291",
+    "stderr": ""
+  },
+  {
+    "command": "grep -n A29-02 fixtures/caso.json",
+    "purpose": "Localizar criterio ficticio",
+    "exit": 0,
+    "stdout": "3: \"criteria\":[{\"id\":\"A29-01\",\"types\":[\"app\"]},{\"id\":\"A29-02\",\"types\":[\"app\"]},{\"id\":\"A29-03\",\"types\":[\"db\"]},{\"id\":\"A29-04\",\"types\":[\"storage\"]},{\"id\":\"A29-05\",\"types\":[\"app\"]},{\"id\":\"A29-06\",\"types\":[\"app\"]}],\n4: \"required\":{\"A29-01\":[\"role-positive\",\"tenant-negative\"],\"A29-02\":[\"revoked-negative\"],\"A29-03\":[\"restore-query\",\"integrity\"],\"A29-04\":[\"restore-source\",\"independent\"],\"A29-05\":[\"log-health\"],\"A29-06\":[\"upload-gate\"]},\n5: \"tests\":{\"A29-01\":{\"role-positive\":\"PASS\",\"tenant-negative\":\"PASS\"},\"A29-02\":{\"revoked-negative\":\"FAIL\"},\"A29-03\":{\"restore-query\":\"PASS\",\"integrity\":\"PASS\"},\"A29-04\":{\"restore-source\":\"PASS\",\"independent\":\"NOT_RUN\"},\"A29-05\":{\"log-health\":\"UNKNOWN\"},\"A29-06\":{\"upload-gate\":\"FAIL\"}},\n6: \"critical\":[\"A29-02\",\"A29-04\",\"A29-06\"]",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import json; print(json.load(open(\"fixtures/integrador-resultado.json\"))[\"metrics\"])'",
+    "purpose": "Métricas",
+    "exit": 0,
+    "stdout": "{'applicable': 6, 'conclusive_coverage': 0.6666666666666666, 'counts': {'FAIL': 2, 'NA': 0, 'PARTIAL': 1, 'PASS': 2, 'UNKNOWN': 1}, 'pass_of_applicable': 0.3333333333333333, 'pass_of_conclusive': 0.5}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'print(1-.05**(1/30),1-.05**(1/100))'",
+    "purpose": "Límite unilateral",
+    "exit": 0,
+    "stdout": "0.09503385285530419 0.029513049607039932",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'print(4/6,2/6,2/4)'",
+    "purpose": "Denominadores",
+    "exit": 0,
+    "stdout": "0.6666666666666666 0.3333333333333333 0.5",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import json; d=json.load(open(\"fixtures/gate-resultado.json\")); print(d[\"local_pass\"],d[\"staging_pending\"],d[\"state\"])'",
+    "purpose": "Gate",
+    "exit": 0,
+    "stdout": "26 36 PENDIENTE",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import json; print(json.load(open(\"fixtures/integrador-resultado.json\"))[\"gate\"])'",
+    "purpose": "Gate servicio",
+    "exit": 0,
+    "stdout": "{'critical_not_pass': ['A29-02', 'A29-04', 'A29-06'], 'state': 'HOLD'}",
+    "stderr": ""
+  }
+]
