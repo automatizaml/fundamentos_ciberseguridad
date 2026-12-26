@@ -1,0 +1,1208 @@
+[
+  {
+    "command": "python3 -B codigo/demo.py triage",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"priority\": \"P2\", \"status\": \"REVIEW\", \"visibility\": \"gap\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Triage",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py casos",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "[{\"last_evidence\": \"e\", \"reviewer\": \"r\", \"state\": \"TRIAGED\", \"version\": 1}, \"UPDATED\"]"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Casos",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py utc",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"overlap\": \"OVERLAP\", \"same\": true}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Utc",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py plazos",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"ack\": {\"due\": \"2026-12-26T12:01:00+00:00\", \"state\": \"DUE_REVIEW\"}, \"review\": {\"due\": \"2026-12-26T12:15:00+00:00\", \"state\": \"PENDING\"}}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Plazos",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py aprobacion",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "\"PROPOSAL_ONLY\""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Aprobacion",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py dependencias",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "[[\"db\"], [\"api\"], [\"proxy\"]]"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Dependencias",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py huella",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"changed\": [\"a\"], \"extra\": [\"c\"], \"missing\": [\"b\"]}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Huella",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py adquisicion",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"bytes\": 5, \"copy_sha256\": \"df8145d63e9bbacd4acce954494bf25a4bfb4e46dcb2b11f8ef07375f33d78a9\", \"equal\": true, \"source_sha256\": \"df8145d63e9bbacd4acce954494bf25a4bfb4e46dcb2b11f8ef07375f33d78a9\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Adquisicion",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py custodia",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"head\": \"f39e7f5331194009f6f8592cb513852c1cbfc6550aa761461f0f3a62ce13d03f\", \"truncated\": false, \"valid\": true}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Custodia",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py imagen",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "[{\"index\": 0, \"offset\": 12, \"sha256\": \"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\", \"size\": 3}, {\"index\": 1, \"offset\": 17, \"sha256\": \"959a45d44e6fcf58361ed004681556fe50129f2109e817dec098c00c9e5d2578\", \"size\": 2}]"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Imagen",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py metadata",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"size\": 3}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Metadata",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py eventos",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"asset\": \"firma-a\", \"hash\": \"457b2797c920597b9e62b3beab937bc19b21ad88f762a2bec6684a1d2792ccc5\", \"key\": \"ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516\", \"kind\": \"access\", \"outcome\": \"denied\", \"received\": \"2026-12-26T12:01:00+00:00\", \"request_id\": \"rq\", \"sensor\": \"s\", \"source\": \"app\", \"t\": \"2026-12-26T12:00:00+00:00\", \"tenant\": \"a\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Eventos",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py timeline",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"conflicts\": [[[\"a\", \"ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516\"], \"d5a50de7aca6ec029d64bedd6297654c5d3e5a2cd29ebd0e02641460e31decb6\"]], \"duplicate\": 1}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Timeline",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py correlacion",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "[[\"ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516\", \"6054cb2c42604c8c661c92ad7254e2f2623a4e565dcd0ccb1261b1208630cf67\"]]"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Correlacion",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py linux_fixture",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"action\": \"reload\", \"ref\": \"chg-01\", \"result\": \"ok\", \"unit\": \"demo.service\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Linux",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py windows_fixture",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"channel\": \"Lab27\", \"id\": 90027, \"record\": 42}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Windows",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py cloud_fixture",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "\"REVIEW_CHANGE\""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Cloud",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py privacidad",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"event_id\": \"x\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Privacidad",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py hipotesis",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"states\": {\"deny\": \"SUPPORT\", \"impact\": \"UNKNOWN\"}, \"status\": \"INSUFFICIENT\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Hipotesis",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py rpo",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"rpo_ok\": true, \"rpo_seconds\": 60.0, \"rto_ok\": true, \"rto_seconds\": 60.0}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Rpo",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py cadena_backup",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "[\"a\"]"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Cadena",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py backup_sqlite",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"integrity\": \"ok\", \"rows\": 3, \"same\": true}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Backup",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py replay",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"position\": 2, \"value\": \"signed\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Replay",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py restore_files",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"members\": [\"config.json\", \"document.txt\"], \"same\": true}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k RestoreFiles",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py tenant_restore",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"duplicate\": [], \"missing\": [[\"a\", \"1\"]], \"unexpected\": [[\"b\", \"1\"]]}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k TenantRestore",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py servicio",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"missing\": [\"auth_negative\", \"monitoring\", \"owner\", \"rollback\", \"tenant_negative\"], \"state\": \"HOLD\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Servicio",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py metricas",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"max_ack_seconds\": 60.0, \"mean_ack_seconds\": 60.0, \"n\": 1, \"unknown\": 1}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Metricas",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py comunicacion",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"actions_proposed\": [], \"case\": \"c\", \"facts\": [{\"evidence\": \"e1\", \"text\": \"denied\"}], \"hypotheses\": [\"possible\"], \"status\": \"DRAFT_REVIEW\", \"unknowns\": [\"impact\"]}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Comunicacion",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py acciones",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "[\"UPDATED\", \"STALE_OR_SCOPE\"]"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Acciones",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py causa",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"pending\": [\"x\"], \"state\": \"PENDING\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Causa",
+    "exit": 0,
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py integrador",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"associations\": 1, \"conflict\": 1, \"duplicate\": 1, \"hypothesis\": \"INSUFFICIENT\", \"inputs\": 9, \"new\": 5, \"recovery\": \"HOLD\", \"rejected\": 2, \"restore\": {\"integrity\": \"ok\", \"rows\": 3, \"same\": true}, \"tenant_a\": 4, \"triage\": {\"priority\": \"P2\", \"status\": \"REVIEW\", \"visibility\": \"gap\"}}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Integrador",
+    "exit": 0,
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py restore_disk",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\"integrity\": \"ok\", \"mode\": \"wal\", \"origin\": 3, \"restore\": 2, \"sha256\": \"a7393bbfcf81c37b0045eca3d1724dcaa3aea5384dae13374e0fbae5f2a9c9c5\"}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k RestoreDisk",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/demo.py reconciliacion",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "[\"a\"]"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k Reconciliacion",
+    "exit": 0,
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests",
+    "exit": 0,
+    "stderr": ".....................................................................................................................................\n----------------------------------------------------------------------\nRan 133 tests in 0.019s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B codigo/gate.py",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\n  \"local\": {\n    \"acciones\": \"PASA_LOCAL\",\n    \"adquisicion\": \"PASA_LOCAL\",\n    \"aprobacion\": \"PASA_LOCAL\",\n    \"backup_sqlite\": \"PASA_LOCAL\",\n    \"cadena_backup\": \"PASA_LOCAL\",\n    \"casos\": \"PASA_LOCAL\",\n    \"causa\": \"PASA_LOCAL\",\n    \"cloud_fixture\": \"PASA_LOCAL\",\n    \"comunicacion\": \"PASA_LOCAL\",\n    \"correlacion\": \"PASA_LOCAL\",\n    \"custodia\": \"PASA_LOCAL\",\n    \"dependencias\": \"PASA_LOCAL\",\n    \"eventos\": \"PASA_LOCAL\",\n    \"hipotesis\": \"PASA_LOCAL\",\n    \"huella\": \"PASA_LOCAL\",\n    \"imagen\": \"PASA_LOCAL\",\n    \"integrador\": \"PASA_LOCAL\",\n    \"linux_fixture\": \"PASA_LOCAL\",\n    \"metadata\": \"PASA_LOCAL\",\n    \"metricas\": \"PASA_LOCAL\",\n    \"plazos\": \"PASA_LOCAL\",\n    \"privacidad\": \"PASA_LOCAL\",\n    \"reconciliacion\": \"PASA_LOCAL\",\n    \"replay\": \"PASA_LOCAL\",\n    \"restore_disk\": \"PASA_LOCAL\",\n    \"restore_files\": \"PASA_LOCAL\",\n    \"rpo\": \"PASA_LOCAL\",\n    \"servicio\": \"PASA_LOCAL\",\n    \"tenant_restore\": \"PASA_LOCAL\",\n    \"timeline\": \"PASA_LOCAL\",\n    \"triage\": \"PASA_LOCAL\",\n    \"utc\": \"PASA_LOCAL\",\n    \"windows_fixture\": \"PASA_LOCAL\"\n  },\n  \"local_pass\": 33,\n  \"staging\": {\n    \"01\": \"NO_EJECUTADO\",\n    \"02\": \"NO_EJECUTADO\",\n    \"03\": \"NO_EJECUTADO\",\n    \"04\": \"NO_EJECUTADO\",\n    \"05\": \"NO_EJECUTADO\",\n    \"06\": \"NO_EJECUTADO\",\n    \"07\": \"NO_EJECUTADO\",\n    \"08\": \"NO_EJECUTADO\",\n    \"09\": \"NO_EJECUTADO\",\n    \"10\": \"NO_EJECUTADO\",\n    \"11\": \"NO_EJECUTADO\",\n    \"12\": \"NO_EJECUTADO\",\n    \"13\": \"NO_EJECUTADO\",\n    \"14\": \"NO_EJECUTADO\",\n    \"15\": \"NO_EJECUTADO\",\n    \"16\": \"NO_EJECUTADO\",\n    \"17\": \"NO_EJECUTADO\",\n    \"18\": \"NO_EJECUTADO\",\n    \"19\": \"NO_EJECUTADO\",\n    \"20\": \"NO_EJECUTADO\",\n    \"21\": \"NO_EJECUTADO\",\n    \"22\": \"NO_EJECUTADO\",\n    \"23\": \"NO_EJECUTADO\",\n    \"24\": \"NO_EJECUTADO\",\n    \"25\": \"NO_EJECUTADO\",\n    \"26\": \"NO_EJECUTADO\",\n    \"27\": \"NO_EJECUTADO\",\n    \"28\": \"NO_EJECUTADO\",\n    \"29\": \"NO_EJECUTADO\",\n    \"30\": \"NO_EJECUTADO\",\n    \"31\": \"NO_EJECUTADO\",\n    \"32\": \"NO_EJECUTADO\",\n    \"33\": \"NO_EJECUTADO\",\n    \"34\": \"NO_EJECUTADO\",\n    \"35\": \"NO_EJECUTADO\",\n    \"36\": \"NO_EJECUTADO\",\n    \"37\": \"NO_EJECUTADO\",\n    \"38\": \"NO_EJECUTADO\"\n  },\n  \"staging_pending\": 38,\n  \"state\": \"PENDIENTE\",\n  \"suite\": \"PASS\"\n}"
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Triage.test_p1'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Triage.test_confirmed'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Triage.test_unknown'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Triage.test_invalid'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Casos.test_update'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Casos.test_stale'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Casos.test_skip'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Casos.test_evidence'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Casos.test_reopen'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Utc.test_offset'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Utc.test_naive'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Utc.test_overlap'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Utc.test_order'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Utc.test_uncertainty'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Plazos.test_due'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Plazos.test_pending'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Plazos.test_reversed'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Plazos.test_negative'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Aprobacion.test_candidate'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Aprobacion.test_self'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Aprobacion.test_expired'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Aprobacion.test_scope'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Aprobacion.test_rollback'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependencias.test_phases'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependencias.test_affected'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependencias.test_cycle'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Dependencias.test_missing'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Huella.test_sha'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Huella.test_manifest'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Huella.test_changed'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Huella.test_hmac'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Huella.test_hmac_change'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Adquisicion.test_copy'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Adquisicion.test_exclusive'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Adquisicion.test_size'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Adquisicion.test_profile'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Adquisicion.test_symlink'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Custodia.test_ok'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Custodia.test_tamper'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Custodia.test_truncate'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Custodia.test_reorder'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Custodia.test_duplicate'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Imagen.test_roundtrip'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Imagen.test_truncate'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Imagen.test_trailing'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Imagen.test_header'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Metadata.test_size'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Metadata.test_directory'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Metadata.test_symlink'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Eventos.test_norm'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Eventos.test_scope'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Eventos.test_source'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Eventos.test_conflict'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Eventos.test_privacy'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Timeline.test_duplicate'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Timeline.test_conflict'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Timeline.test_tenants'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Timeline.test_order'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Correlacion.test_boundary'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Correlacion.test_window'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Correlacion.test_scope'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Correlacion.test_noid'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Linux.test_valid'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Linux.test_invalid'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Linux.test_trailing'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Windows.test_xml'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Windows.test_dtd'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Windows.test_missing'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cloud.test_review'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cloud.test_wrong_scope'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cloud.test_ticket'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cloud.test_failure'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Privacidad.test_drop'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Privacidad.test_type'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Privacidad.test_size'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Hipotesis.test_supported'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Hipotesis.test_unknown'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Hipotesis.test_conflict'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Hipotesis.test_empty'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Rpo.test_values'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Rpo.test_goal'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Rpo.test_order'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cadena.test_select'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cadena.test_gap'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cadena.test_unverified'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Cadena.test_target'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.test_restore'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.test_same'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.test_wrong_state'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Backup.test_isolation_of_copy'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Replay.test_target'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Replay.test_rollback'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Replay.test_gap'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Replay.test_scope'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Replay.test_resume'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreFiles.test_roundtrip'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreFiles.test_disallowed'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreFiles.test_size'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreFiles.test_link'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TenantRestore.test_missing'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TenantRestore.test_wrong_tenant'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TenantRestore.test_duplicate'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*TenantRestore.test_ok'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Servicio.test_hold'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Servicio.test_candidate'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Servicio.test_type'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Metricas.test_average'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Metricas.test_empty'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Metricas.test_reversed'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Metricas.test_missing'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Comunicacion.test_draft'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Comunicacion.test_evidence'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Comunicacion.test_separation'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Acciones.test_update'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Acciones.test_scope'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Acciones.test_invalid'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Acciones.test_replay'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Causa.test_pending'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Causa.test_ready'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Causa.test_empty'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrador.test_reconciliation'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrador.test_counts'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrador.test_association'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrador.test_restore'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Integrador.test_tenant'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreDisk.test_wal'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreDisk.test_restore'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreDisk.test_no_overwrite'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*RestoreDisk.test_hash'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Reconciliacion.test_total'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Reconciliacion.test_mismatch'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Reconciliacion.test_cross'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  },
+  {
+    "command": "python3 -B -m unittest discover -s tests -k '*Reconciliacion.test_type'",
+    "exit": 0,
+    "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK",
+    "stdout": ""
+  }
+]

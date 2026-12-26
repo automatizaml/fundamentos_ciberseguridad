@@ -1,0 +1,248 @@
+{
+  "acciones": [
+    "UPDATED",
+    "STALE_OR_SCOPE"
+  ],
+  "adquisicion": {
+    "bytes": 5,
+    "copy_sha256": "df8145d63e9bbacd4acce954494bf25a4bfb4e46dcb2b11f8ef07375f33d78a9",
+    "equal": true,
+    "source_sha256": "df8145d63e9bbacd4acce954494bf25a4bfb4e46dcb2b11f8ef07375f33d78a9"
+  },
+  "aprobacion": "PROPOSAL_ONLY",
+  "backup_sqlite": {
+    "integrity": "ok",
+    "rows": 3,
+    "same": true
+  },
+  "cadena_backup": [
+    "a"
+  ],
+  "casos": [
+    {
+      "last_evidence": "e",
+      "reviewer": "r",
+      "state": "TRIAGED",
+      "version": 1
+    },
+    "UPDATED"
+  ],
+  "causa": {
+    "pending": [
+      "x"
+    ],
+    "state": "PENDING"
+  },
+  "cloud_fixture": "REVIEW_CHANGE",
+  "comunicacion": {
+    "actions_proposed": [],
+    "case": "c",
+    "facts": [
+      {
+        "evidence": "e1",
+        "text": "denied"
+      }
+    ],
+    "hypotheses": [
+      "possible"
+    ],
+    "status": "DRAFT_REVIEW",
+    "unknowns": [
+      "impact"
+    ]
+  },
+  "correlacion": [
+    [
+      "ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516",
+      "6054cb2c42604c8c661c92ad7254e2f2623a4e565dcd0ccb1261b1208630cf67"
+    ]
+  ],
+  "custodia": {
+    "head": "f39e7f5331194009f6f8592cb513852c1cbfc6550aa761461f0f3a62ce13d03f",
+    "truncated": false,
+    "valid": true
+  },
+  "dependencias": [
+    [
+      "db"
+    ],
+    [
+      "api"
+    ],
+    [
+      "proxy"
+    ]
+  ],
+  "eventos": {
+    "asset": "firma-a",
+    "hash": "457b2797c920597b9e62b3beab937bc19b21ad88f762a2bec6684a1d2792ccc5",
+    "key": "ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516",
+    "kind": "access",
+    "outcome": "denied",
+    "received": "2026-12-26T12:01:00+00:00",
+    "request_id": "rq",
+    "sensor": "s",
+    "source": "app",
+    "t": "2026-12-26T12:00:00+00:00",
+    "tenant": "a"
+  },
+  "hipotesis": {
+    "states": {
+      "deny": "SUPPORT",
+      "impact": "UNKNOWN"
+    },
+    "status": "INSUFFICIENT"
+  },
+  "huella": {
+    "changed": [
+      "a"
+    ],
+    "extra": [
+      "c"
+    ],
+    "missing": [
+      "b"
+    ]
+  },
+  "imagen": [
+    {
+      "index": 0,
+      "offset": 12,
+      "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "size": 3
+    },
+    {
+      "index": 1,
+      "offset": 17,
+      "sha256": "959a45d44e6fcf58361ed004681556fe50129f2109e817dec098c00c9e5d2578",
+      "size": 2
+    }
+  ],
+  "integrador": {
+    "associations": 1,
+    "conflict": 1,
+    "duplicate": 1,
+    "hypothesis": "INSUFFICIENT",
+    "inputs": 9,
+    "new": 5,
+    "recovery": "HOLD",
+    "rejected": 2,
+    "restore": {
+      "integrity": "ok",
+      "rows": 3,
+      "same": true
+    },
+    "tenant_a": 4,
+    "triage": {
+      "priority": "P2",
+      "status": "REVIEW",
+      "visibility": "gap"
+    }
+  },
+  "linux_fixture": {
+    "action": "reload",
+    "ref": "chg-01",
+    "result": "ok",
+    "unit": "demo.service"
+  },
+  "metadata": {
+    "size": 3
+  },
+  "metricas": {
+    "max_ack_seconds": 60.0,
+    "mean_ack_seconds": 60.0,
+    "n": 1,
+    "unknown": 1
+  },
+  "plazos": {
+    "ack": {
+      "due": "2026-12-26T12:01:00+00:00",
+      "state": "DUE_REVIEW"
+    },
+    "review": {
+      "due": "2026-12-26T12:15:00+00:00",
+      "state": "PENDING"
+    }
+  },
+  "privacidad": {
+    "event_id": "x"
+  },
+  "reconciliacion": [
+    "a"
+  ],
+  "replay": {
+    "position": 2,
+    "value": "signed"
+  },
+  "restore_disk": {
+    "integrity": "ok",
+    "mode": "wal",
+    "origin": 3,
+    "restore": 2,
+    "sha256": "a7393bbfcf81c37b0045eca3d1724dcaa3aea5384dae13374e0fbae5f2a9c9c5"
+  },
+  "restore_files": {
+    "members": [
+      "config.json",
+      "document.txt"
+    ],
+    "same": true
+  },
+  "rpo": {
+    "rpo_ok": true,
+    "rpo_seconds": 60.0,
+    "rto_ok": true,
+    "rto_seconds": 60.0
+  },
+  "servicio": {
+    "missing": [
+      "auth_negative",
+      "monitoring",
+      "owner",
+      "rollback",
+      "tenant_negative"
+    ],
+    "state": "HOLD"
+  },
+  "tenant_restore": {
+    "duplicate": [],
+    "missing": [
+      [
+        "a",
+        "1"
+      ]
+    ],
+    "unexpected": [
+      [
+        "b",
+        "1"
+      ]
+    ]
+  },
+  "timeline": {
+    "conflicts": [
+      [
+        [
+          "a",
+          "ea3ee40b16ade4962a23f0f1a02e3a06de5a7f0da1d101903f79552a29d65516"
+        ],
+        "d5a50de7aca6ec029d64bedd6297654c5d3e5a2cd29ebd0e02641460e31decb6"
+      ]
+    ],
+    "duplicate": 1
+  },
+  "triage": {
+    "priority": "P2",
+    "status": "REVIEW",
+    "visibility": "gap"
+  },
+  "utc": {
+    "overlap": "OVERLAP",
+    "same": true
+  },
+  "windows_fixture": {
+    "channel": "Lab27",
+    "id": 90027,
+    "record": 42
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "account": "sandbox",
+  "tenant": "a",
+  "action": "role_change",
+  "result": "ok",
+  "approved_ticket": null
+}

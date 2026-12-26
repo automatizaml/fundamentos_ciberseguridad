@@ -1,0 +1,331 @@
+[
+  {
+    "command": "python3 --version",
+    "purpose": "Versión intérprete",
+    "exit": 0,
+    "stdout": "Python 3.12.16",
+    "stderr": ""
+  },
+  {
+    "command": "openssl version",
+    "purpose": "Versión biblioteca CLI",
+    "exit": 0,
+    "stdout": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import sqlite3; print(sqlite3.sqlite_version)'",
+    "purpose": "Versión motor real",
+    "exit": 0,
+    "stdout": "3.55.0",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import platform; print(platform.system(),platform.machine())'",
+    "purpose": "Plataforma",
+    "exit": 0,
+    "stdout": "Linux x86_64",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/bindings.json",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "d0b11af3858b9f66efe517cadae868ce3b28a5a498dcf4bd8740e0d5e192e507  fixtures/bindings.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/bindings.json",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "428 fixtures/bindings.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/cloud.json",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "d46c55cfffe3a9ba80490ff5be9dbc3739e3f847e6f3f8f06383b08c0172bd23  fixtures/cloud.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/cloud.json",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "116 fixtures/cloud.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/config.json",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "945deec2dbbeaff27e4606e870ad224cac4afd1dda99cfdab061f2d589bc070d  fixtures/config.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/config.json",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "32 fixtures/config.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/restore-events.json",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "f53fcb7cddc26f2dcd57c2611b668ad9d897a3a16e4035bc3e2599aa3bf64c81  fixtures/restore-events.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/restore-events.json",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "245 fixtures/restore-events.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/integrador-resultado.json",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "a4c58217ee274dfa595364ff252f09bec141c08c5bb8f15943bd489c9a9202d5  fixtures/integrador-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/integrador-resultado.json",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "338 fixtures/integrador-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/demos-observadas.json",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "cbccf8abb4cfa24031901b849810d4c215aeb68a0683a29c5ce3c1d9d23dc09c  fixtures/demos-observadas.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/demos-observadas.json",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "4609 fixtures/demos-observadas.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/gate-resultado.json",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "03341d93321d00bcf07eea426fdc2bc599080ef66d09799dbd59ba8a70f67187  fixtures/gate-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/gate-resultado.json",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "2147 fixtures/gate-resultado.json",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/windows-event.xml",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "8b97af317b3265c57702153b9bbffca0a4472ba9cd31647445f6d789df765ee7  fixtures/windows-event.xml",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/windows-event.xml",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "176 fixtures/windows-event.xml",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/document.txt",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "0fe2d2cb6fbe17ab9ddfea183f07d16e12947f250b4d825f8df15c94b7de445f  fixtures/document.txt",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/document.txt",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "69 fixtures/document.txt",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/linux.txt",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "2ba820f9e15c9d960db492386d7450d6181168b4906beceb49ae13b4a043434e  fixtures/linux.txt",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/linux.txt",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "130 fixtures/linux.txt",
+    "stderr": ""
+  },
+  {
+    "command": "sha256sum fixtures/incidente.jsonl",
+    "purpose": "Huella de fixture conocido",
+    "exit": 0,
+    "stdout": "8e79218614944c14d0444ddcb11e39f63891060bfa5c93b1c892ef2697286dc8  fixtures/incidente.jsonl",
+    "stderr": ""
+  },
+  {
+    "command": "wc -c fixtures/incidente.jsonl",
+    "purpose": "Longitud en bytes de fixture",
+    "exit": 0,
+    "stdout": "1500 fixtures/incidente.jsonl",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/bindings.json",
+    "purpose": "Validar JSON de aula",
+    "exit": 0,
+    "stdout": "{\n    \"a-app\": {\n        \"tenant\": \"a\",\n        \"asset\": \"firma-a\",\n        \"source\": \"app\",\n        \"sensor\": \"app-a\"\n    },\n    \"a-proxy\": {\n        \"tenant\": \"a\",\n        \"asset\": \"gateway-a\",\n        \"source\": \"proxy\",\n        \"sensor\": \"proxy-a\"\n    },\n    \"a-host\": {\n        \"tenant\": \"a\",\n        \"asset\": \"firma-a\",\n        \"source\": \"host\",\n        \"sensor\": \"host-a\"\n    },\n    \"b-app\": {\n        \"tenant\": \"b\",\n        \"asset\": \"rag-b\",\n        \"source\": \"app\",\n        \"sensor\": \"app-b\"\n    }\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/cloud.json",
+    "purpose": "Validar JSON de aula",
+    "exit": 0,
+    "stdout": "{\n    \"account\": \"sandbox\",\n    \"tenant\": \"a\",\n    \"action\": \"role_change\",\n    \"result\": \"ok\",\n    \"approved_ticket\": null\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/config.json",
+    "purpose": "Validar JSON de aula",
+    "exit": 0,
+    "stdout": "{\n    \"profile\": \"lab27\",\n    \"version\": 1\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/restore-events.json",
+    "purpose": "Validar JSON de aula",
+    "exit": 0,
+    "stdout": "[\n    {\n        \"tenant\": \"a\",\n        \"seq\": 1,\n        \"id\": \"d1\",\n        \"value\": \"pending\"\n    },\n    {\n        \"tenant\": \"a\",\n        \"seq\": 2,\n        \"id\": \"d1\",\n        \"value\": \"signed\"\n    },\n    {\n        \"tenant\": \"a\",\n        \"seq\": 3,\n        \"id\": \"d2\",\n        \"value\": \"pending\"\n    }\n]",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/integrador-resultado.json",
+    "purpose": "Validar JSON de aula",
+    "exit": 0,
+    "stdout": "{\n    \"associations\": 1,\n    \"conflict\": 1,\n    \"duplicate\": 1,\n    \"hypothesis\": \"INSUFFICIENT\",\n    \"inputs\": 9,\n    \"new\": 5,\n    \"recovery\": \"HOLD\",\n    \"rejected\": 2,\n    \"restore\": {\n        \"integrity\": \"ok\",\n        \"rows\": 3,\n        \"same\": true\n    },\n    \"tenant_a\": 4,\n    \"triage\": {\n        \"priority\": \"P2\",\n        \"status\": \"REVIEW\",\n        \"visibility\": \"gap\"\n    }\n}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -m json.tool fixtures/gate-resultado.json",
+    "purpose": "Validar JSON de aula",
+    "exit": 0,
+    "stdout": "{\n    \"local\": {\n        \"acciones\": \"PASA_LOCAL\",\n        \"adquisicion\": \"PASA_LOCAL\",\n        \"aprobacion\": \"PASA_LOCAL\",\n        \"backup_sqlite\": \"PASA_LOCAL\",\n        \"cadena_backup\": \"PASA_LOCAL\",\n        \"casos\": \"PASA_LOCAL\",\n        \"causa\": \"PASA_LOCAL\",\n        \"cloud_fixture\": \"PASA_LOCAL\",\n        \"comunicacion\": \"PASA_LOCAL\",\n        \"correlacion\": \"PASA_LOCAL\",\n        \"custodia\": \"PASA_LOCAL\",\n        \"dependencias\": \"PASA_LOCAL\",\n        \"eventos\": \"PASA_LOCAL\",\n        \"hipotesis\": \"PASA_LOCAL\",\n        \"huella\": \"PASA_LOCAL\",\n        \"imagen\": \"PASA_LOCAL\",\n        \"integrador\": \"PASA_LOCAL\",\n        \"linux_fixture\": \"PASA_LOCAL\",\n        \"metadata\": \"PASA_LOCAL\",\n        \"metricas\": \"PASA_LOCAL\",\n        \"plazos\": \"PASA_LOCAL\",\n        \"privacidad\": \"PASA_LOCAL\",\n        \"reconciliacion\": \"PASA_LOCAL\",\n        \"replay\": \"PASA_LOCAL\",\n        \"restore_disk\": \"PASA_LOCAL\",\n        \"restore_files\": \"PASA_LOCAL\",\n        \"rpo\": \"PASA_LOCAL\",\n        \"servicio\": \"PASA_LOCAL\",\n        \"tenant_restore\": \"PASA_LOCAL\",\n        \"timeline\": \"PASA_LOCAL\",\n        \"triage\": \"PASA_LOCAL\",\n        \"utc\": \"PASA_LOCAL\",\n        \"windows_fixture\": \"PASA_LOCAL\"\n    },\n    \"local_pass\": 33,\n    \"staging\": {\n        \"01\": \"NO_EJECUTADO\",\n        \"02\": \"NO_EJECUTADO\",\n        \"03\": \"NO_EJECUTADO\",\n        \"04\": \"NO_EJECUTADO\",\n        \"05\": \"NO_EJECUTADO\",\n        \"06\": \"NO_EJECUTADO\",\n        \"07\": \"NO_EJECUTADO\",\n        \"08\": \"NO_EJECUTADO\",\n        \"09\": \"NO_EJECUTADO\",\n        \"10\": \"NO_EJECUTADO\",\n        \"11\": \"NO_EJECUTADO\",\n        \"12\": \"NO_EJECUTADO\",\n        \"13\": \"NO_EJECUTADO\",\n        \"14\": \"NO_EJECUTADO\",\n        \"15\": \"NO_EJECUTADO\",\n        \"16\": \"NO_EJECUTADO\",\n        \"17\": \"NO_EJECUTADO\",\n        \"18\": \"NO_EJECUTADO\",\n        \"19\": \"NO_EJECUTADO\",\n        \"20\": \"NO_EJECUTADO\",\n        \"21\": \"NO_EJECUTADO\",\n        \"22\": \"NO_EJECUTADO\",\n        \"23\": \"NO_EJECUTADO\",\n        \"24\": \"NO_EJECUTADO\",\n        \"25\": \"NO_EJECUTADO\",\n        \"26\": \"NO_EJECUTADO\",\n        \"27\": \"NO_EJECUTADO\",\n        \"28\": \"NO_EJECUTADO\",\n        \"29\": \"NO_EJECUTADO\",\n        \"30\": \"NO_EJECUTADO\",\n        \"31\": \"NO_EJECUTADO\",\n        \"32\": \"NO_EJECUTADO\",\n        \"33\": \"NO_EJECUTADO\",\n        \"34\": \"NO_EJECUTADO\",\n        \"35\": \"NO_EJECUTADO\",\n        \"36\": \"NO_EJECUTADO\",\n        \"37\": \"NO_EJECUTADO\",\n        \"38\": \"NO_EJECUTADO\"\n    },\n    \"staging_pending\": 38,\n    \"state\": \"PENDIENTE\",\n    \"suite\": \"PASS\"\n}",
+    "stderr": ""
+  },
+  {
+    "command": "wc -l fixtures/incidente.jsonl",
+    "purpose": "Total de entradas de expediente",
+    "exit": 0,
+    "stdout": "9 fixtures/incidente.jsonl",
+    "stderr": ""
+  },
+  {
+    "command": "wc -l fixtures/staging-ids.txt",
+    "purpose": "Verificaciones pendientes",
+    "exit": 0,
+    "stdout": "38 fixtures/staging-ids.txt",
+    "stderr": ""
+  },
+  {
+    "command": "od -An -tx1 fixtures/document.txt",
+    "purpose": "Bytes en hexadecimal",
+    "exit": 0,
+    "stdout": "4c 41 42 32 37 20 e2 80 94 20 64 6f 63 75 6d 65\n 6e 74 6f 20 66 69 63 74 69 63 69 6f 20 64 65 20\n 76 65 72 69 66 69 63 61 63 69 c3 b3 6e 2c 20 73\n 69 6e 20 64 61 74 6f 73 20 70 65 72 73 6f 6e 61\n 6c 65 73 2e 0a",
+    "stderr": ""
+  },
+  {
+    "command": "file fixtures/document.txt",
+    "purpose": "Tipo heurístico, no certeza",
+    "exit": 0,
+    "stdout": "fixtures/document.txt: Unicode text, UTF-8 text",
+    "stderr": ""
+  },
+  {
+    "command": "file fixtures/windows-event.xml",
+    "purpose": "Tipo XML en fixture",
+    "exit": 0,
+    "stdout": "fixtures/windows-event.xml: ASCII text",
+    "stderr": ""
+  },
+  {
+    "command": "openssl dgst -sha256 fixtures/document.txt",
+    "purpose": "Contrastar digest con otra CLI",
+    "exit": 0,
+    "stdout": "SHA2-256(fixtures/document.txt)= 0fe2d2cb6fbe17ab9ddfea183f07d16e12947f250b4d825f8df15c94b7de445f",
+    "stderr": ""
+  },
+  {
+    "command": "grep -n LAB27 fixtures/linux.txt",
+    "purpose": "Líneas de log de formato de aula",
+    "exit": 0,
+    "stdout": "1:LAB27 unit=demo.service action=reload result=ok ref=chg-01\n2:LAB27 unit=demo.service action=stop result=error ref=chg-02",
+    "stderr": ""
+  },
+  {
+    "command": "grep -n denied fixtures/incidente.jsonl",
+    "purpose": "Localizar texto literal, no parser",
+    "exit": 0,
+    "stdout": "1:{\"channel\":\"a-app\",\"event\":{\"source\":\"app\",\"event_id\":\"e1\",\"timestamp\":\"2026-12-26T09:00:04-03:00\",\"received\":\"2026-12-26T12:01:00Z\",\"kind\":\"access\",\"outcome\":\"denied\",\"request_id\":\"rq1\"}}\n3:{\"channel\":\"a-app\",\"event\":{\"source\":\"app\",\"event_id\":\"e1\",\"timestamp\":\"2026-12-26T09:00:04-03:00\",\"received\":\"2026-12-26T12:01:00Z\",\"kind\":\"access\",\"outcome\":\"denied\",\"request_id\":\"rq1\"}}\n8:{\"channel\":\"a-app\",\"event\":{\"source\":\"app\",\"event_id\":\"e3\",\"timestamp\":\"2026-12-26T12:00:06Z\",\"received\":\"2026-12-26T12:01:00Z\",\"kind\":\"access\",\"outcome\":\"denied\",\"tenant\":\"b\",\"request_id\":\"rq3\"}}",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import json; print(json.load(open(\"fixtures/integrador-resultado.json\"))[\"inputs\"])'",
+    "purpose": "Conteo registrado",
+    "exit": 0,
+    "stdout": "9",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import json; d=json.load(open(\"fixtures/integrador-resultado.json\"));print(d[\"inputs\"]==sum(d[k] for k in (\"new\",\"duplicate\",\"conflict\",\"rejected\")))'",
+    "purpose": "Reconciliar entradas",
+    "exit": 0,
+    "stdout": "True",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import xml.etree.ElementTree as E; print(E.parse(\"fixtures/windows-event.xml\").getroot().tag)'",
+    "purpose": "Raíz de XML conocido",
+    "exit": 0,
+    "stdout": "{http://schemas.microsoft.com/win/2004/08/events/event}Event",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import hashlib; print(hashlib.sha256(open(\"fixtures/document.txt\",\"rb\").read()).hexdigest())'",
+    "purpose": "Contraste digest Python",
+    "exit": 0,
+    "stdout": "0fe2d2cb6fbe17ab9ddfea183f07d16e12947f250b4d825f8df15c94b7de445f",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'from datetime import datetime;print(datetime.fromisoformat(\"2026-12-26T09:00:00-03:00\").timestamp())'",
+    "purpose": "Epoch sintético",
+    "exit": 0,
+    "stdout": "1798286400.0",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import json; print(json.load(open(\"fixtures/gate-resultado.json\"))[\"state\"])'",
+    "purpose": "Gate pendiente",
+    "exit": 0,
+    "stdout": "PENDIENTE",
+    "stderr": ""
+  },
+  {
+    "command": "python3 -B -c 'import json; d=json.load(open(\"fixtures/gate-resultado.json\"));print(d[\"local_pass\"],d[\"staging_pending\"])'",
+    "purpose": "Estado por categoría",
+    "exit": 0,
+    "stdout": "33 38",
+    "stderr": ""
+  }
+]

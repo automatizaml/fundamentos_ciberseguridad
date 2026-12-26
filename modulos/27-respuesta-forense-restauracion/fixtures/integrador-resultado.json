@@ -1,0 +1,21 @@
+{
+  "associations": 1,
+  "conflict": 1,
+  "duplicate": 1,
+  "hypothesis": "INSUFFICIENT",
+  "inputs": 9,
+  "new": 5,
+  "recovery": "HOLD",
+  "rejected": 2,
+  "restore": {
+    "integrity": "ok",
+    "rows": 3,
+    "same": true
+  },
+  "tenant_a": 4,
+  "triage": {
+    "priority": "P2",
+    "status": "REVIEW",
+    "visibility": "gap"
+  }
+}

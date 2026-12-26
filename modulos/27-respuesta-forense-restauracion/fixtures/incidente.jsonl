@@ -1,0 +1,9 @@
+{"channel":"a-app","event":{"source":"app","event_id":"e1","timestamp":"2026-12-26T09:00:04-03:00","received":"2026-12-26T12:01:00Z","kind":"access","outcome":"denied","request_id":"rq1"}}
+{"channel":"a-proxy","event":{"source":"proxy","event_id":"p1","timestamp":"2026-12-26T12:00:01Z","received":"2026-12-26T12:01:00Z","kind":"http","outcome":"observed","request_id":"rq1"}}
+{"channel":"a-app","event":{"source":"app","event_id":"e1","timestamp":"2026-12-26T09:00:04-03:00","received":"2026-12-26T12:01:00Z","kind":"access","outcome":"denied","request_id":"rq1"}}
+{"channel":"a-app","event":{"source":"app","event_id":"e1","timestamp":"2026-12-26T09:00:04-03:00","received":"2026-12-26T12:01:00Z","kind":"access","outcome":"allowed","request_id":"rq1"}}
+{"channel":"a-host","event":{"source":"host","event_id":"h1","timestamp":"2026-12-26T12:00:10Z","received":"2026-12-26T12:01:00Z","kind":"fim","outcome":"observed"}}
+{"channel":"b-app","event":{"source":"app","event_id":"e1","timestamp":"2026-12-26T12:00:04Z","received":"2026-12-26T12:01:00Z","kind":"access","outcome":"allowed","request_id":"rq1"}}
+{"channel":"a-app","event":{"source":"app","event_id":"e2","timestamp":"2026-12-26T12:00:05Z","received":"2026-12-26T12:01:00Z","kind":"access","outcome":"allowed","request_id":"rq2"}}
+{"channel":"a-app","event":{"source":"app","event_id":"e3","timestamp":"2026-12-26T12:00:06Z","received":"2026-12-26T12:01:00Z","kind":"access","outcome":"denied","tenant":"b","request_id":"rq3"}}
+{"broken":

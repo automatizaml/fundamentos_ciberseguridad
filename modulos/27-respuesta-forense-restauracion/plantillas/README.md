@@ -1,0 +1,22 @@
+# Plantillas de expediente (18 CSV)
+
+Copiar en espacio privado autorizado, completar sólo datos ficticios para el curso. No publicar datos reales, identificadores de clientes, token, PII, documentos, detalles legales ni ubicaciones sensibles. Referenciar evidencia bajo control de acceso; no adjuntar contenido. Fechas UTC ISO 8601 con offset, estados UNKNOWN/NO_EJECUTADO hasta evidencia. No confundir una fila con autorización.
+
+- [inventario](inventario.csv)
+- [bia](bia.csv)
+- [caso](caso.csv)
+- [hechos](hechos.csv)
+- [hipotesis](hipotesis.csv)
+- [timeline](timeline.csv)
+- [custodia](custodia.csv)
+- [artefactos](artefactos.csv)
+- [contencion](contencion.csv)
+- [dependencias](dependencias.csv)
+- [catalogo_backup](catalogo_backup.csv)
+- [reconciliacion](reconciliacion.csv)
+- [restore](restore.csv)
+- [gate](gate.csv)
+- [rpo-rto](rpo-rto.csv)
+- [comunicacion](comunicacion.csv)
+- [acciones](acciones.csv)
+- [staging](staging.csv)

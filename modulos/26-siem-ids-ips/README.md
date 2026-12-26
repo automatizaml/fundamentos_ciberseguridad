@@ -140,4 +140,4 @@ python3 -B codigo/gate.py
 
 **Resultado observado**: 137 pruebas aprobadas, 258 invocaciones registradas. Gate 33/71 PASA_LOCAL y 38 NO_EJECUTADO, PENDIENTE. Las reglas y configuraciones de producto se prepararon para VM de aula, no se validaron en los motores. El código utiliza SQLite real y crea PCAP inocuo offline, sin capturar ni transmitir; ninguna aplicación real, cuenta, agente, red ni infraestructura fue evaluada. No activar acciones disruptivas. Ver [alcance](../../docs/seguridad-laboratorios.md).
 
-**Siguiente unidad:** módulo 27 — Respuesta a incidentes, forense y restauración (planificado).
+**Siguiente unidad:** [módulo 27 — Respuesta a incidentes, forense y restauración](../27-respuesta-forense-restauracion/README.md).

@@ -1,0 +1,3 @@
+LAB27 unit=demo.service action=reload result=ok ref=chg-01
+LAB27 unit=demo.service action=stop result=error ref=chg-02
+NO_PROFILE

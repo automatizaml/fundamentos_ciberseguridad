@@ -960,3 +960,43 @@ Consulta: 25-12-2026. Fuentes normativas y documentación de referencia; verific
 | R834 | [Wazuh current network IDS integration](https://documentation.wazuh.com/current/proof-of-concept-guide/network-ids-integration.html) | Rama current; no copiar a 4.14 sin adaptar |
 
 Consulta: 26-12-2026. Ejemplos de Wazuh 4.14 y Suricata 8.0.7 por versión; no asumir compatibilidad con current/latest. OpenSearch latest se cita como referencia conceptual/API y debe contrastarse con distribución Wazuh elegida. No se ejecutaron motores ni consultas a servicios.
+
+## Módulo 27: respuesta a incidentes, evidencia y restauración
+
+| Ref | Fuente | Uso |
+|---|---|---|
+| R835 | [NIST SP 800-61r3 (2025)](https://csrc.nist.gov/pubs/sp/800/61/r3/final) | Respuesta integrada a CSF 2.0; sustituye r2 |
+| R836 | [NIST SP 800-86 (2006)](https://csrc.nist.gov/pubs/sp/800/86/final) | Forense y respuesta; guía histórica conceptual, no recetas actuales |
+| R837 | [NIST SP 800-184 (2016)](https://csrc.nist.gov/pubs/sp/800/184/final) | Planificación recuperación |
+| R838 | [NIST Incident Response project](https://csrc.nist.gov/projects/incident-response) | Ciclo de vida y actualización de referencia |
+| R839 | [RFC 3227 (2002)](https://www.rfc-editor.org/info/rfc3227/) | Colección y archivo de evidencia; histórico conceptual |
+| R840 | [RFC 3339 (2002)](https://www.rfc-editor.org/info/rfc3339/) | Representación temporal |
+| R841 | [SWGDE digital evidence collection](https://www.swgde.org/documents/published-complete-listing/18-f-002-2-0/) | Alcance, documentación y adquisición |
+| R842 | [SWGDE forensic acquisitions](https://www.swgde.org/documents/published-complete-listing/17-f-002-best-practices-for-computer-forensic-acquisitions/) | Diseño de adquisición; no ejecutada nativamente |
+| R843 | [SWGDE cloud acquisition](https://www.swgde.org/documents/published-complete-listing/23-f-004-best-practices-for-digital-evidence-acquisition-preservation-and-analysis-from-cloud-service-providers/) | Procedencia y límites cloud |
+| R844 | [NIST SP 800-92 (2006)](https://csrc.nist.gov/pubs/sp/800/92/final) | Gestión de logs, conceptos |
+| R845 | [Python 3.12 hashlib](https://docs.python.org/3.12/library/hashlib.html) | Hashes SHA-256 |
+| R846 | [Python 3.12 tarfile](https://docs.python.org/3.12/library/tarfile.html) | Perfil TAR y riesgos extracción |
+| R847 | [SQLite Online Backup API](https://sqlite.org/backup.html) | Copia consistente |
+| R848 | [SQLite WAL](https://sqlite.org/wal.html) | Write-ahead log y checkpoint |
+| R849 | [SQLite integrity_check](https://sqlite.org/pragma.html#pragma_integrity_check) | Comprobación interna y límites |
+| R850 | [PostgreSQL 17 Backup and Restore](https://www.postgresql.org/docs/17/backup.html) | Métodos backup |
+| R851 | [PostgreSQL 17 pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html) | Dump lógico |
+| R852 | [PostgreSQL 17 pg_restore](https://www.postgresql.org/docs/17/app-pgrestore.html) | Restauración lógica |
+| R853 | [PostgreSQL 17 PITR](https://www.postgresql.org/docs/17/continuous-archiving.html) | Base backup y archivos WAL |
+| R854 | [PostgreSQL 17 pg_verifybackup](https://www.postgresql.org/docs/17/app-pgverifybackup.html) | Verificación base backup y manifiesto |
+| R855 | [SQL Server backup and restore](https://learn.microsoft.com/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases) | Estrategia y prueba, adaptar a versión instalada |
+| R856 | [SQL Server RESTORE VERIFYONLY](https://learn.microsoft.com/es-es/sql/t-sql/statements/restore-statements-verifyonly-transact-sql?view=sql-server-ver17) | Verificación no equivale a restore |
+| R857 | [SQL Server backup checksums](https://learn.microsoft.com/sql/relational-databases/backup-restore/possible-media-errors-during-backup-and-restore-sql-server) | Checksums y errores de medios |
+| R858 | [Docker volumes](https://docs.docker.com/engine/storage/volumes/) | Volúmenes y persistencia, docs dinámica |
+| R859 | [systemd journalctl](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) | Consultas de exportación autorizada; verificar versión |
+| R860 | [Microsoft Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent) | Lectura de canales/archivos de aula; docs dinámica |
+| R861 | [Microsoft wevtutil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil) | Gestión de canales, sólo ejemplos de lectura de fixture |
+| R862 | [Chile Ley 21.663 art. 9](https://www.bcn.cl/leychile/Navegar?idNorma=1202434&idParte=10496172) | Deberes sujetos a aplicabilidad |
+| R863 | [Chile Decreto 295 de 2025](https://www.bcn.cl/leychile/Navegar?idNorma=1211466&idParte=10539243&idVersion=) | Reglamento reporte de incidentes |
+| R864 | [ANCI importancia de reportar](https://anci.gob.cl/noticias/la-importancia-de-reportar/) | Orientación oficial y canal |
+| R865 | [ANCI preguntas frecuentes Portal](https://anci.gob.cl/preguntas-frecuentes-portal-anci/) | Instituciones alcanzadas, consultar aplicabilidad |
+| R866 | [ANCI qué hacer frente a incidente](https://anci.gob.cl/noticias/que-hacer-frente-a-un-incidente-de-ciberseguridad/) | Canal oficial de apoyo |
+| R867 | [ANCI presentación servicios esenciales y OIV](https://anci.gob.cl/documents/4692/PPT_Presentacion_SE_y_OIV_VF.pdf) | Esquema de plazos sujeto a art. 9 y reglamento |
+
+Consulta: 26-12-2026. Referencias conceptuales históricas distinguidas de manuales de versión. Verificar documentación por versión de plataforma y aplicabilidad normativa jurídica; no se ejecutan motores nativos ni notificaciones.

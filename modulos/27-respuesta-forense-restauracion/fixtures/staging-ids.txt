@@ -1,0 +1,38 @@
+01|Autorización escrita, alcance, inventario, responsables y límites
+02|BIA, objetivos RPO/RTO y acuerdos por servicio verificados
+03|Ejercicio de escalamiento con canales internos de aula
+04|Revisión jurídica de obligaciones y canal Chile aplicable
+05|Contención tabletop con propietario y dependencias confirmadas
+06|Custodia formal con responsables y anclaje externo confiable
+07|Adquisición nativa en soporte de aula con herramienta aprobada
+08|Verificación imagen nativa y artefactos de formato
+09|Export journal de VM propia y lectura offline
+10|Export logs de Nginx/API de aula y binding
+11|EVTX propio y consulta offline PowerShell
+12|Correlación Windows/host con fuente probada
+13|Export auditoría cloud de sandbox minimizada y verificada
+14|Identidad de fuente SIEM Wazuh de staging
+15|Aislamiento tenant y ACL de evidencia en almacén real de aula
+16|Retención, acceso y revisión de privacidad de evidencia
+17|Medición de reloj y desfase entre dos nodos propios
+18|Backup lógico PostgreSQL nativo
+19|Restauración PG a destino aislado, roles y extensiones
+20|PITR/WAL PostgreSQL con gap y compatibilidad comprobados
+21|Backup SQL Server nativo con checksum
+22|Inspección restore SQL Server y continuidad LSN
+23|Restore SQL Server a DB nueva y CHECKDB
+24|Restauración coherente DB y filestore Odoo
+25|Softland: pruebas funcionales y permisos por compañía ficticia
+26|Restauración objetos PDF y manifiesto Firmatraza
+27|Firmatraza: negativos tenant, evidencia y ausencia de OTP real
+28|Deepquery: reconstrucción vector y ACL de corpus ficticio
+29|Deepquery: consultas negativas y no egreso de agentes
+30|Backup de volumen contenedor de aula compatible
+31|Prueba de restore de servicio con identidad nueva
+32|Negativo autenticación y revocación en IdP de aula
+33|Correlación de logs y detección de servicio recuperado
+34|Conciliación de negocio integral y pérdida RPO medida
+35|RTO integral y prueba de rollback en staging
+36|Canary aislado con pruebas funcionales y negativas
+37|Cierre de acciones correctivas con retest y gestión de cambios
+38|Validación y aceptación formal por owner y seguridad
