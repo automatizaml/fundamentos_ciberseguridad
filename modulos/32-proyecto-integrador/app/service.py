@@ -40,7 +40,7 @@ class Service:
     def ready(self,c):
         if c.one("SELECT status FROM system_state WHERE id=1")["status"]!="LAB_READY":
             deny(503,"restore_pending")
-    def login(self,login,password):
+    def login(self,login,password,factor=None):
         now=self.now(); window=now//60*60
         # Sólo identidades registradas tienen bucket propio. Cuentas inexistentes
         # comparten un bucket; el alta está acotada por tenant.
@@ -61,13 +61,16 @@ class Service:
             c.lock_user(row["id"])
             row=c.one("SELECT id,tenant,password,role,enabled FROM users WHERE id=?",(row["id"],))
             if not row or not row["enabled"] or not password_ok(password,row["password"]): deny(401,"invalid_credentials")
+            c.tenant(row["tenant"],True)
             # Serialise creation per principal; remove expired/revoked and enforce a bound.
             c.execute("DELETE FROM sessions WHERE uid=? AND (expires<=? OR revoked=1)",(row["id"],now))
             if c.one("SELECT count(*) AS n FROM sessions WHERE uid=?",(row["id"],))["n"]>=self.policy.session_limit: deny(429,"session_limit")
+            from .mfa import consume
+            method=consume(self,c,row["tenant"],row["id"],factor,self.now())
             token=secrets.token_urlsafe(32)
             c.execute("INSERT INTO sessions(token_hash,tenant,uid,expires) VALUES(?,?,?,?)",
                       (token_digest(token),row["tenant"],row["id"],now+self.policy.session_seconds))
-            c.tenant(row["tenant"],True)
+            if method!="password": self.audit(c,row["tenant"],row["id"],"mfa_login_"+method,"session")
             self.audit(c,row["tenant"],row["id"],"login_ok","session")
             return {"access_token":token,"token_type":"bearer","expires_in":self.policy.session_seconds}
     def actor(self,c,token,write=False):

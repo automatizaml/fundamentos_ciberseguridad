@@ -4,6 +4,7 @@ import re
 import secrets
 from .crypto import password_hash, token_digest
 from .service import deny, new_id
+from .mfa import require_identity_mfa
 
 ROLES=("reader","editor")
 
@@ -33,13 +34,13 @@ class Identity:
             a=s.actor(c,token)
             count=c.one("""SELECT count(*) AS n FROM sessions
                WHERE tenant=? AND uid=? AND revoked=0 AND expires>?""",(a["tenant"],a["uid"],s.now()))["n"]
-            return {"policy":asdict(s.policy),"current_expires":a["expires"],"active_sessions":count,"schema_version":2}
+            return {"policy":asdict(s.policy),"current_expires":a["expires"],"active_sessions":count,"schema_version":3}
 
     def create(self,token,alias,role):
         s=self.s; bounded_role(role)
         if not re.fullmatch(r"[a-z][a-z0-9-]{2,19}",alias): deny(422,"invalid_request")
         with s.db.tx(True) as c:
-            a=s.actor(c,token,True); require_manager(a)
+            a=s.actor(c,token,True); require_manager(a); require_identity_mfa(s,c,a)
             tenant=a["tenant"]
             login=tenant+"-user-"+alias
             if c.one("SELECT id FROM users WHERE tenant=? AND login=?",(tenant,login)):
@@ -66,7 +67,7 @@ class Identity:
         if not row: deny(404,"not_found")
         if row["role"]=="manager" or row["id"]==first["uid"]: deny(403,"protected_account")
         for ident in sorted({first["uid"],uid}): c.lock_user(ident)
-        a=s.actor(c,token,True); require_manager(a)
+        a=s.actor(c,token,True); require_manager(a); require_identity_mfa(s,c,a)
         row=c.one("SELECT id,role,enabled,revision FROM users WHERE tenant=? AND id=?",(a["tenant"],uid))
         if not row: deny(404,"not_found")
         if row["role"]=="manager" or row["id"]==a["uid"]: deny(403,"protected_account")

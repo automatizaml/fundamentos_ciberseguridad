@@ -21,6 +21,8 @@ class WebTLS(unittest.TestCase):
         self.run_tls(False)
     def test_web_acceptance_probe(self):
         self.run_tls(True)
+    def test_mfa_real_https(self):
+        self.run_tls("mfa")
     def run_tls(self,probe):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"lab"; setup(root); tls=Path(d)/"tls"; generate(tls)
@@ -38,6 +40,29 @@ class WebTLS(unittest.TestCase):
                     time.sleep(.05)
                 self.assertTrue(server.started)
                 ctx=ssl.create_default_context(cafile=str(tls/"ca.pem"))
+                if probe=="mfa":
+                    import base64
+                    from app.mfa import totp
+                    credentials={k:rec[k] for k in ("login","password")}
+                    with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
+                            headers={"Origin":url,"X-Lab32-Request":"1"}) as c:
+                        self.assertEqual(c.post("/ui/api/login",json=credentials).status_code,200)
+                        result=c.post("/ui/api/mfa/start",json={"password":rec["password"]})
+                        self.assertEqual(result.status_code,200)
+                        setup_data=result.json()
+                        secret=base64.b32decode(setup_data["secret_base32"])
+                        code=totp(secret,int(time.time()))
+                        result=c.post("/ui/api/mfa/confirm",json={"enrollment":setup_data["enrollment"],"code":code})
+                        self.assertEqual(result.status_code,200)
+                        self.assertIn("no-store",result.headers["cache-control"])
+                        codes=result.json()["recovery_codes"]
+                        self.assertEqual(c.get("/ui/api/me").status_code,401)
+                        self.assertEqual(c.post("/ui/api/login",json=credentials).status_code,401)
+                        self.assertEqual(c.post("/ui/api/login",json={**credentials,"factor":codes[0]}).status_code,200)
+                        self.assertEqual(c.get("/ui/api/mfa").json()["recovery_remaining"],7)
+                        self.assertEqual(c.post("/ui/api/logout",json={}).status_code,204)
+                        self.assertEqual(c.post("/ui/api/login",json={**credentials,"factor":codes[0]}).status_code,401)
+                    return
                 if probe:
                     from app.web_check import contract
                     records={r["login"]:r["password"] for r in json.loads(credentials_path(root).read_text())}
@@ -67,7 +92,7 @@ class WebTLS(unittest.TestCase):
                     with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
                             headers={"Origin":url,"X-Lab32-Request":"1"}) as editor:
                         self.assertEqual(editor.post("/ui/api/login",json={"login":u["login"],"password":u["initial_password"]}).status_code,200)
-                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],2)
+                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],3)
                         self.assertEqual(c.put("/ui/api/users/"+u["id"],json={"expected_revision":1,"role":"reader","enabled":True}).status_code,200)
                         self.assertEqual(editor.get("/ui/api/me").status_code,401)
                     self.assertEqual(c.get("/ui/api/audit/check").json()["status"],"valid")

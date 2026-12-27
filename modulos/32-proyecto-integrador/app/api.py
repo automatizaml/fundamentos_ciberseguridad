@@ -22,6 +22,7 @@ class Strict(BaseModel):
 class Login(Strict):
     login:str=Field(min_length=1,max_length=80)
     password:str=Field(min_length=1,max_length=128)
+    factor:str|None=Field(default=None,pattern=r"^(?:[0-9]{6}|[a-f0-9]{32})$")
 class Create(Strict):
     purpose:PURPOSE
     text:str=Field(min_length=1,max_length=65536)
@@ -138,7 +139,7 @@ def create_app(s:Service,web_origins=None):
     @api.get("/metrics")
     def metrics(): return PlainTextResponse(meter.render(),media_type="text/plain; version=0.0.4")
     @api.post("/login")
-    def login(body:Login): return s.login(body.login,body.password)
+    def login(body:Login): return s.login(body.login,body.password,body.factor)
     @api.post("/logout",status_code=204)
     def logout(r:Request): s.logout(bearer(r)); return Response(status_code=204)
     @api.get("/me")

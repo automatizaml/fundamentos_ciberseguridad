@@ -4,6 +4,8 @@ Ejecutar desde la raíz del módulo con: python -m tests.staging.pg_contract --f
 """
 import argparse
 import asyncio
+import base64
+from app.mfa import totp
 import json
 from pathlib import Path
 import httpx
@@ -53,6 +55,8 @@ async def main():
     async def login(c,name,pw=None):
         r=await c.post("/ui/api/login",json={"login":name,"password":pw or records[name]["password"]})
         check(r.status_code==200,"login")
+    async def login_with_recovery(c,creds,code):
+        check((await c.post("/ui/api/login",json={**creds,"factor":code})).status_code==200,"recuperación MFA")
     try:
         m,b,e=clients
         await login(m,"lab-a-manager"); await login(b,"lab-b-manager");await login(e,"lab-a-editor")
@@ -77,6 +81,23 @@ async def main():
             check(c.one("SELECT count(*) AS n FROM docs")["n"]==0,"RLS SQL directa")
         # Otra transacción/conexión SIN contexto no hereda el tenant.
         with db.tx() as c: check(c.one("SELECT count(*) AS n FROM docs")["n"]==0,"contexto no heredado")
+        # MFA real con biblioteca + persistencia/RLS PostgreSQL; sólo la cuenta ficticia.
+        initial=await m.post("/ui/api/mfa/start",json={"password":records["lab-a-manager"]["password"]})
+        check(initial.status_code==200,"alta MFA")
+        setup=initial.json()
+        done=await m.post("/ui/api/mfa/confirm",json={"enrollment":setup["enrollment"],
+            "code":totp(base64.b32decode(setup["secret_base32"]),s.now())})
+        check(done.status_code==200,"confirmar MFA")
+        codes=done.json()["recovery_codes"]
+        check((await m.get("/ui/api/me")).status_code==401,"revocación tras activar MFA")
+        creds={"login":"lab-a-manager","password":records["lab-a-manager"]["password"]}
+        check((await m.post("/ui/api/login",json=creds)).status_code==401,"segundo factor requerido")
+        await login_with_recovery(m,creds,codes[0])
+        check((await m.get("/ui/api/mfa")).json()["recovery_remaining"]==7,"consumo recuperación")
+        check((await e.post("/ui/api/login",json={**creds,"factor":codes[0]})).status_code==401,"no replay recuperación")
+        with db.tx() as c:
+            c.tenant("lab-b")
+            check(c.one("SELECT count(*) AS n FROM mfa_active")["n"]==0,"RLS MFA")
         print(json.dumps({"status":"PASS_PG_FIXTURE","checks":checks,"scope":"synthetic-local"}))
     finally:
         for c in clients:

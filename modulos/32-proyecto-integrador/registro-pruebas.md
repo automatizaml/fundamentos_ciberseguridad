@@ -38,3 +38,9 @@ Se conservan las 94 pruebas originales. Se añadieron seis pruebas ASGI de auten
 - No se usaron datos efectivos ni cuentas de terceros. El gate sigue HOLD. Ninguna aprobación de producción.
 
 Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).
+
+## Ampliación v1.2 (27-12-2026)
+
+- Regresión: 141 pruebas aprobadas (121 anteriores + 20 de v1.2). 19 en test_mfa.py: 18 vectores RFC 6238 en un test, ventana/anti-replay, AAD, alta, confirmación/revocación, sustitución, recuperación/renovación, carreras, CSRF, política gestora, límites, migración v2->v3, cuarentena. Prueba adicional web MFA sobre HTTPS real con CA verificada.
+- Nuevo smoke visual smoke_mfa.cjs y SQL 05/06 preparados; sintaxis JS/Python revisada. Chromium, PostgreSQL/psycopg, Docker e IdP/WebAuthn no disponibles para aceptación nativa. No se introduce proveedor de identidad de producción ni se afirma resistencia al phishing.
+- Revisión y gate HOLD. Sólo datos sintéticos, no se conectó infraestructura de terceros ni sistemas productivos. Ver [runbook 10](runbooks/10-identidad-mfa-v1.2.md).

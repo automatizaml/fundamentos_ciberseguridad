@@ -19,6 +19,7 @@ El secret bootstrap queda en archivo privado, no imprimir. Si secret no es legib
 docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/00-roles.sql
 docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/01-schema.sql
 docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/03-v2-identities.sql
+docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/05-v3-mfa.sql
 ~~~
 Las políticas se aplican a tablas tenant. No ejecutar dos veces sobre cluster preexistente. La instancia es candidata sin validación nativa.
 
@@ -52,9 +53,10 @@ Con psql host (password interactivo, no DSN en argumentos):
 ~~~bash
 psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/02-rls-contract.sql
 psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/04-v2-contract.sql
+psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/06-v3-mfa-contract.sql
 ~~~
 Valida ausencia de contexto, SELECT/INSERT/UPDATE positivos/negativos y rollback de fixture. Deber reproducirse con pool/reuse, transacción abortada y otros roles. Si falla, HOLD: conservar error redacted, no elevar a superuser para pasar.
-La migración v2 y el smoke PostgreSQL con API se explican en [runbook 09](09-ampliacion-v1.1.md). Ejecutar el smoke sólo sobre una base nueva independiente, pues modifica fixtures y crea registros.
+La migración v2, la v3 MFA del [runbook 10](10-identidad-mfa-v1.2.md) y el smoke PostgreSQL con API se explican en [runbook 09](09-ampliacion-v1.1.md). Ejecutar el smoke sólo sobre una base nueva independiente, pues modifica fixtures y crea registros.
 
 ## 4. API y edge
 ~~~bash

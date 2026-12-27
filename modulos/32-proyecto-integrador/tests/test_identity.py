@@ -151,7 +151,7 @@ class IdentityContract(unittest.IsolatedAsyncioTestCase):
         manager=await self.login("lab-a-manager")
         cfg=(await manager.get("/ui/api/settings")).json()
         self.assertEqual(cfg["policy"]["session_seconds"],300)
-        self.assertEqual(cfg["schema_version"],2)
+        self.assertEqual(cfg["schema_version"],3)
         p=await self.client().post("/ui/api/login",headers=H,json={"login":"lab-a-manager","password":self.records["lab-a-manager"]["password"]})
         self.assertEqual(p.status_code,429)
         for n in range(4):
@@ -172,12 +172,18 @@ class MigrationPolicy(unittest.TestCase):
     def test_migrate_legacy_preserves_data_and_sessions(self):
         self.legacy(); records=seed(self.db); keys=new_keyring();s=Service(self.db,keys)
         rec=next(r for r in records if r["login"]=="lab-a-editor")
-        t=s.login(rec["login"],rec["password"])["access_token"]
+        # Legacy v1 session seeded explicitly; new login requires v3.
+        from app.crypto import token_digest
+        import secrets
+        t=secrets.token_urlsafe(32)
+        with self.db.tx(True) as c:
+            c.execute("INSERT INTO sessions(token_hash,tenant,uid,expires) VALUES(?,?,?,?)",
+                      (token_digest(t),rec["tenant"],rec["uid"],s.now()+900))
         d=s.create(t,"operations","texto de esquema anterior")
         before=s.read(t,d["id"])
         with self.db.tx() as c: self.assertRaises(sqlite3.OperationalError,assert_schema,c)
-        self.assertEqual(migrate_sqlite(self.path),{"version":2,"changed":True})
-        self.assertEqual(migrate_sqlite(self.path),{"version":2,"changed":False})
+        self.assertEqual(migrate_sqlite(self.path),{"version":3,"changed":True})
+        self.assertEqual(migrate_sqlite(self.path),{"version":3,"changed":False})
         with self.db.tx() as c: assert_schema(c)
         self.assertEqual(s.read(t,d["id"]),before)
         self.assertEqual(Identity(s).users(t)["users"][0]["revision"],1)
@@ -195,7 +201,7 @@ class MigrationPolicy(unittest.TestCase):
         with self.assertRaises(ValueError): migrate_sqlite(self.path)
     def test_future_version_refused(self):
         init_sqlite(self.path)
-        with Database(sqlite_path=self.path).tx(True) as c: c.execute("INSERT INTO schema_migrations VALUES(3)")
+        with Database(sqlite_path=self.path).tx(True) as c: c.execute("INSERT INTO schema_migrations VALUES(4)")
         with self.assertRaises(ValueError): migrate_sqlite(self.path)
     def test_quarantine_preserved(self):
         self.legacy()

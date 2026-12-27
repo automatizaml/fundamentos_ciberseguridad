@@ -1,5 +1,7 @@
 # Runbook 09 · LAB32 v1.1 — identidad, configuración, migraciones y aceptación
 
+> Nota v1.2: esta guía conserva la explicación de v1.1; el CLI actual migra hasta v3 (no sólo v2). Para actualizar hoy, utiliza también [runbook 10](10-identidad-mfa-v1.2.md). La recuperación y TOTP se amplían en esa entrega.
+
 ## 1. Qué cambia y qué NO cambia
 
 Esta ampliación mantiene los contratos originales Bearer, las cookies de navegador, el cifrado, el modelo de documentos, el aislamiento lógico, el backup SQLite y la auditoría del módulo 32. No depende de un IdP externo ni cambia el proyecto por una nueva aplicación. La interfaz añade administración de cuentas ficticias y sesiones, con configuración central de solo lectura en la UI.
@@ -41,7 +43,7 @@ python -m app.cli migrate
 python -m app.cli audit
 ~~~
 
-La primera ejecución sobre v1 devuelve {"version":2,"changed":true}; la segunda, {"version":2,"changed":false}. Instancias inicializadas con el nuevo código ya tienen v2. No se reinicializa la DB existente. La migración no toca documentos, claves, contraseñas ni sesiones y no promueve un candidato en cuarentena. La auditoría de v1 se conserva. La restauración de un archivo viejo exige migración y las demás comprobaciones de cuarentena antes de cualquier promoción manual.
+En la entrega histórica v1.1 devolvía v2; con el código actual, la primera ejecución desde v1/v2 devuelve {"version":3,"changed":true} y la segunda {"version":3,"changed":false}. Las nuevas instancias tienen v3. No se reinicializa la DB existente. La migración no toca documentos, claves, contraseñas ni sesiones y no promueve un candidato en cuarentena. La auditoría de v1 se conserva. La restauración de un archivo viejo exige migración y las demás comprobaciones de cuarentena antes de cualquier promoción manual.
 
 Qué sucede internamente: en SQLite, BEGIN IMMEDIATE obtiene permiso de escritura antes de inspeccionar el esquema. Se reconoce el conjunto de tablas base y las columnas de users, se comprueban claves foráneas, se añade revision (valor 1 a cuentas previas), se crean índices acotados y ledger schema_migrations con versiones 1 y 2. Si un DDL falla, la transacción se revierte y no se registra una falsa migración. El arranque de API comprueba el ledger y la columna; no ejecuta DDL silencioso. Una versión futura no reconocida se rechaza. Esta comprobación no constituye validación exhaustiva de cada índice ni garantía contra un administrador hostil.
 

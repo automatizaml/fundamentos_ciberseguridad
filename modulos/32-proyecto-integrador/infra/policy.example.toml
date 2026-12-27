@@ -4,3 +4,5 @@ session_seconds = 900
 session_limit = 5
 login_attempts = 8
 tenant_user_limit = 20
+# Activar para exigir MFA a gestores antes de mutar identidades (bootstrap local permitido).
+require_manager_mfa_for_identity_admin = false

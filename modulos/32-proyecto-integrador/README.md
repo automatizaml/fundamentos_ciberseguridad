@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 121 tests aprobados · 9 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 141 tests aprobados · 10 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.2
+
+[Identidad MFA, recuperación y migración v3](runbooks/10-identidad-mfa-v1.2.md). TOTP mediante biblioteca criptográfica, anti-replay persistente, alta y sustitución confirmadas, recuperación de un solo uso y revocación de sesiones. **Migrar v1/v2 offline, no reinicializar.** PostgreSQL, Docker, IdP/WebAuthn y prueba visual permanecen pendientes.
 
 ## Ampliación LAB32 v1.1
 
@@ -10,7 +14,7 @@
 
 ## Interfaz web LAB32
 
-[Guía de arranque y diez pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
+[Guía de arranque y once pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
 
 ## Empezar
 
@@ -29,9 +33,9 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 
 | Capa | Ejecutado localmente | Candidato / pendiente |
 |---|---|---|
-| API/seguridad | FastAPI, DTO, validación, tokens opacos, scrypt, revocación, ACL, administración de identidades, frontend web y contratos TLS | IdP/MFA, validación visual y protección distribuida |
+| API/seguridad | FastAPI, DTO, validación, tokens opacos, scrypt, revocación, ACL, administración de identidades, TOTP y recuperación, frontend web y contratos TLS | IdP/WebAuthn, validación visual y protección distribuida |
 | Transporte | HTTPS real loopback y CA efímera | Nginx y TLS de staging, DNS, certificados reales |
-| Datos | SQLite WAL, migración v2, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17, roles/RLS y contrato SQL no ejecutados |
+| Datos | SQLite WAL, migración v3, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17, roles/RLS y contrato SQL no ejecutados |
 | Documento/IA | versionado, intención simulada, filtrado lexical | PDF, FES real, entrega, vector store/LLM, agentes |
 | Operación | auditoría HMAC, métricas, restore sellado, ledger y quarantine | Prometheus/Nginx/Compose, KMS, PITR y DR multidominio |
 | DevSecOps | tests, manifest, inventario versiones, Ed25519 efímera | build/SBOM/provenance/CI, aprobación release |
@@ -157,6 +161,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 07 · Custodia y rotación de claves](runbooks/07-claves.md)
 - [Runbook 08 · Interfaz web](runbooks/08-frontend.md)
 - [Runbook 09 · Ampliación v1.1](runbooks/09-ampliacion-v1.1.md)
+- [Runbook 10 · Identidad MFA v1.2](runbooks/10-identidad-mfa-v1.2.md)
 
 ## Anexos y proyecto
 

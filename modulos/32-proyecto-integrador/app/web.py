@@ -11,6 +11,7 @@ from typing import Literal
 from fastapi.responses import FileResponse, JSONResponse, Response
 from .api import Login, Create, Update, Intent, Query, Strict, obj_id
 from .identity import Identity
+from .mfa import Mfa
 from .service import Service, Rechazo, seed, deny
 from .crypto import new_keyring, mac
 from .db import Database, init_sqlite
@@ -85,8 +86,19 @@ class UpdateUser(Strict):
     role:Literal["reader","editor"]
     enabled:StrictBool
 
+class MfaStart(Strict):
+    password:str=Field(min_length=1,max_length=128)
+    factor:str|None=Field(default=None,pattern=r"^(?:[0-9]{6}|[a-f0-9]{32})$")
+class MfaConfirm(Strict):
+    enrollment:str=Field(pattern=r"^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+    code:str=Field(pattern=r"^[0-9]{6}$")
+class MfaRotate(Strict):
+    password:str=Field(min_length=1,max_length=128)
+    factor:str=Field(pattern=r"^[0-9]{6}$")
+
 def include_web(api,s,web_origins=None):
     identity=Identity(s)
+    mfa=Mfa(s)
     origins=ORIGINS if web_origins is None else frozenset(web_origins)
     def verify(r): csrf(r,origins)
     @api.get("/",include_in_schema=False)
@@ -103,7 +115,7 @@ def include_web(api,s,web_origins=None):
         try: s.logout(token(r))
         except Rechazo as e:
             if e.status!=401: raise
-        result=s.login(body.login,body.password)
+        result=s.login(body.login,body.password,body.factor)
         t=result["access_token"]
         response=JSONResponse(s.me(t))
         response.set_cookie(COOKIE,t,max_age=result["expires_in"],secure=True,httponly=True,samesite="strict",path="/")
@@ -165,6 +177,21 @@ def include_web(api,s,web_origins=None):
     @api.post("/ui/api/users/{uid}/revoke")
     def revoke_user(uid:str,r:Request):
         verify(r); return identity.revoke_target(token(r),obj_id(uid))
+    @api.get("/ui/api/mfa")
+    def mfa_status(r:Request): return mfa.status(token(r))
+    @api.post("/ui/api/mfa/start")
+    def mfa_start(body:MfaStart,r:Request):
+        verify(r); return mfa.start(token(r),body.password,body.factor)
+    def finish_mfa(result):
+        response=JSONResponse(result)
+        response.delete_cookie(COOKIE,secure=True,httponly=True,samesite="strict",path="/")
+        return response
+    @api.post("/ui/api/mfa/confirm")
+    def mfa_confirm(body:MfaConfirm,r:Request):
+        verify(r); return finish_mfa(mfa.confirm(token(r),body.enrollment,body.code))
+    @api.post("/ui/api/mfa/rotate")
+    def mfa_rotate(body:MfaRotate,r:Request):
+        verify(r); return finish_mfa(mfa.rotate(token(r),body.password,body.factor))
     @api.get("/ui/api/settings")
     def settings(r:Request): return identity.settings(token(r))
     @api.post("/ui/api/sessions/revoke-others")

@@ -11,6 +11,7 @@ LAB32 incorpora un panel de administración didáctico en español, servido desd
 | Firma simulada | Visualiza contenido, versión y SHA-256; confirmación explícita; reintento idempotente de la misma intención |
 | Búsqueda RAG | Recuperación léxica local, limitada a cinco resultados, con ACL antes de descifrado |
 | Usuarios y tenant | Identidad actual, altas ficticias de lectores/editores, roles y estado, sesiones revocables; ver [runbook 09](09-ampliacion-v1.1.md) |
+| Seguridad de acceso | MFA TOTP propio, enrolamiento/sustitución, recuperación de un uso y renovación; [runbook 10](10-identidad-mfa-v1.2.md) |
 | Auditoría | Últimos 100 eventos autorizados; gestor verifica la cadena HMAC de su tenant (máx. 5.000) |
 | Monitoreo | Agregaciones de eventos del ámbito autorizado; no son métricas históricas de disponibilidad ni estadísticas globales del servidor |
 | Continuidad | Ensayo aislado real de backup y restore de fixture nuevo; runbook de CLI separado |
@@ -29,7 +30,7 @@ python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 ~~~
 
-Antes de inicializar, comprueba que no existen las rutas .lab32, .lab32-tls y .lab32-credentials.json. Si ya tienes un laboratorio existente, conserva sus datos y no lo reinicialices; para un v1 anterior, aplica la migración explícita con respaldo verificado del [runbook 09](09-ampliacion-v1.1.md). Nunca reutilices una ruta que contenga producción.
+Antes de inicializar, comprueba que no existen las rutas .lab32, .lab32-tls y .lab32-credentials.json. Si ya tienes un laboratorio existente, conserva sus datos y no lo reinicialices; para v1/v2 anteriores, aplica la migración explícita con respaldo verificado del [runbook 10](10-identidad-mfa-v1.2.md). Nunca reutilices una ruta que contenga producción.
 
 ~~~bash
 python -m app.cli init

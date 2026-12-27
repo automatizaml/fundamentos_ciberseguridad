@@ -71,6 +71,10 @@ def restore_candidate(archive,destination,ledger,keys):
         with db.tx(True) as c:
             c.execute("UPDATE system_state SET status='RESTORE_PENDING' WHERE id=1")
             c.execute("UPDATE sessions SET revoked=1")
+            # No reintroducir códigos de recuperación ni altas pendientes de un snapshot antiguo.
+            tables={r["name"] for r in c.all("SELECT name FROM sqlite_master WHERE type='table'")}
+            for table in ("mfa_pending","mfa_recovery"):
+                if table in tables: c.execute("DELETE FROM "+table)
         with db.tx(True) as c:
             if c.one("PRAGMA integrity_check")[0]!="ok" or c.all("PRAGMA foreign_key_check"): raise ValueError("integrity_failed")
             for row in rows:
