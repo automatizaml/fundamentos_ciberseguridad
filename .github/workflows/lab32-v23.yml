@@ -50,6 +50,17 @@ jobs:
           python3 -m venv .venv
           .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
           .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt -r requirements-custody.txt
+      - name: Build pinned upstream community protocol fixture
+        run: |
+          umask 077
+          mkdir .lab32-bin
+          export GOBIN="$PWD/.lab32-bin"
+          export GOTOOLCHAIN=auto
+          go version
+          go install github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z
+          go install github.com/minio/mc@RELEASE.2025-04-16T18-13-26Z
+          .lab32-bin/minio --version
+          .lab32-bin/mc --version
       - name: Real S3, WORM, outages and offline SQLite restore
         run: .venv/bin/python -m app.custody_native --authorized-disposable-linux-vm
   native-s3-postgres:
@@ -73,6 +84,17 @@ jobs:
         run: |
           .venv/bin/python -m app.staging prepare --authorized-disposable-linux-vm
           .venv/bin/python -m app.staging bootstrap --authorized-disposable-linux-vm
+      - name: Build pinned upstream community protocol fixture
+        run: |
+          umask 077
+          mkdir .lab32-bin
+          export GOBIN="$PWD/.lab32-bin"
+          export GOTOOLCHAIN=auto
+          go version
+          go install github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z
+          go install github.com/minio/mc@RELEASE.2025-04-16T18-13-26Z
+          .lab32-bin/minio --version
+          .lab32-bin/mc --version
       - name: Real S3 and coordinated PG fixture
         run: .venv/bin/python -m app.custody_native --pg-stage --authorized-disposable-linux-vm
       - name: Stop owned PG fixture

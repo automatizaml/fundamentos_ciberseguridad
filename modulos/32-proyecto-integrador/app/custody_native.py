@@ -9,6 +9,8 @@ import json
 import os
 from pathlib import Path
 import secrets
+import socket
+import stat
 import subprocess
 import tempfile
 import time
@@ -32,10 +34,11 @@ from .performance import run
 from .pg_siem_worker import WorkerService,read_dsn,load_audit,verify_role
 from .service import Service,Rechazo
 from .siem import tick_tenant
-from .staging import local_socket,Stage,SQL
+from .staging import Stage,SQL
 
-IMAGE="quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z"
-MC="quay.io/minio/mc:RELEASE.2025-04-16T18-13-26Z"
+MINIO_VERSION="RELEASE.2025-10-15T17-29-55Z"
+MC_VERSION="RELEASE.2025-04-16T18-13-26Z"
+BIN=Path(__file__).resolve().parents[1]/".lab32-bin"
 def sdk(endpoint,access,secret):
     import boto3
     from botocore.config import Config
@@ -46,42 +49,70 @@ def sdk(endpoint,access,secret):
 
 class Fixture:
     def __init__(self,root):
-        self.root=Path(root);self.ids=[];self.admin=[];self.creds=[]
-        self.docker=["docker","--host","unix://"+local_socket()]
-    def call(self,*args,env=None,code="DOCKER"):
-        try:r=subprocess.run([*self.docker,*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
-        except (OSError,subprocess.TimeoutExpired):raise RuntimeError(code) from None
-        require(r.returncode==0,code);return r.stdout
+        self.root=Path(root);self.processes=[None,None];self.admin=[];self.creds=[]
+        self.paths=[self.root/"minio-a",self.root/"minio-b"]
+    def binary(self,name,version):
+        p=BIN/name;st=p.lstat()
+        require(stat.S_ISREG(st.st_mode) and st.st_uid==os.getuid() and not st.st_mode&0o022,"FIXTURE_BINARY")
+        r=subprocess.run([str(p),"--version"],capture_output=True,timeout=10)
+        require(r.returncode==0,"FIXTURE_BINARY_VERSION")
+        if version.encode() not in r.stdout:
+            # go install uses module pseudo-version rather than Makefile ldflags.
+            commit={"minio":"9e49d5e","mc":"b00526b"}[name]
+            info=subprocess.run(["go","version","-m",str(p)],capture_output=True,timeout=10)
+            require(info.returncode==0 and any(line.startswith(b"\tmod\tgithub.com/minio/"+name.encode()+b"\t")
+                    and commit.encode() in line for line in info.stdout.splitlines()),"FIXTURE_BINARY_VERSION")
+        return str(p)
     def __enter__(self):
         try:
-            self.call("pull",IMAGE,code="PULL_MINIO");self.call("pull",MC,code="PULL_MC")
+            self.minio=self.binary("minio",MINIO_VERSION);self.mc_bin=self.binary("mc",MC_VERSION)
             for i,endpoint in enumerate(ENDPOINTS):
                 user="root-"+secrets.token_hex(12);secret=secrets.token_hex(32)
-                env={**os.environ,"MINIO_ROOT_USER":user,"MINIO_ROOT_PASSWORD":secret}
-                cid=self.call("run","-d","--label","lab32.ephemeral=custody","--env","MINIO_ROOT_USER","--env","MINIO_ROOT_PASSWORD",
-                    "--publish","127.0.0.1:"+str(59001+i)+":9000","-v","/data",IMAGE,"server","/data",env=env,code="START_MINIO").decode().strip()
-                require(len(cid)==64 and all(x in "0123456789abcdef" for x in cid),"CONTAINER_ID");self.ids.append(cid)
                 self.creds.append((user,secret));self.admin.append(sdk(endpoint,user,secret))
-                self.wait(i)
+                self.paths[i].mkdir(mode=0o700)
+                self.start(i)
             print("CUSTODY_MINIO_READY",flush=True);return self
         except BaseException:
             self.close();raise
     def wait(self,i):
-        for _ in range(40):
+        for _ in range(60):
+            require(self.processes[i] is not None and self.processes[i].poll() is None,"MINIO_EXIT")
             try:self.admin[i].list_buckets();return
             except Exception:time.sleep(.5)
         raise RuntimeError("MINIO_READY")
     def close(self):
-        for cid in self.ids:
-            self.call("rm","-f","-v",cid,code="CLEANUP_OWN_CONTAINER")
-        self.ids=[]
+        for i in range(2):self.stop(i)
     def __exit__(self,*exc):self.close()
-    def stop(self,i):self.call("stop","-t","2",self.ids[i],code="STOP_OWN_REPLICA")
-    def start(self,i):self.call("start",self.ids[i],code="START_OWN_REPLICA");self.wait(i)
+    def stop(self,i):
+        p=self.processes[i]
+        if p is not None:
+            if p.poll() is None:
+                p.terminate()
+                try:p.wait(timeout=8)
+                except subprocess.TimeoutExpired:p.kill();p.wait(timeout=5)
+            self.processes[i]=None
+    def start(self,i):
+        require(self.processes[i] is None,"REPLICA_ALREADY_STARTED")
+        for port in (59001+i,59101+i):
+            with socket.socket() as check:
+                check.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);check.bind(("127.0.0.1",port))
+        user,secret=self.creds[i]
+        # Do not inherit AWS or MinIO credential/config environment from runner.
+        env={"PATH":os.environ.get("PATH","/usr/bin:/bin"),"HOME":str(self.root),
+             "MINIO_ROOT_USER":user,"MINIO_ROOT_PASSWORD":secret,"MINIO_UPDATE":"off","MINIO_BROWSER":"off"}
+        self.processes[i]=subprocess.Popen([self.minio,"server","--quiet","--address","127.0.0.1:"+str(59001+i),
+            "--console-address","127.0.0.1:"+str(59101+i),str(self.paths[i])],
+            env=env,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        self.wait(i)
     def mc(self,i,*args,mount=None):
-        user,secret=self.creds[i];env={**os.environ,"MC_HOST_lab":f"http://{user}:{secret}@127.0.0.1:{59001+i}"}
-        mounts=["-v",str(mount)+":/policy.json:ro"] if mount else []
-        return self.call("run","--rm","--network","host","-e","MC_HOST_lab",*mounts,MC,*args,env=env,code="MC_POLICY")
+        user,secret=self.creds[i]
+        env={"PATH":os.environ.get("PATH","/usr/bin:/bin"),"HOME":str(self.root),
+             "MC_HOST_lab":f"http://{user}:{secret}@127.0.0.1:{59001+i}"}
+        # Policy is a private local path, no Docker mount needed.
+        args=[str(mount) if x=="/policy.json" and mount else x for x in args]
+        r=subprocess.run([self.mc_bin,"--config-dir",str(self.root/"mc-config"),*args],env=env,capture_output=True,timeout=30)
+        require(r.returncode==0,"MC_POLICY")
+        return r.stdout
     def provision(self,root):
         ns=secrets.token_hex(16);read=[];write=[]
         for i,endpoint in enumerate(ENDPOINTS):
@@ -287,7 +318,7 @@ def main():
                         # The stage is frozen; backup/copy and logical restore are test-only. No actual external endpoint.
                         result.update(pg_restore_fixture(f,stage,tmp,reader,key,keys))
                     finally:stage.save(state="hold")
-            print(json.dumps({**result,"boto3":boto3.__version__,"minio_fixture":IMAGE},sort_keys=True))
+            print(json.dumps({**result,"boto3":boto3.__version__,"minio_fixture":MINIO_VERSION,"mc_fixture":MC_VERSION},sort_keys=True))
         return 0
     except ArchiveError as e:
         # Closed vocabulary from our own require() calls, not raw SDK/SQL errors.
