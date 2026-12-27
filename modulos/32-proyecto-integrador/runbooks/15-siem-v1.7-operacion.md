@@ -1,5 +1,7 @@
 # Runbook 15 · SIEM autónomo, supervisión y recuperación · LAB32 v1.7
 
+> Versión histórica v1.7. El desarrollo v1.8 conserva SQLite v8 y añade candidato PostgreSQL v9, exporter independiente y escala. Véase [runbook 16](16-siem-v1.8-escala.md); PG sigue sin aceptación nativa.
+
 **Ámbito:** laboratorio funcional en VM Linux propia, aislada, autorizada, sin privilegios y con datos ficticios. No es un SIEM listo para producción; no instala servicios ni conecta VPS productivos. Gate **HOLD**. Prerrequisitos: [SOC](12-soc-v1.4.md), [SIEM](13-siem-v1.5.md), [lector de exportaciones](14-siem-v1.6-recoleccion.md), módulos 21, 24 y 26.
 
 ## 1. Objetivo pedagógico

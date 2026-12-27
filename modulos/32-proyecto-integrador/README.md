@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 250 tests aprobados · 15 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 271 tests aprobados · 16 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.8
+
+[SIEM de escala empresarial: PostgreSQL, concurrencia y observabilidad](runbooks/16-siem-v1.8-escala.md): candidato PG 17, esquema 9, particiones diarias UTC de índice, registro global de claves y conservación HMAC, worker con rol dedicado y clave audit limitada, claim no bloqueante por tenant compatible con API, ejecución paralela acotada; scripts SQL 17–20 y harness de aceptación nativa (no ejecutados). Exporter HTTP loopback independiente con snapshots privados, métricas y dashboard Prometheus/Grafana candidatos. **271 pruebas aprobadas** en entorno local (incluye mocks PG), benchmark SQLite real de hasta 16 tenants y 6.144 filas por corrida, cero pendientes. SQLite permanece en esquema 8. PostgreSQL, Prometheus/Grafana nativos, navegador, despliegue y carga sostenida pendientes. Gate HOLD.
 
 ## Ampliación LAB32 v1.7
 
@@ -55,9 +59,9 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 |---|---|---|
 | API/seguridad | FastAPI, DTO, validación, tokens opacos, scrypt, revocación, ACL, administración de identidades, TOTP y recuperación, frontend web y contratos TLS | IdP/WebAuthn, validación visual y protección distribuida |
 | Transporte | HTTPS real loopback y CA efímera | Nginx y TLS de staging, DNS, certificados reales |
-| Datos | SQLite WAL, migración v3, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17, roles/RLS y contrato SQL no ejecutados |
+| Datos | SQLite WAL esquema 8, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17 esquema 9, roles/RLS, particiones y worker implementados como candidatos no ejecutados |
 | Documento/IA | versionado, intención simulada, filtrado lexical | PDF, FES real, entrega, vector store/LLM, agentes |
-| Operación | auditoría HMAC, métricas, restore sellado, ledger y quarantine | Prometheus/Nginx/Compose, KMS, PITR y DR multidominio |
+| Operación | auditoría HMAC, exporter HTTP real, benchmark SQLite, restore sellado, ledger y quarantine | Prometheus/Grafana, Nginx/Compose, KMS, PITR y DR multidominio |
 | DevSecOps | tests, manifest, inventario versiones, Ed25519 efímera | build/SBOM/provenance/CI, aprobación release |
 
 ## Índice del libro
@@ -186,6 +190,8 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 12 · Centro SOC v1.4](runbooks/12-soc-v1.4.md)
 - [Runbook 13 · SIEM propio v1.5](runbooks/13-siem-v1.5.md)
 - [Runbook 14 · Ingeniería de recolección SIEM v1.6](runbooks/14-siem-v1.6-recoleccion.md)
+- [Runbook 15 · Autonomía y supervisión SIEM v1.7](runbooks/15-siem-v1.7-operacion.md)
+- [Runbook 16 · Escala SIEM v1.8](runbooks/16-siem-v1.8-escala.md)
 
 ## Anexos y proyecto
 

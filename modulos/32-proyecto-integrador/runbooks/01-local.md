@@ -48,3 +48,7 @@ Detener primero colector y worker al migrar o restaurar. No usar como root ni co
 
 ## Paso 3 · Evidencia y cierre
 Registrar versión Python, motor SQLite, commit, pruebas, hora y limitaciones. Detener Uvicorn con Ctrl-C, verificar que puerto ya no escucha. Conservar o limpiar manualmente sólo los archivos del laboratorio después de confirmar ruta/propietario; nunca ejecutar borrado recursivo indiscriminado. No incluir archivos privados en Git. La regresión automática y demo limpian sus temporales, El recorrido manual equivalente se comprobó por CLI en directorio temporal y TLS localhost:9443, con cierre y limpieza; no se ejecutó la instalación de paquetes ni el uso de curl en esa sesión.
+
+## LAB32 v1.8 · Métricas del worker SQLite
+
+SQLite conserva esquema 8. Opcionalmente crear directorio privado .lab32-metrics (modo 0700) y pasar --metrics-dir .lab32-metrics al worker. Arrancar proceso exporter separado con python -m app.siem_metrics --dir .lab32-metrics --authorized-isolated-linux-vm; scrape loopback 9464. [Runbook 16](16-siem-v1.8-escala.md). No exponer puerto. El nuevo worker PostgreSQL sólo es candidato, no sustituye el funcionamiento local.

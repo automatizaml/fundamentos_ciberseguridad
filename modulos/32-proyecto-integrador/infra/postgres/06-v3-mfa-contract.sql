@@ -8,7 +8,7 @@ BEGIN
  IF EXISTS(SELECT FROM pg_roles WHERE rolname=current_user AND (rolsuper OR rolbypassrls))
      OR pg_has_role(current_user,'lab32_owner','MEMBER')
      OR NOT pg_has_role(current_user,'lab32_app','MEMBER') THEN RAISE EXCEPTION 'unsafe role'; END IF;
- IF (SELECT array_agg(version ORDER BY version) FROM schema_migrations) NOT IN (ARRAY[1,2,3],ARRAY[1,2,3,4],ARRAY[1,2,3,4,5],ARRAY[1,2,3,4,5,6],ARRAY[1,2,3,4,5,6,7],ARRAY[1,2,3,4,5,6,7,8])
+ IF (SELECT array_agg(version ORDER BY version) FROM schema_migrations) NOT IN (ARRAY[1,2,3],ARRAY[1,2,3,4],ARRAY[1,2,3,4,5],ARRAY[1,2,3,4,5,6],ARRAY[1,2,3,4,5,6,7],ARRAY[1,2,3,4,5,6,7,8],ARRAY[1,2,3,4,5,6,7,8,9])
  THEN RAISE EXCEPTION 'schema version'; END IF;
  SELECT id INTO STRICT a FROM users WHERE login='lab-a-editor';
  SELECT id INTO STRICT b FROM users WHERE login='lab-b-editor';

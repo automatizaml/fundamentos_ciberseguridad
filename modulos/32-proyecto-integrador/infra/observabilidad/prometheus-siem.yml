@@ -1,0 +1,11 @@
+# Candidato: Prometheus ejecutado en mismo host aislado (no dentro de otro contenedor).
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+rule_files: [rules-siem.yml]
+scrape_configs:
+  - job_name: lab32_siem_worker
+    static_configs:
+      - targets: ["127.0.0.1:9464"]
+    # Otro proceso requiere directorio exclusivo y otro puerto 9465..9471.
+    scrape_timeout: 3s

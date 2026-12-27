@@ -2,6 +2,7 @@
 from .db import Database
 
 EXPECTED=(1,2,3,4,5,6,7,8)
+EXPECTED_PG=EXPECTED+(9,)
 BASE_TABLES={"tenants","users","sessions","attempts","docs","versions","intents",
              "audit","suppressions","system_state"}
 V2_TABLES=BASE_TABLES|{"schema_migrations"}
@@ -100,7 +101,7 @@ RUNTIME_SQL=(
 
 def assert_schema(c):
     versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
-    if versions!=EXPECTED: raise ValueError("versión de esquema incompatible; revisar migraciones")
+    if versions!=(EXPECTED_PG if c.pg else EXPECTED): raise ValueError("versión de esquema incompatible; revisar migraciones")
     c.execute("SELECT revision FROM users WHERE 1=0")
     c.execute("SELECT last_step FROM mfa_active WHERE 1=0")
     c.execute("SELECT expires FROM mfa_pending WHERE 1=0")
@@ -118,6 +119,7 @@ def assert_schema(c):
     c.execute("SELECT event_cursor FROM siem_stats WHERE 1=0")
     c.execute("SELECT next_due FROM siem_runtime WHERE 1=0")
     c.execute("SELECT payload FROM siem_collector_report WHERE 1=0")
+    if c.pg:c.execute("SELECT event_no,received FROM siem_event_keys WHERE 1=0")
 
 def migrate_sqlite(path):
     db=Database(sqlite_path=path)

@@ -1,0 +1,33 @@
+groups:
+  - name: lab32-siem-worker
+    rules:
+      - alert: Lab32SiemExporterUnavailable
+        expr: up{job="lab32_siem_worker"} == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Exporter SIEM no disponible; revisar proceso y scrape"
+      - alert: Lab32SiemWorkerSnapshotStale
+        expr: lab32_siem_snapshot_fresh{job="lab32_siem_worker"} == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Snapshot de worker ausente, antiguo o reloj incoherente; revisar gate"
+      - alert: Lab32SiemWorkerFailedCycles
+        expr: increase(lab32_siem_worker_results_total{job="lab32_siem_worker",result="failed"}[5m]) > 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Worker registró fallos de procesamiento; revisar estado por tenant"
+      - alert: Lab32SiemWorkerClock
+        expr: increase(lab32_siem_worker_results_total{job="lab32_siem_worker",result="clock"}[5m]) > 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Reloj incoherente; no ampliar ventanas para ocultarlo"
+      - alert: Lab32SiemWorkerContention
+        expr: increase(lab32_siem_worker_results_total{job="lab32_siem_worker",result="busy"}[5m]) > 20
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Contención sostenida; investigar, no implica ataque"

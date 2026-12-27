@@ -29,37 +29,41 @@ def step(s,t,monotonic=time.monotonic):
     with s.db.tx(True) as c:
         s.ready(c)
         c.tenant(t,True)
-        now=s.now()
-        if not c.one("SELECT id FROM tenants WHERE id=?",(t,)):raise ValueError("unknown tenant")
-        c.execute("INSERT INTO siem_runtime(tenant) VALUES(?) ON CONFLICT(tenant) DO NOTHING",(t,))
-        prior=c.one("SELECT * FROM siem_runtime WHERE tenant=?",(t,))
-        if prior["last_attempt"] is not None and now<prior["last_attempt"]:
-            return {"state":"clock"}
-        if now<prior["next_due"]:return {"state":"not_due"}
-        started=monotonic()
-        c.execute("SAVEPOINT work_cycle")
-        try:
-            index=tick_tenant(s,c,t)
-            soc=sweep_tenant(s,c,t)
-            pending=c.one("SELECT count(*) n FROM siem_queue WHERE tenant=? AND state='pending'",(t,))["n"]
-        except Exception as exc:
-            # Savepoint rolls back indexing, pruning, evidence and SOC side effects, not schedule.
-            # If rollback itself fails, full tx aborts and caller handles infrastructure failure.
-            c.execute("ROLLBACK TO SAVEPOINT work_cycle")
-            c.execute("RELEASE SAVEPOINT work_cycle")
-            streak=min(prior["failure_streak"]+1,20)
-            label="integrity" if isinstance(exc,Rechazo) and exc.code in ("siem_integrity","soc_integrity") else "processing"
-            finished=max(now,s.now());duration=max(0,int((monotonic()-started)*1000))
-            c.execute("""UPDATE siem_runtime SET next_due=?,last_attempt=?,last_failure=?,last_error=?,
-                         failure_streak=?,failures=failures+1,last_duration_ms=? WHERE tenant=?""",
-                      (finished+backoff(streak),finished,finished,label,streak,duration,t))
-            return {"state":"failed","error":label}
+        return work_locked(s,c,t,monotonic)
+
+def work_locked(s,c,t,monotonic=time.monotonic):
+    """Common work contract: caller owns the tenant write lock and transaction."""
+    now=s.now()
+    if not c.one("SELECT id FROM tenants WHERE id=?",(t,)):raise ValueError("unknown tenant")
+    c.execute("INSERT INTO siem_runtime(tenant) VALUES(?) ON CONFLICT(tenant) DO NOTHING",(t,))
+    prior=c.one("SELECT * FROM siem_runtime WHERE tenant=?",(t,))
+    if prior["last_attempt"] is not None and now<prior["last_attempt"]:
+        return {"state":"clock"}
+    if now<prior["next_due"]:return {"state":"not_due"}
+    started=monotonic()
+    c.execute("SAVEPOINT work_cycle")
+    try:
+        index=tick_tenant(s,c,t)
+        soc=sweep_tenant(s,c,t)
+        pending=c.one("SELECT count(*) n FROM siem_queue WHERE tenant=? AND state='pending'",(t,))["n"]
+    except Exception as exc:
+        # Savepoint rolls back indexing, pruning, evidence and SOC side effects, not schedule.
+        # If rollback itself fails, full tx aborts and caller handles infrastructure failure.
+        c.execute("ROLLBACK TO SAVEPOINT work_cycle")
         c.execute("RELEASE SAVEPOINT work_cycle")
+        streak=min(prior["failure_streak"]+1,20)
+        label="integrity" if isinstance(exc,Rechazo) and exc.code in ("siem_integrity","soc_integrity") else "processing"
         finished=max(now,s.now());duration=max(0,int((monotonic()-started)*1000))
-        c.execute("""UPDATE siem_runtime SET next_due=?,last_attempt=?,last_success=?,last_error=NULL,
-                     failure_streak=0,cycles=cycles+1,last_duration_ms=? WHERE tenant=?""",
-                  (finished+(BUSY if pending else IDLE),finished,finished,duration,t))
-        return {"state":"ok","index":index,"soc":soc,"pending":pending}
+        c.execute("""UPDATE siem_runtime SET next_due=?,last_attempt=?,last_failure=?,last_error=?,
+                     failure_streak=?,failures=failures+1,last_duration_ms=? WHERE tenant=?""",
+                  (finished+backoff(streak),finished,finished,label,streak,duration,t))
+        return {"state":"failed","error":label}
+    c.execute("RELEASE SAVEPOINT work_cycle")
+    finished=max(now,s.now());duration=max(0,int((monotonic()-started)*1000))
+    c.execute("""UPDATE siem_runtime SET next_due=?,last_attempt=?,last_success=?,last_error=NULL,
+                 failure_streak=0,cycles=cycles+1,last_duration_ms=? WHERE tenant=?""",
+              (finished+(BUSY if pending else IDLE),finished,finished,duration,t))
+    return {"state":"ok","index":index,"soc":soc,"pending":pending}
 
 def cycle(s,stop=None):
     """Cada tenant recibe como máximo un tick por vuelta; no mantener lock global entre tenants."""
@@ -81,12 +85,13 @@ def cycle(s,stop=None):
             counts["opened"]+=result["index"]["opened"]+result["soc"]["opened"]
     return counts
 
-def serve(s,stop,emit,rounds=None,poll=1.0):
+def serve(s,stop,emit,rounds=None,poll=1.0,observe=None):
     """El reloj monotónico del Event.wait evita un bucle activo; no se duerme bajo transacción."""
     if not 0.1<=poll<=10:raise ValueError("poll range")
     n=0
     while not stop.is_set() and (rounds is None or n<rounds):
         result=cycle(s,stop);n+=1
+        if observe is not None:observe(result)
         if rounds is not None or n==1 or n%60==0 or any(result[k] for k in ("failed","clock","busy","events","opened")):emit(result)
         if rounds is not None and n>=rounds:break
         stop.wait(poll)
@@ -99,6 +104,7 @@ def main():
     modes.add_argument("--once",action="store_true")
     modes.add_argument("--continuous",action="store_true")
     p.add_argument("--authorized-isolated-linux-vm",action="store_true")
+    p.add_argument("--metrics-dir",type=Path,help="directorio privado existente; snapshot independiente del scraper")
     a=p.parse_args()
     if os.getuid()==0 or not a.authorized_isolated_linux_vm:p.error("sólo usuario sin privilegios en VM aislada propia autorizada")
     stop=threading.Event()
@@ -110,7 +116,9 @@ def main():
             dbpath=a.dir/"lab.db";info=dbpath.lstat()
             if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_mode&0o077 or info.st_nlink!=1:raise ValueError("private DB required")
             svc=Service(Database(sqlite_path=dbpath),validate_keyring(json.loads(private_read(a.dir/"keys.json",32768))))
-            serve(svc,stop,lambda d:print(json.dumps(d,sort_keys=True),flush=True),1 if a.once else None)
+            from .siem_metrics import Snapshot
+            with Snapshot.open(a.metrics_dir) as snapshot:
+                serve(svc,stop,lambda d:print(json.dumps(d,sort_keys=True),flush=True),1 if a.once else None,observe=snapshot.record if snapshot else None)
         return 0
     except (Rechazo,AgentError,ValueError,KeyError,OSError,sqlite3.Error):
         print("HOLD_SIEM_WORKER: instancia, esquema, cuarentena o almacenamiento",flush=True);return 1
