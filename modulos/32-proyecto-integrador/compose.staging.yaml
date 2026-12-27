@@ -1,0 +1,156 @@
+# LAB32 v1.9 candidato: SOLO VM descartable, no combinar con otros Compose.
+# El instalador fija project-name, rutas y UID. Sin Docker socket ni puertos públicos.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: lab32
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_admin
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    secrets: [pg_admin]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [data]
+    ports: ["127.0.0.1:55432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d lab32"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    mem_limit: 768m
+    pids_limit: 128
+    restart: "no"
+  api:
+    build: .
+    user: "${LAB_UID}:${LAB_GID}"
+    environment:
+      LAB32_DIR: /data
+      LAB32_DSN_FILE: /run/lab32/dsn
+    volumes:
+      - "${LAB32_STAGE_ROOT}/instance:/data:ro"
+      - "${LAB32_STAGE_ROOT}/api-compose.dsn:/run/lab32/dsn:ro"
+    networks: [data,edge,monitor]
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=2).close()"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+    cpus: 2
+    mem_limit: 384m
+    pids_limit: 128
+    restart: "no"
+  edge:
+    image: nginx:stable-alpine
+    user: "${LAB_UID}:${LAB_GID}"
+    entrypoint: ["nginx","-g","daemon off;","-c","/etc/nginx/lab.conf"]
+    volumes:
+      - ./infra/nginx/lab.conf:/etc/nginx/lab.conf:ro
+      - "${LAB32_STAGE_ROOT}/tls:/tls:ro"
+    networks: [edge]
+    ports: ["127.0.0.1:8443:8443"]
+    depends_on:
+      api: {condition: service_healthy}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    mem_limit: 128m
+    pids_limit: 64
+    restart: "no"
+  worker:
+    build: .
+    user: "${LAB_UID}:${LAB_GID}"
+    environment:
+      LAB32_PRIVATE_COMPOSE: "1"
+    command: ["python","-m","app.pg_siem_worker","--authorized-isolated-linux-vm","--compose-isolated","--dsn-file","/run/lab32/dsn","--audit-key-file","/run/lab32/audit.json","--metrics-dir","/metrics","--parallel","4","--continuous"]
+    volumes:
+      - "${LAB32_STAGE_ROOT}/worker-compose.dsn:/run/lab32/dsn:ro"
+      - "${LAB32_STAGE_ROOT}/worker-audit.json:/run/lab32/audit.json:ro"
+      - "${LAB32_STAGE_ROOT}/metrics:/metrics"
+    networks: [data]
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cpus: 2
+    mem_limit: 384m
+    pids_limit: 128
+    restart: "no"
+  exporter:
+    build: .
+    user: "${LAB_UID}:${LAB_GID}"
+    environment:
+      LAB32_PRIVATE_COMPOSE: "1"
+    command: ["python","-m","app.siem_metrics","--dir","/metrics","--authorized-isolated-linux-vm","--compose-isolated"]
+    volumes: ["${LAB32_STAGE_ROOT}/metrics:/metrics:ro"]
+    networks: [monitor]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    mem_limit: 96m
+    pids_limit: 32
+    restart: "no"
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    user: "${LAB_UID}:${LAB_GID}"
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.path=/prometheus","--storage.tsdb.retention.time=2d","--storage.tsdb.retention.size=256MB"]
+    volumes:
+      - ./infra/observabilidad/prometheus-staging.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/observabilidad/rules-siem.yml:/etc/prometheus/rules-siem.yml:ro
+      - "${LAB32_STAGE_ROOT}/prometheus:/prometheus"
+    networks: [monitor]
+    ports: ["127.0.0.1:19090:9090"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    mem_limit: 384m
+    pids_limit: 64
+    restart: "no"
+  grafana:
+    image: grafana/grafana:12.1.1
+    user: "${LAB_UID}:${LAB_GID}"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin
+      GF_SECURITY_ADMIN_USER: lab32admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PATHS_LOGS: /var/lib/grafana/log
+      GF_LOG_MODE: console
+      GF_SERVER_ROOT_URL: http://127.0.0.1:13000
+    secrets: [grafana_admin]
+    volumes:
+      - "${LAB32_STAGE_ROOT}/grafana:/var/lib/grafana"
+      - ./infra/observabilidad/provisioning:/etc/grafana/provisioning:ro
+      - "${LAB32_STAGE_ROOT}/dashboards:/etc/grafana/lab32-dashboards:ro"
+    networks: [monitor]
+    ports: ["127.0.0.1:13000:3000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    mem_limit: 384m
+    pids_limit: 64
+    restart: "no"
+networks:
+  data: {internal: true}
+  monitor: {internal: true}
+  edge: {}
+volumes:
+  pgdata: {}
+secrets:
+  pg_admin:
+    file: "${LAB32_STAGE_ROOT}/pg-admin"
+  grafana_admin:
+    file: "${LAB32_STAGE_ROOT}/grafana-admin"

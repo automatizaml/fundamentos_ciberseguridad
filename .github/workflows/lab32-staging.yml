@@ -1,0 +1,55 @@
+name: LAB32 staging synthetic acceptance
+on:
+  push:
+    branches: [lab32-v19-validation]
+    paths:
+      - 'modulos/32-proyecto-integrador/**'
+      - '.github/workflows/lab32-staging.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab32-staging-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    if: github.ref == 'refs/heads/lab32-v19-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve lab dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+          .venv/bin/python -m app.staging preflight
+      - name: Regression
+        run: .venv/bin/python -m unittest discover -s tests -q
+      - name: Local TLS recovery
+        run: .venv/bin/python -m app.staging_local --authorized-disposable-linux-vm --agents-per-tenant 8
+      - name: Prepare isolated Compose fixture
+        run: .venv/bin/python -m app.staging prepare --authorized-disposable-linux-vm
+      - name: PostgreSQL bootstrap
+        run: .venv/bin/python -m app.staging bootstrap --authorized-disposable-linux-vm
+      - name: Native PostgreSQL contracts and parallel crash recovery
+        run: .venv/bin/python -m app.staging native --authorized-disposable-linux-vm
+      - name: PostgreSQL quarantine restore
+        run: .venv/bin/python -m app.staging restore-check --authorized-disposable-linux-vm
+      - name: Compose startup and observability
+        run: |
+          .venv/bin/python -m app.staging up --authorized-disposable-linux-vm
+          .venv/bin/python -m app.staging verify --authorized-disposable-linux-vm
+      - name: HTTPS synthetic ingress to SIEM and SOC
+        run: .venv/bin/python -m app.staging smoke --authorized-disposable-linux-vm
+      - name: Stop own fixture without deleting volumes
+        if: always()
+        run: |
+          if test -f .lab32-stage/stage.json; then
+            .venv/bin/python -m app.staging stop --authorized-disposable-linux-vm
+          fi

@@ -1,6 +1,8 @@
 """Candidato PostgreSQL 17. Worker independiente; sólo clúster de aula loopback."""
 import argparse
 import json
+import ipaddress
+import socket
 import os
 import re
 import signal
@@ -22,25 +24,37 @@ OUTCOMES=("ok","failed","not_due","clock","busy")
 TRANSIENT={"55P03","40001","40P01"} # lock timeout, serialization failure, deadlock
 MAX_PARALLEL=8
 
-def validate_connection_settings(info,role=LOGIN):
+def validate_connection_settings(info,role=LOGIN,compose=False):
     """No DSN arbitrario: una única instancia ficticia, puerto loopback de runbook 03."""
     required={"host","port","dbname","user","password"}
     if not required<=set(info) or set(info)-required-{"sslmode"}:
         raise ValueError("unsupported connection settings")
-    if (info["host"],info["port"],info["dbname"],info["user"])!=("127.0.0.1","55432","lab32",role):
+    host,port=("db","5432") if compose else ("127.0.0.1","55432")
+    if (info["host"],info["port"],info["dbname"],info["user"])!=(host,port,"lab32",role):
         raise ValueError("only fixed lab endpoint")
     if not isinstance(info["password"],str) or len(info["password"])<20 or len(info["password"])>256:
         raise ValueError("invalid lab credential")
     if info.get("sslmode","prefer") not in ("prefer","require","disable"):
         raise ValueError("unsupported TLS setting")
 
-def read_dsn(path,role=LOGIN):
+PRIVATE_NETS=tuple(ipaddress.ip_network(x) for x in ("10.0.0.0/8","172.16.0.0/12","192.168.0.0/16"))
+
+def compose_address():
+    """Only one RFC1918 IPv4 address for the literal Compose service db."""
+    addresses={x[4][0] for x in socket.getaddrinfo("db",5432,socket.AF_INET,socket.SOCK_STREAM)}
+    if len(addresses)!=1:raise ValueError("ambiguous Compose address")
+    addr=ipaddress.ip_address(addresses.pop())
+    if not any(addr in net for net in PRIVATE_NETS):raise ValueError("not private Compose address")
+    return str(addr)
+
+def read_dsn(path,role=LOGIN,compose=False):
     from psycopg.conninfo import conninfo_to_dict,make_conninfo
     dsn=private_read(path,4096).decode("utf-8").strip()
     info=conninfo_to_dict(dsn)
-    validate_connection_settings(info,role)
-    # Explicit hostaddr prevents a PGHOSTADDR environment variable overriding loopback.
-    return make_conninfo(**info,hostaddr="127.0.0.1")
+    validate_connection_settings(info,role,compose)
+    if compose and os.environ.get("LAB32_PRIVATE_COMPOSE")!="1":raise ValueError("isolated Compose profile required")
+    # Pin the resolved IP; explicit hostaddr prevents PGHOSTADDR overriding the destination.
+    return make_conninfo(**info,hostaddr=compose_address() if compose else "127.0.0.1")
 
 class WorkerService:
     """No posee material de cifrado documental, backups, sesiones ni password."""
@@ -148,6 +162,7 @@ def main():
     p.add_argument("--dsn-file",type=Path,required=True)
     p.add_argument("--audit-key-file",type=Path,required=True)
     p.add_argument("--metrics-dir",type=Path)
+    p.add_argument("--compose-isolated",action="store_true",help="only explicit internal staging network")
     p.add_argument("--parallel",type=int,choices=range(1,MAX_PARALLEL+1),default=4)
     m=p.add_mutually_exclusive_group(required=True)
     m.add_argument("--once",action="store_true");m.add_argument("--continuous",action="store_true")
@@ -156,7 +171,7 @@ def main():
     stop=threading.Event()
     for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,lambda *_:stop.set())
     try:
-        svc=WorkerService(Database(dsn=read_dsn(a.dsn_file)),load_audit(a.audit_key_file))
+        svc=WorkerService(Database(dsn=read_dsn(a.dsn_file,compose=a.compose_isolated)),load_audit(a.audit_key_file))
         with Snapshot.open(a.metrics_dir) as snapshot:
             serve(svc,stop,lambda result:print(json.dumps(result,sort_keys=True),flush=True),a.parallel,a.once,snapshot)
         return 0

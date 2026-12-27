@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: LAB32
+    orgId: 1
+    folder: LAB32
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/lab32-dashboards

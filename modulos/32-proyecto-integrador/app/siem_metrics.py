@@ -96,10 +96,13 @@ def main():
     p.add_argument("--dir",type=Path,required=True)
     p.add_argument("--port",type=int,choices=range(9464,9472),default=9464)
     p.add_argument("--authorized-isolated-linux-vm",action="store_true")
+    p.add_argument("--compose-isolated",action="store_true",help="internal network only; never publish exporter port")
     a=p.parse_args()
     if os.getuid()==0 or not a.authorized_isolated_linux_vm:p.error("VM aislada propia no root")
+    if a.compose_isolated and os.environ.get("LAB32_PRIVATE_COMPOSE")!="1":p.error("explicit internal Compose profile required")
+    bind="0.0.0.0" if a.compose_isolated else "127.0.0.1"
     try:
-        with private_dir(a.dir) as fd, HTTPServer(("127.0.0.1",a.port),handler(Path(f"/proc/self/fd/{fd}")/FILE)) as server:
+        with private_dir(a.dir) as fd, HTTPServer((bind,a.port),handler(Path(f"/proc/self/fd/{fd}")/FILE)) as server:
             server.serve_forever()
     except KeyboardInterrupt:return 0
     except (ValueError,OSError,AgentError):

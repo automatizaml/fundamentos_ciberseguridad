@@ -15,3 +15,7 @@ click==8.4.2
 cryptography==50.0.0
 cffi==2.1.1
 pycparser==3.0
+# Runtime de colector, worker y exporter (antes sólo pruebas).
+httpx==0.28.1
+httpcore==1.0.9
+certifi==2026.10.19
