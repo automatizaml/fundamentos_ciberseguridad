@@ -166,4 +166,9 @@ def factory():
     keys=load_keyring(root/"keys.json")
     dsn_path=os.environ.get("LAB32_DSN_FILE")
     db=Database(dsn=Path(dsn_path).read_text().strip()) if dsn_path else Database(sqlite_path=root/"lab.db")
-    return create_app(Service(db,keys))
+    from .config import Policy
+    from .migrations import assert_schema
+    policy=Policy.load(os.environ.get("LAB32_CONFIG_FILE"))
+    # Read-only startup gate. Migrations require an explicit operating step.
+    with db.tx() as c: assert_schema(c)
+    return create_app(Service(db,keys,policy=policy))

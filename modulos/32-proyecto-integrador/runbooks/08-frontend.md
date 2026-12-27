@@ -10,7 +10,7 @@ LAB32 incorpora un panel de administración didáctico en español, servido desd
 | Documentos | Crear, listar, leer, editar con versión esperada; supresión lógica sólo gestor |
 | Firma simulada | Visualiza contenido, versión y SHA-256; confirmación explícita; reintento idempotente de la misma intención |
 | Búsqueda RAG | Recuperación léxica local, limitada a cinco resultados, con ACL antes de descifrado |
-| Usuarios y tenant | Identidad actual y usuarios autorizados; sólo lectura, sin credenciales ni gestión de roles |
+| Usuarios y tenant | Identidad actual, altas ficticias de lectores/editores, roles y estado, sesiones revocables; ver [runbook 09](09-ampliacion-v1.1.md) |
 | Auditoría | Últimos 100 eventos autorizados; gestor verifica la cadena HMAC de su tenant (máx. 5.000) |
 | Monitoreo | Agregaciones de eventos del ámbito autorizado; no son métricas históricas de disponibilidad ni estadísticas globales del servidor |
 | Continuidad | Ensayo aislado real de backup y restore de fixture nuevo; runbook de CLI separado |
@@ -29,7 +29,7 @@ python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 ~~~
 
-Antes de inicializar, comprueba que no existen las rutas .lab32, .lab32-tls y .lab32-credentials.json. Si ya tienes un laboratorio existente, conserva sus datos y no lo reinicialices. Nunca reutilices una ruta que contenga producción.
+Antes de inicializar, comprueba que no existen las rutas .lab32, .lab32-tls y .lab32-credentials.json. Si ya tienes un laboratorio existente, conserva sus datos y no lo reinicialices; para un v1 anterior, aplica la migración explícita con respaldo verificado del [runbook 09](09-ampliacion-v1.1.md). Nunca reutilices una ruta que contenga producción.
 
 ~~~bash
 python -m app.cli init
@@ -71,7 +71,7 @@ Todos los fetch autenticados llevan X-Lab32-Request: 1; los POST/PUT/DELETE requ
 
 CSP de la página permite sólo scripts, CSS y conexiones del mismo origen, bloquea frames y otros tipos; no usa inline ni eval. La API mantiene su CSP restrictiva. El DOM inserta datos con textContent/nodos de texto; no usa innerHTML. No se almacenan tokens, documentos ni claves en Web Storage. El control visual de botones no es autorización; todas las operaciones llamarán Service. Las tablas de auditoría y agregaciones SQL usan tenant y rol del servidor, y parámetros, nunca un tenant elegido por el navegador.
 
-La verificación HMAC local comprueba integridad hasta el último evento disponible, no detecta por sí sola un truncado de cola consistente ni constituye no repudio. El ancla externa está pendiente. El gestor de tenant no es operador global: no hay rutas web para descargar la DB, restaurar datos activos, rotar claves, ejecutar shell, cambiar roles o revelar métricas globales.
+La verificación HMAC local comprueba integridad hasta el último evento disponible, no detecta por sí sola un truncado de cola consistente ni constituye no repudio. El ancla externa está pendiente. El gestor de tenant no es operador global: no hay rutas web para descargar la DB, restaurar datos activos, rotar claves, ejecutar shell, gestionar otros tenants o revelar métricas globales. Desde v1.1 administra sólo lectores y editores propios, sin modificar cuentas gestoras.
 
 Referencias para estudiar: [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie), [MDN Secure cookie configuration](https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies).
 

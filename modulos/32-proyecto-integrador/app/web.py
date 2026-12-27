@@ -6,8 +6,11 @@ import threading
 import time
 from pathlib import Path
 from fastapi import Request
+from pydantic import Field, StrictBool, StrictInt
+from typing import Literal
 from fastapi.responses import FileResponse, JSONResponse, Response
-from .api import Login, Create, Update, Intent, Query, obj_id
+from .api import Login, Create, Update, Intent, Query, Strict, obj_id
+from .identity import Identity
 from .service import Service, Rechazo, seed, deny
 from .crypto import new_keyring, mac
 from .db import Database, init_sqlite
@@ -74,7 +77,16 @@ def restore_drill():
                 {"label":"Restauración en cuarentena","ok":quarantine and restored["state"]=="RESTORE_PENDING"}]
         return {"checks":checks,"ok":all(x["ok"] for x in checks),"bytes":result["bytes"],"scope":"synthetic"}
 
+class CreateUser(Strict):
+    alias:str=Field(pattern=r"^[a-z][a-z0-9-]{2,19}$")
+    role:Literal["reader","editor"]
+class UpdateUser(Strict):
+    expected_revision:StrictInt=Field(ge=1,le=2_000_000_000)
+    role:Literal["reader","editor"]
+    enabled:StrictBool
+
 def include_web(api,s,web_origins=None):
+    identity=Identity(s)
     origins=ORIGINS if web_origins is None else frozenset(web_origins)
     def verify(r): csrf(r,origins)
     @api.get("/",include_in_schema=False)
@@ -143,11 +155,21 @@ def include_web(api,s,web_origins=None):
             return {"documents":{x["purpose"]:x["n"] for x in docs},"intents":intents,"events":events,
                     "series":[dict(x) for x in series],"recent":[dict(x) for x in recent],"ready":True}
     @api.get("/ui/api/users")
-    def users(r:Request):
-        with s.db.tx() as c:
-            a=scoped(s,r,c)
-            rows=c.all("SELECT id,login,role,enabled FROM users WHERE tenant=? AND (?='manager' OR id=?) ORDER BY login",audit_scope(a))
-            return {"tenant":a["tenant"],"users":[dict(x) for x in rows]}
+    def users(r:Request): return identity.users(token(r))
+    @api.post("/ui/api/users",status_code=201)
+    def create_user(body:CreateUser,r:Request):
+        verify(r); return identity.create(token(r),body.alias,body.role)
+    @api.put("/ui/api/users/{uid}")
+    def update_user(uid:str,body:UpdateUser,r:Request):
+        verify(r); return identity.update(token(r),obj_id(uid),body.expected_revision,body.role,body.enabled)
+    @api.post("/ui/api/users/{uid}/revoke")
+    def revoke_user(uid:str,r:Request):
+        verify(r); return identity.revoke_target(token(r),obj_id(uid))
+    @api.get("/ui/api/settings")
+    def settings(r:Request): return identity.settings(token(r))
+    @api.post("/ui/api/sessions/revoke-others")
+    def revoke_others(r:Request):
+        verify(r); return identity.revoke_others(token(r))
     @api.get("/ui/api/intents")
     def intents(r:Request):
         with s.db.tx() as c:

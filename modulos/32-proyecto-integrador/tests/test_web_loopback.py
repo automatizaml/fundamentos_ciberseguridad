@@ -18,6 +18,10 @@ from app.tls_lab import generate
 
 class WebTLS(unittest.TestCase):
     def test_frontend_https_cookie_and_contract(self):
+        self.run_tls(False)
+    def test_web_acceptance_probe(self):
+        self.run_tls(True)
+    def run_tls(self,probe):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"lab"; setup(root); tls=Path(d)/"tls"; generate(tls)
             rec=next(r for r in json.loads(credentials_path(root).read_text()) if r["login"]=="lab-a-manager")
@@ -34,6 +38,13 @@ class WebTLS(unittest.TestCase):
                     time.sleep(.05)
                 self.assertTrue(server.started)
                 ctx=ssl.create_default_context(cafile=str(tls/"ca.pem"))
+                if probe:
+                    from app.web_check import contract
+                    records={r["login"]:r["password"] for r in json.loads(credentials_path(root).read_text())}
+                    observed=contract(url,ctx,records)
+                    self.assertEqual(observed["status"],"PASS_HTTP_FIXTURE")
+                    self.assertGreaterEqual(observed["checks"],20)
+                    return
                 with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
                         headers={"Origin":url,"X-Lab32-Request":"1"}) as c:
                     html=c.get("/")
@@ -50,6 +61,15 @@ class WebTLS(unittest.TestCase):
                     self.assertEqual(doc.status_code,201)
                     self.assertEqual(c.get("/ui/api/docs/"+doc.json()["id"]).json()["text"],"ficticio TLS")
                     self.assertEqual(c.get("/ui/api/overview").json()["documents"]["operations"],1)
+                    user=c.post("/ui/api/users",json={"alias":"tlsfixture","role":"editor"})
+                    self.assertEqual(user.status_code,201)
+                    u=user.json()
+                    with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
+                            headers={"Origin":url,"X-Lab32-Request":"1"}) as editor:
+                        self.assertEqual(editor.post("/ui/api/login",json={"login":u["login"],"password":u["initial_password"]}).status_code,200)
+                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],2)
+                        self.assertEqual(c.put("/ui/api/users/"+u["id"],json={"expected_revision":1,"role":"reader","enabled":True}).status_code,200)
+                        self.assertEqual(editor.get("/ui/api/me").status_code,401)
                     self.assertEqual(c.get("/ui/api/audit/check").json()["status"],"valid")
                     self.assertEqual(c.post("/ui/api/logout",json={}).status_code,204)
                     self.assertEqual(c.get("/ui/api/me").status_code,401)

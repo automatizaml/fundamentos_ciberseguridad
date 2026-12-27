@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 101 tests aprobados · 8 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 121 tests aprobados · 9 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.1
+
+[Identidades, configuración, migración y aceptación](runbooks/09-ampliacion-v1.1.md). Nuevas funciones: alta de cuentas ficticias, gestión limitada de roles/estado, revocación propia y del tenant, configuración TOML, esquema SQLite v2 y prueba HTTP real. PostgreSQL/RLS v2 y Compose siguen candidatos. Si ya instalaste v1, **no reinicialices**: sigue la migración explícita offline del runbook 09.
 
 ## Interfaz web LAB32
 
@@ -25,9 +29,9 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 
 | Capa | Ejecutado localmente | Candidato / pendiente |
 |---|---|---|
-| API/seguridad | FastAPI, DTO, validación, tokens opacos, scrypt, revocación, ACL, frontend web y contratos TLS | IdP/MFA, validación visual y protección distribuida |
+| API/seguridad | FastAPI, DTO, validación, tokens opacos, scrypt, revocación, ACL, administración de identidades, frontend web y contratos TLS | IdP/MFA, validación visual y protección distribuida |
 | Transporte | HTTPS real loopback y CA efímera | Nginx y TLS de staging, DNS, certificados reales |
-| Datos | SQLite WAL, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17, roles/RLS y contrato SQL no ejecutados |
+| Datos | SQLite WAL, migración v2, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17, roles/RLS y contrato SQL no ejecutados |
 | Documento/IA | versionado, intención simulada, filtrado lexical | PDF, FES real, entrega, vector store/LLM, agentes |
 | Operación | auditoría HMAC, métricas, restore sellado, ledger y quarantine | Prometheus/Nginx/Compose, KMS, PITR y DR multidominio |
 | DevSecOps | tests, manifest, inventario versiones, Ed25519 efímera | build/SBOM/provenance/CI, aprobación release |
@@ -151,6 +155,8 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 05 · Ejercicio simulado de respuesta a incidentes](runbooks/05-incidente.md)
 - [Runbook 06 · Release y rollback](runbooks/06-release-rollback.md)
 - [Runbook 07 · Custodia y rotación de claves](runbooks/07-claves.md)
+- [Runbook 08 · Interfaz web](runbooks/08-frontend.md)
+- [Runbook 09 · Ampliación v1.1](runbooks/09-ampliacion-v1.1.md)
 
 ## Anexos y proyecto
 

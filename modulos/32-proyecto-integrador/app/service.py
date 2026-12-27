@@ -4,6 +4,7 @@ import re
 import secrets
 import time
 import uuid
+from .config import Policy
 from .crypto import sha,mac,token_digest,password_hash,password_ok,encrypt,decrypt,validate_keyring
 
 class Rechazo(Exception):
@@ -30,29 +31,28 @@ def seed(db):
     return records
 
 class Service:
-    def __init__(self,db,keys,clock=None):
+    def __init__(self,db,keys,clock=None,policy=None):
         self.db,self.keys=db,validate_keyring(keys)
         self.clock=clock or time.time
+        self.policy=policy or Policy()
         self.dummy=password_hash(secrets.token_urlsafe(24))
     def now(self): return int(self.clock())
     def ready(self,c):
         if c.one("SELECT status FROM system_state WHERE id=1")["status"]!="LAB_READY":
             deny(503,"restore_pending")
     def login(self,login,password):
-        if not re.fullmatch(r"lab-[ab]-(reader|editor|manager)",login):
-            # Unknown logins share a bounded bucket to avoid unbounded cardinality.
-            bucket_login="unknown"
-        else: bucket_login=login
-        bucket=mac(bytes.fromhex(self.keys["limiter"]),["login",bucket_login])
         now=self.now(); window=now//60*60
-        # Separate transaction commits attempts even when auth fails. Upsert atomic under both engines.
+        # Sólo identidades registradas tienen bucket propio. Cuentas inexistentes
+        # comparten un bucket; el alta está acotada por tenant.
         with self.db.tx(True) as c:
             self.ready(c)
+            known=c.one("SELECT id FROM users WHERE login=?",(login,))
+            bucket=mac(bytes.fromhex(self.keys["limiter"]),["login",login if known else "unknown"])
             c.execute("""INSERT INTO attempts(bucket,window_start,count) VALUES(?,?,1)
                 ON CONFLICT(bucket) DO UPDATE SET count=CASE WHEN attempts.window_start=excluded.window_start
                 THEN attempts.count+1 ELSE 1 END,window_start=excluded.window_start""",(bucket,window))
             count=c.one("SELECT count FROM attempts WHERE bucket=?",(bucket,))["count"]
-        if count>8: deny(429,"login_limited")
+        if count>self.policy.login_attempts: deny(429,"login_limited")
         with self.db.tx(True) as c:
             self.ready(c)
             row=c.one("SELECT id,tenant,password,role,enabled FROM users WHERE login=?",(login,))
@@ -63,13 +63,13 @@ class Service:
             if not row or not row["enabled"] or not password_ok(password,row["password"]): deny(401,"invalid_credentials")
             # Serialise creation per principal; remove expired/revoked and enforce a bound.
             c.execute("DELETE FROM sessions WHERE uid=? AND (expires<=? OR revoked=1)",(row["id"],now))
-            if c.one("SELECT count(*) AS n FROM sessions WHERE uid=?",(row["id"],))["n"]>=5: deny(429,"session_limit")
+            if c.one("SELECT count(*) AS n FROM sessions WHERE uid=?",(row["id"],))["n"]>=self.policy.session_limit: deny(429,"session_limit")
             token=secrets.token_urlsafe(32)
             c.execute("INSERT INTO sessions(token_hash,tenant,uid,expires) VALUES(?,?,?,?)",
-                      (token_digest(token),row["tenant"],row["id"],now+900))
+                      (token_digest(token),row["tenant"],row["id"],now+self.policy.session_seconds))
             c.tenant(row["tenant"],True)
             self.audit(c,row["tenant"],row["id"],"login_ok","session")
-            return {"access_token":token,"token_type":"bearer","expires_in":900}
+            return {"access_token":token,"token_type":"bearer","expires_in":self.policy.session_seconds}
     def actor(self,c,token,write=False):
         self.ready(c)
         if not re.fullmatch(r"[A-Za-z0-9_-]{43}",token): deny(401,"invalid_session")

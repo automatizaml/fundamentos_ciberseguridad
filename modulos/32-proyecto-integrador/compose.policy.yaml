@@ -1,0 +1,8 @@
+# Override opcional de laboratorio. Copiar infra/policy.example.toml a .lab32-policy.toml.
+# No secrets en TOML; mount de sólo lectura, validación estricta al iniciar API.
+services:
+  api:
+    environment:
+      LAB32_CONFIG_FILE: /run/lab32/policy.toml
+    volumes:
+      - ./.lab32-policy.toml:/run/lab32/policy.toml:ro

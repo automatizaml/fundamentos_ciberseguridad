@@ -19,11 +19,15 @@ docker compose exec edge nginx -t -c /etc/nginx/lab.conf
 ~~~
 Los pasos de build/up cambian únicamente servicios del proyecto LAB, no se ejecutaron aquí. Si un componente no arranca no quitar read_only/cap_drop a ciegas: revisar UID, tmpfs, bind, health y logs mínimos; ajustar diseño y repetir pruebas.
 
+Opcionalmente usa [configuración central v1.1](09-ampliacion-v1.1.md) con compose.policy.yaml. Para una base SQLite v1 antigua migra offline antes de iniciar el contenedor; no reinicializar.
+
 5. Desde host local con venv:
 ~~~bash
 python -m app.client --edge
 curl --cacert .lab32-tls/ca.pem https://127.0.0.1:8443/ready
 ~~~
+Para un fixture nuevo independiente se añade la prueba web de identidad: python -m app.web_check --fresh-lab --edge, descrita en runbook 09; no ejecutarla después de app.client porque ya habrá creado un documento.
+
 Esperado: create201, own200, cross404, metrics404, logout204, revoked401. API no publica 8000; edge sólo 127.0.0.1:8443. Validar con ss y compose ps. Comprobar usuario efectivo, no-root, capacidades, NNP, filesystem RO, cgroups y mounts específicos sin volcar environment completo. Las salidas de logs pueden incluir detalle: no copiar contenido sensible.
 6. Monitor opcional:
 ~~~bash

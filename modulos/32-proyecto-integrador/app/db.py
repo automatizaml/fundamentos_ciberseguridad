@@ -59,6 +59,8 @@ def init_sqlite(path):
         with sqlite3.connect(p) as raw:
             raw.execute("PRAGMA journal_mode=WAL")
             raw.executescript(Path(__file__).with_name("schema_sqlite.sql").read_text())
+        from .migrations import migrate_sqlite
+        migrate_sqlite(p)
     except BaseException:
         # No destructive cleanup: mark as failed and preserve for inspection.
         raise

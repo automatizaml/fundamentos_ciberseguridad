@@ -1,0 +1,6 @@
+# Configuración no secreta, opcional y de laboratorio. Aplicar al reiniciar.
+[policy]
+session_seconds = 900
+session_limit = 5
+login_attempts = 8
+tenant_user_limit = 20

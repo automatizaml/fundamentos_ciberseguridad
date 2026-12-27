@@ -28,3 +28,13 @@ Se conservan las 94 pruebas originales. Se añadieron seis pruebas ASGI de auten
 |---|---:|
 | test_web.py | 6 |
 | test_web_loopback.py | 1 |
+
+## Ampliación v1.1 (27-12-2026)
+
+- Regresión completa: 121 tests aprobados (101 anteriores, 20 adicionales); incluye los contratos web originales y real TLS con administración de usuarios ampliada.
+- test_identity.py: 19 pruebas (alta/login, payload cerrado, aislamiento, gestor protegido, revocación, CAS, límites/duplicados, migración v1→v2, rollback DDL, rechazo futuro, preservación de cuarentena, política y gate de arranque).
+- test_web_loopback.py: dos tests HTTPS reales, uno nuevo de aceptación web con CA explícita y contrato de alta, cambio de rol y revocación. Sin ejecución de JS.
+- Validación sintáctica Node de app.js y smoke.cjs; compilación Python; análisis YAML base, PG y policy. Chromium no dispone de binario; Firefox/WebKit, accesibilidad y layout pendientes. SQL PostgreSQL 03/04 y script staging preparados, no ejecutados por falta de PostgreSQL/psycopg. Docker/Nginx/Compose/Redis no disponibles. No se instaló ORM/Alembic/Next.js/IdP.
+- No se usaron datos efectivos ni cuentas de terceros. El gate sigue HOLD. Ninguna aprobación de producción.
+
+Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).

@@ -32,6 +32,7 @@ def main():
     sub=p.add_subparsers(dest="command",required=True)
     setup_p=sub.add_parser("init"); setup_p.add_argument("--dsn-file")
     sub.add_parser("audit")
+    sub.add_parser("migrate",help="migrar SQLite de aula v1 a v2 con servidor detenido")
     b=sub.add_parser("backup"); b.add_argument("name")
     l=sub.add_parser("ledger"); l.add_argument("name")
     r=sub.add_parser("restore"); r.add_argument("archive");r.add_argument("ledger");r.add_argument("candidate")
@@ -42,6 +43,9 @@ def main():
             raise ValueError("nombre reservado / fuera de laboratorio")
         return root/name
     if a.command=="init": out=setup(root,a.dsn_file)
+    elif a.command=="migrate":
+        from .migrations import migrate_sqlite
+        out=migrate_sqlite(root/"lab.db")
     else:
         db=Database(sqlite_path=root/"lab.db"); keys=load_keyring(root/"keys.json")
         if a.command=="audit":out=audit_check(db,keys)
