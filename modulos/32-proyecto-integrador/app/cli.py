@@ -33,7 +33,10 @@ def main():
     setup_p=sub.add_parser("init"); setup_p.add_argument("--dsn-file")
     sub.add_parser("audit")
     sub.add_parser("soc-sweep",help="evaluar sólo activos sintéticos de la instancia SQLite local; una ejecución")
-    sub.add_parser("migrate",help="migrar SQLite de aula v1/v2/v3/v4 a v5 con servidor detenido")
+    sub.add_parser("siem-tick",help="procesar una tanda acotada por tenant de la instancia SQLite de aula")
+    x=sub.add_parser("siem-export",help="exportar eventos sintéticos retenidos de un tenant a un archivo privado");x.add_argument("tenant");x.add_argument("name")
+    v=sub.add_parser("siem-verify",help="verificar HMAC local de un archivo exportado");v.add_argument("name")
+    sub.add_parser("migrate",help="migrar SQLite de aula v1/v2/v3/v4/v5 a v6 con servidor detenido")
     b=sub.add_parser("backup"); b.add_argument("name")
     l=sub.add_parser("ledger"); l.add_argument("name")
     r=sub.add_parser("restore"); r.add_argument("archive");r.add_argument("ledger");r.add_argument("candidate")
@@ -60,6 +63,33 @@ def main():
                 for t in c.all("SELECT id FROM tenants ORDER BY id"):
                     c.tenant(t["id"],True)
                     for k,v in sweep_tenant(svc,c,t["id"]).items():out[k]+=v
+        elif a.command=="siem-tick":
+            from .service import Service
+            from .siem import tick_tenant
+            from .migrations import assert_schema
+            svc=Service(db,keys);out={"batches":0,"events":0,"held":0,"pruned":0,"opened":0,"changed":0,"untracked":0}
+            with db.tx(True) as c:
+                assert_schema(c);svc.ready(c)
+                for t in c.all("SELECT id FROM tenants ORDER BY id"):
+                    c.tenant(t["id"],True)
+                    for k,v in tick_tenant(svc,c,t["id"]).items():out[k]+=v
+        elif a.command=="siem-export":
+            from .service import Service
+            from .siem import export_tenant
+            from .migrations import assert_schema
+            svc=Service(db,keys)
+            with db.tx() as c:
+                assert_schema(c);c.tenant(a.tenant)
+                record=export_tenant(svc,c,a.tenant)
+            write_private(inside(a.name),canonical(record));out={"exported":len(record["archive"]["events"])}
+        elif a.command=="siem-verify":
+            from .service import Service
+            from .siem import verify_archive
+            from .agent_client import private_read
+            try:record=json.loads(private_read(inside(a.name),2_000_000))
+            except (OSError,ValueError):raise ValueError("archivo inválido") from None
+            out={"verified":verify_archive(Service(db,keys),record)}
+            if not out["verified"]:raise ValueError("HMAC de archivo no coincide")
         elif a.command=="backup":out=backup(db,keys,inside(a.name))
         elif a.command=="ledger":write_private(inside(a.name),ledger_export(db,keys));out={"ledger":"creado"}
         else:out=restore_candidate(inside(a.archive),inside(a.candidate),inside(a.ledger).read_bytes(),keys)

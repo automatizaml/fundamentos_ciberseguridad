@@ -62,6 +62,8 @@ class Assets:
             s.audit(c,t,a["uid"],"asset_rotated" if rotate else "asset_disabled",aid)
             from .soc import reconcile_asset
             reconcile_asset(s,c,t,aid)
+            from .siem import reconcile
+            reconcile(s,c,t,aid)
             return result
     def latest(self,c,t,row):
         cred=c.one("SELECT generation,last_received,last_seq FROM agent_credentials WHERE tenant=? AND asset=?",

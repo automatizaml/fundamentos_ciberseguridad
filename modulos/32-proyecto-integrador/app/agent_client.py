@@ -39,22 +39,27 @@ def persist(path,state):
         finally:
             if os.path.exists(name): os.unlink(name)
 
-def load_state(path,token):
-    fingerprint=hashlib.sha256(token.encode()).hexdigest()
+def load_state(path,token,model=Telemetry):
+    fingerprint=hashlib.sha256(token.encode() if model is Telemetry else (token+"\0events").encode()).hexdigest()
     empty={"credential_fingerprint":fingerprint,"last_ack":0,"pending":None}
+    if model is not Telemetry:empty["stream"]="events"
     try: state=json.loads(private_read(path,8192))
     except FileNotFoundError: return empty
     except (ValueError,UnicodeError): raise AgentError("STATE_INVALID") from None
     if not isinstance(state,dict) or set(state)!=set(empty) or not isinstance(state["credential_fingerprint"],str) or type(state["last_ack"]) is not int or not 0<=state["last_ack"]<=2_000_000_000:
         raise AgentError("STATE_INVALID")
+    if model is not Telemetry and state.get("stream")!="events":raise AgentError("STATE_INVALID")
     if state["pending"] is not None:
-        try: body=Telemetry.model_validate(state["pending"])
+        try: body=model.model_validate(state["pending"])
         except ValueError: raise AgentError("STATE_INVALID") from None
         if body.sequence!=state["last_ack"]+1: raise AgentError("STATE_INVALID")
     if state["credential_fingerprint"]!=fingerprint: return empty
     return state
 
-def run_once(client,token,path,collect=synthetic,clock=time.time):
+def run_once(client,token,path,collect=synthetic,clock=time.time,*,model=Telemetry):
+    from .siem_model import Batch
+    if model not in (Telemetry,Batch):raise AgentError("INVALID_STREAM")
+    endpoint="/agent/v1/heartbeat" if model is Telemetry else "/agent/v1/events"
     path=Path(path)
     if not AGENT_PATTERN.fullmatch(token): raise AgentError("TOKEN_FORMAT")
     if path.parent.stat().st_mode&0o077 or path.parent.stat().st_uid!=os.getuid(): raise AgentError("PRIVATE_DIRECTORY_REQUIRED")
@@ -63,13 +68,13 @@ def run_once(client,token,path,collect=synthetic,clock=time.time):
         if not stat.S_ISREG(os.fstat(lock).st_mode): raise AgentError("LOCK_INVALID")
         try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise AgentError("AGENT_BUSY") from None
-        state=load_state(path,token)
+        state=load_state(path,token,model)
         if state["pending"] is None:
-            state["pending"]=collect(state["last_ack"]+1,int(clock())).model_dump(mode="json")
+            state["pending"]=model.model_validate(collect(state["last_ack"]+1,int(clock())).model_dump(mode="json")).model_dump(mode="json")
             persist(path,state)
         pending=state["pending"]
         try:
-            r=client.post("/agent/v1/heartbeat",headers={"Authorization":"Agent "+token,"Content-Type":"application/json"},content=json.dumps(pending,sort_keys=True,separators=(",",":")).encode())
+            r=client.post(endpoint,headers={"Authorization":"Agent "+token,"Content-Type":"application/json"},content=json.dumps(pending,sort_keys=True,separators=(",",":")).encode())
         except httpx.HTTPError: raise AgentError("TRANSPORT_FAILURE") from None
         if r.status_code!=200: raise AgentError("HTTP_"+str(r.status_code))
         try: ack=r.json()

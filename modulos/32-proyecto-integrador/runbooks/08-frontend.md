@@ -106,3 +106,7 @@ La duodécima pantalla permite enrolar activos, emitir o rotar credenciales, des
 ## Ampliación v1.4 · Centro SOC
 
 La decimotercera pantalla incorpora una cola filtrable, indicadores operativos, evidencia de primera/última evaluación, cronología, responsable, reglas declarativas y notificaciones internas. Los gestores ven todo su tenant; los editores sólo casos asignados. El recorrido HTTP/TLS real pasó; smoke_soc.cjs preparado, navegador local no ejecutable. Ver [runbook 12](12-soc-v1.4.md).
+
+## Ampliación v1.5 · Explorador SIEM
+
+La decimocuarta pantalla ofrece estado de cola, procesamiento acotado, búsqueda por fuente/código/activo/ventana y cursor, HMAC de detalle y métricas de latencia. Sólo gestor. El SOC recibe los casos; el editor conserva sólo casos asignados. Smoke HTTPS pasó, smoke_siem.cjs candidato visual sin navegador ejecutable. Ver [runbook 13](13-siem-v1.5.md).

@@ -9,3 +9,6 @@
 .soc-severity.sev-critical{color:#a32323;background:#fff0ef;border-color:#f2c6c4}.soc-severity.sev-warning{color:#805008;background:#fff8e4;border-color:#efd9a4}.soc-severity.sev-info{color:#315977;background:#ecf3f8;border-color:#c8dbe8}
 .soc-evidence{margin-top:16px;min-width:0}.soc-evidence .mono{overflow-wrap:anywhere}.soc-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:680px){.soc-rule-grid{grid-template-columns:1fr}}
+
+.siem-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.siem-filters label{display:grid;gap:4px;min-width:0}.siem-filters select{min-width:0;width:100%}
+@media(max-width:680px){.siem-filters{grid-template-columns:1fr}}

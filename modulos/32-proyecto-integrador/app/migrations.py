@@ -1,7 +1,7 @@
-"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4 -> v5."""
+"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4 -> v5 -> v6."""
 from .db import Database
 
-EXPECTED=(1,2,3,4,5)
+EXPECTED=(1,2,3,4,5,6)
 BASE_TABLES={"tenants","users","sessions","attempts","docs","versions","intents",
              "audit","suppressions","system_state"}
 V2_TABLES=BASE_TABLES|{"schema_migrations"}
@@ -57,6 +57,27 @@ SOC_SQL=(
 """CREATE TABLE soc_overflow(tenant TEXT PRIMARY KEY REFERENCES tenants(id),n INTEGER NOT NULL CHECK(n>=0),last_seen INTEGER NOT NULL)""",
 )
 
+V5_TABLES=V4_TABLES|SOC_TABLES
+SIEM_TABLES={"siem_stream","siem_queue","siem_events","siem_stats"}
+SIEM_SQL=(
+"""CREATE TABLE siem_stream(tenant TEXT NOT NULL,asset TEXT NOT NULL,generation TEXT NOT NULL,last_seq INTEGER NOT NULL,
+ last_digest TEXT NOT NULL,last_received INTEGER NOT NULL,PRIMARY KEY(tenant,asset),FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id))""",
+"""CREATE TABLE siem_queue(tenant TEXT NOT NULL,asset TEXT NOT NULL,generation TEXT NOT NULL,sequence INTEGER NOT NULL,
+ received INTEGER NOT NULL,payload TEXT NOT NULL,tag TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('pending','held')),reason TEXT,
+ PRIMARY KEY(tenant,asset,generation,sequence),FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id))""",
+"""CREATE INDEX idx_siem_queue ON siem_queue(tenant,state,received,asset,generation,sequence)""",
+"""CREATE TABLE siem_events(tenant TEXT NOT NULL,event_no INTEGER NOT NULL,asset TEXT NOT NULL,generation TEXT NOT NULL,
+ batch_seq INTEGER NOT NULL,offset_no INTEGER NOT NULL,source TEXT NOT NULL,code TEXT NOT NULL,category TEXT NOT NULL,severity TEXT NOT NULL,
+ count INTEGER NOT NULL CHECK(count>=1 AND count<=100),observed INTEGER NOT NULL,received INTEGER NOT NULL,processed INTEGER NOT NULL,tag TEXT NOT NULL,
+ PRIMARY KEY(tenant,event_no),UNIQUE(tenant,asset,generation,batch_seq,offset_no),FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id))""",
+"""CREATE INDEX idx_siem_window ON siem_events(tenant,asset,generation,received)""",
+"""CREATE INDEX idx_siem_search ON siem_events(tenant,source,code,event_no)""",
+"""CREATE INDEX idx_siem_retention ON siem_events(tenant,received)""",
+"""CREATE TABLE siem_stats(tenant TEXT PRIMARY KEY REFERENCES tenants(id),event_cursor INTEGER NOT NULL DEFAULT 0 CHECK(event_cursor>=0),
+ processed_batches INTEGER NOT NULL DEFAULT 0,processed_events INTEGER NOT NULL DEFAULT 0,pruned INTEGER NOT NULL DEFAULT 0,
+ last_tick INTEGER,gap_until INTEGER NOT NULL DEFAULT 0)""",
+)
+
 def assert_schema(c):
     versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
     if versions!=EXPECTED: raise ValueError("versión de esquema incompatible; revisar migraciones")
@@ -71,6 +92,10 @@ def assert_schema(c):
     c.execute("SELECT event_index FROM soc_incidents WHERE 1=0")
     c.execute("SELECT event_no FROM soc_events WHERE 1=0")
     c.execute("SELECT n FROM soc_overflow WHERE 1=0")
+    c.execute("SELECT last_seq FROM siem_stream WHERE 1=0")
+    c.execute("SELECT state FROM siem_queue WHERE 1=0")
+    c.execute("SELECT event_no FROM siem_events WHERE 1=0")
+    c.execute("SELECT event_cursor FROM siem_stats WHERE 1=0")
 
 def migrate_sqlite(path):
     db=Database(sqlite_path=path)
@@ -80,8 +105,8 @@ def migrate_sqlite(path):
             versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
             if versions==EXPECTED:
                 assert_schema(c)
-                return {"version":5,"changed":False}
-            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES),((1,2,3,4),V4_TABLES)]:
+                return {"version":6,"changed":False}
+            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES),((1,2,3,4),V4_TABLES),((1,2,3,4,5),V5_TABLES)]:
                 raise ValueError("esquema previo desconocido")
             c.execute("SELECT revision FROM users WHERE 1=0")
         else:
@@ -105,7 +130,10 @@ def migrate_sqlite(path):
         if len(versions)<4:
             for sql in ASSET_SQL: c.execute(sql)
             c.execute("INSERT INTO schema_migrations(version) VALUES(4)")
-        for sql in SOC_SQL: c.execute(sql)
-        c.execute("INSERT INTO schema_migrations(version) VALUES(5)")
+        if len(versions)<5:
+            for sql in SOC_SQL: c.execute(sql)
+            c.execute("INSERT INTO schema_migrations(version) VALUES(5)")
+        for sql in SIEM_SQL: c.execute(sql)
+        c.execute("INSERT INTO schema_migrations(version) VALUES(6)")
         assert_schema(c)
-        return {"version":5,"changed":True}
+        return {"version":6,"changed":True}

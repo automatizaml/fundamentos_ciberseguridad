@@ -61,3 +61,11 @@ Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).
 - test_web_loopback.py: una prueba real adicional HTTPS con Uvicorn, CA explícita, emisor Python autenticado, alta de caso y reconocimiento por sesión humana; HMAC de timeline verificada.
 - node --check (app.js y smoke_soc.cjs) y compileall aprobados. Chromium no ejecutable (wrapper sin binario y Playwright sin executable); SQL 09/10, roles/RLS PostgreSQL, Nginx, Docker/Compose, visual y pruebas de carga no ejecutados. Sin instalación de servicios, recolección sobre VPS, notificación externa ni cambios correctivos.
 - [Runbook 12](runbooks/12-soc-v1.4.md). Gate HOLD. No se conecta infraestructura real ni se aprueba producción.
+
+## Ampliación v1.5 (27-12-2026)
+
+- Regresión final ejecutada: **203 pruebas aprobadas** (178 anteriores + 25 nuevas), 70,992 segundos. Python 3.12.16, SQLite 3.55.0, FastAPI 0.141.1, HTTPX 0.28.1.
+- test_siem.py: 24 pruebas (tres modelos, 19 contratos ASGI/SQLite, dos emisor/CLI); contratos cerrados y pureza, secuencias separadas, ACK e indexado idempotente, aislamiento, filtros/cursor, ventanas, cobertura, métricas, saturación, concurrencia, rollback, retención, alteración HMAC, revocación, migración y restore, exportación.
+- test_web_loopback.py: una prueba nueva HTTPS real con Uvicorn y CA explícita, emisor sintético, cola, procesamiento, búsqueda y caso SOC. No ejecuta JavaScript.
+- Regresión inicial y repetida tras marca de flujo en estado local, ambas 203 aprobadas; node --check y compileall aprobados. Playwright no dispone del ejecutable Chromium. Smoke visual preparado; PostgreSQL nativo/RLS, Compose, Nginx, carga y worker permanente no desplegados. No logs reales, servicios externos, credenciales de sistemas productivos ni remediación.
+- [Runbook 13](runbooks/13-siem-v1.5.md). Gate HOLD.

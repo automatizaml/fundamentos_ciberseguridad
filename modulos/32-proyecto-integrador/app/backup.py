@@ -78,6 +78,8 @@ def restore_candidate(archive,destination,ledger,keys):
             # Una copia anterior no debe reactivar credenciales de agentes revocadas.
             if "agent_credentials" in tables: c.execute("DELETE FROM agent_credentials")
             if "assets" in tables: c.execute("UPDATE assets SET enabled=0,revision=revision+1")
+            if "siem_stream" in tables: c.execute("DELETE FROM siem_stream")
+            if "siem_queue" in tables: c.execute("UPDATE siem_queue SET state='held',reason='restore_quarantine'")
             if "soc_incidents" in tables: c.execute("UPDATE soc_incidents SET signal='unknown',revision=revision+1 WHERE workflow<>'resolved'")
         with db.tx(True) as c:
             if c.one("PRAGMA integrity_check")[0]!="ok" or c.all("PRAGMA foreign_key_check"): raise ValueError("integrity_failed")

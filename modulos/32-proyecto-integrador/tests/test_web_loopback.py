@@ -27,6 +27,8 @@ class WebTLS(unittest.TestCase):
         self.run_tls("agent")
     def test_soc_real_https(self):
         self.run_tls("soc")
+    def test_siem_real_https(self):
+        self.run_tls("siem")
     def run_tls(self,probe):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"lab"; setup(root); tls=Path(d)/"tls"; generate(tls)
@@ -44,6 +46,22 @@ class WebTLS(unittest.TestCase):
                     time.sleep(.05)
                 self.assertTrue(server.started)
                 ctx=ssl.create_default_context(cafile=str(tls/"ca.pem"))
+                if probe=="siem":
+                    from app.agent_client import run_once
+                    from app.siem_model import Batch,scenario
+                    agent_dir=Path(d)/"siem-agent";agent_dir.mkdir(mode=0o700)
+                    with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,headers={"Origin":url,"X-Lab32-Request":"1"}) as c:
+                        self.assertEqual(c.post("/ui/api/login",json={k:rec[k] for k in ("login","password")}).status_code,200)
+                        r=c.post("/ui/api/assets",json={"label":"siem-tls-fixture"});self.assertEqual(r.status_code,201);item=r.json()
+                        with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,follow_redirects=False) as agent:
+                            self.assertEqual(run_once(agent,item["agent_token"],agent_dir/"events.json",lambda seq,now:scenario(seq,now,"auth_burst"),model=Batch)["sequence"],1)
+                        self.assertEqual(c.get("/ui/api/siem/events").json()["events"],[])
+                        tick=c.post("/ui/api/siem/process",json={});self.assertEqual(tick.status_code,200);self.assertEqual(tick.json()["events"],4)
+                        records=c.get("/ui/api/siem/events?source=linux").json()["events"]
+                        self.assertEqual(len(records),1);self.assertEqual(records[0]["code"],"linux_auth_failure")
+                        self.assertEqual(c.get("/ui/api/siem/events/"+str(records[0]["event_no"])).json()["integrity"],"verified_local")
+                        self.assertEqual(len(c.get("/ui/api/soc").json()["cases"]),2)
+                    return
                 if probe=="soc":
                     from app.agent_client import run_once
                     from app.agent_collect import synthetic
@@ -125,7 +143,7 @@ class WebTLS(unittest.TestCase):
                     with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
                             headers={"Origin":url,"X-Lab32-Request":"1"}) as editor:
                         self.assertEqual(editor.post("/ui/api/login",json={"login":u["login"],"password":u["initial_password"]}).status_code,200)
-                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],5)
+                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],6)
                         self.assertEqual(c.put("/ui/api/users/"+u["id"],json={"expected_revision":1,"role":"reader","enabled":True}).status_code,200)
                         self.assertEqual(editor.get("/ui/api/me").status_code,401)
                     self.assertEqual(c.get("/ui/api/audit/check").json()["status"],"valid")

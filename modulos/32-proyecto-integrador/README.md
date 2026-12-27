@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 178 tests aprobados · 12 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 203 tests aprobados · 13 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.5
+
+[SIEM propio](runbooks/13-siem-v1.5.md): cola durable, emisor HTTPS con secuencia separada, 14 códigos normalizados sintéticos de seis fuentes, índice y búsqueda por tenant, cuatro reglas temporales integradas al SOC, referencias HMAC, exportación privada, retención y latencias operativas. SQLite esquema v6, migración offline; 203 pruebas. No lee logs del host ni instala worker; gate HOLD.
 
 ## Ampliación LAB32 v1.4
 
@@ -22,7 +26,7 @@
 
 ## Interfaz web LAB32
 
-[Guía de arranque y trece pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
+[Guía de arranque y catorce pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
 
 ## Empezar
 
@@ -172,6 +176,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 10 · Identidad MFA v1.2](runbooks/10-identidad-mfa-v1.2.md)
 - [Runbook 11 · Inventario y agentes v1.3](runbooks/11-activos-agentes-v1.3.md)
 - [Runbook 12 · Centro SOC v1.4](runbooks/12-soc-v1.4.md)
+- [Runbook 13 · SIEM propio v1.5](runbooks/13-siem-v1.5.md)
 
 ## Anexos y proyecto
 

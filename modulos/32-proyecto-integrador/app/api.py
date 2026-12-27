@@ -86,7 +86,7 @@ class Boundary:
             hdr=scope["headers"]
             if sum(len(k)+len(v) for k,v in hdr)>16384 or len(hdr)>80:
                 return await error(431,"header_limit")
-            body_limit=4096 if scope.get("path")=="/agent/v1/heartbeat" or scope.get("path","").startswith("/ui/api/soc") else MAX_BODY
+            body_limit=4096 if scope.get("path") in ("/agent/v1/heartbeat","/agent/v1/events") or scope.get("path","").startswith(("/ui/api/soc","/ui/api/siem")) else MAX_BODY
             lengths=[v for k,v in hdr if k==b"content-length"]
             enc=[v for k,v in hdr if k==b"content-encoding"]
             if enc and enc!=[b"identity"]: return await error(415,"encoding_unsupported")

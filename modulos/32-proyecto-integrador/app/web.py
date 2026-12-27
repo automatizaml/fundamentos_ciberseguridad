@@ -5,7 +5,7 @@ import tempfile
 import threading
 import time
 from pathlib import Path
-from fastapi import Request
+from fastapi import Request, Query as Param
 from pydantic import Field, StrictBool, StrictInt
 from typing import Literal
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -14,6 +14,8 @@ from .identity import Identity
 from .mfa import Mfa
 from .assets import Assets
 from .soc import Soc
+from .siem import Siem
+from .siem_model import Batch,Source,Code
 from .soc_rules import Rules
 from .telemetry import Telemetry
 from .service import Service, Rechazo, seed, deny
@@ -124,6 +126,7 @@ def include_web(api,s,web_origins=None):
     mfa=Mfa(s)
     inventory=Assets(s)
     soc=Soc(s)
+    siem=Siem(s)
     origins=ORIGINS if web_origins is None else frozenset(web_origins)
     def verify(r): csrf(r,origins)
     @api.get("/",include_in_schema=False)
@@ -236,6 +239,26 @@ def include_web(api,s,web_origins=None):
         if r.headers.getlist("cookie") or r.headers.getlist("origin") or len(headers)!=1 or not headers[0].startswith("Agent "):
             deny(401,"invalid_agent")
         return inventory.heartbeat(headers[0][6:],body)
+    @api.post("/agent/v1/events")
+    def ingest_events(body:Batch,r:Request):
+        headers=r.headers.getlist("authorization")
+        if r.headers.getlist("cookie") or r.headers.getlist("origin") or len(headers)!=1 or not headers[0].startswith("Agent "):
+            deny(401,"invalid_agent")
+        return siem.ingest(headers[0][6:],body)
+    @api.get("/ui/api/siem")
+    def siem_overview(r:Request): return siem.overview(token(r))
+    @api.get("/ui/api/siem/events")
+    def siem_search(r:Request,source:Source|None=None,code:Code|None=None,asset:str|None=None,
+                    hours:int=Param(default=24,ge=1,le=24),before:int=Param(default=9007199254740991,ge=1,le=9007199254740991),
+                    limit:int=Param(default=50,ge=1,le=100)):
+        return siem.search(token(r),source or "",code or "",obj_id(asset) if asset else "",hours,before,limit)
+    @api.get("/ui/api/siem/events/{no}")
+    def siem_detail(no:int,r:Request):
+        if not 1<=no<=9007199254740991:deny(404,"not_found")
+        return siem.detail(token(r),no)
+    @api.post("/ui/api/siem/process")
+    def siem_process(r:Request):
+        verify(r);return siem.tick(token(r))
     @api.get("/ui/api/soc")
     def soc_overview(r:Request): return soc.overview(token(r))
     @api.put("/ui/api/soc/rules")

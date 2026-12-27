@@ -8,7 +8,7 @@ BEGIN
   IF EXISTS(SELECT FROM pg_roles WHERE rolname=current_user AND (rolsuper OR rolbypassrls))
       OR pg_has_role(current_user,'lab32_owner','MEMBER')
       OR NOT pg_has_role(current_user,'lab32_app','MEMBER') THEN RAISE EXCEPTION 'role unsafe'; END IF;
-  IF coalesce((SELECT array_agg(version ORDER BY version) FROM schema_migrations),ARRAY[]::integer[]) NOT IN (ARRAY[1,2],ARRAY[1,2,3],ARRAY[1,2,3,4],ARRAY[1,2,3,4,5]) THEN RAISE EXCEPTION 'schema'; END IF;
+  IF coalesce((SELECT array_agg(version ORDER BY version) FROM schema_migrations),ARRAY[]::integer[]) NOT IN (ARRAY[1,2],ARRAY[1,2,3],ARRAY[1,2,3,4],ARRAY[1,2,3,4,5],ARRAY[1,2,3,4,5,6]) THEN RAISE EXCEPTION 'schema'; END IF;
   SELECT id INTO STRICT a FROM users WHERE login='lab-a-editor';
   SELECT id INTO STRICT b FROM users WHERE login='lab-b-editor';
   SELECT id INTO STRICT m FROM users WHERE login='lab-a-manager';

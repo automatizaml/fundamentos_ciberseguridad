@@ -2,7 +2,7 @@
 
 **Alcance:** laboratorio local de seguridad defensiva, exclusivamente con datos sintéticos o una VM Linux aislada propia y autorizada. No ejecutar contra hosts productivos, redes de terceros ni datos de clientes. El modo por defecto es sintético y no inspecciona el host. Gate de producción: HOLD.
 
-> Documento histórico v1.3. La migración vigente asciende a esquema 5: ver [runbook 12](12-soc-v1.4.md). El panel de inventario conserva las reglas fijas de esta versión.
+> Documento histórico v1.3. La migración vigente asciende a esquema 6: ver [runbook 13](13-siem-v1.5.md). El panel de inventario conserva las reglas fijas de esta versión.
 
 ## 1. Qué problema resuelve
 

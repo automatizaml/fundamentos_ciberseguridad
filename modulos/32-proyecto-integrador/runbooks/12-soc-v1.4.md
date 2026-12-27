@@ -2,6 +2,8 @@
 
 **Objetivo:** transformar mediciones autenticadas en casos de seguimiento, practicar investigación, decisión y retest con evidencias limitadas y reproducibles. Se conserva el SaaS documental, sus controles de identidad, el inventario y la comunicación HTTPS local de v1.3. No se conecta infraestructura de clientes. Gate HOLD; no es un SIEM, EDR, servicio gestionado ni SOC de producción.
 
+> Documento histórico v1.4. Migración vigente a esquema 6 en [runbook 13](13-siem-v1.5.md); los casos SOC también reciben cuatro reglas temporales SIEM.
+
 ## 1. Fundamentos: distinguir medición, hallazgo, alerta y caso
 
 Una observación es un valor y su contexto: por ejemplo, un agente de un servidor ficticio informó 97% de ocupación del volumen raíz a una hora determinada. El valor, por sí solo, no prueba una intrusión. Puede representar carga legítima, un problema de planificación, una medición errónea o una condición de seguridad a investigar.
