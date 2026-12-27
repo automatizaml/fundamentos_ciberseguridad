@@ -9,13 +9,14 @@ class Policy:
     session_limit: int = 5
     login_attempts: int = 8
     tenant_user_limit: int = 20
+    tenant_asset_limit: int = 20
     require_manager_mfa_for_identity_admin: bool = False
 
     def __post_init__(self):
         if type(self.require_manager_mfa_for_identity_admin) is not bool:
             raise ValueError("política MFA requiere booleano")
         bounds={"session_seconds":(300,1800),"session_limit":(1,5),
-                "login_attempts":(3,12),"tenant_user_limit":(3,60)}
+                "login_attempts":(3,12),"tenant_user_limit":(3,60),"tenant_asset_limit":(1,40)}
         for name,(lo,hi) in bounds.items():
             v=getattr(self,name)
             if type(v) is not int or not lo<=v<=hi:

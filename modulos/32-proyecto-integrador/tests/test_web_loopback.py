@@ -23,6 +23,8 @@ class WebTLS(unittest.TestCase):
         self.run_tls(True)
     def test_mfa_real_https(self):
         self.run_tls("mfa")
+    def test_agent_real_https(self):
+        self.run_tls("agent")
     def run_tls(self,probe):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"lab"; setup(root); tls=Path(d)/"tls"; generate(tls)
@@ -40,6 +42,19 @@ class WebTLS(unittest.TestCase):
                     time.sleep(.05)
                 self.assertTrue(server.started)
                 ctx=ssl.create_default_context(cafile=str(tls/"ca.pem"))
+                if probe=="agent":
+                    from app.agent_client import run_once
+                    agent_dir=Path(d)/"agent";agent_dir.mkdir(mode=0o700)
+                    with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,headers={"Origin":url,"X-Lab32-Request":"1"}) as c:
+                        self.assertEqual(c.post("/ui/api/login",json={k:rec[k] for k in ("login","password")}).status_code,200)
+                        r=c.post("/ui/api/assets",json={"label":"tls-fixture"});self.assertEqual(r.status_code,201)
+                        item=r.json()
+                        with httpx.Client(base_url=url,trust_env=False,timeout=5) as untrusted:
+                            with self.assertRaises(httpx.ConnectError): untrusted.get("/")
+                        with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,follow_redirects=False) as agent:
+                            self.assertEqual(run_once(agent,item["agent_token"],agent_dir/"state.json")["sequence"],1)
+                        self.assertEqual(c.get("/ui/api/assets/"+item["id"]).json()["asset"]["state"],"reported")
+                    return
                 if probe=="mfa":
                     import base64
                     from app.mfa import totp
@@ -92,7 +107,7 @@ class WebTLS(unittest.TestCase):
                     with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
                             headers={"Origin":url,"X-Lab32-Request":"1"}) as editor:
                         self.assertEqual(editor.post("/ui/api/login",json={"login":u["login"],"password":u["initial_password"]}).status_code,200)
-                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],3)
+                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],4)
                         self.assertEqual(c.put("/ui/api/users/"+u["id"],json={"expected_revision":1,"role":"reader","enabled":True}).status_code,200)
                         self.assertEqual(editor.get("/ui/api/me").status_code,401)
                     self.assertEqual(c.get("/ui/api/audit/check").json()["status"],"valid")

@@ -2,11 +2,15 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 141 tests aprobados · 10 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 157 tests aprobados · 11 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.3
+
+[Inventario y agentes Python](runbooks/11-activos-agentes-v1.3.md). Inventario por tenant, credencial de máquina revocable, heartbeat HTTPS, secuencia idempotente, retención y reglas de hallazgos; nueva pantalla Activos y agentes. El colector es sintético por defecto. Migración a esquema 4 offline; SQL PostgreSQL, proxy y prueba visual pendientes. No se conecta infraestructura productiva ni se habilitan órdenes remotas.
 
 ## Ampliación LAB32 v1.2
 
-[Identidad MFA, recuperación y migración v3](runbooks/10-identidad-mfa-v1.2.md). TOTP mediante biblioteca criptográfica, anti-replay persistente, alta y sustitución confirmadas, recuperación de un solo uso y revocación de sesiones. **Migrar v1/v2 offline, no reinicializar.** PostgreSQL, Docker, IdP/WebAuthn y prueba visual permanecen pendientes.
+[Identidad MFA, recuperación y migración v3](runbooks/10-identidad-mfa-v1.2.md). TOTP mediante biblioteca criptográfica, anti-replay persistente, alta y sustitución confirmadas, recuperación de un solo uso y revocación de sesiones. **Migrar las instalaciones existentes offline, no reinicializar.** PostgreSQL, Docker, IdP/WebAuthn y prueba visual permanecen pendientes.
 
 ## Ampliación LAB32 v1.1
 
@@ -14,7 +18,7 @@
 
 ## Interfaz web LAB32
 
-[Guía de arranque y once pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
+[Guía de arranque y doce pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
 
 ## Empezar
 
@@ -162,6 +166,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 08 · Interfaz web](runbooks/08-frontend.md)
 - [Runbook 09 · Ampliación v1.1](runbooks/09-ampliacion-v1.1.md)
 - [Runbook 10 · Identidad MFA v1.2](runbooks/10-identidad-mfa-v1.2.md)
+- [Runbook 11 · Inventario y agentes v1.3](runbooks/11-activos-agentes-v1.3.md)
 
 ## Anexos y proyecto
 

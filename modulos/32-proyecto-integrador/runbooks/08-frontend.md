@@ -98,3 +98,7 @@ Opcionales LAB32_CHROMIUM (ruta del binario), LAB32_PLAYWRIGHT (módulo instalad
 ## 6. Criterios pendientes para producción
 
 No publicar la aplicación en Internet. Además de todas las puertas del módulo 32: validar en navegadores reales, ejecutar controles de accesibilidad y seguridad de frontend, revisión independiente de autorización, gestión de sesiones/CSRF distribuida, límites de concurrencia, validación nativa RLS, IdP/MFA, gestión de claves centralizada, SBOM/CI, observabilidad real, pruebas de carga, backup operativo separado y revisión jurídica. Los archivos estáticos no convierten LAB32 en Firmatraza o Deepquery productivos.
+
+## Ampliación v1.3 · Activos y agentes
+
+La duodécima pantalla permite enrolar activos, emitir o rotar credenciales, deshabilitar, revisar el historial y hallazgos. Sólo gestores, datos sintéticos y transporte HTTPS local. Ver [runbook 11](11-activos-agentes-v1.3.md). La aceptación visual sigue pendiente.

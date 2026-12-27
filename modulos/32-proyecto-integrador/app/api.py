@@ -86,11 +86,12 @@ class Boundary:
             hdr=scope["headers"]
             if sum(len(k)+len(v) for k,v in hdr)>16384 or len(hdr)>80:
                 return await error(431,"header_limit")
+            body_limit=4096 if scope.get("path")=="/agent/v1/heartbeat" else MAX_BODY
             lengths=[v for k,v in hdr if k==b"content-length"]
             enc=[v for k,v in hdr if k==b"content-encoding"]
             if enc and enc!=[b"identity"]: return await error(415,"encoding_unsupported")
             if len(lengths)>1 or (lengths and not re.fullmatch(rb"[0-9]{1,9}",lengths[0])): return await error(400,"invalid_length")
-            if lengths and int(lengths[0])>MAX_BODY: return await error(413,"body_limit")
+            if lengths and int(lengths[0])>body_limit: return await error(413,"body_limit")
             if scope["method"] in ("POST","PUT","PATCH"):
                 ct=[v.split(b";",1)[0].strip().lower() for k,v in hdr if k==b"content-type"]
                 if ct!=[b"application/json"]: return await error(415,"json_required")
@@ -100,7 +101,7 @@ class Boundary:
                 if msg["type"]=="http.disconnect": return
                 if msg["type"]!="http.request": return await error(400,"bad_request")
                 chunk=msg.get("body",b"")
-                if len(data)+len(chunk)>MAX_BODY: return await error(413,"body_limit")
+                if len(data)+len(chunk)>body_limit: return await error(413,"body_limit")
                 data.extend(chunk)
                 if not msg.get("more_body",False): break
             if lengths and int(lengths[0])!=len(data): return await error(400,"invalid_length")

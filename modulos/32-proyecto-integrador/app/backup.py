@@ -75,6 +75,9 @@ def restore_candidate(archive,destination,ledger,keys):
             tables={r["name"] for r in c.all("SELECT name FROM sqlite_master WHERE type='table'")}
             for table in ("mfa_pending","mfa_recovery"):
                 if table in tables: c.execute("DELETE FROM "+table)
+            # Una copia anterior no debe reactivar credenciales de agentes revocadas.
+            if "agent_credentials" in tables: c.execute("DELETE FROM agent_credentials")
+            if "assets" in tables: c.execute("UPDATE assets SET enabled=0,revision=revision+1")
         with db.tx(True) as c:
             if c.one("PRAGMA integrity_check")[0]!="ok" or c.all("PRAGMA foreign_key_check"): raise ValueError("integrity_failed")
             for row in rows:

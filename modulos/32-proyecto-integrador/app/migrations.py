@@ -1,7 +1,7 @@
-"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3."""
+"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4."""
 from .db import Database
 
-EXPECTED=(1,2,3)
+EXPECTED=(1,2,3,4)
 BASE_TABLES={"tenants","users","sessions","attempts","docs","versions","intents",
              "audit","suppressions","system_state"}
 V2_TABLES=BASE_TABLES|{"schema_migrations"}
@@ -17,6 +17,22 @@ MFA_SQL=(
  PRIMARY KEY(tenant,uid,digest),FOREIGN KEY(tenant,uid) REFERENCES mfa_active(tenant,uid))""",
 )
 
+V3_TABLES=V2_TABLES|MFA_TABLES
+ASSET_TABLES={"assets","agent_credentials","agent_samples"}
+ASSET_SQL=(
+"""CREATE TABLE assets(tenant TEXT NOT NULL,id TEXT NOT NULL,label TEXT NOT NULL,
+ enabled INTEGER NOT NULL CHECK(enabled IN (0,1)),revision INTEGER NOT NULL CHECK(revision>=1),
+ created INTEGER NOT NULL,sample_index INTEGER NOT NULL DEFAULT 0 CHECK(sample_index>=0),
+ PRIMARY KEY(tenant,id), FOREIGN KEY(tenant) REFERENCES tenants(id))""",
+"""CREATE TABLE agent_credentials(token_hash TEXT PRIMARY KEY,tenant TEXT NOT NULL,asset TEXT NOT NULL,
+ generation TEXT NOT NULL,last_seq INTEGER NOT NULL DEFAULT 0,last_digest TEXT NOT NULL DEFAULT '',
+ last_received INTEGER NOT NULL DEFAULT 0,UNIQUE(tenant,asset),
+ FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id))""",
+"""CREATE TABLE agent_samples(tenant TEXT NOT NULL,asset TEXT NOT NULL,sample_no INTEGER NOT NULL,
+ generation TEXT NOT NULL,sequence INTEGER NOT NULL,received INTEGER NOT NULL,payload TEXT NOT NULL,
+ PRIMARY KEY(tenant,asset,sample_no),FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id))""",
+)
+
 def assert_schema(c):
     versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
     if versions!=EXPECTED: raise ValueError("versión de esquema incompatible; revisar migraciones")
@@ -24,6 +40,9 @@ def assert_schema(c):
     c.execute("SELECT last_step FROM mfa_active WHERE 1=0")
     c.execute("SELECT expires FROM mfa_pending WHERE 1=0")
     c.execute("SELECT digest FROM mfa_recovery WHERE 1=0")
+    c.execute("SELECT sample_index FROM assets WHERE 1=0")
+    c.execute("SELECT last_seq FROM agent_credentials WHERE 1=0")
+    c.execute("SELECT sample_no FROM agent_samples WHERE 1=0")
 
 def migrate_sqlite(path):
     db=Database(sqlite_path=path)
@@ -33,11 +52,12 @@ def migrate_sqlite(path):
             versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
             if versions==EXPECTED:
                 assert_schema(c)
-                return {"version":3,"changed":False}
-            if versions!=(1,2) or tables!=V2_TABLES:
+                return {"version":4,"changed":False}
+            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES)]:
                 raise ValueError("esquema previo desconocido")
             c.execute("SELECT revision FROM users WHERE 1=0")
         else:
+            versions=(1,)
             if tables!=BASE_TABLES: raise ValueError("esquema base desconocido")
             cols={r["name"] for r in c.all("PRAGMA table_info(users)")}
             if cols!={"id","tenant","login","password","role","enabled"}:
@@ -51,7 +71,10 @@ def migrate_sqlite(path):
             c.execute("INSERT INTO schema_migrations(version) VALUES(1),(2)")
         if c.all("PRAGMA foreign_key_check"):
             raise ValueError("referencias inválidas; reparar antes de migrar")
-        for sql in MFA_SQL: c.execute(sql)
-        c.execute("INSERT INTO schema_migrations(version) VALUES(3)")
+        if versions!=(1,2,3):
+            for sql in MFA_SQL: c.execute(sql)
+            c.execute("INSERT INTO schema_migrations(version) VALUES(3)")
+        for sql in ASSET_SQL: c.execute(sql)
+        c.execute("INSERT INTO schema_migrations(version) VALUES(4)")
         assert_schema(c)
-        return {"version":3,"changed":True}
+        return {"version":4,"changed":True}

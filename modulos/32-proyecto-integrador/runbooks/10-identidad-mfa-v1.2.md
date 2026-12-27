@@ -1,5 +1,7 @@
 # Runbook 10 · LAB32 v1.2 — autenticación multifactor TOTP, recuperación y política
 
+> Documento de versión histórica v1.2. Desde v1.3 la migración asciende a esquema 4; usar [runbook 11](11-activos-agentes-v1.3.md) para el procedimiento actual.
+
 ## 1. Propósito y alcance
 
 Este laboratorio permite entender y probar un segundo factor de posesión en un SaaS multitenant. Se mantiene SQLite y el servidor FastAPI de aula. TOTP se verifica mediante HOTP de la biblioteca cryptography ya instalada (sin implementar manualmente la operación criptográfica ni contratar un servicio externo). Todo usuario y credencial es sintético. No usar cuentas del trabajo, teléfono corporativo, sistemas efectivos ni secretos reales. No desplegar en Internet. La aplicación **no es un proveedor de identidad de producción** ni se afirma certificación, resistencia al phishing o cumplimiento de un nivel NIST.

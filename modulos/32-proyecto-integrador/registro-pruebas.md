@@ -44,3 +44,12 @@ Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).
 - Regresión: 141 pruebas aprobadas (121 anteriores + 20 de v1.2). 19 en test_mfa.py: 18 vectores RFC 6238 en un test, ventana/anti-replay, AAD, alta, confirmación/revocación, sustitución, recuperación/renovación, carreras, CSRF, política gestora, límites, migración v2->v3, cuarentena. Prueba adicional web MFA sobre HTTPS real con CA verificada.
 - Nuevo smoke visual smoke_mfa.cjs y SQL 05/06 preparados; sintaxis JS/Python revisada. Chromium, PostgreSQL/psycopg, Docker e IdP/WebAuthn no disponibles para aceptación nativa. No se introduce proveedor de identidad de producción ni se afirma resistencia al phishing.
 - Revisión y gate HOLD. Sólo datos sintéticos, no se conectó infraestructura de terceros ni sistemas productivos. Ver [runbook 10](runbooks/10-identidad-mfa-v1.2.md).
+
+## Ampliación v1.3 (27-12-2026)
+
+- Regresión completa: **157 pruebas aprobadas** (141 de v1.2 + 16 nuevas); 54,240 segundos en el entorno editorial, sin fuentes externas.
+- test_assets.py: 11 contratos ASGI/SQLite: aislamiento, rol, secreto, Origin, separación de credencial, contrato y tamaño, secuencia, replay, límite temporal, rotación, baja, cuota, concurrencia, retención, stale, hallazgos, cuarentena, migración y política MFA.
+- test_agent.py: 4 pruebas unitarias de parsers sobre fixtures y sender, incluyendo pérdida de respuesta, reenvío canónico, persistencia privada, error/ACK inválido, corrupción y cambio de generación.
+- test_web_loopback.py: una prueba adicional con Uvicorn real, CA propia, rechazo de CA no confiable, enrolamiento por cookie y reporte autenticado del agente Python sobre HTTPS real, detalle web recibido. No ejecuta JavaScript.
+- Node --check y compileall aprobados. SQL 07/08, proxy Nginx, PostgreSQL real, Docker/Compose y aceptación visual no ejecutados. El modo de recolección real Linux no se ejecutó sobre el host editorial; parsers y sender se probaron usando únicamente fixtures y loopback.
+- [Runbook 11](runbooks/11-activos-agentes-v1.3.md). Gate HOLD. No se conectaron VPS, máquinas productivas ni servicios externos.

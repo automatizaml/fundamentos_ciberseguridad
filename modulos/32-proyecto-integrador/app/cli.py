@@ -32,7 +32,7 @@ def main():
     sub=p.add_subparsers(dest="command",required=True)
     setup_p=sub.add_parser("init"); setup_p.add_argument("--dsn-file")
     sub.add_parser("audit")
-    sub.add_parser("migrate",help="migrar SQLite de aula v1/v2 a v3 con servidor detenido")
+    sub.add_parser("migrate",help="migrar SQLite de aula v1/v2/v3 a v4 con servidor detenido")
     b=sub.add_parser("backup"); b.add_argument("name")
     l=sub.add_parser("ledger"); l.add_argument("name")
     r=sub.add_parser("restore"); r.add_argument("archive");r.add_argument("ledger");r.add_argument("candidate")

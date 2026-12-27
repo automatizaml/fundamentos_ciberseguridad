@@ -12,6 +12,8 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from .api import Login, Create, Update, Intent, Query, Strict, obj_id
 from .identity import Identity
 from .mfa import Mfa
+from .assets import Assets
+from .telemetry import Telemetry
 from .service import Service, Rechazo, seed, deny
 from .crypto import new_keyring, mac
 from .db import Database, init_sqlite
@@ -96,9 +98,15 @@ class MfaRotate(Strict):
     password:str=Field(min_length=1,max_length=128)
     factor:str=Field(pattern=r"^[0-9]{6}$")
 
+class AssetCreate(Strict):
+    label:str=Field(min_length=1,max_length=60)
+class AssetRevision(Strict):
+    expected_revision:StrictInt=Field(ge=1,le=2_000_000_000)
+
 def include_web(api,s,web_origins=None):
     identity=Identity(s)
     mfa=Mfa(s)
+    inventory=Assets(s)
     origins=ORIGINS if web_origins is None else frozenset(web_origins)
     def verify(r): csrf(r,origins)
     @api.get("/",include_in_schema=False)
@@ -192,6 +200,25 @@ def include_web(api,s,web_origins=None):
     @api.post("/ui/api/mfa/rotate")
     def mfa_rotate(body:MfaRotate,r:Request):
         verify(r); return finish_mfa(mfa.rotate(token(r),body.password,body.factor))
+    @api.get("/ui/api/assets")
+    def list_assets(r:Request): return inventory.listing(token(r))
+    @api.post("/ui/api/assets",status_code=201)
+    def create_asset(body:AssetCreate,r:Request):
+        verify(r); return inventory.create(token(r),body.label)
+    @api.get("/ui/api/assets/{aid}")
+    def asset_detail(aid:str,r:Request): return inventory.detail(token(r),obj_id(aid))
+    @api.post("/ui/api/assets/{aid}/rotate")
+    def rotate_agent(aid:str,body:AssetRevision,r:Request):
+        verify(r); return inventory.change(token(r),obj_id(aid),body.expected_revision,True)
+    @api.post("/ui/api/assets/{aid}/disable")
+    def disable_agent(aid:str,body:AssetRevision,r:Request):
+        verify(r); return inventory.change(token(r),obj_id(aid),body.expected_revision,False)
+    @api.post("/agent/v1/heartbeat")
+    def heartbeat(body:Telemetry,r:Request):
+        headers=r.headers.getlist("authorization")
+        if r.headers.getlist("cookie") or r.headers.getlist("origin") or len(headers)!=1 or not headers[0].startswith("Agent "):
+            deny(401,"invalid_agent")
+        return inventory.heartbeat(headers[0][6:],body)
     @api.get("/ui/api/settings")
     def settings(r:Request): return identity.settings(token(r))
     @api.post("/ui/api/sessions/revoke-others")
