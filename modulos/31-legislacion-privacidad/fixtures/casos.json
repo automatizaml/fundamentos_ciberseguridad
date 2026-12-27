@@ -1,0 +1,2463 @@
+{
+  "L01-calendario": {
+    "funcion": "calendario",
+    "descripcion": "Selecciona frontera temporal general; no sustituye consulta de versiones.",
+    "casos": [
+      {
+        "argumentos": [
+          "2026-12-26"
+        ],
+        "esperado": "RÉGIMEN_ACTUAL"
+      },
+      {
+        "argumentos": [
+          "2027-10-14"
+        ],
+        "esperado": "RÉGIMEN_ACTUAL"
+      },
+      {
+        "argumentos": [
+          "2027-10-15"
+        ],
+        "esperado": "REFORMA_PREVISTA"
+      },
+      {
+        "argumentos": [
+          "2028-01-01"
+        ],
+        "esperado": "REFORMA_PREVISTA"
+      }
+    ]
+  },
+  "L02-aplicabilidad": {
+    "funcion": "aplicabilidad",
+    "descripcion": "Separa indicios positivos, negativos documentados e incertidumbre.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "privacidad": true
+          }
+        ],
+        "esperado": {
+          "privacidad": "CANDIDATA"
+        }
+      },
+      {
+        "argumentos": [
+          {
+            "anci": null
+          }
+        ],
+        "esperado": {
+          "anci": "REVISAR"
+        }
+      },
+      {
+        "argumentos": [
+          {
+            "laboral": false
+          }
+        ],
+        "esperado": {
+          "laboral": "NO_INDICIO_DOCUMENTADO"
+        }
+      },
+      {
+        "argumentos": [
+          {
+            "privacidad": true,
+            "anci": null
+          }
+        ],
+        "esperado": {
+          "privacidad": "CANDIDATA",
+          "anci": "REVISAR"
+        }
+      }
+    ]
+  },
+  "L03-clasificacion": {
+    "funcion": "clasificacion",
+    "descripcion": "Clasifica campos conocidos del catálogo de fixture, no registros reales.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            "correo"
+          ]
+        ],
+        "esperado": {
+          "correo": "PERSONAL"
+        }
+      },
+      {
+        "argumentos": [
+          [
+            "salud"
+          ]
+        ],
+        "esperado": {
+          "salud": "SENSIBLE"
+        }
+      },
+      {
+        "argumentos": [
+          [
+            "biometria"
+          ]
+        ],
+        "esperado": {
+          "biometria": "ESPECIAL_REVISAR"
+        }
+      },
+      {
+        "argumentos": [
+          [
+            "nuevo"
+          ]
+        ],
+        "esperado": {
+          "nuevo": "REVISAR"
+        }
+      }
+    ]
+  },
+  "L04-roles": {
+    "funcion": "roles",
+    "descripcion": "Comprueba finalidad documentada de encargado.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            "entrega"
+          ],
+          "entrega",
+          "encargado"
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          [
+            "entrega"
+          ],
+          "marketing",
+          "encargado"
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          [],
+          "entrega",
+          "encargado"
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          [
+            "entrega"
+          ],
+          "entrega",
+          "desconocido"
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L05-licitud": {
+    "funcion": "licitud",
+    "descripcion": "Prueba suficiencia documental mínima y diferencia temporal; no valida legalidad.",
+    "casos": [
+      {
+        "argumentos": [
+          "2026-12-26",
+          "ley",
+          "artículo revisado",
+          "finalidad sintética",
+          false,
+          false
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "2026-12-26",
+          "interes_legitimo",
+          "art",
+          "just",
+          false,
+          true
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "2027-10-15",
+          "contrato",
+          "art",
+          "just",
+          false,
+          true
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "2027-10-15",
+          "consentimiento",
+          "art",
+          "just",
+          true,
+          false
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "2026-12-26",
+          "ley",
+          "",
+          "just",
+          false,
+          true
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L06-consentimiento": {
+    "funcion": "consentimiento",
+    "descripcion": "Ledger de grants y revokes; no extrapola finalidad, tenant o versión.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            {
+              "tenant": "A",
+              "finalidad": "entrega",
+              "version": "v1",
+              "accion": "grant"
+            }
+          ],
+          "A",
+          "entrega",
+          "v1"
+        ],
+        "esperado": true
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "tenant": "A",
+              "finalidad": "entrega",
+              "version": "v1",
+              "accion": "grant"
+            },
+            {
+              "tenant": "A",
+              "finalidad": "entrega",
+              "version": "v1",
+              "accion": "revoke"
+            }
+          ],
+          "A",
+          "entrega",
+          "v1"
+        ],
+        "esperado": false
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "tenant": "A",
+              "finalidad": "entrega",
+              "version": "v1",
+              "accion": "grant"
+            }
+          ],
+          "B",
+          "entrega",
+          "v1"
+        ],
+        "esperado": false
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "tenant": "A",
+              "finalidad": "entrega",
+              "version": "v1",
+              "accion": "grant"
+            }
+          ],
+          "A",
+          "entrega",
+          "v2"
+        ],
+        "esperado": false
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "tenant": "A",
+              "finalidad": "entrega",
+              "version": "v1",
+              "accion": "grant"
+            }
+          ],
+          "A",
+          "marketing",
+          "v1"
+        ],
+        "esperado": false
+      }
+    ]
+  },
+  "L07-minimizacion": {
+    "funcion": "minimizacion",
+    "descripcion": "Política de lista permitida por finalidad.",
+    "casos": [
+      {
+        "argumentos": [
+          "entrega",
+          [
+            "documento",
+            "destino"
+          ]
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "entrega",
+          [
+            "documento",
+            "salud"
+          ]
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "marketing",
+          []
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "estado",
+          [
+            "destino"
+          ]
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L08-derechos-plazos": {
+    "funcion": "derechos_plazos",
+    "descripcion": "Compara objetivo interno actual y fechas de referencia futuras.",
+    "casos": [
+      {
+        "argumentos": [
+          "2026-12-26"
+        ],
+        "esperado": {
+          "regimen": "actual",
+          "objetivo_interno": "2026-12-27",
+          "regla": "ART16_REVISAR_DOS_HABILES_SIN_PRONUNCIAMIENTO"
+        }
+      },
+      {
+        "argumentos": [
+          "2027-10-14"
+        ],
+        "esperado": {
+          "regimen": "actual",
+          "objetivo_interno": "2027-10-15",
+          "regla": "ART16_REVISAR_DOS_HABILES_SIN_PRONUNCIAMIENTO"
+        }
+      },
+      {
+        "argumentos": [
+          "2027-10-15"
+        ],
+        "esperado": {
+          "regimen": "futuro",
+          "fecha_referencia": "2027-11-14",
+          "regla": "PRONUNCIAMIENTO"
+        }
+      },
+      {
+        "argumentos": [
+          "2027-10-15",
+          true
+        ],
+        "esperado": {
+          "regimen": "futuro",
+          "fecha_referencia": "2027-12-14",
+          "regla": "PRORROGA_REQUIERE_JUSTIFICACION"
+        }
+      }
+    ]
+  },
+  "L09-exportacion": {
+    "funcion": "exportacion",
+    "descripcion": "Consulta SQLite con campos controlados y filtro tenant/sujeto.",
+    "casos": [
+      {
+        "argumentos": [
+          "A",
+          "S1",
+          true,
+          [
+            "id"
+          ]
+        ],
+        "esperado": [
+          {
+            "id": "D-A"
+          }
+        ]
+      },
+      {
+        "argumentos": [
+          "B",
+          "S1",
+          true,
+          [
+            "id"
+          ]
+        ],
+        "esperado": [
+          {
+            "id": "D-B"
+          }
+        ]
+      },
+      {
+        "argumentos": [
+          "A",
+          "S1",
+          false,
+          [
+            "id"
+          ]
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "A",
+          "S1",
+          true,
+          [
+            "privado"
+          ]
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "A",
+          "S9",
+          true,
+          [
+            "id"
+          ]
+        ],
+        "esperado": []
+      }
+    ]
+  },
+  "L10-workflow": {
+    "funcion": "workflow",
+    "descripcion": "Transiciones explícitas, responsable y evidencia de cierre.",
+    "casos": [
+      {
+        "argumentos": [
+          "recibida",
+          "verificacion",
+          "ROL-1",
+          false
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "recibida",
+          "cerrada",
+          "ROL-1",
+          true
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "respuesta",
+          "cerrada",
+          "ROL-1",
+          false
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "respuesta",
+          "cerrada",
+          "ROL-1",
+          true
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "analisis",
+          "respuesta",
+          "",
+          true
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L11-retencion": {
+    "funcion": "retencion",
+    "descripcion": "Política ficticia de retención y bloqueo; no calcula plazos normativos.",
+    "casos": [
+      {
+        "argumentos": [
+          "2026-12-26",
+          "2026-12-25",
+          false,
+          "politica",
+          true
+        ],
+        "esperado": "ELIMINAR_CANDIDATO"
+      },
+      {
+        "argumentos": [
+          "2026-12-26",
+          "2027-01-01",
+          false,
+          "politica",
+          true
+        ],
+        "esperado": "CONSERVAR"
+      },
+      {
+        "argumentos": [
+          "2026-12-26",
+          "2026-01-01",
+          true,
+          "politica",
+          true
+        ],
+        "esperado": "CONSERVAR_RESTRINGIDO"
+      },
+      {
+        "argumentos": [
+          "2026-12-26",
+          "2026-01-01",
+          null,
+          "politica",
+          true
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "2026-12-26",
+          "2026-01-01",
+          false,
+          "",
+          true
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L12-restore-privacidad": {
+    "funcion": "restore_privacidad",
+    "descripcion": "Usa backup SQLite real en memoria y reconciliación por tenant/id.",
+    "casos": [
+      {
+        "argumentos": [
+          []
+        ],
+        "esperado": {
+          "antes": 3,
+          "despues": [
+            [
+              "A",
+              "D1"
+            ],
+            [
+              "A",
+              "D2"
+            ],
+            [
+              "B",
+              "D1"
+            ]
+          ]
+        }
+      },
+      {
+        "argumentos": [
+          [
+            [
+              "A",
+              "D1"
+            ]
+          ]
+        ],
+        "esperado": {
+          "antes": 3,
+          "despues": [
+            [
+              "A",
+              "D2"
+            ],
+            [
+              "B",
+              "D1"
+            ]
+          ]
+        }
+      },
+      {
+        "argumentos": [
+          [
+            [
+              "B",
+              "D1"
+            ]
+          ]
+        ],
+        "esperado": {
+          "antes": 3,
+          "despues": [
+            [
+              "A",
+              "D1"
+            ],
+            [
+              "A",
+              "D2"
+            ]
+          ]
+        }
+      },
+      {
+        "argumentos": [
+          [
+            [
+              "A",
+              "D1"
+            ],
+            [
+              "A",
+              "D1"
+            ]
+          ]
+        ],
+        "esperado": {
+          "antes": 3,
+          "despues": [
+            [
+              "A",
+              "D2"
+            ],
+            [
+              "B",
+              "D1"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "L13-impacto": {
+    "funcion": "impacto",
+    "descripcion": "Disparadores triestado de evaluación de impacto.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "masivo": true
+          }
+        ],
+        "esperado": "EIPD_CANDIDATA"
+      },
+      {
+        "argumentos": [
+          {
+            "sensible": null
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          {
+            "masivo": false
+          }
+        ],
+        "esperado": "SIN_DISPARADOR_DOCUMENTADO_REVISAR"
+      },
+      {
+        "argumentos": [
+          {}
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L14-privacidad-defecto": {
+    "funcion": "privacidad_defecto",
+    "descripcion": "Examina configuración cerrada; cambios desconocidos impiden pasar.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "compartir": false,
+            "telemetria_extra": false,
+            "exportacion": false,
+            "rol_minimo": true
+          }
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          {
+            "compartir": true,
+            "telemetria_extra": false,
+            "exportacion": false,
+            "rol_minimo": true
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          {
+            "compartir": false,
+            "telemetria_extra": false,
+            "exportacion": false,
+            "rol_minimo": false
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          {
+            "compartir": false,
+            "telemetria_extra": false,
+            "exportacion": false,
+            "rol_minimo": true,
+            "nueva": false
+          }
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L15-acceso": {
+    "funcion": "acceso",
+    "descripcion": "Autoriza objeto por tenant y rol mediante SQL parametrizado en memoria.",
+    "casos": [
+      {
+        "argumentos": [
+          "A",
+          "DOC-A",
+          "lector"
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "A",
+          "DOC-B",
+          "lector"
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "B",
+          "DOC-B",
+          "gestor"
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "B",
+          "DOC-B",
+          "soporte"
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "",
+          "DOC-A",
+          "lector"
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L16-seudonimos": {
+    "funcion": "seudonimo",
+    "descripcion": "HMAC estándar con llave pública de aula, separación por tenant; no anonimización.",
+    "casos": [
+      {
+        "argumentos": [
+          "A",
+          "S1",
+          "LAB"
+        ],
+        "esperado": "78f45fdabd58fb8738da9b1f871866ee9d20ca65b451aea589b10941e2342acd"
+      },
+      {
+        "argumentos": [
+          "B",
+          "S1",
+          "LAB"
+        ],
+        "esperado": "d179286a741abc4fc00420da05cb2cfe1fad506f7a1e4121ef04dfb37742de15"
+      },
+      {
+        "argumentos": [
+          "A",
+          "S1",
+          "LAB2"
+        ],
+        "esperado": "52b15f2c1708e53d55ca377690dbd059180f5a94c588e36ff1a4c6ee2062aa17"
+      },
+      {
+        "argumentos": [
+          "A",
+          "S1",
+          ""
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L17-logs": {
+    "funcion": "logs",
+    "descripcion": "Lista cerrada de campos y valores sintéticos.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "tipo": "firma",
+            "resultado": "ok",
+            "correlacion": "LAB-1",
+            "otp": "FICTICIO"
+          }
+        ],
+        "esperado": {
+          "tipo": "firma",
+          "resultado": "ok",
+          "correlacion": "LAB-1"
+        }
+      },
+      {
+        "argumentos": [
+          {
+            "tipo": "firma",
+            "payload": {
+              "secreto": "FIC"
+            }
+          }
+        ],
+        "esperado": {
+          "tipo": "firma"
+        }
+      },
+      {
+        "argumentos": [
+          {
+            "resultado": "texto libre"
+          }
+        ],
+        "esperado": {}
+      },
+      {
+        "argumentos": [
+          {
+            "correlacion": "LAB-no-numero"
+          }
+        ],
+        "esperado": {}
+      }
+    ]
+  },
+  "L18-agregacion": {
+    "funcion": "agregacion",
+    "descripcion": "Suprime grupos menores al umbral; no acredita anonimización.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            [
+              "A",
+              10
+            ],
+            [
+              "A",
+              20
+            ],
+            [
+              "B",
+              90
+            ]
+          ],
+          2
+        ],
+        "esperado": {
+          "A": {
+            "n": 2,
+            "media": 15
+          },
+          "B": {
+            "suprimido": true
+          }
+        }
+      },
+      {
+        "argumentos": [
+          [
+            [
+              "A",
+              10
+            ]
+          ],
+          2
+        ],
+        "esperado": {
+          "A": {
+            "suprimido": true
+          }
+        }
+      },
+      {
+        "argumentos": [
+          [
+            [
+              "A",
+              10
+            ],
+            [
+              "A",
+              20
+            ],
+            [
+              "A",
+              30
+            ]
+          ],
+          3
+        ],
+        "esperado": {
+          "A": {
+            "n": 3,
+            "media": 20
+          }
+        }
+      },
+      {
+        "argumentos": [
+          [],
+          3
+        ],
+        "esperado": {}
+      }
+    ]
+  },
+  "L19-contrato": {
+    "funcion": "contrato",
+    "descripcion": "Encuentra campos mínimos faltantes, no interpreta cláusulas.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "finalidad": "revisado fixture",
+            "instrucciones": "revisado fixture",
+            "duracion": "revisado fixture",
+            "seguridad": "revisado fixture",
+            "subencargados": "revisado fixture",
+            "derechos": "revisado fixture",
+            "incidentes": "revisado fixture",
+            "salida": "revisado fixture",
+            "evidencia": "revisado fixture"
+          }
+        ],
+        "esperado": []
+      },
+      {
+        "argumentos": [
+          {
+            "finalidad": "revisado fixture",
+            "instrucciones": "revisado fixture",
+            "duracion": "revisado fixture",
+            "seguridad": "revisado fixture",
+            "subencargados": "revisado fixture",
+            "derechos": "revisado fixture",
+            "incidentes": "revisado fixture",
+            "salida": "",
+            "evidencia": "revisado fixture"
+          }
+        ],
+        "esperado": [
+          "salida"
+        ]
+      },
+      {
+        "argumentos": [
+          {
+            "finalidad": "revisado fixture",
+            "instrucciones": "revisado fixture",
+            "duracion": "revisado fixture",
+            "seguridad": "revisado fixture",
+            "subencargados": "revisado fixture",
+            "derechos": "revisado fixture",
+            "incidentes": null,
+            "salida": "revisado fixture",
+            "evidencia": "revisado fixture"
+          }
+        ],
+        "esperado": [
+          "incidentes"
+        ]
+      },
+      {
+        "argumentos": [
+          {}
+        ],
+        "esperado": [
+          "derechos",
+          "duracion",
+          "evidencia",
+          "finalidad",
+          "incidentes",
+          "instrucciones",
+          "salida",
+          "seguridad",
+          "subencargados"
+        ]
+      }
+    ]
+  },
+  "L20-transferencia": {
+    "funcion": "transferencia",
+    "descripcion": "Exige inventario de destinos y revisión, no determina mecanismo válido.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            {
+              "pais": "PAIS-FICTICIO",
+              "rol": "encargado",
+              "mecanismo_revisado": true
+            }
+          ]
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "pais": "",
+              "rol": "encargado",
+              "mecanismo_revisado": true
+            }
+          ]
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "pais": "PAIS-FICTICIO",
+              "rol": "encargado",
+              "mecanismo_revisado": false
+            }
+          ]
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          []
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L21-brecha": {
+    "funcion": "brecha",
+    "descripcion": "Identifica ruta futura candidata y casos actuales o desconocidos.",
+    "casos": [
+      {
+        "argumentos": [
+          "2026-12-26",
+          true,
+          [
+            "sensible"
+          ]
+        ],
+        "esperado": "REVISAR_REGIMEN_ACTUAL_Y_SECTOR"
+      },
+      {
+        "argumentos": [
+          "2027-10-15",
+          true,
+          [
+            "sensible"
+          ]
+        ],
+        "esperado": "AGENCIA_Y_AFECTADOS_REVISAR"
+      },
+      {
+        "argumentos": [
+          "2027-10-15",
+          true,
+          [
+            "general"
+          ]
+        ],
+        "esperado": "AGENCIA_REVISAR"
+      },
+      {
+        "argumentos": [
+          "2027-10-15",
+          null,
+          []
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "2027-10-15",
+          false,
+          []
+        ],
+        "esperado": "DOCUMENTAR_REVISIÓN"
+      }
+    ]
+  },
+  "L22-anci-alcance": {
+    "funcion": "anci_alcance",
+    "descripcion": "Distingue alcance documentado, calificación y revisión pendiente.",
+    "casos": [
+      {
+        "argumentos": [
+          true,
+          true
+        ],
+        "esperado": "ESENCIAL_OIV_DOCUMENTADO"
+      },
+      {
+        "argumentos": [
+          true,
+          false
+        ],
+        "esperado": "ESENCIAL_NO_OIV_DOCUMENTADO"
+      },
+      {
+        "argumentos": [
+          false,
+          false
+        ],
+        "esperado": "EXCLUSION_DOCUMENTADA_REVISAR"
+      },
+      {
+        "argumentos": [
+          null,
+          false
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          false,
+          true
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L23-significancia": {
+    "funcion": "significancia",
+    "descripcion": "Evalúa indicios sin inventar umbral absoluto.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "continuidad": true,
+            "datos": null
+          }
+        ],
+        "esperado": "SIGNIFICATIVO_CANDIDATO"
+      },
+      {
+        "argumentos": [
+          {
+            "datos": null
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          {
+            "continuidad": false,
+            "datos": false
+          }
+        ],
+        "esperado": "SIN_INDICIO_DOCUMENTADO_REVISAR"
+      },
+      {
+        "argumentos": [
+          {}
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L24-relojes": {
+    "funcion": "relojes",
+    "descripcion": "Horas transcurridas UTC y fechas locales de referencia; revisión jurídica de cómputo.",
+    "casos": [
+      {
+        "argumentos": [
+          "2026-12-26T10:00:00-03:00",
+          "2026-12-26T11:00:00-03:00",
+          false,
+          true
+        ],
+        "esperado": {
+          "alerta_limite": "2026-12-26T13:00:00-03:00",
+          "actualizacion_limite": "2026-12-29T10:00:00-03:00",
+          "alerta_tardia": false,
+          "fecha_final_referencia": "2027-01-10",
+          "fecha_plan_oiv_referencia": null,
+          "fecha_final_tras_gestion_referencia": null
+        }
+      },
+      {
+        "argumentos": [
+          "2026-12-26T10:00:00-03:00",
+          "2026-12-26T11:00:00-03:00",
+          true,
+          true
+        ],
+        "esperado": {
+          "alerta_limite": "2026-12-26T13:00:00-03:00",
+          "actualizacion_limite": "2026-12-27T10:00:00-03:00",
+          "alerta_tardia": false,
+          "fecha_final_referencia": "2027-01-10",
+          "fecha_plan_oiv_referencia": "2027-01-02",
+          "fecha_final_tras_gestion_referencia": null
+        }
+      },
+      {
+        "argumentos": [
+          "2026-12-26T10:00:00-03:00",
+          "2026-12-26T15:00:00-03:00",
+          false,
+          true
+        ],
+        "esperado": {
+          "alerta_limite": "2026-12-26T13:00:00-03:00",
+          "actualizacion_limite": "2026-12-29T10:00:00-03:00",
+          "alerta_tardia": true,
+          "fecha_final_referencia": "2027-01-10",
+          "fecha_plan_oiv_referencia": null,
+          "fecha_final_tras_gestion_referencia": null
+        }
+      },
+      {
+        "argumentos": [
+          "2026-12-26T10:00:00-03:00",
+          null,
+          true,
+          null
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "2026-12-26T10:00:00-03:00",
+          "2026-12-26T09:00:00-03:00",
+          false,
+          true
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L25-rutas": {
+    "funcion": "rutas",
+    "descripcion": "Propone rutas paralelas sin envío o dictamen legal.",
+    "casos": [
+      {
+        "argumentos": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "esperado": [
+          "CSIRT_REVISAR",
+          "PRIVACIDAD_REVISAR_VERSION",
+          "CLIENTE_REVISAR"
+        ]
+      },
+      {
+        "argumentos": [
+          null,
+          true,
+          null,
+          null
+        ],
+        "esperado": [
+          "ANCI_PENDIENTE",
+          "PRIVACIDAD_PENDIENTE",
+          "CONTRATO_PENDIENTE"
+        ]
+      },
+      {
+        "argumentos": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "esperado": [
+          "PRIVACIDAD_REVISAR_VERSION"
+        ]
+      },
+      {
+        "argumentos": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "esperado": []
+      }
+    ]
+  },
+  "L26-alcance": {
+    "funcion": "alcance",
+    "descripcion": "Comprueba alcance, acción y ventana en permiso ficticio.",
+    "casos": [
+      {
+        "argumentos": [
+          "LAB",
+          "revisar",
+          "2026-12-26",
+          {
+            "vigente": true,
+            "dueno": "ROL",
+            "activos": [
+              "LAB"
+            ],
+            "acciones": [
+              "revisar"
+            ],
+            "inicio": "2026-12-25",
+            "fin": "2026-12-27"
+          }
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "otro",
+          "revisar",
+          "2026-12-26",
+          {
+            "vigente": true,
+            "dueno": "ROL",
+            "activos": [
+              "LAB"
+            ],
+            "acciones": [
+              "revisar"
+            ],
+            "inicio": "2026-12-25",
+            "fin": "2026-12-27"
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "LAB",
+          "cambio",
+          "2026-12-26",
+          {
+            "vigente": true,
+            "dueno": "ROL",
+            "activos": [
+              "LAB"
+            ],
+            "acciones": [
+              "revisar"
+            ],
+            "inicio": "2026-12-25",
+            "fin": "2026-12-27"
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "LAB",
+          "revisar",
+          "2026-12-28",
+          {
+            "vigente": true,
+            "dueno": "ROL",
+            "activos": [
+              "LAB"
+            ],
+            "acciones": [
+              "revisar"
+            ],
+            "inicio": "2026-12-25",
+            "fin": "2026-12-27"
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "LAB",
+          "revisar",
+          "2026-12-26",
+          {
+            "vigente": false,
+            "dueno": "ROL",
+            "activos": [
+              "LAB"
+            ],
+            "acciones": [
+              "revisar"
+            ],
+            "inicio": "2026-12-25",
+            "fin": "2026-12-27"
+          }
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L27-custodia": {
+    "funcion": "custodia",
+    "descripcion": "Compara cadena de hashes y ancla de referencia; no prueba identidad ni tiempo.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            {
+              "tipo": "captura",
+              "id": "LAB-1"
+            },
+            {
+              "tipo": "entrega",
+              "id": "LAB-1"
+            }
+          ],
+          [
+            {
+              "n": 0,
+              "previo": "0000000000000000000000000000000000000000000000000000000000000000",
+              "evento": {
+                "tipo": "captura",
+                "id": "LAB-1"
+              },
+              "hash": "6fd49cb07f339343a733057096eb46048bfad7feffa432d33d07c458aced3c92"
+            },
+            {
+              "n": 1,
+              "previo": "6fd49cb07f339343a733057096eb46048bfad7feffa432d33d07c458aced3c92",
+              "evento": {
+                "tipo": "entrega",
+                "id": "LAB-1"
+              },
+              "hash": "5575a587a65e1c429daea0a3279766652573da9128bc23f37c2a6205d8b0e68e"
+            }
+          ],
+          "5575a587a65e1c429daea0a3279766652573da9128bc23f37c2a6205d8b0e68e"
+        ],
+        "esperado": true
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "tipo": "captura",
+              "id": "LAB-1"
+            },
+            {
+              "tipo": "entrega",
+              "id": "LAB-1"
+            }
+          ],
+          [
+            {
+              "n": 0,
+              "previo": "0000000000000000000000000000000000000000000000000000000000000000",
+              "evento": {
+                "tipo": "captura",
+                "id": "LAB-1"
+              },
+              "hash": "6fd49cb07f339343a733057096eb46048bfad7feffa432d33d07c458aced3c92"
+            }
+          ],
+          "5575a587a65e1c429daea0a3279766652573da9128bc23f37c2a6205d8b0e68e"
+        ],
+        "esperado": false
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "tipo": "cambio"
+            }
+          ],
+          [
+            {
+              "n": 0,
+              "previo": "0000000000000000000000000000000000000000000000000000000000000000",
+              "evento": {
+                "tipo": "captura",
+                "id": "LAB-1"
+              },
+              "hash": "6fd49cb07f339343a733057096eb46048bfad7feffa432d33d07c458aced3c92"
+            },
+            {
+              "n": 1,
+              "previo": "6fd49cb07f339343a733057096eb46048bfad7feffa432d33d07c458aced3c92",
+              "evento": {
+                "tipo": "entrega",
+                "id": "LAB-1"
+              },
+              "hash": "5575a587a65e1c429daea0a3279766652573da9128bc23f37c2a6205d8b0e68e"
+            }
+          ],
+          "5575a587a65e1c429daea0a3279766652573da9128bc23f37c2a6205d8b0e68e"
+        ],
+        "esperado": false
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "tipo": "captura",
+              "id": "LAB-1"
+            },
+            {
+              "tipo": "entrega",
+              "id": "LAB-1"
+            }
+          ],
+          [
+            {
+              "n": 0,
+              "previo": "0000000000000000000000000000000000000000000000000000000000000000",
+              "evento": {
+                "tipo": "captura",
+                "id": "LAB-1"
+              },
+              "hash": "6fd49cb07f339343a733057096eb46048bfad7feffa432d33d07c458aced3c92"
+            },
+            {
+              "n": 1,
+              "previo": "6fd49cb07f339343a733057096eb46048bfad7feffa432d33d07c458aced3c92",
+              "evento": {
+                "tipo": "entrega",
+                "id": "LAB-1"
+              },
+              "hash": "5575a587a65e1c429daea0a3279766652573da9128bc23f37c2a6205d8b0e68e"
+            }
+          ],
+          "0000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "esperado": false
+      }
+    ]
+  },
+  "L28-documento": {
+    "funcion": "documento",
+    "descripcion": "Vincula digest, actor, versión e intención, sin firmar.",
+    "casos": [
+      {
+        "argumentos": [
+          "Documento sintético v1",
+          "v1",
+          "S1",
+          {
+            "actor": "S1",
+            "version": "v1",
+            "hash": "c7190ee2e661876acd17a506fed28a8f33624dcdd4fabc909b4668f454438355",
+            "intencion": true,
+            "fecha": "2026-12-26"
+          }
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          "Documento sintético v1 cambio",
+          "v1",
+          "S1",
+          {
+            "actor": "S1",
+            "version": "v1",
+            "hash": "c7190ee2e661876acd17a506fed28a8f33624dcdd4fabc909b4668f454438355",
+            "intencion": true,
+            "fecha": "2026-12-26"
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "Documento sintético v1",
+          "v2",
+          "S1",
+          {
+            "actor": "S1",
+            "version": "v1",
+            "hash": "c7190ee2e661876acd17a506fed28a8f33624dcdd4fabc909b4668f454438355",
+            "intencion": true,
+            "fecha": "2026-12-26"
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "Documento sintético v1",
+          "v1",
+          "S2",
+          {
+            "actor": "S1",
+            "version": "v1",
+            "hash": "c7190ee2e661876acd17a506fed28a8f33624dcdd4fabc909b4668f454438355",
+            "intencion": true,
+            "fecha": "2026-12-26"
+          }
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          "Documento sintético v1",
+          "v1",
+          "S1",
+          {
+            "actor": "S1",
+            "version": "v1",
+            "hash": "c7190ee2e661876acd17a506fed28a8f33624dcdd4fabc909b4668f454438355",
+            "intencion": false,
+            "fecha": "2026-12-26"
+          }
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L29-desafio": {
+    "funcion": "desafio",
+    "descripcion": "Modelo de vinculación y expiración de referencia; no autentica.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "solicitud": "R1",
+            "documento": "D1",
+            "actor": "S1",
+            "verificado": true,
+            "emitido": 100,
+            "duracion": 20
+          },
+          {
+            "id": "R1",
+            "documento": "D1",
+            "actor": "S1"
+          },
+          false,
+          119
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          {
+            "solicitud": "R1",
+            "documento": "D1",
+            "actor": "S1",
+            "verificado": true,
+            "emitido": 100,
+            "duracion": 20
+          },
+          {
+            "id": "R1",
+            "documento": "D1",
+            "actor": "S1"
+          },
+          false,
+          120
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          {
+            "solicitud": "R1",
+            "documento": "D1",
+            "actor": "S1",
+            "verificado": true,
+            "emitido": 100,
+            "duracion": 20
+          },
+          {
+            "id": "R1",
+            "documento": "D1",
+            "actor": "S1"
+          },
+          true,
+          110
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          {
+            "solicitud": "R1",
+            "documento": "D1",
+            "actor": "S1",
+            "verificado": true,
+            "emitido": 100,
+            "duracion": 20
+          },
+          {
+            "id": "R1",
+            "documento": "D2",
+            "actor": "S1"
+          },
+          false,
+          110
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          {
+            "solicitud": "R1",
+            "documento": "D1",
+            "actor": "S1",
+            "verificado": true,
+            "emitido": 100,
+            "duracion": 20
+          },
+          {
+            "id": "R1",
+            "documento": "D1",
+            "actor": "S1"
+          },
+          false,
+          99
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L30-lote": {
+    "funcion": "lote",
+    "descripcion": "Congela identidad de objetos, hashes y autorización.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            "D1",
+            "D2"
+          ],
+          true
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            {
+              "id": "D2",
+              "hash": "H2"
+            },
+            {
+              "id": "D1",
+              "hash": "H1"
+            }
+          ],
+          [
+            "D1",
+            "D2"
+          ],
+          true
+        ],
+        "esperado": "CANDIDATO_A_REVISIÓN"
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            "D1"
+          ],
+          true
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H3"
+            }
+          ],
+          [
+            "D1",
+            "D2"
+          ],
+          true
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            },
+            {
+              "id": "D1",
+              "hash": "H1"
+            }
+          ],
+          [
+            "D1",
+            "D2"
+          ],
+          true
+        ],
+        "esperado": "HOLD"
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            {
+              "id": "D1",
+              "hash": "H1"
+            },
+            {
+              "id": "D2",
+              "hash": "H2"
+            }
+          ],
+          [
+            "D1",
+            "D2"
+          ],
+          false
+        ],
+        "esperado": "HOLD"
+      }
+    ]
+  },
+  "L31-dt": {
+    "funcion": "dt",
+    "descripcion": "Checklist sintético de evidencias; no equivale a pronunciamiento DT.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "autorizacion_previa": true,
+            "papel": true,
+            "correo_personal_final": true,
+            "acceso_directo": true,
+            "cobertura": true,
+            "acceso_trabajo": true,
+            "impresion": true,
+            "ratificacion": true,
+            "inalterabilidad": true
+          }
+        ],
+        "esperado": []
+      },
+      {
+        "argumentos": [
+          {
+            "autorizacion_previa": false,
+            "papel": true,
+            "correo_personal_final": true,
+            "acceso_directo": true,
+            "cobertura": true,
+            "acceso_trabajo": true,
+            "impresion": true,
+            "ratificacion": true,
+            "inalterabilidad": true
+          }
+        ],
+        "esperado": [
+          "autorizacion_previa"
+        ]
+      },
+      {
+        "argumentos": [
+          {
+            "autorizacion_previa": true,
+            "papel": true,
+            "correo_personal_final": null,
+            "acceso_directo": true,
+            "cobertura": true,
+            "acceso_trabajo": true,
+            "impresion": true,
+            "ratificacion": true,
+            "inalterabilidad": true
+          }
+        ],
+        "esperado": [
+          "correo_personal_final"
+        ]
+      },
+      {
+        "argumentos": [
+          {}
+        ],
+        "esperado": [
+          "acceso_directo",
+          "acceso_trabajo",
+          "autorizacion_previa",
+          "cobertura",
+          "correo_personal_final",
+          "impresion",
+          "inalterabilidad",
+          "papel",
+          "ratificacion"
+        ]
+      }
+    ]
+  },
+  "L32-supresion": {
+    "funcion": "supresion",
+    "descripcion": "Filtra por revisión y lista de supresión; jamás envía.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            {
+              "id": "C1",
+              "revision": true
+            },
+            {
+              "id": "C2",
+              "revision": true
+            },
+            {
+              "id": "C3",
+              "revision": null
+            }
+          ],
+          [
+            "C2"
+          ]
+        ],
+        "esperado": [
+          "C1"
+        ]
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "C1",
+              "revision": true
+            },
+            {
+              "id": "C2",
+              "revision": true
+            },
+            {
+              "id": "C3",
+              "revision": null
+            }
+          ],
+          []
+        ],
+        "esperado": [
+          "C1",
+          "C2"
+        ]
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "C1",
+              "revision": true
+            },
+            {
+              "id": "C2",
+              "revision": true
+            },
+            {
+              "id": "C3",
+              "revision": null
+            },
+            {
+              "id": "C1",
+              "revision": false
+            }
+          ],
+          []
+        ],
+        "esperado": [
+          "C2"
+        ]
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "C1",
+              "revision": true
+            },
+            {
+              "id": "C2",
+              "revision": true
+            },
+            {
+              "id": "C3",
+              "revision": null
+            },
+            {
+              "id": "C1",
+              "revision": true
+            },
+            {
+              "id": "C2",
+              "revision": true
+            },
+            {
+              "id": "C3",
+              "revision": null
+            }
+          ],
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        "esperado": []
+      }
+    ]
+  },
+  "L33-rag": {
+    "funcion": "rag",
+    "descripcion": "Filtra antes de recuperación; nunca consulta un LLM.",
+    "casos": [
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D2",
+              "tenant": "B",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D3",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": false
+            }
+          ],
+          "A",
+          "rrhh",
+          "consulta"
+        ],
+        "esperado": [
+          "D1"
+        ]
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D2",
+              "tenant": "B",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D3",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": false
+            }
+          ],
+          "B",
+          "rrhh",
+          "consulta"
+        ],
+        "esperado": [
+          "D2"
+        ]
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D2",
+              "tenant": "B",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D3",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": false
+            }
+          ],
+          "A",
+          "ventas",
+          "consulta"
+        ],
+        "esperado": []
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D2",
+              "tenant": "B",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D3",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": false
+            }
+          ],
+          "A",
+          "rrhh",
+          "marketing"
+        ],
+        "esperado": []
+      },
+      {
+        "argumentos": [
+          [
+            {
+              "id": "D1",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D2",
+              "tenant": "B",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": true
+            },
+            {
+              "id": "D3",
+              "tenant": "A",
+              "roles": [
+                "rrhh"
+              ],
+              "finalidades": [
+                "consulta"
+              ],
+              "vigente": false
+            }
+          ],
+          "",
+          "rrhh",
+          "consulta"
+        ],
+        "esperado": []
+      }
+    ]
+  },
+  "L34-gate": {
+    "funcion": "gate",
+    "descripcion": "Revisión humana aunque toda evidencia local pase; pendientes bloquean.",
+    "casos": [
+      {
+        "argumentos": [
+          {
+            "local": {
+              "estado": "PASA_LOCAL",
+              "evidencia": "LAB"
+            },
+            "staging": {
+              "estado": "NO_EJECUTADO"
+            }
+          }
+        ],
+        "esperado": {
+          "estado": "PENDIENTE",
+          "pendientes": [
+            "staging"
+          ]
+        }
+      },
+      {
+        "argumentos": [
+          {
+            "control": {
+              "estado": "PASA_LOCAL"
+            }
+          }
+        ],
+        "esperado": {
+          "estado": "PENDIENTE",
+          "pendientes": [
+            "control"
+          ]
+        }
+      },
+      {
+        "argumentos": [
+          {
+            "control": {
+              "estado": "PASA_LOCAL",
+              "evidencia": "LAB"
+            }
+          }
+        ],
+        "esperado": {
+          "estado": "REVISIÓN_HUMANA",
+          "pendientes": []
+        }
+      },
+      {
+        "argumentos": [
+          {}
+        ],
+        "esperado": {
+          "estado": "PENDIENTE",
+          "pendientes": []
+        }
+      }
+    ]
+  }
+}

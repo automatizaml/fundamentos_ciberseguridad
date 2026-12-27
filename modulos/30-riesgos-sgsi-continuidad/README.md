@@ -175,4 +175,4 @@ Los módulos de código separan [cuantificación](codigo/cuantitativo.py), [gobi
 
 Decisión del integrador HOLD: criterios críticos no probados, proveedor pendiente, SoA incompleta, continuidad no demostrada y límite del modelo excedido. No representa riesgo de proyectos reales; error MC no refleja incertidumbre de parámetros. La guía explica por qué estas diferencias son esenciales para dirigir riesgos.
 
-**Siguiente módulo planificado:** 31 — Legislación chilena y privacidad.
+**Siguiente módulo:** [31 — Legislación chilena y privacidad](../31-legislacion-privacidad/README.md).

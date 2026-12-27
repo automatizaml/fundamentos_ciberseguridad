@@ -1,0 +1,2 @@
+id,proceso,proposito,datos,titulares,rol,fuente_licitud,origen,destino,retencion,control,dueno
+T01,documental,entrega,doc ficticio,trabajador,responsable por revisar,pendiente,portal,cliente,pendiente,ACL,ROL-1

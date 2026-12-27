@@ -1,6 +1,6 @@
 # Registro editorial y técnico
 
-Versión 0.30 — 26 de diciembre de 2026.
+Versión 0.31 — 26 de diciembre de 2026.
 
 | Módulo | Estado editorial | Estado técnico |
 |---|---|---|
@@ -34,7 +34,8 @@ Versión 0.30 — 26 de diciembre de 2026.
 | 28 | Redactado, pendiente de aprobación | 42 lecciones, 29 laboratorios, 117 pruebas, 232 invocaciones, 101 consultas referencia, 69 recetas, 38 verificaciones staging, 8 talleres, 18 plantillas; ELF nativo benigno, telemetría sintética, SQLite restore y rollback; gate 29/67 PENDIENTE |
 | 29 | Redactado, pendiente de aprobación | 35 lecciones, 26 laboratorios, 100 pruebas, 182 invocaciones, 76 consultas referencia, 61 recetas, 36 verificaciones staging, 8 talleres, 18 plantillas; muestreo, evidencia, matriz, SQLite real restore/tenant/CAS, gate 26/62 PENDIENTE |
 | 30 | Redactado como libro, pendiente de aprobación | 50 capítulos, 20.481 palabras de teoría, 33 laboratorios, 132 pruebas, 214 invocaciones registradas, 49 referencias de comandos (48 no ejecutadas y una referencia cruzada), 38 verificaciones de staging, 10 talleres, 20 plantillas; Monte Carlo, Bayes, ALE/VaR/ES, dependencia y continuidad; SQLite real CAS/rollback y restore, SGSI/SoA locales; gate 33/71 PENDIENTE |
-| 31–32 | Planificados | Pendientes |
+| 31 | Redactado como libro, pendiente de aprobación | 45 capítulos, 12.432 palabras de teoría, 34 laboratorios, 158 pruebas aprobadas, 22 plantillas, 10 talleres, 66 referencias de comandos, 40 recetas, 38 verificaciones de staging; SQLite en memoria, HMAC/hash, modelos jurídicos de aula; gate pendiente; revisión de Ley 21.855 y DT ORD 521/603 |
+| 32 | Planificado | Pendiente |
 
 Decisiones iniciales (revisables): formato Markdown nativo en GitHub; 32 módulos y ampliaciones transversales; caso ficticio; navegación por archivos y prácticas por unidad; enfoque independiente de proveedores. No se ha elegido licencia de contenido ni de código; no se ha publicado PDF/EPUB, una web de documentación ni módulos 31–32.
 

@@ -1059,3 +1059,7 @@ Consulta: 26-12-2026. ISO ficha pública; criterios locales no son mapeo formal 
 ## Módulo 30 · Gestión de riesgos, SGSI y continuidad
 
 [Fuentes y alcance de consulta](../modulos/30-riesgos-sgsi-continuidad/referencia/fuentes.md). IDs R909–R925, fichas oficiales ISO 31000, 27001, 27002, 27005, 22301 y enmiendas 2024; NIST CSF 2.0, SP 800-30, IR 8286 serie revisada/actualizada, SP 800-34, 800-184, 800-161. Consulta 26-12-2026; no reproducción normativa. Los cálculos, controles locales y plantillas son ejemplos originales no equivalentes a certificación o evaluación de activos reales.
+
+## Módulo 31 · Legislación chilena y privacidad
+
+[Fuentes oficiales R926–R945](../modulos/31-legislacion-privacidad/referencia/fuentes.md), consulta 26-12-2026: Constitución, Leyes 19.628, 21.719, 21.855, 21.663 y Decreto 295, resoluciones ANCI, Ley 21.459, 20.393, 19.799, Código del Trabajo y DT (Dictamen 789/15, ORD 521 05-11-2026, ORD 603 03-12-2026), Ley 19.496 y GDPR comparativo. Vigencia general reforma 15-10-2027 por Ley 21.855, revisar texto y fecha del hecho; no es dictamen jurídico.

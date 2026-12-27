@@ -1,0 +1,26 @@
+# Glosario
+
+- **ANCI:** Agencia Nacional de Ciberseguridad; distinta de futura Agencia de Protección de Datos.
+- **ACL / RLS:** lista de autorización / políticas de filas de base de datos; no sustituyen base jurídica.
+- **Anonimización:** reducción de identificabilidad hasta nivel que debe evaluarse conforme a contexto y norma; distinto de seudonimización.
+- **Base de licitud:** fundamento habilitante aplicable por régimen y propósito.
+- **Brecha de datos:** incidente que vulnera medidas de seguridad de datos; análisis de riesgo y versión.
+- **CSIRT:** equipo de respuesta; CSIRT Nacional tiene funciones previstas en Ley Marco.
+- **DPA:** acuerdo de tratamiento, según rol y régimen.
+- **DPIA/EIPD:** evaluación de impacto en protección de datos.
+- **DTO:** proyección de información que cruza frontera de aplicación.
+- **Encargado:** sujeto que trata por cuenta/instrucciones del responsable según marco.
+- **Encargado de privacidad/DPO:** función de gestión y supervisión, no confundir con encargado del tratamiento.
+- **FEA/FES:** firma electrónica avanzada / firma electrónica llamada simple; definiciones y efectos en Ley 19.799.
+- **Hold:** conservación restringida o estado pendiente según contexto, no base jurídica independiente.
+- **Manifestación de voluntad:** acción/expresión vinculada al acto, no mera visita del documento.
+- **OIV:** operador de importancia vital calificado conforme al marco.
+- **OTP:** código de un uso; no segundo factor independiente por definición del canal.
+- **Responsable:** sujeto que determina el tratamiento según marco.
+- **Seudonimización:** separación de identificadores con posibilidad de vinculación.
+- **Supresión:** retirada según alcance justificado, no borrado indiscriminado.
+- **Titular:** persona natural a quien se refieren datos.
+- **Tratamiento:** operaciones sobre datos, no solo almacenamiento.
+- **Transferencia:** comunicación/acceso internacional a examinar según régimen.
+- **UTM:** unidad tributaria mensual, no estimación automática de sanción.
+- **Versión jurídica:** texto aplicable a una fecha; distinto de fecha de publicación.

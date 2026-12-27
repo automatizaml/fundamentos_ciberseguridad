@@ -1,0 +1,2 @@
+id,ruta,etapa,instante,impacto_conocido,incertidumbre,contencion,contacto_rol,acuse,estado
+I01,CSIRT,alerta,pendiente,servicio LAB,alcance,aislar fixture,ROL,NO_ENVIADO,SIMULACION

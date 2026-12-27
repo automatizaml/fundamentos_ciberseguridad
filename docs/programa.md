@@ -34,10 +34,10 @@ El plan conserva los 32 capítulos del proyecto editorial, adaptados a módulos 
 | 28 | [Malware y ransomware desde una perspectiva defensiva](../modulos/28-malware-ransomware/README.md) | 42 lecciones, 29 laboratorios, 117 pruebas; sólo artefactos benignos, telemetría sintética, restore SQLite real, gate pendiente |
 | 29 | [Auditoría técnica y evaluación de controles](../modulos/29-auditoria-controles/README.md) | 35 lecciones, 26 laboratorios, 100 pruebas; criterios, evidencia, cobertura, hallazgos, retest, SQLite y gate pendiente |
 | 30 | [Libro de gestión de riesgos, ISO 27001/SGSI, continuidad, métricas y terceros](../modulos/30-riesgos-sgsi-continuidad/README.md) | 50 capítulos; 33 laboratorios, 132 pruebas, Monte Carlo/cola, BIA/DR, SoA, 20 plantillas y 10 talleres; gate pendiente |
-| 31 | Legislación chilena y privacidad | Matriz de aplicabilidad a escenarios hipotéticos |
+| 31 | [Legislación chilena, privacidad y cumplimiento](../modulos/31-legislacion-privacidad/README.md) | 45 capítulos, 34 laboratorios, 158 pruebas, 22 plantillas, 10 talleres; vigencia, derechos, ANCI, firma/DT, RRHH, RAG y gate pendiente |
 | 32 | Proyecto integrador | Evaluación, hardening, monitoreo, respuesta y restauración |
 
-Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. Los módulos 31–32 siguen planificados. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
+Anexos previstos: glosario, seguridad de OT, seguridad de la IA generativa, recursos bibliográficos y guías de instalación. El módulo 32 sigue planificado. Cada unidad nueva privilegiará varias prácticas de código originales, reproducibles y explicadas, con anexos amplios de comandos cuando sean pertinentes.
 
 ## Requisitos de aprendizaje
 

@@ -1,0 +1,2 @@
+requisito,prioridad,accion,dueno,fecha_objetivo,criterio,evidencia,estado
+ACL,alta,prueba staging,ROL-TI,30 dias,denegacion ajena,pendiente,abierto

@@ -1,0 +1,2 @@
+id,instante,zona,hecho,fuente,certeza,impacto,accion,dueno,siguiente
+I01,2026-12-26T10:00:00-03:00,America/Santiago,alerta ficticia,LAB,preliminar,pendiente,contener,ROL-1,actualizar
