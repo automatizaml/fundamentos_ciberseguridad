@@ -85,3 +85,5 @@ El contrato API usa mismo código, DSN runtime de archivo read-only. Verificar s
 Detener compose usando ambos archivos, sin borrar volúmenes, y verificar exposición. Retirar endpoint bootstrap según procedimiento. Registrar evidencias y pendientes; no migrar datos reales.
 
 Esquema PG vigente candidato v9: SQL 17 migra el índice con identidad global y particiones UTC y crea rol worker; 18/19 verifican contratos, 20 amplía horizonte offline. El worker SQLite anterior sigue rechazando PG; el módulo nuevo app.pg_siem_worker admite exclusivamente login dedicado en loopback. No ejecutar fixture de aceptación sobre base usada. Leer [runbook 16](16-siem-v1.8-escala.md). Motor y contratos nativos todavía no ejecutados. Gate HOLD.
+
+Para la orquestación automatizada de una VM descartable y un clúster nuevo véase [runbook 17](17-siem-v1.9-staging.md). No mezclar ambos métodos en el mismo fixture.

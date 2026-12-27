@@ -333,3 +333,5 @@ Próxima etapa propuesta: ejecutar staging real reproducible sobre VM propia, me
 Documentación primaria consultada: [PostgreSQL 17, particiones](https://www.postgresql.org/docs/17/ddl-partitioning.html), [RLS](https://www.postgresql.org/docs/17/ddl-rowsecurity.html), [locks administrativos](https://www.postgresql.org/docs/17/functions-admin.html), [Prometheus tipos de métricas](https://prometheus.io/docs/concepts/metric_types/).
 
 Código: [worker PG](../app/pg_siem_worker.py), [aceptación nativa](../app/pg_siem_acceptance.py), [exporter](../app/siem_metrics.py), [escala](../app/siem_scale_bench.py), [pruebas](../tests/test_siem_scale.py), [migración](../infra/postgres/17-v9-siem-scale.sql).
+
+**Continuación:** [v1.9 · staging, recuperación y aceptación](17-siem-v1.9-staging.md).

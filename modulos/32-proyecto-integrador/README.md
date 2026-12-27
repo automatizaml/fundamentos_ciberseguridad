@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 271 tests aprobados · 16 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 284 tests aprobados · 17 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.9
+
+[Staging reproducible, recuperación y aceptación](runbooks/17-siem-v1.9-staging.md): orquestador por fases, Compose de siete servicios, instalador Ubuntu sin sudo, perfiles de red interna y secretos mínimos, PostgreSQL de fixture con contratos y restore aislado, Prometheus y Grafana preaprovisionados. Ensayo local real en procesos separados con TLS, 16 activos/2 tenants, 32 lotes únicos/16 reenvíos, 112 filas verificadas, 32 casos, recuperación tras SIGKILL sin pérdida de lotes sintéticos y copia cifrada restaurada en cuarentena. **284 pruebas aprobadas** (13 nuevas); [Aceptación nativa en GitHub Actions](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52166687656) PASS en job acceptance: PG 17 esquema 9, 64 lotes/194 filas, aislamiento y rollback, restore en cuarentena, siete servicios Compose, HTTPS real, Prometheus y seis paneles Grafana provisionados, smoke de 8 filas. Sin certificación de producción. Gate HOLD producción.
 
 ## Ampliación LAB32 v1.8
 
@@ -192,6 +196,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 14 · Ingeniería de recolección SIEM v1.6](runbooks/14-siem-v1.6-recoleccion.md)
 - [Runbook 15 · Autonomía y supervisión SIEM v1.7](runbooks/15-siem-v1.7-operacion.md)
 - [Runbook 16 · Escala SIEM v1.8](runbooks/16-siem-v1.8-escala.md)
+- [Runbook 17 · Staging y recuperación v1.9](runbooks/17-siem-v1.9-staging.md)
 
 ## Anexos y proyecto
 
@@ -200,6 +205,6 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Despliegue por niveles](anexos/J-despliegue.md) · [Aplicaciones de negocio](anexos/K-arquitecturas-negocio.md) · [Traza de 31 módulos](anexos/L-matriz-curso.md)
 - [24 plantillas](plantillas/README.md) · [Glosario](glosario.md) · [Fuentes](referencia/fuentes.md) · [Evaluación](evaluacion.md) · [Soluciones](soluciones.md)
 
-**Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones nativas no se desplegaron; revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
+**Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones v1.9 se desplegaron en runner efímero de CI; no se desplegaron en infraestructura propia ni productiva. Revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
 
 Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerario de 32 módulos; siguiente paso recomendado: revisión editorial, staging autorizado y mantenimiento continuo.
