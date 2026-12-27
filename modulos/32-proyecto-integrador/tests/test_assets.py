@@ -147,9 +147,9 @@ class AssetContract(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(r.json()["error"],"mfa_enrollment_required")
     async def test_upgrade_v3(self):
         with self.db.tx(True) as c:
-            for t in ("agent_samples","agent_credentials","assets"): c.execute("DROP TABLE "+t)
-            c.execute("DELETE FROM schema_migrations WHERE version=4")
-        self.assertEqual(migrate_sqlite(self.path),{"version":4,"changed":True})
-        self.assertEqual(migrate_sqlite(self.path),{"version":4,"changed":False})
+            for t in ("soc_events","soc_incidents","soc_policy","soc_overflow","agent_samples","agent_credentials","assets"): c.execute("DROP TABLE "+t)
+            c.execute("DELETE FROM schema_migrations WHERE version>=4")
+        self.assertEqual(migrate_sqlite(self.path),{"version":5,"changed":True})
+        self.assertEqual(migrate_sqlite(self.path),{"version":5,"changed":False})
         self.assertEqual((await self.manager.get("/ui/api/assets")).status_code,200)
         with self.db.tx() as c: self.assertEqual(c.one("SELECT count(*) n FROM users")["n"],6)

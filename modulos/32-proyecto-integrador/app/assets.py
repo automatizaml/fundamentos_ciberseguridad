@@ -60,6 +60,8 @@ class Assets:
                 key,gen=self.issue(c,t,aid);result.update(agent_token=key,generation=gen)
             else: c.execute("DELETE FROM agent_credentials WHERE tenant=? AND asset=?",(t,aid))
             s.audit(c,t,a["uid"],"asset_rotated" if rotate else "asset_disabled",aid)
+            from .soc import reconcile_asset
+            reconcile_asset(s,c,t,aid)
             return result
     def latest(self,c,t,row):
         cred=c.one("SELECT generation,last_received,last_seq FROM agent_credentials WHERE tenant=? AND asset=?",
@@ -114,4 +116,6 @@ class Assets:
             # Heartbeat history is bounded. Do NOT grow the chain at every polling interval.
             # First accepted sample on each credential only.
             if seq==1: s.audit(c,t,"agent:"+aid,"agent_first_heartbeat",aid)
+            from .soc import reconcile_asset
+            reconcile_asset(s,c,t,aid)
             return {"sequence":seq,"duplicate":False,"received":now}

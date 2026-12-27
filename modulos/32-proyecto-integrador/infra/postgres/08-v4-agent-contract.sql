@@ -8,7 +8,7 @@ BEGIN
  IF EXISTS(SELECT FROM pg_roles WHERE rolname=current_user AND (rolsuper OR rolbypassrls))
  OR pg_has_role(current_user,'lab32_owner','MEMBER')
  OR NOT pg_has_role(current_user,'lab32_app','MEMBER') THEN RAISE EXCEPTION 'unsafe role'; END IF;
- IF (SELECT array_agg(version ORDER BY version) FROM schema_migrations) IS DISTINCT FROM ARRAY[1,2,3,4]
+ IF (SELECT array_agg(version ORDER BY version) FROM schema_migrations) NOT IN (ARRAY[1,2,3,4],ARRAY[1,2,3,4,5])
  THEN RAISE EXCEPTION 'v4 expected'; END IF;
  PERFORM set_config('lab32.tenant','lab-a',true);
  INSERT INTO assets VALUES('lab-a','fixture-agent','fixture',1,1,1,1);

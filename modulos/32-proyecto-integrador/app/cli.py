@@ -32,7 +32,8 @@ def main():
     sub=p.add_subparsers(dest="command",required=True)
     setup_p=sub.add_parser("init"); setup_p.add_argument("--dsn-file")
     sub.add_parser("audit")
-    sub.add_parser("migrate",help="migrar SQLite de aula v1/v2/v3 a v4 con servidor detenido")
+    sub.add_parser("soc-sweep",help="evaluar sólo activos sintéticos de la instancia SQLite local; una ejecución")
+    sub.add_parser("migrate",help="migrar SQLite de aula v1/v2/v3/v4 a v5 con servidor detenido")
     b=sub.add_parser("backup"); b.add_argument("name")
     l=sub.add_parser("ledger"); l.add_argument("name")
     r=sub.add_parser("restore"); r.add_argument("archive");r.add_argument("ledger");r.add_argument("candidate")
@@ -49,6 +50,16 @@ def main():
     else:
         db=Database(sqlite_path=root/"lab.db"); keys=load_keyring(root/"keys.json")
         if a.command=="audit":out=audit_check(db,keys)
+        elif a.command=="soc-sweep":
+            from .service import Service
+            from .soc import sweep_tenant
+            from .migrations import assert_schema
+            svc=Service(db,keys);out={"assets":0,"opened":0,"changed":0,"untracked":0}
+            with db.tx(True) as c:
+                assert_schema(c);svc.ready(c)
+                for t in c.all("SELECT id FROM tenants ORDER BY id"):
+                    c.tenant(t["id"],True)
+                    for k,v in sweep_tenant(svc,c,t["id"]).items():out[k]+=v
         elif a.command=="backup":out=backup(db,keys,inside(a.name))
         elif a.command=="ledger":write_private(inside(a.name),ledger_export(db,keys));out={"ledger":"creado"}
         else:out=restore_candidate(inside(a.archive),inside(a.candidate),inside(a.ledger).read_bytes(),keys)

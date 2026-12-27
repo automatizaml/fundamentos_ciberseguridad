@@ -53,3 +53,11 @@ Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).
 - test_web_loopback.py: una prueba adicional con Uvicorn real, CA propia, rechazo de CA no confiable, enrolamiento por cookie y reporte autenticado del agente Python sobre HTTPS real, detalle web recibido. No ejecuta JavaScript.
 - Node --check y compileall aprobados. SQL 07/08, proxy Nginx, PostgreSQL real, Docker/Compose y aceptación visual no ejecutados. El modo de recolección real Linux no se ejecutó sobre el host editorial; parsers y sender se probaron usando únicamente fixtures y loopback.
 - [Runbook 11](runbooks/11-activos-agentes-v1.3.md). Gate HOLD. No se conectaron VPS, máquinas productivas ni servicios externos.
+
+## Ampliación v1.4 (27-12-2026)
+
+- Regresión completa: **178 pruebas aprobadas**, 157 previas + 21 nuevas (61,944 segundos en el entorno editorial: Python 3.12.16, SQLite 3.55.0, FastAPI 0.141.1 y HTTPX 0.28.1).
+- test_soc.py: 20 pruebas; cinco del motor puro (umbrales, estados, correlación, validación y servicios), catorce contratos ASGI/SQLite (agrupación, replay, escalamiento, aislamiento, asignación, workflow, retest, stale, reglas, CSRF, CAS, retención, saturación, revocación/restore, migración, MFA, integridad y atomicidad) y una invocación CLI de sweep sobre fixture temporal.
+- test_web_loopback.py: una prueba real adicional HTTPS con Uvicorn, CA explícita, emisor Python autenticado, alta de caso y reconocimiento por sesión humana; HMAC de timeline verificada.
+- node --check (app.js y smoke_soc.cjs) y compileall aprobados. Chromium no ejecutable (wrapper sin binario y Playwright sin executable); SQL 09/10, roles/RLS PostgreSQL, Nginx, Docker/Compose, visual y pruebas de carga no ejecutados. Sin instalación de servicios, recolección sobre VPS, notificación externa ni cambios correctivos.
+- [Runbook 12](runbooks/12-soc-v1.4.md). Gate HOLD. No se conecta infraestructura real ni se aprueba producción.

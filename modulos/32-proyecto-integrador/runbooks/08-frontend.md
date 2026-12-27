@@ -102,3 +102,7 @@ No publicar la aplicación en Internet. Además de todas las puertas del módulo
 ## Ampliación v1.3 · Activos y agentes
 
 La duodécima pantalla permite enrolar activos, emitir o rotar credenciales, deshabilitar, revisar el historial y hallazgos. Sólo gestores, datos sintéticos y transporte HTTPS local. Ver [runbook 11](11-activos-agentes-v1.3.md). La aceptación visual sigue pendiente.
+
+## Ampliación v1.4 · Centro SOC
+
+La decimotercera pantalla incorpora una cola filtrable, indicadores operativos, evidencia de primera/última evaluación, cronología, responsable, reglas declarativas y notificaciones internas. Los gestores ven todo su tenant; los editores sólo casos asignados. El recorrido HTTP/TLS real pasó; smoke_soc.cjs preparado, navegador local no ejecutable. Ver [runbook 12](12-soc-v1.4.md).

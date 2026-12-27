@@ -13,6 +13,8 @@ from .api import Login, Create, Update, Intent, Query, Strict, obj_id
 from .identity import Identity
 from .mfa import Mfa
 from .assets import Assets
+from .soc import Soc
+from .soc_rules import Rules
 from .telemetry import Telemetry
 from .service import Service, Rechazo, seed, deny
 from .crypto import new_keyring, mac
@@ -103,10 +105,25 @@ class AssetCreate(Strict):
 class AssetRevision(Strict):
     expected_revision:StrictInt=Field(ge=1,le=2_000_000_000)
 
+class SocRevision(Strict):
+    expected_revision:StrictInt=Field(ge=1,le=2_000_000_000)
+class SocRulesUpdate(Strict):
+    expected_revision:StrictInt=Field(ge=0,le=2_000_000_000)
+    config:Rules
+class SocAssign(SocRevision):
+    owner:str|None=Field(pattern=r"^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+class SocTransition(SocRevision):
+    workflow:Literal["acknowledged","investigating","resolved"]
+    confirm:StrictBool=False
+class SocAction(SocRevision):
+    action:Literal["capacity_review","service_health_review","certificate_review","configuration_review","connectivity_review","evidence_review","validate_retest"]
+    outcome:Literal["planned","completed","blocked"]
+
 def include_web(api,s,web_origins=None):
     identity=Identity(s)
     mfa=Mfa(s)
     inventory=Assets(s)
+    soc=Soc(s)
     origins=ORIGINS if web_origins is None else frozenset(web_origins)
     def verify(r): csrf(r,origins)
     @api.get("/",include_in_schema=False)
@@ -219,6 +236,25 @@ def include_web(api,s,web_origins=None):
         if r.headers.getlist("cookie") or r.headers.getlist("origin") or len(headers)!=1 or not headers[0].startswith("Agent "):
             deny(401,"invalid_agent")
         return inventory.heartbeat(headers[0][6:],body)
+    @api.get("/ui/api/soc")
+    def soc_overview(r:Request): return soc.overview(token(r))
+    @api.put("/ui/api/soc/rules")
+    def soc_rules(body:SocRulesUpdate,r:Request):
+        verify(r);return soc.update_rules(token(r),body.expected_revision,body.config)
+    @api.post("/ui/api/soc/sweep")
+    def soc_sweep(r:Request):
+        verify(r);return soc.sweep(token(r))
+    @api.get("/ui/api/soc/{iid}")
+    def soc_detail(iid:str,r:Request): return soc.detail(token(r),obj_id(iid))
+    @api.post("/ui/api/soc/{iid}/assign")
+    def soc_assign(iid:str,body:SocAssign,r:Request):
+        verify(r);return soc.change(token(r),obj_id(iid),body.expected_revision,"assign",owner=body.owner)
+    @api.post("/ui/api/soc/{iid}/transition")
+    def soc_transition(iid:str,body:SocTransition,r:Request):
+        verify(r);return soc.change(token(r),obj_id(iid),body.expected_revision,"transition",workflow=body.workflow,confirm=body.confirm)
+    @api.post("/ui/api/soc/{iid}/action")
+    def soc_action(iid:str,body:SocAction,r:Request):
+        verify(r);return soc.change(token(r),obj_id(iid),body.expected_revision,"action",action=body.action,outcome=body.outcome)
     @api.get("/ui/api/settings")
     def settings(r:Request): return identity.settings(token(r))
     @api.post("/ui/api/sessions/revoke-others")

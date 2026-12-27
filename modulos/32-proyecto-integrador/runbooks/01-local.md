@@ -26,7 +26,7 @@ python -m app.tls_lab .lab32-tls
 python -m uvicorn app.api:factory --factory --host 127.0.0.1 --port 9443 --ssl-certfile .lab32-tls/server.pem --ssl-keyfile .lab32-tls/server-key.pem --no-access-log --no-proxy-headers --limit-concurrency 32
 ~~~
 
-**Actualización de LAB32 existente:** detener servidor, realizar respaldo verificado y migración explícita antes de arrancar según [runbook 11](11-activos-agentes-v1.3.md). Instalaciones nuevas inicializan v4. El runbook 10 documenta los fundamentos de MFA de v1.2.
+**Actualización de LAB32 existente:** detener servidor, realizar respaldo verificado y migración explícita antes de arrancar según [runbook 12](12-soc-v1.4.md). Instalaciones nuevas inicializan v5. El runbook 10 documenta los fundamentos de MFA de v1.2.
 
 La [interfaz web](08-frontend.md) se sirve en la raíz HTTPS del mismo proceso (https://127.0.0.1:9443/). Usa exclusivamente las credenciales de fixture y la CA local controlada.
 

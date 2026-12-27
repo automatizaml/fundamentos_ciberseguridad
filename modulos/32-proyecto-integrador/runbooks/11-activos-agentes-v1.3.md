@@ -2,6 +2,8 @@
 
 **Alcance:** laboratorio local de seguridad defensiva, exclusivamente con datos sintéticos o una VM Linux aislada propia y autorizada. No ejecutar contra hosts productivos, redes de terceros ni datos de clientes. El modo por defecto es sintético y no inspecciona el host. Gate de producción: HOLD.
 
+> Documento histórico v1.3. La migración vigente asciende a esquema 5: ver [runbook 12](12-soc-v1.4.md). El panel de inventario conserva las reglas fijas de esta versión.
+
 ## 1. Qué problema resuelve
 
 Conocer las máquinas que sustentan una aplicación es distinto de conocer la aplicación. El panel de documentos prueba autorización y cifrado; el panel de agentes responde qué activos se han inscrito, cuándo reportaron y qué condiciones básicas observaron. Una ausencia de reporte es una observación, no un diagnóstico: puede resultar de pérdida de red, proceso detenido, CA vencida, credencial revocada o fallo del receptor. Un reporte correcto no demuestra que el servidor esté libre de intrusiones.

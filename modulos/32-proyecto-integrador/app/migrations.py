@@ -1,7 +1,7 @@
-"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4."""
+"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4 -> v5."""
 from .db import Database
 
-EXPECTED=(1,2,3,4)
+EXPECTED=(1,2,3,4,5)
 BASE_TABLES={"tenants","users","sessions","attempts","docs","versions","intents",
              "audit","suppressions","system_state"}
 V2_TABLES=BASE_TABLES|{"schema_migrations"}
@@ -33,6 +33,30 @@ ASSET_SQL=(
  PRIMARY KEY(tenant,asset,sample_no),FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id))""",
 )
 
+V4_TABLES=V3_TABLES|ASSET_TABLES
+SOC_TABLES={"soc_policy","soc_incidents","soc_events","soc_overflow"}
+SOC_SQL=(
+"""CREATE TABLE soc_policy(tenant TEXT PRIMARY KEY REFERENCES tenants(id),revision INTEGER NOT NULL CHECK(revision>=1),config TEXT NOT NULL)""",
+"""CREATE TABLE soc_incidents(tenant TEXT NOT NULL,id TEXT NOT NULL,asset TEXT NOT NULL,rule TEXT NOT NULL,
+ workflow TEXT NOT NULL CHECK(workflow IN ('open','acknowledged','investigating','resolved')),
+ signal TEXT NOT NULL CHECK(signal IN ('present','clear','unknown','inactive')),
+ severity TEXT NOT NULL CHECK(severity IN ('info','warning','critical')),peak TEXT NOT NULL CHECK(peak IN ('info','warning','critical')),
+ owner TEXT,revision INTEGER NOT NULL CHECK(revision>=1),opened_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,
+ last_seen INTEGER NOT NULL,last_sample INTEGER NOT NULL CHECK(last_sample>=0),occurrences INTEGER NOT NULL CHECK(occurrences>=1),
+ event_index INTEGER NOT NULL CHECK(event_index>=0),first_evidence TEXT NOT NULL,last_evidence TEXT NOT NULL,
+ first_tag TEXT NOT NULL,last_tag TEXT NOT NULL,
+ resolved_at INTEGER,resolution TEXT CHECK(resolution IN ('recovered','retired')),
+ PRIMARY KEY(tenant,id),FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id),FOREIGN KEY(tenant,owner) REFERENCES users(tenant,id),
+ CHECK((workflow='resolved' AND resolved_at IS NOT NULL AND resolution IS NOT NULL)
+ OR (workflow<>'resolved' AND resolved_at IS NULL AND resolution IS NULL)))""",
+"""CREATE UNIQUE INDEX idx_soc_active ON soc_incidents(tenant,asset,rule) WHERE workflow<>'resolved'""",
+"""CREATE INDEX idx_soc_owner ON soc_incidents(tenant,owner,workflow)""",
+"""CREATE TABLE soc_events(tenant TEXT NOT NULL,incident TEXT NOT NULL,event_no INTEGER NOT NULL,stamp INTEGER NOT NULL,
+ actor TEXT NOT NULL,kind TEXT NOT NULL,details TEXT NOT NULL,tag TEXT NOT NULL,PRIMARY KEY(tenant,incident,event_no),
+ FOREIGN KEY(tenant,incident) REFERENCES soc_incidents(tenant,id))""",
+"""CREATE TABLE soc_overflow(tenant TEXT PRIMARY KEY REFERENCES tenants(id),n INTEGER NOT NULL CHECK(n>=0),last_seen INTEGER NOT NULL)""",
+)
+
 def assert_schema(c):
     versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
     if versions!=EXPECTED: raise ValueError("versión de esquema incompatible; revisar migraciones")
@@ -43,6 +67,10 @@ def assert_schema(c):
     c.execute("SELECT sample_index FROM assets WHERE 1=0")
     c.execute("SELECT last_seq FROM agent_credentials WHERE 1=0")
     c.execute("SELECT sample_no FROM agent_samples WHERE 1=0")
+    c.execute("SELECT revision FROM soc_policy WHERE 1=0")
+    c.execute("SELECT event_index FROM soc_incidents WHERE 1=0")
+    c.execute("SELECT event_no FROM soc_events WHERE 1=0")
+    c.execute("SELECT n FROM soc_overflow WHERE 1=0")
 
 def migrate_sqlite(path):
     db=Database(sqlite_path=path)
@@ -52,8 +80,8 @@ def migrate_sqlite(path):
             versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
             if versions==EXPECTED:
                 assert_schema(c)
-                return {"version":4,"changed":False}
-            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES)]:
+                return {"version":5,"changed":False}
+            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES),((1,2,3,4),V4_TABLES)]:
                 raise ValueError("esquema previo desconocido")
             c.execute("SELECT revision FROM users WHERE 1=0")
         else:
@@ -71,10 +99,13 @@ def migrate_sqlite(path):
             c.execute("INSERT INTO schema_migrations(version) VALUES(1),(2)")
         if c.all("PRAGMA foreign_key_check"):
             raise ValueError("referencias inválidas; reparar antes de migrar")
-        if versions!=(1,2,3):
+        if len(versions)<3:
             for sql in MFA_SQL: c.execute(sql)
             c.execute("INSERT INTO schema_migrations(version) VALUES(3)")
-        for sql in ASSET_SQL: c.execute(sql)
-        c.execute("INSERT INTO schema_migrations(version) VALUES(4)")
+        if len(versions)<4:
+            for sql in ASSET_SQL: c.execute(sql)
+            c.execute("INSERT INTO schema_migrations(version) VALUES(4)")
+        for sql in SOC_SQL: c.execute(sql)
+        c.execute("INSERT INTO schema_migrations(version) VALUES(5)")
         assert_schema(c)
-        return {"version":4,"changed":True}
+        return {"version":5,"changed":True}

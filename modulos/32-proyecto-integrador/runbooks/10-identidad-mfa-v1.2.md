@@ -1,6 +1,6 @@
 # Runbook 10 · LAB32 v1.2 — autenticación multifactor TOTP, recuperación y política
 
-> Documento de versión histórica v1.2. Desde v1.3 la migración asciende a esquema 4; usar [runbook 11](11-activos-agentes-v1.3.md) para el procedimiento actual.
+> Documento de versión histórica v1.2. La migración vigente asciende a esquema 5; usar [runbook 12](12-soc-v1.4.md) para el procedimiento actual.
 
 ## 1. Propósito y alcance
 

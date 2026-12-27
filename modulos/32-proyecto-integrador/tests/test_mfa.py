@@ -262,8 +262,8 @@ class MigrationV3(unittest.TestCase):
                  CREATE INDEX idx_sessions_uid ON sessions(tenant,uid,revoked,expires);
                  CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY CHECK(version>0));
                  INSERT INTO schema_migrations VALUES(1),(2);""")
-            records=seed(db);self.assertEqual(migrate_sqlite(p),{"version":4,"changed":True})
+            records=seed(db);self.assertEqual(migrate_sqlite(p),{"version":5,"changed":True})
             with db.tx() as c: assert_schema(c);self.assertEqual(c.one("SELECT count(*) AS n FROM users")["n"],6)
             s=Service(db,new_keyring());rec=records[0]
             self.assertIn("access_token",s.login(rec["login"],rec["password"]))
-            self.assertEqual(migrate_sqlite(p),{"version":4,"changed":False})
+            self.assertEqual(migrate_sqlite(p),{"version":5,"changed":False})
