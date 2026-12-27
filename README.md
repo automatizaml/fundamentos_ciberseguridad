@@ -281,7 +281,7 @@ Disponible para revisión: 46 lecciones, 32 laboratorios/programas Python, 173 p
 
 ### LAB32 v2.2 · Historia continua y consulta unificada
 
-[Runbook 20](modulos/32-proyecto-integrador/runbooks/20-siem-v2.2-historia-continua.md): retención caliente por tenant, captura outbox en la misma transacción de poda, transferencia idempotente a objetos cifrados, búsqueda hot/pendiente/archivo, verificación y recuperación de interrupción. Sólo sintético; S3, WORM, HA y restauración coordinada pendientes. Gate producción HOLD.
+[Runbook 20](modulos/32-proyecto-integrador/runbooks/20-siem-v2.2-historia-continua.md): retención caliente por tenant, captura outbox en la misma transacción de poda, transferencia idempotente a objetos cifrados, búsqueda hot/pendiente/archivo, verificación y recuperación de interrupción. 329 pruebas locales; aceptación exacta de 48 eventos por backend SQLite/PG, RLS y frontend Chromium real. [Validación CI](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52187184441). Sólo sintético; S3, WORM, HA y restauración coordinada pendientes. Gate producción HOLD.
 
 ## Uso y seguridad
 

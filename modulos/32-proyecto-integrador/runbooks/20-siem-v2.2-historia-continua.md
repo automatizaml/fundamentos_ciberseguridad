@@ -151,6 +151,14 @@ python -m app.history_browser --authorized-disposable-linux-vm
 6. Buscar el mismo cursor antes de poda, cuando está en outbox y cuando está confirmado. Las capas cambian; la identidad no. Verificar que el filtro temporal se basa en recepción, no observación auto-declarada.
 7. Intentar backup tradicional sobre fixture activo: debe rechazar sin producir un archivo declarado válido.
 
+### Resultado observado
+
+- Regresión local completa: 329/329 (10 pruebas nuevas), 86,608 s. La aceptación real SQLite retuvo y verificó las 48 filas exactas.
+- PostgreSQL 17 en CI, 48 eventos exactos, 48 capturados, 48 escrutados, interrupción y recuperación tras publicación, RLS y privilegios PASS.
+- Chromium 151.0.7922.34 en CI, TLS loopback con CA propia y excepción por SPKI del fixture: activación, 3 pendientes, 3 archivados, filtro de 1 evento, lector restringido, viewport móvil sin desbordamiento, cero errores JS y solicitudes externas.
+- El primer fixture de navegador vencía su sesión al adelantar el reloj; renovación de sesión explícita en la revisión corregida. No se cambió el TTL de la aplicación.
+- [Evidencia CI de la revisión corregida](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52187184441).
+
 ## 11. Roadmap tras v2.2
 
 Prioridad próxima: adaptar el contrato de objeto a almacenamiento independiente con creación condicional, versionado, Object Lock y credenciales mínimas; probar tanto timeout ambiguo de publicación como pérdida del servidor; anclar inventario fuera de DB. Luego: snapshot coordinado y restore con dos copias y PITR, rotación de clave sin perder historia, scrub programado y métricas de backlog/edad/errores, retención y legal hold con autorización independiente, escalabilidad y failover con fencing. Deben existir pruebas de recuperación antes de afirmar durabilidad distribuida o disponibilidad. El gate de producción continúa HOLD.

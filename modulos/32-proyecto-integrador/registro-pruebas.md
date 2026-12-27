@@ -131,5 +131,7 @@ Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).
 ## Ampliación v2.2 · Historia continua
 
 - Aceptación SQLite real en dos tenants: 48 filas exactas, podadas sólo con copia transaccional, consulta de pendientes, interrupción tras publicación, reconciliación y scrub de 48 filas.
-- Pruebas específicas de SQLite en `tests/test_history.py`, entre ellas terminación real de proceso después de publicar, carreras y cifrado alterado. Regresión completa y aceptación PG/Chromium en workflow v2.2.
+- Diez pruebas SQLite adicionales en `tests/test_history.py`, entre ellas terminación real de proceso después de publicar, carreras y cifrado alterado. Regresión local completa: 329/329, 86,608 s. CLI initialize/once/scrub real sobre fixture nuevo PASS.
 - [Runbook 20](runbooks/20-siem-v2.2-historia-continua.md). El entorno local no dispone de binario Chromium funcional ni PostgreSQL/Docker; la prueba visual y PG se delegan a CI. No hay garantía de protección ante pérdida física de disco ni backup coordinado; gate HOLD.
+
+- PostgreSQL 17 (CI): 48 eventos exactos, 48 podados, 48 scrub, RLS para roles y privilegios de API PASS. Chromium 151.0.7922.34 (HTTPS loopback CI): política, 3 pendientes, 3 confirmados, filtro 1, lector restringido, móvil sin desborde, 0 errores JS, 0 solicitudes externas. Primer ensayo visual rechazó sesión vencida del fixture por avance de reloj de 901 s (TTL 900 s); se corrigió renovando la sesión, sin relajar política. [Validación de revisión corregida](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52187184441).

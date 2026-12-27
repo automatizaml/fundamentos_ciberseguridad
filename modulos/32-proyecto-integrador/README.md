@@ -2,11 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 319 tests aprobados (local y CI) · 19 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 329 tests aprobados (local) · 20 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
 
 ## Ampliación LAB32 v2.2 · Historia continua
 
-[Runbook 20](runbooks/20-siem-v2.2-historia-continua.md): extensión opt-in con outbox transaccional, worker cifrado recuperable, política caliente por tenant y consulta unificada hot/pendiente/archivo. SQLite: aceptación exacta de 48 eventos sintéticos, pruebas de caída de proceso y carrera concurrente; backup sólo-DB bloqueado si historia activa. La aceptación PG/Chromium se ejecuta en rama de validación. No hay WORM, S3, HA ni restore coordinado. Gate producción HOLD.
+[Runbook 20](runbooks/20-siem-v2.2-historia-continua.md): extensión opt-in con outbox transaccional, worker cifrado recuperable, política caliente por tenant y consulta unificada hot/pendiente/archivo. SQLite: aceptación exacta de 48 eventos sintéticos, pruebas de caída de proceso y carrera concurrente; backup sólo-DB bloqueado si historia activa. 329 pruebas locales; PostgreSQL 17: 48 filas exactas, RLS y privilegios verificados; Chromium 151: política, búsqueda, pendientes/archivo, filtro, lector restringido, móvil sin desbordamiento y cero errores JS. [Workflow de validación](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52187184441). No hay WORM, S3, HA ni restore coordinado. Gate producción HOLD.
 
 ## Ampliación LAB32 v2.1
 
