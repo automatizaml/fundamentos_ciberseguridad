@@ -1,0 +1,85 @@
+name: LAB32 v2.2 continuous evidence
+on:
+  push:
+    branches: [lab32-v22-validation]
+    paths:
+      - 'modulos/32-proyecto-integrador/**'
+      - '.github/workflows/lab32-v22.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab32-v22-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression-sqlite:
+    if: github.ref == 'refs/heads/lab32-v22-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Regression and real SQLite end to end
+        run: |
+          .venv/bin/python -m unittest discover -s tests -q
+          .venv/bin/python -m app.history_acceptance --authorized-disposable-linux-vm
+          node --check app/web_static/app.js
+  postgres-history:
+    if: github.ref == 'refs/heads/lab32-v22-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Initialize fresh isolated PG 17
+        run: |
+          .venv/bin/python -m app.staging prepare --authorized-disposable-linux-vm
+          .venv/bin/python -m app.staging bootstrap --authorized-disposable-linux-vm
+      - name: Native transactional capture and RLS
+        run: .venv/bin/python -m app.staging history --authorized-disposable-linux-vm
+      - name: Stop owned fixture
+        if: always()
+        run: |
+          if test -f .lab32-stage/stage.json; then
+            .venv/bin/python -m app.staging stop --authorized-disposable-linux-vm
+          fi
+  history-browser:
+    if: github.ref == 'refs/heads/lab32-v22-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install runtime and browser
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt playwright==1.62.0
+          .venv/bin/python -m playwright install chromium
+      - name: Real HTTPS browser lifecycle
+        run: .venv/bin/python -m app.history_browser --authorized-disposable-linux-vm

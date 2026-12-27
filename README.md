@@ -279,6 +279,10 @@ Disponible para revisión: 46 lecciones, 32 laboratorios/programas Python, 173 p
 
 [Runbook 19](modulos/32-proyecto-integrador/runbooks/19-siem-v2.1-evidencia-historica-pitr.md): snapshot hot consistente, archivo warm/cold cifrado con ancla y MAC originales, consulta acotada. Un millón de filas sintéticas offline verificadas; copia cold de 100.000; aceptación real SQLite y PG con igualdad exacta de 48 filas. Backup físico y WAL hasta named target en PostgreSQL 17 aislado; 1.100 filas recuperadas y 99 posteriores excluidas. Inventario CycloneDX parcial, auditoría de paquetes y remediación del bootstrap pip 26.3.1 fijado por hash: 23/23 componentes examinados, 0 omitidos/avisos conocidos en auditoría final. [Cinco jobs CI PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52176805136). Gate producción HOLD; no es ingestión de un millón, HA ni transición automatizada.
 
+### LAB32 v2.2 · Historia continua y consulta unificada
+
+[Runbook 20](modulos/32-proyecto-integrador/runbooks/20-siem-v2.2-historia-continua.md): retención caliente por tenant, captura outbox en la misma transacción de poda, transferencia idempotente a objetos cifrados, búsqueda hot/pendiente/archivo, verificación y recuperación de interrupción. Sólo sintético; S3, WORM, HA y restauración coordinada pendientes. Gate producción HOLD.
+
 ## Uso y seguridad
 
 Utiliza los ejercicios únicamente en equipos propios, laboratorios aislados o sistemas cuya evaluación esté expresamente autorizada. No uses datos reales, secretos, dominios o credenciales de producción.

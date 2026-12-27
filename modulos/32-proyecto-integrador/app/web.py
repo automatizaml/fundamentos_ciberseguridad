@@ -121,12 +121,19 @@ class SocAction(SocRevision):
     action:Literal["capacity_review","service_health_review","certificate_review","configuration_review","connectivity_review","evidence_review","validate_retest"]
     outcome:Literal["planned","completed","blocked"]
 
-def include_web(api,s,web_origins=None):
+class HistoryPolicy(Strict):
+    expected_revision:StrictInt=Field(ge=0,le=2_000_000_000)
+    hot_seconds:StrictInt=Field(ge=900,le=86400)
+    hot_limit:StrictInt=Field(ge=128,le=2000)
+
+def include_web(api,s,web_origins=None,history_storage=None):
     identity=Identity(s)
     mfa=Mfa(s)
     inventory=Assets(s)
     soc=Soc(s)
     siem=Siem(s)
+    from .history import History
+    history=History(s,*(history_storage or (None,None)))
     origins=ORIGINS if web_origins is None else frozenset(web_origins)
     def verify(r): csrf(r,origins)
     @api.get("/",include_in_schema=False)
@@ -252,6 +259,18 @@ def include_web(api,s,web_origins=None):
                     hours:int=Param(default=24,ge=1,le=24),before:int=Param(default=9007199254740991,ge=1,le=9007199254740991),
                     limit:int=Param(default=50,ge=1,le=100)):
         return siem.search(token(r),source or "",code or "",obj_id(asset) if asset else "",hours,before,limit,mode or "")
+    @api.get("/ui/api/siem/history/status")
+    def history_status(r:Request):return history.status(token(r))
+    @api.post("/ui/api/siem/history/policy")
+    def history_policy(body:HistoryPolicy,r:Request):
+        verify(r);return history.configure(token(r),body.expected_revision,body.hot_seconds,body.hot_limit)
+    @api.get("/ui/api/siem/history/events")
+    def history_search(r:Request,source:Source|None=None,code:Code|None=None,asset:str|None=None,
+                       before:int=Param(default=9007199254740991,ge=1,le=9007199254740991),
+                       limit:int=Param(default=25,ge=1,le=50),
+                       received_from:int=Param(default=0,ge=0,le=4102444800),
+                       received_to:int=Param(default=4102444800,ge=0,le=4102444800)):
+        return history.search(token(r),source or "",code or "",obj_id(asset) if asset else "",before,limit,received_from,received_to)
     @api.get("/ui/api/siem/events/{no}")
     def siem_detail(no:int,r:Request):
         if not 1<=no<=9007199254740991:deny(404,"not_found")

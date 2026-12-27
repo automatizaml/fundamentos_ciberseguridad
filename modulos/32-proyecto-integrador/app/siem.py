@@ -36,12 +36,14 @@ def batch_material(row,payload):
 
 def prune(c,t,now):
     """Poda por edad y por cuota; si corta la ventana, marca cobertura degradada."""
-    cutoff=now-RETENTION
+    from .history_schema import hot_limits
+    retention,event_limit=hot_limits(c,t,(RETENTION,EVENT_LIMIT))
+    cutoff=now-retention
     old=c.execute("DELETE FROM siem_events WHERE tenant=? AND received<?",(t,cutoff)).rowcount
     n=c.one("SELECT count(*) n FROM siem_events WHERE tenant=?",(t,))["n"]
     capped=0;gap=stats(c,t)["gap_until"]
-    if n>EVENT_LIMIT:
-        keep=c.one("SELECT event_no FROM siem_events WHERE tenant=? ORDER BY event_no DESC LIMIT 1 OFFSET ?",(t,EVENT_LIMIT-1))["event_no"]
+    if n>event_limit:
+        keep=c.one("SELECT event_no FROM siem_events WHERE tenant=? ORDER BY event_no DESC LIMIT 1 OFFSET ?",(t,event_limit-1))["event_no"]
         last=c.one("SELECT max(received) m FROM siem_events WHERE tenant=? AND event_no<?",(t,keep))["m"]
         capped=c.execute("DELETE FROM siem_events WHERE tenant=? AND event_no<?",(t,keep)).rowcount
         if last is not None:gap=max(gap,last+WINDOW_MAX)
@@ -126,6 +128,9 @@ class Siem:
             enabled=c.one("SELECT enabled FROM assets WHERE tenant=? AND id=?",(t,aid))
             if not cred or not enabled or not enabled["enabled"]:deny(401,"invalid_agent")
             generation=cred["generation"];now=s.now();seq=body.sequence
+            if body.mode!="synthetic":
+                from .history_schema import policy
+                if policy(c,t):deny(409,"history_mode")
             prior=c.one("SELECT generation,last_seq,last_digest,last_received,mode FROM siem_stream WHERE tenant=? AND asset=?",(t,aid))
             same=prior and prior["generation"]==generation
             latest=prior["last_seq"] if same else 0
@@ -154,12 +159,14 @@ class Siem:
         s=self.s
         with s.db.tx() as c:
             a=self.actor(c,token);t=a["tenant"];now=s.now()
+            from .history_schema import hot_limits
+            retention,event_limit=hot_limits(c,t,(RETENTION,EVENT_LIMIT))
             st=stats(c,t);q=c.all("SELECT state,count(*) n,min(received) oldest FROM siem_queue WHERE tenant=? GROUP BY state",(t,))
-            count=c.one("SELECT count(*) n FROM siem_events WHERE tenant=? AND received>=?",(t,now-RETENTION))["n"]
-            sources=c.all("SELECT source,mode,count(*) n FROM siem_events WHERE tenant=? AND received>=? GROUP BY source,mode ORDER BY mode,source",(t,now-RETENTION))
+            count=c.one("SELECT count(*) n FROM siem_events WHERE tenant=? AND received>=?",(t,now-retention))["n"]
+            sources=c.all("SELECT source,mode,count(*) n FROM siem_events WHERE tenant=? AND received>=? GROUP BY source,mode ORDER BY mode,source",(t,now-retention))
             pipeline=c.one("""SELECT count(*) n, sum(CASE WHEN processed-received>300 THEN 1 ELSE 0 END) late,
                 max(processed-received) max_lag, avg(processed-received) mean_lag
-                FROM siem_events WHERE tenant=? AND received>=? AND processed>=received""",(t,now-RETENTION))
+                FROM siem_events WHERE tenant=? AND received>=? AND processed>=received""",(t,now-retention))
             lag={"n":pipeline["n"],"late":pipeline["late"] or 0,
                  "max_seconds":pipeline["max_lag"],"mean_seconds":round(float(pipeline["mean_lag"]),1) if pipeline["mean_lag"] is not None else None}
             from .soc import validate_evidence,checked_events
@@ -180,24 +187,28 @@ class Siem:
                    JOIN assets a ON a.tenant=q.tenant AND a.id=q.asset WHERE q.tenant=? ORDER BY q.received,q.asset,q.sequence LIMIT 20""",(t,))],
                 "sources":[dict(r) for r in sources],"assets":[dict(r) for r in c.all("SELECT id,label FROM assets WHERE tenant=? ORDER BY label LIMIT 40",(t,))],
                 "pipeline":lag,"metrics":metrics,"cases":len(cases),"case_open":sum(r["workflow"]!="resolved" for r in cases),
-                "limits":{"queue":QUEUE_LIMIT,"events":EVENT_LIMIT,"retention_seconds":RETENTION,"tick_batches":TICK_BATCHES},
+                "limits":{"queue":QUEUE_LIMIT,"events":event_limit,"retention_seconds":retention,"tick_batches":TICK_BATCHES},
                 "catalog":[{"source":v[0],"code":k,"category":v[1],"severity":v[2]} for k,v in CATALOG.items()],"now":now}
     def search(self,token,source="",code="",asset="",hours=24,before=9007199254740991,limit=50,mode=""):
         s=self.s
         if source and source not in SOURCES or code and code not in CATALOG or mode not in ("","synthetic","local_vm"):deny(422,"invalid_request")
         with s.db.tx() as c:
             a=self.actor(c,token);t=a["tenant"];now=s.now()
+            from .history_schema import hot_limits
+            retention,_=hot_limits(c,t,(RETENTION,EVENT_LIMIT))
             rows=c.all("""SELECT e.*,a.label AS asset_label FROM siem_events e JOIN assets a ON e.tenant=a.tenant AND e.asset=a.id
               WHERE e.tenant=? AND (?='' OR e.source=?) AND (?='' OR e.code=?) AND (?='' OR e.asset=?)
               AND (?='' OR e.mode=?) AND e.received>=? AND e.event_no<? ORDER BY e.event_no DESC LIMIT ?""",
-              (t,source,source,code,code,asset,asset,mode,mode,now-hours*3600,before,limit+1))
+              (t,source,source,code,code,asset,asset,mode,mode,now-min(hours*3600,retention),before,limit+1))
             more=len(rows)>limit;items=[{**validated_event(s,t,r),"asset_label":r["asset_label"]} for r in rows[:limit]]
             return {"events":items,"next_before":items[-1]["event_no"] if more else None,"scope":mode or "all"}
     def detail(self,token,no):
         with self.s.db.tx() as c:
             a=self.actor(c,token);t=a["tenant"]
+            from .history_schema import hot_limits
+            retention,_=hot_limits(c,t,(RETENTION,EVENT_LIMIT))
             r=c.one("""SELECT e.*,a.label AS asset_label FROM siem_events e JOIN assets a ON e.tenant=a.tenant AND e.asset=a.id
-                 WHERE e.tenant=? AND e.event_no=? AND e.received>=?""",(t,no,self.s.now()-RETENTION))
+                 WHERE e.tenant=? AND e.event_no=? AND e.received>=?""",(t,no,self.s.now()-retention))
             if not r:deny(404,"not_found")
             x=validated_event(self.s,t,r);return {"event":{**x,"asset_label":r["asset_label"]},"sha256":sha(canonical(x)),"integrity":"verified_local"}
 
@@ -205,7 +216,9 @@ def export_tenant(s,c,t):
     s.ready(c)
     if not c.one("SELECT id FROM tenants WHERE id=?",(t,)):deny(404,"not_found")
     now=s.now()
-    data={"schema_version":2,"tenant":t,"exported_at":now,"mode":"mixed","events":[validated_event(s,t,r) for r in c.all("SELECT * FROM siem_events WHERE tenant=? AND received>=? ORDER BY event_no LIMIT 2000",(t,now-RETENTION))]}
+    from .history_schema import hot_limits
+    retention,_=hot_limits(c,t,(RETENTION,EVENT_LIMIT))
+    data={"schema_version":2,"tenant":t,"exported_at":now,"mode":"mixed","events":[validated_event(s,t,r) for r in c.all("SELECT * FROM siem_events WHERE tenant=? AND received>=? ORDER BY event_no LIMIT 2000",(t,now-retention))]}
     return {"archive":data,"tag":proof(s,t,"archive",data)}
 
 def verify_archive(s,record):

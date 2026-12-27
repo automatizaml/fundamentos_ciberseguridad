@@ -4,6 +4,10 @@
 
 50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 319 tests aprobados (local y CI) · 19 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
 
+## Ampliación LAB32 v2.2 · Historia continua
+
+[Runbook 20](runbooks/20-siem-v2.2-historia-continua.md): extensión opt-in con outbox transaccional, worker cifrado recuperable, política caliente por tenant y consulta unificada hot/pendiente/archivo. SQLite: aceptación exacta de 48 eventos sintéticos, pruebas de caída de proceso y carrera concurrente; backup sólo-DB bloqueado si historia activa. La aceptación PG/Chromium se ejecuta en rama de validación. No hay WORM, S3, HA ni restore coordinado. Gate producción HOLD.
+
 ## Ampliación LAB32 v2.1
 
 [Ingeniería de evidencia histórica y PITR](runbooks/19-siem-v2.1-evidencia-historica-pitr.md). Snapshot consistente del SIEM, warm cifrado y segmentado con ancla, consulta selectiva y cold copy de ciphertext con scrub preservando HMAC originales. Millón de filas sintéticas offline: 1.000 segmentos, 55,91 MB cifrados frente a 429,75 MB JSON (sin manifiesto), 37,8434 s local, 100.000 copias cold comprobadas; no es EPS de API. Aceptación SQLite/PG real de 48 filas exactas y hot intacto. PITR aislado PG 17 con 1.100 filas recuperadas, 99 posteriores excluidas y digest exacto. Inventario Python CycloneDX parcial y gate de advisories, bootstrap pip 26.3.1 con wheel/hash fijado; escaneo final 23/23 componentes, 0 avisos conocidos, 0 omitidos, imagen reconstruida y pip check PASS. [Cinco jobs CI PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52176805136). No hay poda coordinada, custodia externa, servicio API de archivo ni failover automático. Gate producción HOLD.
@@ -207,6 +211,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 17 · Staging y recuperación v1.9](runbooks/17-siem-v1.9-staging.md)
 - [Runbook 18 · Rendimiento, resiliencia y browser v2.0](runbooks/18-siem-v2.0-rendimiento-resiliencia.md)
 - [Runbook 19 · Evidencia histórica, PITR y supply chain v2.1](runbooks/19-siem-v2.1-evidencia-historica-pitr.md)
+- [Runbook 20 · Historia continua y búsqueda unificada v2.2](runbooks/20-siem-v2.2-historia-continua.md)
 
 ## Anexos y proyecto
 

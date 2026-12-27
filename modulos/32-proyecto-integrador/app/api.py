@@ -117,7 +117,7 @@ class Boundary:
         finally:
             self.meter.observe(status,time.monotonic()-began)
 
-def create_app(s:Service,web_origins=None,lifespan=None):
+def create_app(s:Service,web_origins=None,lifespan=None,history_storage=None):
     api=FastAPI(title="LAB32",docs_url=None,redoc_url=None,openapi_url=None,debug=False,lifespan=lifespan)
     from .db_pool import DatabaseUnavailable
     @api.exception_handler(DatabaseUnavailable)
@@ -173,12 +173,14 @@ def create_app(s:Service,web_origins=None,lifespan=None):
     @api.post("/retrieve")
     def retrieve(body:Query,r:Request): return s.retrieve(bearer(r),body.purpose,body.query)
     from .web import include_web
-    include_web(api,s,web_origins)
+    include_web(api,s,web_origins,history_storage)
     return api
 
 def factory():
     root=Path(os.environ.get("LAB32_DIR","./.lab32"))
     keys=load_keyring(root/"keys.json")
+    from .history_store import load_storage
+    history_storage=load_storage(root,optional=True)
     dsn_path=os.environ.get("LAB32_DSN_FILE")
     pool_size=os.environ.get("LAB32_POOL_SIZE")
     if pool_size is not None:
@@ -199,6 +201,6 @@ def factory():
             with db:
                 with db.tx() as c: assert_schema(c)
                 yield
-        return create_app(Service(db,keys,policy=policy),lifespan=lifespan)
+        return create_app(Service(db,keys,policy=policy),lifespan=lifespan,history_storage=history_storage)
     with db.tx() as c: assert_schema(c)
-    return create_app(Service(db,keys,policy=policy))
+    return create_app(Service(db,keys,policy=policy),history_storage=history_storage)

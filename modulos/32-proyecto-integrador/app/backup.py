@@ -47,6 +47,9 @@ def backup(db,keys,path):
         snap=Path(d)/"snap.db"
         with closing(sqlite3.connect(db.path.resolve().as_uri()+"?mode=ro",uri=True)) as src, closing(sqlite3.connect(snap)) as dst:
             src.backup(dst)
+            # A DB-only backup cannot certify a history-enabled instance: objects and key are separate.
+            if dst.execute("SELECT 1 FROM sqlite_master WHERE name='history_policy' AND type='table'").fetchone() and dst.execute("SELECT 1 FROM history_policy LIMIT 1").fetchone():
+                raise ValueError("history_backup_requires_coordinated_snapshot")
             result=dst.execute("PRAGMA integrity_check").fetchone()[0]
             if result!="ok": raise ValueError("integrity_failed")
         if snap.stat().st_size>LIMIT: raise ValueError("backup_limit")
@@ -69,6 +72,9 @@ def restore_candidate(archive,destination,ledger,keys):
         write_private(candidate,plaintext)
         db=Database(sqlite_path=candidate)
         with db.tx(True) as c:
+            from .history_schema import present
+            if present(c) and c.one("SELECT 1 FROM history_policy LIMIT 1"):
+                raise ValueError("history_restore_requires_coordinated_snapshot")
             c.execute("UPDATE system_state SET status='RESTORE_PENDING' WHERE id=1")
             c.execute("UPDATE sessions SET revoked=1")
             # No reintroducir códigos de recuperación ni altas pendientes de un snapshot antiguo.

@@ -241,6 +241,18 @@ class Stage:
         self.save(state="validating")
         try:return {**postgres_fixture(self.root),"fixture_consumed":True}
         finally:self.save(state="hold")
+    def history(self):
+        """Extensión y aceptación real exclusivamente en fixture fresco; no promoción."""
+        self.allowed("bootstrapped")
+        check(not self.marker["native"] and not self.marker["restore"],"HISTORY_FRESH_FIXTURE")
+        from .history_store import prepare_storage
+        from .history_acceptance import pg_fixture
+        self.save(state="validating")
+        try:
+            self.sql("postgres","lab32",(SQL/"21-history-v1.sql").read_bytes())
+            prepare_storage(self.root/"instance")
+            return {**pg_fixture(self.root),"fixture_consumed":True}
+        finally:self.save(state="hold")
     def resilience(self):
         """Stop/recover ONLY the DB belonging to this disposable Compose project."""
         self.allowed("started")
@@ -358,7 +370,7 @@ class Stage:
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=["preflight","prepare","bootstrap","native","restore-check","up","verify","smoke","performance","archive","resilience","browser","stop","status"])
+    p.add_argument("action",choices=["preflight","prepare","bootstrap","native","restore-check","up","verify","smoke","performance","archive","history","resilience","browser","stop","status"])
     p.add_argument("--root",default=".lab32-stage")
     p.add_argument("--authorized-disposable-linux-vm",action="store_true")
     p.add_argument("--batches-per-tenant",type=int,choices=range(1,65),default=32)

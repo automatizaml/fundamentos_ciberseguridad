@@ -9,6 +9,8 @@ Object.assign(messages,{soc_stale:'El caso o la política cambió; actualiza ant
 Object.assign(labels,{open:'Nuevo',acknowledged:'Reconocido',investigating:'En investigación',resolved:'Cerrado',present:'Activa',clear:'Recuperada',inactive:'Retirada',recovered:'Recuperación observada',retired:'Retirada sin verificación',agent_stale:'Pérdida de comunicación',required_service:'Servicio requerido no activo',multiple_signals:'Señales coincidentes',opened:'Caso abierto',escalated:'Escalamiento',signal_changed:'Cambio de señal',assigned:'Asignación',transition:'Transición',action:'Acción',soc_opened:'Caso SOC abierto',soc_escalated:'Escalamiento SOC',soc_signal_changed:'Cambio de señal SOC',soc_assigned:'Asignación SOC',soc_transition:'Transición SOC',soc_action:'Acción SOC',soc_rules_updated:'Reglas SOC modificadas',capacity_review:'Revisar capacidad',service_health_review:'Revisar salud del servicio',certificate_review:'Revisar certificado',configuration_review:'Revisar configuración',connectivity_review:'Revisar comunicación',evidence_review:'Revisar evidencia',validate_retest:'Validar retest',planned:'Planificada',completed:'Completada',blocked:'Bloqueada'});
 Object.assign(messages,{siem_mode:'La procedencia no puede cambiar en el mismo stream del activo. Usa un activo de laboratorio separado.',siem_sequence:'Secuencia de eventos incompatible; revisa el estado privado del agente.',siem_clock:'Hora de eventos fuera de tolerancia.',siem_rate:'Espera al menos cinco segundos.',siem_queue_full:'Cola llena; conserva el lote pendiente y procesa el laboratorio.',siem_integrity:'Integridad del evento incoherente. Revisión operativa requerida.'});
 Object.assign(labels,{siem_auth_burst:'Ráfaga de fallos de autenticación',siem_http_errors:'Ráfaga HTTP 5xx',siem_multi_source_auth:'Fallos de autenticación en varias fuentes',siem_change_service:'Cambio y servicio detenido coincidentes',siem_first_batch:'Primer lote SIEM recibido',siem_batch_held:'Lote SIEM retenido',linux_auth_failure:'Autenticación Linux fallida',linux_auth_success:'Autenticación Linux correcta',linux_config_change:'Cambio de configuración Linux',nginx_http_4xx:'HTTP 4xx',nginx_http_5xx:'HTTP 5xx',postgres_auth_failure:'Autenticación PostgreSQL fallida',postgres_connection_error:'Error de conexión PostgreSQL',application_auth_failure:'Autenticación aplicación fallida',application_auth_success:'Autenticación aplicación correcta',application_access_denied:'Acceso denegado en aplicación',application_error:'Error de aplicación',docker_service_stopped:'Servicio Docker detenido',docker_service_started:'Servicio Docker iniciado',collector_gap:'Registros descartados por el colector',collector_checkpoint:'Checkpoint del emisor',held:'Retenido',authentication:'Autenticación',authorization:'Autorización',availability:'Disponibilidad',coverage:'Cobertura',change:'Cambio',collector:'Colector',application:'Aplicación',postgres:'PostgreSQL',docker:'Docker',nginx:'Nginx',linux:'Linux'});
+Object.assign(messages,{history_unavailable:'Instala y prepara la extensión histórica offline.',history_revision:'La política cambió. Actualiza antes de guardar.',history_mode:'El archivo continuo sólo admite evidencia sintética.',history_integrity:'HOLD: evidencia histórica incoherente o no disponible. No elimines archivos ni registros pendientes.'});
+Object.assign(labels,{history_batch_committed:'Lote histórico confirmado',history_policy_changed:'Política histórica modificada'});
 let actor=null, page='overview', generation=0, draftIntent=null, chosenPurpose='operations', notice=null;
 const txt=(v)=>String(v??'');
 function el(tag,props={},...children){
@@ -315,7 +317,59 @@ async function socView(main){
   main.append(stats,summary,div('split',queue,detail),div('section',notices),policyBox);
   await load();
 }
+async function historyPanel(main,overview){
+  const when=v=>v==null?'—':date(v);
+  const panel=card('Historial continuo'),status=div('metrics'),controls=div('actions'),results=div(''),query=div('siem-filters');
+  panel.append(p('Búsqueda unificada de evidencia sintética caliente, pendiente y archivada. El historial se conserva desde la activación.','muted'),status,controls,query,results);
+  main.append(panel);
+  let revision=0,cursor=null,seq=0;
+  const seconds=el('input',{type:'number',min:'900',max:'86400',step:'1','aria-label':'Retención caliente en segundos'});
+  const quota=el('input',{type:'number',min:'128',max:'2000',step:'1','aria-label':'Límite caliente'});
+  const source=el('select',{'aria-label':'Fuente histórica'},el('option',{value:''},'Todas'),...[...new Set(overview.catalog.map(x=>x.source))].map(x=>el('option',{value:x},labels[x]||x)));
+  const code=el('select',{'aria-label':'Evento histórico'},el('option',{value:''},'Todos'),...overview.catalog.map(x=>el('option',{value:x.code},labels[x.code]||x.code)));
+  const asset=el('select',{'aria-label':'Activo histórico'},el('option',{value:''},'Todos'),...overview.assets.map(a=>el('option',{value:a.id},a.label)));
+  const from=el('input',{type:'datetime-local','aria-label':'Desde recepción'}),to=el('input',{type:'datetime-local','aria-label':'Hasta recepción'});
+  const next=btn('Siguiente página',()=>search(cursor),'secondary',true);
+  async function search(before=null){
+    const id=++seq;
+    try{
+      const q=new URLSearchParams({limit:'25'});
+      if(before)q.set('before',String(before));
+      for(const [key,field] of [['source',source],['code',code],['asset',asset]])if(field.value)q.set(key,field.value);
+      if(from.value)q.set('received_from',String(Math.floor(new Date(from.value).getTime()/1000)));
+      if(to.value)q.set('received_to',String(Math.floor(new Date(to.value).getTime()/1000)));
+      const d=await api('/siem/history/events?'+q);
+      if(!panel.isConnected||id!==seq)return;
+      cursor=d.next_before;next.disabled=!cursor;
+      results.replaceChildren(table(['Nº / recepción','Activo','Fuente / evento','Estado','Integridad'],d.events.map(e=>[div('',el('strong',{},e.event_no),p(when(e.received),'muted')),overview.assets.find(a=>a.id===e.asset)?.label||e.asset,div('',el('strong',{},labels[e.code]||e.code),p(labels[e.source]||e.source,'muted')),e.tier==='hot'?'Caliente':e.tier==='pending'?'Pendiente de sellado':'Archivo confirmado','Verificada localmente']),'Sin coincidencias históricas.'),div('actions',btn('Primera página',()=>search(),'secondary'),next,p(d.events.length+' registros','muted')));
+    }catch(e){results.replaceChildren(p(e.message));next.disabled=true;}
+  }
+  async function load(){
+    const d=await api('/siem/history/status');
+    if(!panel.isConnected)return;
+    status.replaceChildren();controls.replaceChildren();query.replaceChildren();results.replaceChildren();
+    if(!d.available){status.append(p('Extensión no disponible. '+(d.active?'Política activa: revisa el almacén antes de operar.':'Instalación opcional según runbook.'),'muted'));return;}
+    revision=d.policy?.revision||0;seconds.value=d.policy?.hot_seconds||86400;quota.value=d.policy?.hot_limit||2000;
+    if(d.active){
+      status.append(metric('Pendientes',d.pending,'Máximo '+d.outbox_cap),metric('Archivados',d.indexed,'Máximo '+d.history_cap),metric('Lotes',d.batches,'Confirmados'),metric('Conciliación',d.reconciled?'Cuadra':'HOLD',d.capacity_hold?'Capacidad agotada':'Conteos de metadatos; no scrub completo'));
+      status.append(p('Podados antes de activar: '+d.policy.prior_pruned+' · cursor de activación: '+d.policy.activation_cursor+(d.oldest_pending?' · pendiente más antiguo: '+when(d.oldest_pending):''),'muted'));
+    }else status.append(p('Desactivado. Al activar, las futuras podas se conservan en la cola histórica; no se recuperan podas anteriores.','muted'));
+    const save=btn(d.active?'Actualizar política':'Activar archivo',async()=>{
+      if(!window.confirm('Confirmar política de retención sintética. No existe eliminación automática del historial ni desactivación en esta versión.'))return;
+      save.disabled=true;
+      try{await api('/siem/history/policy','POST',{expected_revision:revision,hot_seconds:Number(seconds.value),hot_limit:Number(quota.value)});await load();feedback('Política histórica guardada.','success');}
+      catch(e){feedback(e.message,'error');}finally{save.disabled=false;}
+    });
+    controls.append(el('label',{},'Segundos calientes',seconds),el('label',{},'Eventos calientes',quota),save,btn('Actualizar estado',load,'secondary'));
+    if(d.active){
+      query.append(el('label',{},'Activo',asset),el('label',{},'Fuente',source),el('label',{},'Evento',code),el('label',{},'Desde',from),el('label',{},'Hasta',to),btn('Buscar histórico',()=>search()));
+      await search();
+    }
+  }
+  await load();
+}
 async function siemView(main){
+  let historyOverview=null;
   main.append(header('Explorador SIEM','Eventos normalizados de laboratorio, cola persistente y correlación temporal.'));
   if(!manager()){main.append(card('Acceso restringido',p('Sólo el gestor puede consultar eventos. Los editores conservan acceso a casos SOC asignados.')));return;}
   const stats=div('cards'), healthBox=div('section'), operational=div('section'), list=card('Eventos normalizados'), result=div(''), detail=card('Detalle del evento',p('Selecciona un registro para verificar su evidencia.')), rulesBox=div('section');
@@ -330,8 +384,9 @@ async function siemView(main){
   function options(node,items,placeholder){const v=node.value;node.replaceChildren(el('option',{value:''},placeholder),items.map(([x,n])=>el('option',{value:x},n)));if(items.some(([x])=>x===v))node.value=v;}
   async function load(){
     const d=await api('/siem');if(!main.isConnected)return;
+    historyOverview=d;
     const pending=d.queue.pending?.n||0,held=d.queue.held?.n||0;
-    stats.replaceChildren(metric('Indexados',d.retained,'Retenidos en 24 h · máximo '+d.limits.events),metric('Pendientes',pending,'Lotes en cola'),metric('Retenidos por revisión',held,'Lotes no procesables'),metric('Casos SIEM abiertos',d.case_open,'Consultar Centro SOC'));
+    stats.replaceChildren(metric('Indexados',d.retained,'Ventana caliente '+(d.limits.retention_seconds/60)+' min · máximo '+d.limits.events),metric('Pendientes',pending,'Lotes en cola'),metric('Retenidos por revisión',held,'Lotes no procesables'),metric('Casos SIEM abiertos',d.case_open,'Consultar Centro SOC'));
     const statusNames={not_started:'Sin ejecución',recent:'Ciclo reciente',backoff:'Espera por fallo',stale:'Sin dato reciente',clock:'Reloj incoherente',awaiting:'Sin primer lote',inactive:'Inactivo',held:'Retenido',pending:'Por indexar',synthetic:'Simulado',unreported:'Sin reporte vigente',degraded:'Degradado declarado',declared_drained:'Archivos al día (declarado)',drained:'Al día',backlog:'Atraso',partial:'Línea parcial',not_sampled:'Sin muestreo'};
     const w=d.worker;
     healthBox.replaceChildren(div('grid',card('Worker SIEM',
@@ -366,6 +421,7 @@ async function siemView(main){
   list.append(div('siem-filters',el('label',{},'Activo',asset),el('label',{},'Procedencia',mode),el('label',{},'Fuente',source),el('label',{},'Evento',code),el('label',{},'Recibido en',hours)),div('actions',apply),result);
   main.append(stats,div('actions',process,btn('Actualizar',async()=>{try{await load();history=[null];await search();}catch(e){feedback(e.message,'error');}},'secondary')),healthBox,operational,div('split',list,detail),rulesBox,p('El ACK del emisor confirma cola, no detección. El worker autónomo puede operar en instancia de aula; también existe tick manual. No ejecuta acciones en servidores. Los checkpoints locales no certifican cobertura.','muted'));
   await load();await search();
+  if(historyOverview&&main.isConnected)await historyPanel(main,historyOverview);
 }
 const renderers={overview,documents,signature,search,users,mfa:mfaView,audit,monitor,assets:assetsView,soc:socView,siem:siemView,backup:backupView,compliance,labs};
 async function navigate(id){if(!actor)return loginScreen();page=renderers[id]?id:'overview';const seq=++generation;const main=shell();try{await renderers[page](main);}catch(err){if(seq===generation&&actor)feedback(err.message,'error');}}
