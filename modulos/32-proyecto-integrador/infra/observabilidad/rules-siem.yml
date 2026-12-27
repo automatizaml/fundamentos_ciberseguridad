@@ -31,3 +31,11 @@ groups:
         labels: {severity: warning}
         annotations:
           summary: "Contención sostenida; investigar, no implica ataque"
+  - name: lab32-db-pool
+    rules:
+      - alert: Lab32ApiPoolWait
+        expr: lab32_db_requests_waiting{job="lab32_api"} > 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Pool API con espera sostenida; medir capacidad y contención"

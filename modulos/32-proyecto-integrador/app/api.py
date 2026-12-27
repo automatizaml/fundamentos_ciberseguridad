@@ -1,5 +1,6 @@
 """API FastAPI de laboratorio; API original Bearer y frontend de laboratorio separado, sin llamadas externas."""
 import os
+from contextlib import asynccontextmanager
 import re
 import threading
 import time
@@ -116,8 +117,12 @@ class Boundary:
         finally:
             self.meter.observe(status,time.monotonic()-began)
 
-def create_app(s:Service,web_origins=None):
-    api=FastAPI(title="LAB32",docs_url=None,redoc_url=None,openapi_url=None,debug=False)
+def create_app(s:Service,web_origins=None,lifespan=None):
+    api=FastAPI(title="LAB32",docs_url=None,redoc_url=None,openapi_url=None,debug=False,lifespan=lifespan)
+    from .db_pool import DatabaseUnavailable
+    @api.exception_handler(DatabaseUnavailable)
+    async def unavailable(_request,_exc):
+        return JSONResponse({"error":"database_unavailable"},status_code=503,headers={"Retry-After":"2"})
     meter=Meter()
     api.add_middleware(TrustedHostMiddleware,allowed_hosts=["lab.test","localhost","127.0.0.1","api"])
     api.add_middleware(Boundary,meter=meter)
@@ -138,7 +143,15 @@ def create_app(s:Service,web_origins=None):
         with s.db.tx() as c: s.ready(c); c.one("SELECT 1 AS n")
         return {"status":"ready"}
     @api.get("/metrics")
-    def metrics(): return PlainTextResponse(meter.render(),media_type="text/plain; version=0.0.4")
+    def metrics():
+        rendered=meter.render()
+        if hasattr(s.db,"stats"):
+            stats=s.db.stats()
+            for key in ("pool_size","pool_available","requests_waiting"):
+                rendered+=f"# TYPE lab32_db_{key} gauge\nlab32_db_{key} {stats[key]}\n"
+            for key in ("requests_num","requests_queued","requests_errors","connections_num","connections_errors"):
+                rendered+=f"# TYPE lab32_db_{key}_total counter\nlab32_db_{key}_total {stats[key]}\n"
+        return PlainTextResponse(rendered,media_type="text/plain; version=0.0.4")
     @api.post("/login")
     def login(body:Login): return s.login(body.login,body.password,body.factor)
     @api.post("/logout",status_code=204)
@@ -167,10 +180,25 @@ def factory():
     root=Path(os.environ.get("LAB32_DIR","./.lab32"))
     keys=load_keyring(root/"keys.json")
     dsn_path=os.environ.get("LAB32_DSN_FILE")
-    db=Database(dsn=Path(dsn_path).read_text().strip()) if dsn_path else Database(sqlite_path=root/"lab.db")
+    pool_size=os.environ.get("LAB32_POOL_SIZE")
+    if pool_size is not None:
+        if not dsn_path or os.environ.get("LAB32_PRIVATE_COMPOSE")!="1" or pool_size not in tuple(str(i) for i in range(1,9)):
+            raise ValueError("pool requires explicit private Compose profile and size 1..8")
+        from .pg_siem_worker import read_dsn
+        from .db_pool import PooledDatabase
+        db=PooledDatabase(read_dsn(Path(dsn_path),"lab32_runtime",compose=True),int(pool_size))
+    else:
+        db=Database(dsn=Path(dsn_path).read_text().strip()) if dsn_path else Database(sqlite_path=root/"lab.db")
     from .config import Policy
     from .migrations import assert_schema
     policy=Policy.load(os.environ.get("LAB32_CONFIG_FILE"))
     # Read-only startup gate. Migrations require an explicit operating step.
+    if pool_size is not None:
+        @asynccontextmanager
+        async def lifespan(_app):
+            with db:
+                with db.tx() as c: assert_schema(c)
+                yield
+        return create_app(Service(db,keys,policy=policy),lifespan=lifespan)
     with db.tx() as c: assert_schema(c)
     return create_app(Service(db,keys,policy=policy))

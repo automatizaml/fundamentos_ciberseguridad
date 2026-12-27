@@ -1,2 +1,4 @@
 # Candidato no instalado ni probado aquí. Resolver versión corregida compatible y lock con hashes antes de build.
 psycopg[binary]>=3.2,<4
+# Pool v2.0 opt-in; resolved version is reported by native acceptance.
+psycopg_pool>=3.2,<4

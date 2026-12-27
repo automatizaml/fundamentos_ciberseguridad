@@ -1,4 +1,4 @@
-# LAB32 v1.9 candidato: SOLO VM descartable, no combinar con otros Compose.
+# LAB32 v2.0 candidato: SOLO VM descartable, no combinar con otros Compose.
 # El instalador fija project-name, rutas y UID. Sin Docker socket ni puertos públicos.
 services:
   db:
@@ -26,6 +26,8 @@ services:
     environment:
       LAB32_DIR: /data
       LAB32_DSN_FILE: /run/lab32/dsn
+      LAB32_PRIVATE_COMPOSE: "1"
+      LAB32_POOL_SIZE: "4"
     volumes:
       - "${LAB32_STAGE_ROOT}/instance:/data:ro"
       - "${LAB32_STAGE_ROOT}/api-compose.dsn:/run/lab32/dsn:ro"
@@ -68,7 +70,7 @@ services:
     user: "${LAB_UID}:${LAB_GID}"
     environment:
       LAB32_PRIVATE_COMPOSE: "1"
-    command: ["python","-m","app.pg_siem_worker","--authorized-isolated-linux-vm","--compose-isolated","--dsn-file","/run/lab32/dsn","--audit-key-file","/run/lab32/audit.json","--metrics-dir","/metrics","--parallel","4","--continuous"]
+    command: ["python","-m","app.pg_siem_worker","--authorized-isolated-linux-vm","--compose-isolated","--dsn-file","/run/lab32/dsn","--audit-key-file","/run/lab32/audit.json","--metrics-dir","/metrics","--parallel","4","--pool-size","4","--continuous"]
     volumes:
       - "${LAB32_STAGE_ROOT}/worker-compose.dsn:/run/lab32/dsn:ro"
       - "${LAB32_STAGE_ROOT}/worker-audit.json:/run/lab32/audit.json:ro"
@@ -114,6 +116,19 @@ services:
     security_opt: ["no-new-privileges:true"]
     tmpfs: ["/tmp:size=16m,mode=1777"]
     mem_limit: 384m
+    pids_limit: 64
+    restart: "no"
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    user: "${LAB_UID}:${LAB_GID}"
+    command: ["--config.file=/etc/alertmanager/lab.yml","--storage.path=/tmp/alertmanager","--cluster.listen-address="]
+    volumes: ["./infra/observabilidad/alertmanager-lab.yml:/etc/alertmanager/lab.yml:ro"]
+    networks: [monitor]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    mem_limit: 128m
     pids_limit: 64
     restart: "no"
   grafana:

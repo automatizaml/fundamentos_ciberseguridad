@@ -91,7 +91,7 @@ class ComposeTests(unittest.TestCase):
         self.data=yaml.safe_load(s.COMPOSE.read_text())
     def test_topology(self):
         services=self.data["services"]
-        self.assertEqual(set(services),{"db","api","edge","worker","exporter","prometheus","grafana"})
+        self.assertEqual(set(services),{"db","api","edge","worker","exporter","prometheus","grafana","alertmanager"})
         self.assertTrue(self.data["networks"]["data"]["internal"])
         self.assertTrue(self.data["networks"]["monitor"]["internal"])
         self.assertEqual(services["worker"]["networks"],["data"])
@@ -110,6 +110,8 @@ class ComposeTests(unittest.TestCase):
                 self.assertIn("no-new-privileges:true",service["security_opt"])
         self.assertNotIn("ports",services["worker"])
         self.assertNotIn("ports",services["exporter"])
+        self.assertNotIn("ports",services["alertmanager"])
+        self.assertEqual(services["alertmanager"]["networks"],["monitor"])
         self.assertNotIn("instance",str(services["worker"]["volumes"]))
     def test_dashboard_concrete(self):
         doc=s.dashboard()

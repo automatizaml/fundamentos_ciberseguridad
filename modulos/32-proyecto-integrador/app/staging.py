@@ -222,6 +222,61 @@ class Stage:
             if isinstance(exc,Hold):raise Hold(phase+":"+str(exc)) from None
             raise diagnostic(phase,exc) from None
         except BaseException:self.save(state="hold");raise
+    def performance(self,profile="standard",mode="pool"):
+        self.allowed("bootstrapped")
+        check(not self.marker["native"] and not self.marker["restore"],"PERF_FRESH_FIXTURE")
+        from .performance import pg_fixture
+        self.save(state="validating")
+        try:
+            result=pg_fixture(self.root,profile,mode)
+            # This fixture has been consumed by load. Never mark native/restore passed.
+            self.save(state="hold")
+            return {**result,"fixture_consumed":True}
+        except BaseException:self.save(state="hold");raise
+    def resilience(self):
+        """Stop/recover ONLY the DB belonging to this disposable Compose project."""
+        self.allowed("started")
+        check(self.marker["smoke"],"SMOKE_REQUIRED")
+        import httpx
+        from .staging_local import smoke_http,wait_for
+        ctx=ssl.create_default_context(cafile=str(self.root/"tls/ca.pem"))
+        before=self.sql("postgres","lab32",b"SELECT count(*) FROM lab32.siem_events;").strip()
+        try:
+            began=time.monotonic()
+            self.run("stop","db",timeout=60)
+            with httpx.Client(verify=ctx,trust_env=False,timeout=8) as c:
+                down=c.get(API+"/ready")
+                check(down.status_code==503,"READY_MUST_FAIL_CLOSED")
+                check(c.get(API+"/live").status_code==200,"API_PROCESS_DOWN")
+            # Wait for a real Prometheus alert and verify delivery to the internal
+            # Alertmanager state API. Its receiver has no notification integration.
+            def firing():
+                with httpx.Client(trust_env=False,timeout=3) as c:
+                    rows=c.get(PROM+"/api/v1/alerts").json()["data"]["alerts"]
+                    return any(x["labels"]["alertname"]=="Lab32SiemWorkerSnapshotStale" and x["state"]=="firing" for x in rows)
+            wait_for(firing,100,"STALE_ALERT_NOT_FIRING")
+            def received():
+                raw=self.run("exec","-T","api","python","-c",
+                    "import urllib.request; print(urllib.request.urlopen('http://alertmanager:9093/api/v2/alerts',timeout=3).read().decode())",timeout=10)
+                return any(x["labels"]["alertname"]=="Lab32SiemWorkerSnapshotStale" for x in json.loads(raw))
+            wait_for(received,40,"ALERTMANAGER_NOT_RECEIVED")
+            fault_hold=time.monotonic()-began
+            recovery_begin=time.monotonic()
+            self.run("up","-d","--wait","--wait-timeout","120","db",timeout=180)
+            # Worker may have exited rather than spin on failures. Explicit operator recovery.
+            self.run("up","-d","worker",timeout=120)
+            self.verify()
+            after=self.sql("postgres","lab32",b"SELECT count(*) FROM lab32.siem_events;").strip()
+            check(before==after,"ROW_LOSS_AFTER_RESTART")
+            result=smoke_http(API,self.root/"tls/ca.pem",credentials_path(self.root/"instance"),"stage-recovery")
+            return {"outage_observed":True,"ready_503":True,"live_200":True,
+                    "row_count_preserved":True,"rows_before":int(before),"rows_after":int(after),
+                    "new_smoke":result,"prometheus_stale_alert_fired":True,"alertmanager_received":True,
+                    "external_notifications":False,"intentional_outage_seconds":round(fault_hold,3),
+                    "operator_recovery_seconds":round(time.monotonic()-recovery_begin,3),
+                    "observed_recovery_seconds":round(time.monotonic()-began,3),
+                    "automatic_failover":False}
+        except BaseException:self.save(state="hold");raise
     def restore_check(self):
         """Dump/restore separate DB, no promotion. Fixture only; no destructive cleanup."""
         self.allowed("bootstrapped")
@@ -282,6 +337,12 @@ class Stage:
             self.save(smoke=True)
             return result
         except BaseException:self.save(state="hold");raise
+    def browser(self):
+        self.allowed("started")
+        check(self.marker["smoke"],"SMOKE_REQUIRED")
+        from .browser_acceptance import run
+        try:return run(self.root)
+        except BaseException:self.save(state="hold");raise
     def stop(self):
         self.run("stop",timeout=180)
         if self.marker["state"] in ("started","bootstrapped","stopped"):self.save(state="stopped")
@@ -289,10 +350,12 @@ class Stage:
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=["preflight","prepare","bootstrap","native","restore-check","up","verify","smoke","stop","status"])
+    p.add_argument("action",choices=["preflight","prepare","bootstrap","native","restore-check","up","verify","smoke","performance","resilience","browser","stop","status"])
     p.add_argument("--root",default=".lab32-stage")
     p.add_argument("--authorized-disposable-linux-vm",action="store_true")
     p.add_argument("--batches-per-tenant",type=int,choices=range(1,65),default=32)
+    p.add_argument("--profile",choices=("smoke","medium","standard"),default="standard")
+    p.add_argument("--mode",choices=("direct","pool"),default="pool")
     a=p.parse_args()
     if a.action=="preflight":print(json.dumps(preflight(),sort_keys=True));return 0
     if os.getuid()==0 or not sys.platform.startswith("linux") or not a.authorized_disposable_linux_vm:p.error("VM Linux propia, descartable, no root")
@@ -302,6 +365,7 @@ def main():
             with Stage.open(a.root) as stage:
                 if a.action=="status":out=stage.marker
                 elif a.action=="native":out=stage.native(a.batches_per_tenant)
+                elif a.action=="performance":out=stage.performance(a.profile,a.mode)
                 else:out=getattr(stage,a.action.replace("-","_"))()
         print(json.dumps(out,sort_keys=True));return 0
     except Hold as exc:print("HOLD_STAGE: "+str(exc),flush=True);return 1

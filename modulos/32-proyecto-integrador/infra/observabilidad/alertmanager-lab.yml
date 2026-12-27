@@ -1,0 +1,9 @@
+# Sólo estado interno de alertas sintéticas. Sin correo, SMS, webhooks ni credenciales.
+route:
+  receiver: local-no-delivery
+  group_by: [alertname]
+  group_wait: 0s
+  group_interval: 15s
+  repeat_interval: 1h
+receivers:
+  - name: local-no-delivery

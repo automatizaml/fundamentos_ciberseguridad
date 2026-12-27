@@ -1,5 +1,6 @@
 """Candidato PostgreSQL 17. Worker independiente; sólo clúster de aula loopback."""
 import argparse
+import contextlib
 import json
 import ipaddress
 import socket
@@ -163,6 +164,7 @@ def main():
     p.add_argument("--audit-key-file",type=Path,required=True)
     p.add_argument("--metrics-dir",type=Path)
     p.add_argument("--compose-isolated",action="store_true",help="only explicit internal staging network")
+    p.add_argument("--pool-size",type=int,choices=range(1,9),help="pool opcional acotado, al menos igual a parallel")
     p.add_argument("--parallel",type=int,choices=range(1,MAX_PARALLEL+1),default=4)
     m=p.add_mutually_exclusive_group(required=True)
     m.add_argument("--once",action="store_true");m.add_argument("--continuous",action="store_true")
@@ -171,8 +173,15 @@ def main():
     stop=threading.Event()
     for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,lambda *_:stop.set())
     try:
-        svc=WorkerService(Database(dsn=read_dsn(a.dsn_file,compose=a.compose_isolated)),load_audit(a.audit_key_file))
-        with Snapshot.open(a.metrics_dir) as snapshot:
+        dsn=read_dsn(a.dsn_file,compose=a.compose_isolated)
+        with contextlib.ExitStack() as stack:
+            if a.pool_size is not None:
+                if a.pool_size<a.parallel:raise ValueError("pool smaller than dispatcher")
+                from .db_pool import PooledDatabase
+                db=stack.enter_context(PooledDatabase(dsn,a.pool_size))
+            else:db=Database(dsn=dsn)
+            svc=WorkerService(db,load_audit(a.audit_key_file))
+            snapshot=stack.enter_context(Snapshot.open(a.metrics_dir))
             serve(svc,stop,lambda result:print(json.dumps(result,sort_keys=True),flush=True),a.parallel,a.once,snapshot)
         return 0
     except Exception:
