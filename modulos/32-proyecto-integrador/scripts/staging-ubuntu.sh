@@ -21,6 +21,7 @@ python3 -c 'import sys; assert sys.version_info[:2] == (3,12), "Python 3.12 requ
 umask 077
 # Requiere acceso a PyPI/registry; revisar pins y tags antes de autorizar.
 python3 -m venv .venv
+.venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
 .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
 .venv/bin/python -m app.staging preflight
 .venv/bin/python -m unittest discover -s tests -q

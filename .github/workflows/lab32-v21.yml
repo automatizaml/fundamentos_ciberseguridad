@@ -27,6 +27,7 @@ jobs:
       - name: Install enrolled requirements
         run: |
           python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
           .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
       - name: Regression
         run: .venv/bin/python -m unittest discover -s tests -q
@@ -51,6 +52,7 @@ jobs:
       - name: Requirements
         run: |
           python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
           .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
       - name: Fresh native PG fixture
         run: |
@@ -97,8 +99,10 @@ jobs:
         run: |
           umask 077
           python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
           .venv/bin/python -m pip install -r requirements-app.txt -r requirements-postgres.txt
           python3 -m venv .lab32-audit-tool
+          .lab32-audit-tool/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
           .lab32-audit-tool/bin/python -m pip install 'pip-audit>=2.9,<3'
           .lab32-audit-tool/bin/pip-audit --version
           .venv/bin/python -m app.release_inventory inventory
@@ -114,3 +118,22 @@ jobs:
           fi
           .venv/bin/python -m app.release_inventory audit-summary
           if [[ "$status" != 0 ]]; then echo HOLD_AUDIT_EXIT; exit 1; fi
+
+  container-tooling:
+    if: github.ref == 'refs/heads/lab32-v21-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build application image with hash-pinned bootstrap
+        run: docker build --tag lab32-v21-tooling-fixture .
+      - name: Confirm patched pip, dependency consistency and imports
+        run: |
+          docker run --rm --network none --read-only --entrypoint python lab32-v21-tooling-fixture -c 'import pip,app.api,app.archive_tiers,app.db_pool; assert pip.__version__ == "26.3.1"; print("LAB32_IMAGE_PIP="+pip.__version__)'
+          docker run --rm --network none --read-only --entrypoint python lab32-v21-tooling-fixture -m pip check

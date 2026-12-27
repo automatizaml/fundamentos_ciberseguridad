@@ -2,8 +2,10 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
-COPY requirements-app.txt requirements-postgres.txt ./
-# El adaptador PostgreSQL se incluye para staging, pero no se verificó su construcción aquí.
+COPY requirements-app.txt requirements-postgres.txt requirements-tooling.txt ./
+# Bootstrap remediado con wheel y hash fijados; resto de dependencias aún sin lock por hash.
+RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements-tooling.txt
+# El adaptador PostgreSQL se incluye para staging.
 RUN pip install --no-cache-dir -r requirements-app.txt -r requirements-postgres.txt
 COPY app/ ./app/
 USER 10001:10001

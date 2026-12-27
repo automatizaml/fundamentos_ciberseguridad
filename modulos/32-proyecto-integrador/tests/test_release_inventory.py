@@ -27,6 +27,11 @@ class ReleaseContracts(unittest.TestCase):
         result=audit_summary({"dependencies":[{"name":"p","version":"1.0","vulns":[{"id":"CVE-2000-0001","fix_versions":["1.1"],"description":"must not be copied"}]}]},inv)
         self.assertEqual(result["advisories"],[{"package":"p","version":"1.0","id":"CVE-2000-0001","reported_fix_versions":["1.1"]}])
         self.assertEqual(result["gate"],"HOLD")
+    def test_duplicate_advisory_reported_once_retains_fix_versions(self):
+        inv=component_inventory([dist("p","1.0")])
+        r=audit_summary({"dependencies":[{"name":"p","version":"1.0","vulns":[{"id":"CVE-2000-0001","fix_versions":["1.1"]},{"id":"CVE-2000-0001","fix_versions":["1.2"]}]}]},inv)
+        self.assertEqual((r["findings"],r["reported_entries"],r["gate"]),(1,2,"HOLD"))
+        self.assertEqual(r["advisories"][0]["reported_fix_versions"],["1.1","1.2"])
     def test_mismatched_versions_and_unknown_rejected(self):
         inv=component_inventory([dist("p","1.0")])
         for deps in ([{"name":"p","version":"0.9","vulns":[]}],[{"name":"q","version":"1.0","vulns":[]}],[{"name":"p","version":"1.0","vulns":[]},{"name":"p","version":"1.0","vulns":[]}]):

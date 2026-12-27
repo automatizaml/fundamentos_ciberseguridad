@@ -7,7 +7,7 @@ from cryptography.exceptions import InvalidSignature
 from .crypto import canonical,sha
 ROOT=Path(__file__).resolve().parents[1]
 ALLOWED={".py",".sql",".yaml",".yml",".conf",".txt",".json",".js",".css",".html",".cjs",".sh"}
-TOP=("Dockerfile","compose.yaml","compose.postgres.yaml","compose.staging.yaml","compose.policy.yaml","requirements-app.txt","requirements-test.txt","requirements-postgres.txt",".dockerignore")
+TOP=("Dockerfile","compose.yaml","compose.postgres.yaml","compose.staging.yaml","compose.policy.yaml","requirements-app.txt","requirements-test.txt","requirements-postgres.txt","requirements-tooling.txt",".dockerignore")
 
 def manifest(root=ROOT):
     root=Path(root).resolve();paths=[]
