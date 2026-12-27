@@ -31,6 +31,8 @@ class WebTLS(unittest.TestCase):
         self.run_tls("siem")
     def test_local_logs_real_https(self):
         self.run_tls("local_logs")
+    def test_autonomous_worker_https(self):
+        self.run_tls("worker")
     def run_tls(self,probe):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"lab"; setup(root); tls=Path(d)/"tls"; generate(tls)
@@ -48,6 +50,37 @@ class WebTLS(unittest.TestCase):
                     time.sleep(.05)
                 self.assertTrue(server.started)
                 ctx=ssl.create_default_context(cafile=str(tls/"ca.pem"))
+                if probe=="worker":
+                    from app.agent_logs import run
+                    from app.app_log import emit
+                    from app.siem_worker import serve
+                    root2=Path(d)/"worker-spool";root2.mkdir(mode=0o700)
+                    state=Path(d)/"worker-state";state.mkdir(mode=0o700)
+                    with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,headers={"Origin":url,"X-Lab32-Request":"1"}) as c:
+                        self.assertEqual(c.post("/ui/api/login",json={k:rec[k] for k in ("login","password")}).status_code,200)
+                        item=c.post("/ui/api/assets",json={"label":"autonomous-fixture"}).json()
+                        for _ in range(5):emit(root2,"auth_failure")
+                        with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,follow_redirects=False) as agent:
+                            self.assertEqual(run(agent,item["agent_token"],state,root2,("application.jsonl",))["seen"],5)
+                        self.assertEqual(c.get("/ui/api/siem/events").json()["events"],[])
+                        # Separate Service object and DB connections; no manual processing endpoint.
+                        svc=Service(Database(sqlite_path=root/"lab.db"),load_keyring(root/"keys.json"))
+                        stop=threading.Event();reports=[]
+                        runner=threading.Thread(target=serve,args=(svc,stop,reports.append),kwargs={"poll":.1},daemon=True)
+                        runner.start()
+                        try:
+                            for _ in range(60):
+                                data=c.get("/ui/api/siem").json()
+                                if data["retained"]==6:break
+                                time.sleep(.1)
+                            self.assertEqual(data["retained"],6)
+                            self.assertEqual(data["worker"]["state"],"recent")
+                            self.assertEqual(data["collectors"][0]["state"],"declared_drained")
+                            self.assertEqual(data["collectors"][0]["sources"][0]["seen"],5)
+                            self.assertEqual(data["cases"],1)
+                        finally:stop.set();runner.join(5)
+                        self.assertFalse(runner.is_alive())
+                    return
                 if probe=="local_logs":
                     from app.agent_logs import run
                     from app.app_log import emit
@@ -168,7 +201,7 @@ class WebTLS(unittest.TestCase):
                     with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
                             headers={"Origin":url,"X-Lab32-Request":"1"}) as editor:
                         self.assertEqual(editor.post("/ui/api/login",json={"login":u["login"],"password":u["initial_password"]}).status_code,200)
-                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],7)
+                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],8)
                         self.assertEqual(c.put("/ui/api/users/"+u["id"],json={"expected_revision":1,"role":"reader","enabled":True}).status_code,200)
                         self.assertEqual(editor.get("/ui/api/me").status_code,401)
                     self.assertEqual(c.get("/ui/api/audit/check").json()["status"],"valid")

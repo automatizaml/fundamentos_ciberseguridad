@@ -24,6 +24,7 @@ docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postg
 docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/09-v5-soc.sql
 docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/11-v6-siem.sql
 docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/13-v7-siem-origin.sql
+docker compose -f compose.yaml -f compose.postgres.yaml exec -T db psql -U postgres -d lab32 < infra/postgres/15-v8-siem-runtime.sql
 ~~~
 Las políticas se aplican a tablas tenant. No ejecutar dos veces sobre cluster preexistente. La instancia es candidata sin validación nativa.
 
@@ -62,6 +63,7 @@ psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/08-v4-age
 psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/10-v5-soc-contract.sql
 psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/12-v6-siem-contract.sql
 psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/14-v7-origin-contract.sql
+psql -h 127.0.0.1 -p 55432 -U lab32_runtime -d lab32 -f infra/postgres/16-v8-runtime-contract.sql
 ~~~
 Valida ausencia de contexto, SELECT/INSERT/UPDATE positivos/negativos y rollback de fixture. Deber reproducirse con pool/reuse, transacción abortada y otros roles. Si falla, HOLD: conservar error redacted, no elevar a superuser para pasar.
 La migración v2, la v3 MFA del [runbook 10](10-identidad-mfa-v1.2.md) y el smoke PostgreSQL con API se explican en [runbook 09](09-ampliacion-v1.1.md). Ejecutar el smoke sólo sobre una base nueva independiente, pues modifica fixtures y crea registros.
@@ -75,3 +77,5 @@ python -m app.client --edge
 El contrato API usa mismo código, DSN runtime de archivo read-only. Verificar secrets perms y conexión particular; no mostrar DSN. No se ejecutó test suite completa en PG: replicar contratos y concurrencia con fixture, diseñar backup/PITR nativo separado. La CLI backup/audit/restore es exclusiva SQLite y no debe usarse para PG. Prueba de PG no autoriza release.
 ## 5. Cierre
 Detener compose usando ambos archivos, sin borrar volúmenes, y verificar exposición. Retirar endpoint bootstrap según procedimiento. Registrar evidencias y pendientes; no migrar datos reales.
+
+Esquema vigente v8: SQL 15/16 añade reporte por activo y programación por tenant para API/RLS candidata. No habilita el worker continuo PostgreSQL; el CLI autónomo rechaza ese backend. Motor y contratos nativos todavía no ejecutados. [Runbook 15](15-siem-v1.7-operacion.md).

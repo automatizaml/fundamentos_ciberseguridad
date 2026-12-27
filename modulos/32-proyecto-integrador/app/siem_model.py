@@ -61,6 +61,48 @@ class Batch(Closed):
             raise ValueError("gap reserved for local collector")
         return self
 
+ReportSource=Literal["linux","nginx","postgres","application","docker"]
+ReportState=Literal["drained","backlog","partial","not_sampled"]
+class SourceReport(Closed):
+    source:ReportSource
+    state:ReportState
+    seen:StrictInt=Field(ge=0,le=128)
+    ignored:StrictInt=Field(ge=0,le=128)
+    invalid:StrictInt=Field(ge=0,le=128)
+    remaining_bytes:StrictInt|None=Field(ge=0,le=2_000_000_000)
+    rotations:StrictInt=Field(ge=0,le=1)
+    @model_validator(mode="after")
+    def valid(self):
+        if self.ignored+self.invalid>self.seen:raise ValueError("report accounting")
+        if self.state=="not_sampled":
+            if self.seen or self.rotations or self.remaining_bytes is not None:raise ValueError("unsampled report")
+        elif self.remaining_bytes is None or (self.state=="drained")!=(self.remaining_bytes==0):
+            raise ValueError("remaining bytes inconsistent")
+        return self
+
+class BatchV2(Batch):
+    schema_version:Literal[2]
+    mode:Literal["local_vm"]
+    reports:list[SourceReport]=Field(min_length=1,max_length=5)
+    @model_validator(mode="after")
+    def reports_match(self):
+        if sum(x.code=="collector_checkpoint" for x in self.events)!=1:raise ValueError("checkpoint required")
+        by={r.source:r for r in self.reports}
+        if len(by)!=len(self.reports):raise ValueError("duplicate report source")
+        for e in self.events:
+            if e.source!="collector" and e.source not in by:raise ValueError("unreported event source")
+        for r in self.reports:
+            if sum(e.count for e in self.events if e.source==r.source)!=r.seen-r.ignored-r.invalid:
+                raise ValueError("report accounting mismatch")
+        invalid=sum(r.invalid for r in self.reports)
+        gaps=[e.count for e in self.events if e.code=="collector_gap"]
+        if gaps!=([min(100,invalid)] if invalid else []):raise ValueError("gap mismatch")
+        return self
+
+def parse_batch(payload):
+    if isinstance(payload,dict) and payload.get("schema_version")==2:return BatchV2.model_validate(payload)
+    return Batch.model_validate(payload)
+
 def normalize(event):
     """Enriquecimiento determinista: la fuente y severidad no se confían al remitente."""
     src,category,severity=CATALOG[event.code]

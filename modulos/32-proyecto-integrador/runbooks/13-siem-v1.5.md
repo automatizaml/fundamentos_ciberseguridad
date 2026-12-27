@@ -1,6 +1,6 @@
 # Runbook 13 · LAB32 v1.5 — SIEM propio: eventos, cola, correlación, búsqueda y evidencia
 
-> Documento histórico v1.5. El migrador vigente llega a esquema 7, con lectura de exportaciones propias y procedencia; consultar [runbook 14](14-siem-v1.6-recoleccion.md).
+> Documento histórico v1.5. El migrador vigente llega a esquema 8, con lectura de exportaciones propias y procedencia; consultar [runbook 15](15-siem-v1.7-operacion.md).
 
 **Entorno:** instancia LAB32 local de aula, usuarios y activos ficticios, emisor sintético, HTTPS loopback. No capturar logs de servidores reales, datos personales, IP, identificadores, credenciales ni tráfico. No publicar receptores. No realizar pruebas contra clientes o sistemas productivos. Gate HOLD: un SIEM de aprendizaje funcional en SQLite, no una plataforma empresarial certificada ni un servicio gestionado.
 

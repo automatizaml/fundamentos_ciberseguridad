@@ -5,7 +5,7 @@ from .crypto import canonical,sha,mac
 from .service import deny
 from .assets import AGENT_PATTERN,digest
 from .mfa import require_identity_mfa
-from .siem_model import Batch,normalize,correlate,CATALOG,SOURCES,SIEM_RULES,WINDOW_MAX,PERIOD,CLOCK_SKEW,LOCAL_MAX_AGE,LOCAL_FUTURE
+from .siem_model import Batch,BatchV2,parse_batch,normalize,correlate,CATALOG,SOURCES,SIEM_RULES,WINDOW_MAX,PERIOD,CLOCK_SKEW,LOCAL_MAX_AGE,LOCAL_FUTURE
 
 QUEUE_LIMIT=128
 EVENT_LIMIT=2000
@@ -82,7 +82,7 @@ def tick_tenant(s,c,t):
         try:
             payload=json.loads(row["payload"])
             good=hmac.compare_digest(row["tag"],proof(s,t,"batch",batch_material(row,payload)))
-            body=Batch.model_validate(payload)
+            body=parse_batch(payload)
             if not good or body.sequence!=row["sequence"]:raise ValueError("batch proof")
         except (ValueError,TypeError):
             c.execute("UPDATE siem_queue SET state='held',reason='integrity' WHERE tenant=? AND asset=? AND generation=? AND sequence=?",params)
@@ -94,6 +94,9 @@ def tick_tenant(s,c,t):
                 VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (t,*(item[k] for k in EVENT_COLUMNS),proof(s,t,"event",event_material(item)),body.mode))
             events+=1
+        if isinstance(body,BatchV2):
+            from .siem_health import save_report
+            save_report(s,c,t,row,body)
         c.execute("DELETE FROM siem_queue WHERE tenant=? AND asset=? AND generation=? AND sequence=?",params)
         processed+=1
     c.execute("UPDATE siem_stats SET event_cursor=?,processed_batches=processed_batches+?,processed_events=processed_events+?,last_tick=? WHERE tenant=?",(cursor,processed,events,now,t))
@@ -171,7 +174,8 @@ class Siem:
                 if case["resolved_at"] is not None and case["resolved_at"]>=case["opened_at"]:
                     delays["resolution"].append(case["resolved_at"]-case["opened_at"])
             metrics={k:{"mean_seconds":round(sum(v)/len(v),1) if v else None,"n":len(v)} for k,v in delays.items()}
-            return {"stats":st,"queue":{r["state"]:{"n":r["n"],"oldest":r["oldest"]} for r in q},"retained":count,
+            from .siem_health import worker_health,collector_health
+            return {"worker":worker_health(c,t,now),"collectors":collector_health(s,c,t,now),"stats":st,"queue":{r["state"]:{"n":r["n"],"oldest":r["oldest"]} for r in q},"retained":count,
                 "queue_preview":[dict(r) for r in c.all("""SELECT q.sequence,q.received,q.state,q.reason,a.label AS asset_label FROM siem_queue q
                    JOIN assets a ON a.tenant=q.tenant AND a.id=q.asset WHERE q.tenant=? ORDER BY q.received,q.asset,q.sequence LIMIT 20""",(t,))],
                 "sources":[dict(r) for r in sources],"assets":[dict(r) for r in c.all("SELECT id,label FROM assets WHERE tenant=? ORDER BY label LIMIT 40",(t,))],

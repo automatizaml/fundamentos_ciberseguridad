@@ -4,6 +4,9 @@ import fcntl
 import hashlib
 import json
 import os
+import random
+import signal
+import threading
 import re
 import ssl
 import stat
@@ -14,7 +17,7 @@ from .agent_client import AgentError,private_read,persist
 from .assets import AGENT_PATTERN
 from .log_adapters import INPUTS
 from .log_reader import private_dir,scan
-from .siem_model import Batch
+from .siem_model import BatchV2,parse_batch
 
 VERSION=1
 MAX_STATE=32768
@@ -47,7 +50,7 @@ def load(path,token,sources,root_id):
     if p is not None:
         try:
             if not isinstance(p,dict) or set(p)!={"body","cursors","turn","report"}:raise ValueError()
-            body=Batch.model_validate(p["body"])
+            body=parse_batch(p["body"])
             if body.mode!="local_vm" or body.sequence!=state["last_ack"]+1:raise ValueError()
             if not valid_cursors(p["cursors"],sources) or not valid_int(p["turn"],len(sources)-1):raise ValueError()
             if not isinstance(p["report"],dict) or set(p["report"])!={"seen","ignored","invalid","rotations"} or not all(valid_int(v,1000) for v in p["report"].values()):raise ValueError()
@@ -76,8 +79,8 @@ def run(client,token,state_dir,input_dir,sources,clock=time.time):
             state=load(path,token,sources,root_id)
             if state["pending"] is None:
                 now=int(clock())
-                events,cursors,turn,report=scan(dfd,sources,state["cursors"],state["turn"],now)
-                body=Batch(schema_version=1,sequence=state["last_ack"]+1,mode="local_vm",events=events)
+                events,cursors,turn,report,reports=scan(dfd,sources,state["cursors"],state["turn"],now)
+                body=BatchV2(schema_version=2,sequence=state["last_ack"]+1,mode="local_vm",events=events,reports=reports)
                 state["pending"]={"body":body.model_dump(mode="json"),"cursors":cursors,"turn":turn,"report":report}
                 persist(path,state)
             p=state["pending"];body=p["body"];payload=json.dumps(body,sort_keys=True,separators=(",",":")).encode()
@@ -94,6 +97,26 @@ def run(client,token,state_dir,input_dir,sources,clock=time.time):
             return {"sequence":ack["sequence"],"duplicate":ack["duplicate"],"records":len(body["events"]),**p["report"]}
         finally:os.close(lock)
 
+TRANSIENT={"TRANSPORT_FAILURE","HTTP_429","HTTP_500","HTTP_502","HTTP_503","HTTP_504","AGENT_BUSY"}
+def loop(send,stop,emit,*,continuous=False,jitter=random.uniform,interval=5.5):
+    """Sólo reintenta fallos transitorios; estado/outbox los preserva run. Nunca duerme con lock."""
+    if interval<5:raise ValueError("interval")
+    streak=0
+    while not stop.is_set():
+        try:
+            result=send()
+        except AgentError as exc:
+            code=str(exc)
+            if not continuous or code not in TRANSIENT:raise
+            streak=min(streak+1,10)
+            delay=min(60.0,5.5*2**min(streak-1,4)+jitter(0,1))
+            emit({"state":"retry","reason":code,"delay_seconds":round(delay,2)})
+            stop.wait(delay)
+            continue
+        streak=0;emit(result)
+        if not continuous:break
+        stop.wait(interval)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--authorized-isolated-linux-vm",action="store_true")
@@ -103,15 +126,18 @@ def main():
     p.add_argument("--token-file",type=Path,required=True)
     p.add_argument("--ca",type=Path,required=True)
     p.add_argument("--edge",action="store_true")
+    p.add_argument("--continuous",action="store_true",help="bucle con backoff; señal SIGINT/SIGTERM detiene después del intento actual")
     a=p.parse_args()
     if os.getuid()==0 or not a.authorized_isolated_linux_vm:p.error("requiere usuario sin privilegios y VM aislada propia autorizada")
+    stop=threading.Event()
+    for sig in (signal.SIGINT,signal.SIGTERM):signal.signal(sig,lambda *_:stop.set())
     try:
         token=private_read(a.token_file,128).decode("ascii").strip()
         ca=ssl.create_default_context(cafile=str(a.ca))
         with httpx.Client(base_url="https://127.0.0.1:"+("8443" if a.edge else "9443"),verify=ca,
                           trust_env=False,follow_redirects=False,timeout=8) as client:
-            result=run(client,token,a.state_dir,a.input_dir,a.source)
-        print(json.dumps(result,sort_keys=True));return 0
+            loop(lambda:run(client,token,a.state_dir,a.input_dir,a.source),stop,lambda x:print(json.dumps(x,sort_keys=True),flush=True),continuous=a.continuous)
+        return 0
     except AgentError as e:print("HOLD_LOG_COLLECTOR:",str(e));return 1
     except (ValueError,OSError):print("HOLD_LOG_COLLECTOR: LOCAL_CONFIGURATION");return 1
 if __name__=="__main__":raise SystemExit(main())

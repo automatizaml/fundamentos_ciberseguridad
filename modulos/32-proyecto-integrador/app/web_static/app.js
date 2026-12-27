@@ -318,7 +318,7 @@ async function socView(main){
 async function siemView(main){
   main.append(header('Explorador SIEM','Eventos normalizados de laboratorio, cola persistente y correlación temporal.'));
   if(!manager()){main.append(card('Acceso restringido',p('Sólo el gestor puede consultar eventos. Los editores conservan acceso a casos SOC asignados.')));return;}
-  const stats=div('cards'), operational=div('section'), list=card('Eventos normalizados'), result=div(''), detail=card('Detalle del evento',p('Selecciona un registro para verificar su evidencia.')), rulesBox=div('section');
+  const stats=div('cards'), healthBox=div('section'), operational=div('section'), list=card('Eventos normalizados'), result=div(''), detail=card('Detalle del evento',p('Selecciona un registro para verificar su evidencia.')), rulesBox=div('section');
   const mode=el('select',{'aria-label':'Procedencia'},el('option',{value:''},'Todas'),el('option',{value:'synthetic'},'Simulada'),el('option',{value:'local_vm'},'Exportación local'));
   const source=el('select',{'aria-label':'Fuente'}), code=el('select',{'aria-label':'Evento'}), asset=el('select',{'aria-label':'Activo'});
   const hours=el('select',{'aria-label':'Ventana de búsqueda'},...[1,4,12,24].map(v=>el('option',{value:v},v+' h')));hours.value='24';
@@ -332,6 +332,13 @@ async function siemView(main){
     const d=await api('/siem');if(!main.isConnected)return;
     const pending=d.queue.pending?.n||0,held=d.queue.held?.n||0;
     stats.replaceChildren(metric('Indexados',d.retained,'Retenidos en 24 h · máximo '+d.limits.events),metric('Pendientes',pending,'Lotes en cola'),metric('Retenidos por revisión',held,'Lotes no procesables'),metric('Casos SIEM abiertos',d.case_open,'Consultar Centro SOC'));
+    const statusNames={not_started:'Sin ejecución',recent:'Ciclo reciente',backoff:'Espera por fallo',stale:'Sin dato reciente',clock:'Reloj incoherente',awaiting:'Sin primer lote',inactive:'Inactivo',held:'Retenido',pending:'Por indexar',synthetic:'Simulado',unreported:'Sin reporte vigente',degraded:'Degradado declarado',declared_drained:'Archivos al día (declarado)',drained:'Al día',backlog:'Atraso',partial:'Línea parcial',not_sampled:'Sin muestreo'};
+    const w=d.worker;
+    healthBox.replaceChildren(div('grid',card('Worker SIEM',
+      pill(statusNames[w.state]||w.state),table(['Indicador','Valor'],[['Último intento',when(w.last_attempt)],['Último éxito',when(w.last_success)],['Próximo turno',when(w.next_due)],['Ciclos exitosos',w.cycles],['Fallos acumulados',w.failures],['Fallos consecutivos',w.failure_streak],['Duración del último ciclo',w.last_duration_ms+' ms'],['Último error',w.last_error||'—']]),p('Estado del último ciclo confirmado; no prueba que el proceso esté vivo en este instante.','muted')),
+      card('Supervisión de colectores',table(['Activo','Estado','Último lote','Pend. / retenidos'],d.collectors.map(x=>[x.label,statusNames[x.state]||x.state,when(x.last_received),x.pending+' / '+x.held]),'Sin activos.'),
+      p('Los reportes son declaraciones del lector de archivos. No acreditan cobertura del productor.','muted'))),
+      card('Progreso por fuente (último reporte indexado)',table(['Activo','Fuente','Reporte','Estado','Leídos','Ignorados','Inválidos','Bytes pendientes','Rotaciones'],d.collectors.flatMap(x=>x.sources.map(r=>[x.label,labels[r.source]||r.source,x.report_age_seconds==null?'—':x.report_age_seconds+' s',statusNames[r.state]||r.state,r.seen,r.ignored,r.invalid,r.remaining_bytes==null?'—':r.remaining_bytes,r.rotations])),'Sin reportes locales v2.')));
     options(source,[...new Set(d.catalog.map(x=>x.source))].map(x=>[x,labels[x]||x]),'Todas las fuentes');
     options(code,d.catalog.map(x=>[x.code,labels[x.code]||x.code]),'Todos los eventos');
     options(asset,d.assets.map(x=>[x.id,x.label]),'Todos los activos');
@@ -357,7 +364,7 @@ async function siemView(main){
   const apply=btn('Buscar',()=>{history=[null];search();});
   const process=btn('Procesar cola',async()=>{process.disabled=true;try{const d=await api('/siem/process','POST');await load();history=[null];await search();feedback('Lotes '+d.batches+' · eventos '+d.events+' · casos nuevos '+d.opened+' · retenidos '+d.held,'success');}catch(e){feedback(e.message,'error');}finally{process.disabled=false;}});
   list.append(div('siem-filters',el('label',{},'Activo',asset),el('label',{},'Procedencia',mode),el('label',{},'Fuente',source),el('label',{},'Evento',code),el('label',{},'Recibido en',hours)),div('actions',apply),result);
-  main.append(stats,div('actions',process,btn('Actualizar',async()=>{try{await load();history=[null];await search();}catch(e){feedback(e.message,'error');}},'secondary')),operational,div('split',list,detail),rulesBox,p('El ACK del emisor confirma cola, no detección. El procesamiento es explícito de aula; no ejecuta acciones en servidores. Los checkpoints locales no certifican cobertura.','muted'));
+  main.append(stats,div('actions',process,btn('Actualizar',async()=>{try{await load();history=[null];await search();}catch(e){feedback(e.message,'error');}},'secondary')),healthBox,operational,div('split',list,detail),rulesBox,p('El ACK del emisor confirma cola, no detección. El worker autónomo puede operar en instancia de aula; también existe tick manual. No ejecuta acciones en servidores. Los checkpoints locales no certifican cobertura.','muted'));
   await load();await search();
 }
 const renderers={overview,documents,signature,search,users,mfa:mfaView,audit,monitor,assets:assetsView,soc:socView,siem:siemView,backup:backupView,compliance,labs};

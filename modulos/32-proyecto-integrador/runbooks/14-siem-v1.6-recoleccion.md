@@ -1,5 +1,7 @@
 # Runbook 14 · LAB32 v1.6 — Ingeniería de recolección SIEM
 
+> Versión histórica v1.6. Para migración vigente a esquema 8, bucle continuo y supervisión, consultar [runbook 15](15-siem-v1.7-operacion.md). Los comandos de migración del documento histórico usan la versión de código correspondiente.
+
 **Propósito:** convertir el flujo sintético de v1.5 en un pipeline que pueda leer archivos de formato nativo exportados por productores de una VM Linux propia aislada y autorizada. Esta edición incorpora seis perfiles de adaptación, cursor persistente, procedencia, minimización, rotación coordinada, contratos y validación. **No es todavía una instalación SIEM de producción**, no abre receptores remotos, no despliega servicios, no cambia permisos del host ni lee automáticamente su journal, /var/log, Docker socket o bases de datos. Los ensayos usan registros ficticios de formato realista y una respuesta HTTP real de nuestra propia API de aula. Gate HOLD.
 
 ## 1. Objetivos y mapa de estudio

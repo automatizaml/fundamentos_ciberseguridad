@@ -234,10 +234,10 @@ class SiemContract(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(c.one("SELECT signal FROM soc_incidents LIMIT 1")["signal"],"unknown")
     async def test_migration_v5_and_mfa(self):
         with self.db.tx(True) as c:
-            for k in ("siem_events","siem_queue","siem_stream","siem_stats"):c.execute("DROP TABLE "+k)
+            for k in ("siem_collector_report","siem_runtime","siem_events","siem_queue","siem_stream","siem_stats"):c.execute("DROP TABLE "+k)
             c.execute("DELETE FROM schema_migrations WHERE version>=6")
-        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":True})
-        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":False})
+        self.assertEqual(migrate_sqlite(self.path),{"version":8,"changed":True})
+        self.assertEqual(migrate_sqlite(self.path),{"version":8,"changed":False})
         with self.db.tx() as c:assert_schema(c);self.assertEqual(c.one("SELECT count(*) n FROM assets")["n"],1)
         self.s.policy=Policy(require_manager_mfa_for_identity_admin=True)
         self.assertEqual((await self.send()).status_code,200)

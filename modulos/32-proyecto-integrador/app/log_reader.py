@@ -5,7 +5,7 @@ import stat
 from contextlib import contextmanager
 from .log_adapters import INPUTS,LINE_MAX,project,ParseError
 from .agent_client import AgentError
-from .siem_model import WireEvent
+from .siem_model import WireEvent,SourceReport
 
 SCAN_LINES=128
 SCAN_BYTES=131072
@@ -51,13 +51,13 @@ def read_file(f,source,cursor,now,max_events):
     if cursor is None:cursor=position(f,0)
     check(f,cursor);f.seek(cursor["offset"])
     events=[];seen=ignored=invalid=total=0
-    offset=cursor["offset"]
+    offset=cursor["offset"];partial=False
     for _ in range(SCAN_LINES):
         if len(events)>=max_events or total>=SCAN_BYTES:break
         line=f.readline(LINE_MAX+1)
         if not line:break
         if len(line)>LINE_MAX:raise AgentError("SOURCE_LINE_TOO_LONG")
-        if not line.endswith(b"\n"):break  # incomplete write, do not advance
+        if not line.endswith(b"\n"):partial=True;break  # incomplete write, do not advance
         if total+len(line)>SCAN_BYTES:break
         total+=len(line);offset+=len(line);seen+=1
         try:
@@ -69,7 +69,9 @@ def read_file(f,source,cursor,now,max_events):
     check(f,cursor)
     if os.fstat(f.fileno()).st_size<offset:raise AgentError("SOURCE_TRUNCATED")
     nxt=position(f,offset)
-    return events,nxt,{"seen":seen,"ignored":ignored,"invalid":invalid}
+    remaining=min(2_000_000_000,os.fstat(f.fileno()).st_size-offset)
+    if remaining<0:raise AgentError("SOURCE_TRUNCATED")
+    return events,nxt,{"seen":seen,"ignored":ignored,"invalid":invalid,"remaining_bytes":remaining,"state":"partial" if partial and remaining else "backlog" if remaining else "drained"}
 
 def read_source(dfd,name,cursor,now,max_events):
     with opened(dfd,name) as current:
@@ -84,21 +86,27 @@ def read_source(dfd,name,cursor,now,max_events):
             if nxt["offset"]==size:
                 # Producer must already have closed old writer. No guessing after copytruncate.
                 check(old,nxt)
+                remaining=min(2_000_000_000,os.fstat(current.fileno()).st_size)
+                counts.update(remaining_bytes=remaining,state="backlog" if remaining else "drained")
                 return page,position(current,0),counts,1
             if counts["seen"]==0:raise AgentError("ROTATED_SOURCE_INCOMPLETE")
+            counts["remaining_bytes"]=min(2_000_000_000,counts["remaining_bytes"]+os.fstat(current.fileno()).st_size)
             return page,nxt,counts,0
 
 def scan(dfd,sources,cursors,start,now,max_events=14):
     """Rotación round-robin. Renombrado coordinado .1 o HOLD sin avance si se pierde origen."""
-    out=dict(cursors);events=[];report={"seen":0,"ignored":0,"invalid":0,"rotations":0}
+    out=dict(cursors);events=[];report={"seen":0,"ignored":0,"invalid":0,"rotations":0};samples={}
+    names={"journal.jsonl":"linux","syslog.log":"linux","nginx.jsonl":"nginx","postgres.jsonl":"postgres","docker.jsonl":"docker","application.jsonl":"application"}
     for i in range(len(sources)):
         idx=(start+i)%len(sources);name=sources[idx]
         page,nxt,counts,switched=read_source(dfd,name,cursors.get(name),now,max_events-len(events))
         out[name]=nxt;events+=page;report["rotations"]+=switched
-        for k in counts:report[k]+=counts[k]
+        for k in ("seen","ignored","invalid"):report[k]+=counts[k]
+        samples[name]=SourceReport(source=names[name],rotations=switched,**counts)
         if len(events)>=max_events:break
     if report["invalid"]:
         events.append(WireEvent(source="collector",code="collector_gap",count=min(100,report["invalid"]),observed_at=now))
     events.append(WireEvent(source="collector",code="collector_checkpoint",count=1,observed_at=now))
     # Checkpoint sólo significa que un proceso de lectura llegó a emitir; no significa cobertura.
-    return events,out,(start+1)%len(sources),report
+    reports=[samples.get(name) or SourceReport(source=names[name],state="not_sampled",seen=0,ignored=0,invalid=0,remaining_bytes=None,rotations=0) for name in sources]
+    return events,out,(start+1)%len(sources),report,reports

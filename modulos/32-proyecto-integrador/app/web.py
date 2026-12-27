@@ -15,7 +15,7 @@ from .mfa import Mfa
 from .assets import Assets
 from .soc import Soc
 from .siem import Siem
-from .siem_model import Batch,Source,Code,Mode
+from .siem_model import Batch,BatchV2,Source,Code,Mode
 from .soc_rules import Rules
 from .telemetry import Telemetry
 from .service import Service, Rechazo, seed, deny
@@ -240,7 +240,7 @@ def include_web(api,s,web_origins=None):
             deny(401,"invalid_agent")
         return inventory.heartbeat(headers[0][6:],body)
     @api.post("/agent/v1/events")
-    def ingest_events(body:Batch,r:Request):
+    def ingest_events(body:Batch|BatchV2,r:Request):
         headers=r.headers.getlist("authorization")
         if r.headers.getlist("cookie") or r.headers.getlist("origin") or len(headers)!=1 or not headers[0].startswith("Agent "):
             deny(401,"invalid_agent")

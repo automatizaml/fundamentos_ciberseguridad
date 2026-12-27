@@ -114,3 +114,7 @@ La decimocuarta pantalla ofrece estado de cola, procesamiento acotado, búsqueda
 ## Ampliación v1.6 · Procedencia en Explorador SIEM
 
 Nuevo filtro de origen declarado (simulación/exportación local), etiqueta junto a evento y fuente, desglose por fuente y modo; detalle conserva timestamps, integridad y límite de atribución. Prueba HTTPS de archivo y filtro aprobada; smoke_logs.cjs preparado y se intentó con Chromium, cuyo lanzador no encuentra el binario subyacente. La aceptación visual no llegó a ejecutarse. Ver [runbook 14](14-siem-v1.6-recoleccion.md).
+
+## LAB32 v1.7 · Estado operativo del SIEM
+
+El panel añade programación autónoma por tenant, colectores, fecha del último lote, cola pendiente/retenida, y tabla de progreso por fuente (antigüedad del informe, estado, leídos, ignorados, inválidos, bytes pendientes y rotaciones). Un origen declarado agotado no acredita cobertura. Un informe no actual, parcial, antiguo o sin observación no permite inferir seguridad. El backend se verificó con HTTPS real, sin pulsar Procesar cola; node --check aprobado, render real y Safari pendientes. [Runbook 15](15-siem-v1.7-operacion.md).

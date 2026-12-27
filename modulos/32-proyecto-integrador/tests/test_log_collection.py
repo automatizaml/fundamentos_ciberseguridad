@@ -212,11 +212,12 @@ class ProvenanceTests(unittest.TestCase):
     def test_migrate_v6_legacy_hmac(self):
         self.siem.ingest(self.asset["agent_token"],scenario(1,self.clock()));self.siem.tick(self.manager)
         with self.db.tx(True) as c:
+            c.execute("DROP TABLE siem_collector_report");c.execute("DROP TABLE siem_runtime")
             c.execute("DROP INDEX idx_siem_mode")
             c.execute("ALTER TABLE siem_events DROP COLUMN mode")
             c.execute("ALTER TABLE siem_stream DROP COLUMN mode")
-            c.execute("DELETE FROM schema_migrations WHERE version=7")
-        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":True})
+            c.execute("DELETE FROM schema_migrations WHERE version>=7")
+        self.assertEqual(migrate_sqlite(self.path),{"version":8,"changed":True})
         self.assertEqual(self.siem.detail(self.manager,1)["event"]["mode"],"synthetic")
         with self.db.tx() as c:assert_schema(c)
     def test_local_count_and_clock_bounds(self):

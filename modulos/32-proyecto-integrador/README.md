@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 226 tests aprobados · 14 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 250 tests aprobados · 15 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.7
+
+[Operación autónoma, supervisión y recuperación](runbooks/15-siem-v1.7-operacion.md): worker SQLite continuo o de una vuelta, programación y backoff persistentes por tenant, exclusión con transacción, SAVEPOINT, recuperación abrupta, emisor local continuo, contrato v2 de progreso compatible con spool v1, informes HMAC y dashboard de estados. Esquema 8; **250 pruebas aprobadas** incluidas caída real y caso abierto sin tick manual por HTTPS loopback. Microbenchmark sintético reproducible; no representa capacidad productiva. Migrar offline; worker PostgreSQL, productores nativos, navegador, proxy, HA y staging pendientes. Gate HOLD.
 
 ## Ampliación LAB32 v1.6
 

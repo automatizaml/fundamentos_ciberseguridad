@@ -26,7 +26,7 @@ python -m app.tls_lab .lab32-tls
 python -m uvicorn app.api:factory --factory --host 127.0.0.1 --port 9443 --ssl-certfile .lab32-tls/server.pem --ssl-keyfile .lab32-tls/server-key.pem --no-access-log --no-proxy-headers --limit-concurrency 32
 ~~~
 
-**Actualización de LAB32 existente:** detener servidor, realizar respaldo verificado y migración explícita antes de arrancar según [runbook 14](14-siem-v1.6-recoleccion.md). Instalaciones nuevas inicializan v7. El runbook 10 documenta los fundamentos de MFA de v1.2.
+**Actualización de LAB32 existente:** detener servidor, realizar respaldo verificado y migración explícita antes de arrancar según [runbook 15](15-siem-v1.7-operacion.md). Instalaciones nuevas inicializan v8. El runbook 10 documenta los fundamentos de MFA de v1.2.
 
 La [interfaz web](08-frontend.md) se sirve en la raíz HTTPS del mismo proceso (https://127.0.0.1:9443/). Usa exclusivamente las credenciales de fixture y la CA local controlada.
 
@@ -37,6 +37,14 @@ curl --cacert .lab32-tls/ca.pem https://127.0.0.1:9443/ready
 ~~~
 
 Cliente no imprime tokens; sólo status de seis contratos. No usar curl -k. Sin CA, rechazo esperado. Client crea un nuevo documento ficticio cada vez; usar sólo sandbox, controlar intentos login (ventana 60 s) y no loguear repetidamente sin pausa. Endpoint /metrics está accesible en loopback directo y no contiene doc/usuario.
+
+Para autonomía de SIEM en VM Linux propia, privada, aislada y autorizada, iniciar en otra terminal: 
+
+~~~bash
+python -m app.siem_worker --dir .lab32 --authorized-isolated-linux-vm --continuous
+~~~
+
+Detener primero colector y worker al migrar o restaurar. No usar como root ni con PostgreSQL. Ver runbook 15.
 
 ## Paso 3 · Evidencia y cierre
 Registrar versión Python, motor SQLite, commit, pruebas, hora y limitaciones. Detener Uvicorn con Ctrl-C, verificar que puerto ya no escucha. Conservar o limpiar manualmente sólo los archivos del laboratorio después de confirmar ruta/propietario; nunca ejecutar borrado recursivo indiscriminado. No incluir archivos privados en Git. La regresión automática y demo limpian sus temporales, El recorrido manual equivalente se comprobó por CLI en directorio temporal y TLS localhost:9443, con cierre y limpieza; no se ejecutó la instalación de paquetes ni el uso de curl en esa sesión.

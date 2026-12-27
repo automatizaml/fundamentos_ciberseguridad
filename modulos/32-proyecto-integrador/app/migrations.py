@@ -1,7 +1,7 @@
-"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4 -> v5 -> v6 -> v7."""
+"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4 -> v5 -> v6 -> v7 -> v8."""
 from .db import Database
 
-EXPECTED=(1,2,3,4,5,6,7)
+EXPECTED=(1,2,3,4,5,6,7,8)
 BASE_TABLES={"tenants","users","sessions","attempts","docs","versions","intents",
              "audit","suppressions","system_state"}
 V2_TABLES=BASE_TABLES|{"schema_migrations"}
@@ -85,6 +85,19 @@ ORIGIN_SQL=(
 "CREATE INDEX idx_siem_mode ON siem_events(tenant,mode,event_no)",
 )
 
+V7_TABLES=V6_TABLES
+RUNTIME_TABLES={"siem_runtime","siem_collector_report"}
+RUNTIME_SQL=(
+"""CREATE TABLE siem_runtime(tenant TEXT PRIMARY KEY REFERENCES tenants(id),
+ next_due INTEGER NOT NULL DEFAULT 0 CHECK(next_due>=0),last_attempt INTEGER,last_success INTEGER,last_failure INTEGER,
+ failure_streak INTEGER NOT NULL DEFAULT 0 CHECK(failure_streak>=0),last_error TEXT CHECK(last_error IN ('integrity','processing')),
+ cycles INTEGER NOT NULL DEFAULT 0 CHECK(cycles>=0),failures INTEGER NOT NULL DEFAULT 0 CHECK(failures>=0),
+ last_duration_ms INTEGER NOT NULL DEFAULT 0 CHECK(last_duration_ms>=0))""",
+"""CREATE TABLE siem_collector_report(tenant TEXT NOT NULL,asset TEXT NOT NULL,generation TEXT NOT NULL,sequence INTEGER NOT NULL,
+ received INTEGER NOT NULL,observed INTEGER NOT NULL,payload TEXT NOT NULL,tag TEXT NOT NULL,PRIMARY KEY(tenant,asset),
+ FOREIGN KEY(tenant,asset) REFERENCES assets(tenant,id))""",
+)
+
 def assert_schema(c):
     versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
     if versions!=EXPECTED: raise ValueError("versión de esquema incompatible; revisar migraciones")
@@ -103,6 +116,8 @@ def assert_schema(c):
     c.execute("SELECT state FROM siem_queue WHERE 1=0")
     c.execute("SELECT event_no,mode FROM siem_events WHERE 1=0")
     c.execute("SELECT event_cursor FROM siem_stats WHERE 1=0")
+    c.execute("SELECT next_due FROM siem_runtime WHERE 1=0")
+    c.execute("SELECT payload FROM siem_collector_report WHERE 1=0")
 
 def migrate_sqlite(path):
     db=Database(sqlite_path=path)
@@ -112,8 +127,8 @@ def migrate_sqlite(path):
             versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
             if versions==EXPECTED:
                 assert_schema(c)
-                return {"version":7,"changed":False}
-            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES),((1,2,3,4),V4_TABLES),((1,2,3,4,5),V5_TABLES),((1,2,3,4,5,6),V6_TABLES)]:
+                return {"version":8,"changed":False}
+            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES),((1,2,3,4),V4_TABLES),((1,2,3,4,5),V5_TABLES),((1,2,3,4,5,6),V6_TABLES),((1,2,3,4,5,6,7),V7_TABLES)]:
                 raise ValueError("esquema previo desconocido")
             c.execute("SELECT revision FROM users WHERE 1=0")
         else:
@@ -143,7 +158,10 @@ def migrate_sqlite(path):
         if len(versions)<6:
             for sql in SIEM_SQL: c.execute(sql)
             c.execute("INSERT INTO schema_migrations(version) VALUES(6)")
-        for sql in ORIGIN_SQL: c.execute(sql)
-        c.execute("INSERT INTO schema_migrations(version) VALUES(7)")
+        if len(versions)<7:
+            for sql in ORIGIN_SQL: c.execute(sql)
+            c.execute("INSERT INTO schema_migrations(version) VALUES(7)")
+        for sql in RUNTIME_SQL: c.execute(sql)
+        c.execute("INSERT INTO schema_migrations(version) VALUES(8)")
         assert_schema(c)
-        return {"version":7,"changed":True}
+        return {"version":8,"changed":True}
