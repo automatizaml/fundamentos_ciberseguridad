@@ -139,10 +139,18 @@ class Fixture:
         write_private(root/"history.s3.write.json",canonical({"namespace":ns,"stores":write}))
         return ns
 
-def denied(fn,code):
+def denied(fn,code,locked=False):
     from botocore.exceptions import ClientError
     try:fn()
-    except ClientError as exc:require(exc.response["ResponseMetadata"]["HTTPStatusCode"]==403,code)
+    except ClientError as exc:
+        status=exc.response["ResponseMetadata"]["HTTPStatusCode"]
+        err=exc.response.get("Error",{})
+        if locked:
+            # MinIO maps ErrObjectLocked to InvalidRequest/400, unlike AWS's AccessDenied.
+            require(status==400 and err.get("Code")=="InvalidRequest"
+                    and "WORM protected" in err.get("Message",""),code)
+        else:
+            require(status==403 and err.get("Code")=="AccessDenied",code)
     else:raise ArchiveError(code)
 
 def proof(f,root,db,wdb,keys,creds,mode):
@@ -189,11 +197,15 @@ def proof(f,root,db,wdb,keys,creds,mode):
             versions=admin.list_object_versions(Bucket=bucket,Prefix=name)
             ids=[x["VersionId"] for x in versions.get("Versions",[]) if x["Key"]==name]
             require(len(ids)==1 and not versions.get("DeleteMarkers"),"EXACTLY_ONE_VERSION")
-            denied(lambda:admin.delete_object(Bucket=bucket,Key=name,VersionId=ids[0]),"COMPLIANCE_DELETE")
+            original=store.get(t,b)
+            denied(lambda:admin.delete_object(Bucket=bucket,Key=name,VersionId=ids[0]),"COMPLIANCE_DELETE",locked=True)
             denied(lambda:writer_client.delete_object(Bucket=bucket,Key=name,VersionId=ids[0]),"RUNTIME_DELETE")
             denied(lambda:store.client.put_object(Bucket=bucket,Key=name+"-forbidden",Body=b"synthetic"),"READER_WRITE")
             denied(lambda:writer_client.put_object_retention(Bucket=bucket,Key=name,VersionId=ids[0],
                 Retention={"Mode":"GOVERNANCE","RetainUntilDate":datetime.now(timezone.utc)+timedelta(hours=2)}),"RUNTIME_RETENTION")
+            after=admin.list_object_versions(Bucket=bucket,Prefix=name)
+            require([v["VersionId"] for v in after.get("Versions",[]) if v["Key"]==name]==ids
+                    and not after.get("DeleteMarkers") and store.get(t,b)==original,"WORM_BYTES_PRESERVED")
     for t in TENANTS:
         actual=h.search(tokens[t],limit=50)["events"]
         require([{k:v for k,v in r.items() if k not in ("integrity","tier")} for r in reversed(actual)]==
