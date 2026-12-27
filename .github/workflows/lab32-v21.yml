@@ -1,0 +1,116 @@
+name: LAB32 v2.1 historical evidence and recovery
+on:
+  push:
+    branches: [lab32-v21-validation]
+    paths:
+      - 'modulos/32-proyecto-integrador/**'
+      - '.github/workflows/lab32-v21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab32-v21-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  archive-regression:
+    if: github.ref == 'refs/heads/lab32-v21-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install enrolled requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Regression
+        run: .venv/bin/python -m unittest discover -s tests -q
+      - name: Real SQLite hot to warm and cold
+        run: .venv/bin/python -m app.archive_acceptance --authorized-disposable-linux-vm
+      - name: Medium and million-row historical archive
+        run: |
+          .venv/bin/python -m app.archive_bench --profile medium --authorized-disposable-linux-vm
+          .venv/bin/python -m app.archive_bench --profile million --authorized-disposable-linux-vm
+  archive-postgres:
+    if: github.ref == 'refs/heads/lab32-v21-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Fresh native PG fixture
+        run: |
+          .venv/bin/python -m app.staging prepare --authorized-disposable-linux-vm
+          .venv/bin/python -m app.staging bootstrap --authorized-disposable-linux-vm
+      - name: Actual SIEM and archive with RLS
+        run: .venv/bin/python -m app.staging archive --authorized-disposable-linux-vm
+      - name: Stop own fixture
+        if: always()
+        run: |
+          if test -f .lab32-stage/stage.json; then
+            .venv/bin/python -m app.staging stop --authorized-disposable-linux-vm
+          fi
+  pitr:
+    if: github.ref == 'refs/heads/lab32-v21-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Physical backup and WAL replay to named restore point
+        run: |
+          bash -n scripts/pitr-fixture.sh
+          docker pull postgres:17
+          docker run --rm -i --network none --read-only --user postgres --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 --entrypoint bash postgres:17 -s -- --authorized-disposable-container < scripts/pitr-fixture.sh
+  release-inventory:
+    if: github.ref == 'refs/heads/lab32-v21-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Isolated runtime and scanner
+        run: |
+          umask 077
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements-app.txt -r requirements-postgres.txt
+          python3 -m venv .lab32-audit-tool
+          .lab32-audit-tool/bin/python -m pip install 'pip-audit>=2.9,<3'
+          .lab32-audit-tool/bin/pip-audit --version
+          .venv/bin/python -m app.release_inventory inventory
+      - name: Audit known vulnerabilities (no automatic fix)
+        run: |
+          umask 077
+          site="$(.venv/bin/python -c 'import sysconfig;print(sysconfig.get_path("purelib"))')"
+          status=0
+          .lab32-audit-tool/bin/pip-audit --path "$site" --format json --output .lab32-release/audit.json --desc off --aliases off --progress-spinner off --timeout 15 || status=$?
+          if [[ "$status" != 0 && "$status" != 1 ]]; then
+            echo HOLD_AUDIT_SCANNER
+            exit 1
+          fi
+          .venv/bin/python -m app.release_inventory audit-summary
+          if [[ "$status" != 0 ]]; then echo HOLD_AUDIT_EXIT; exit 1; fi

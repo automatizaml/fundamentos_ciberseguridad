@@ -6,15 +6,16 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.exceptions import InvalidSignature
 from .crypto import canonical,sha
 ROOT=Path(__file__).resolve().parents[1]
-ALLOWED={".py",".sql",".yaml",".yml",".conf",".txt",".json"}
-TOP=("Dockerfile","compose.yaml","compose.postgres.yaml","requirements-app.txt","requirements-test.txt","requirements-postgres.txt",".dockerignore")
+ALLOWED={".py",".sql",".yaml",".yml",".conf",".txt",".json",".js",".css",".html",".cjs",".sh"}
+TOP=("Dockerfile","compose.yaml","compose.postgres.yaml","compose.staging.yaml","compose.policy.yaml","requirements-app.txt","requirements-test.txt","requirements-postgres.txt",".dockerignore")
 
 def manifest(root=ROOT):
     root=Path(root).resolve();paths=[]
     for name in TOP:
         p=root/name
         if p.is_file():paths.append(p)
-    for name in ("app","infra","tests","fixtures"):
+    for name in ("app","infra","tests","fixtures","scripts"):
+        if (root/name).is_symlink():raise ValueError("unexpected symlink")
         for p in (root/name).rglob("*"):
             if p.is_symlink(): raise ValueError("unexpected symlink")
             if p.is_file() and p.suffix in ALLOWED and "__pycache__" not in p.parts:
