@@ -22,6 +22,11 @@ class ReleaseContracts(unittest.TestCase):
         inv=component_inventory([dist("p","1.0")])
         for deps in ([],[{"name":"p","skip_reason":"fixture"}],[{"name":"p","version":"1.0","vulns":[{"id":"CVE-2000-0001"}]}]):
             self.assertEqual(audit_summary({"dependencies":deps},inv)["gate"],"HOLD")
+    def test_public_advisory_diagnostics(self):
+        inv=component_inventory([dist("p","1.0")])
+        result=audit_summary({"dependencies":[{"name":"p","version":"1.0","vulns":[{"id":"CVE-2000-0001","fix_versions":["1.1"],"description":"must not be copied"}]}]},inv)
+        self.assertEqual(result["advisories"],[{"package":"p","version":"1.0","id":"CVE-2000-0001","reported_fix_versions":["1.1"]}])
+        self.assertEqual(result["gate"],"HOLD")
     def test_mismatched_versions_and_unknown_rejected(self):
         inv=component_inventory([dist("p","1.0")])
         for deps in ([{"name":"p","version":"0.9","vulns":[]}],[{"name":"q","version":"1.0","vulns":[]}],[{"name":"p","version":"1.0","vulns":[]},{"name":"p","version":"1.0","vulns":[]}]):

@@ -57,7 +57,7 @@ recovery_target_action = 'pause'
 hot_standby = on
 EOF
 touch "$candidate/recovery.signal"
-start="$(date +%s)"
+start="$(date +%s%3N)"
 pg_ctl -D "$candidate" -l "$root/candidate.log" -w -t 45 start >/dev/null
 for _ in $(seq 1 45); do
   if [[ "$(restored -c "SELECT pg_get_wal_replay_pause_state()" 2>/dev/null || true)" == paused ]]; then break; fi
@@ -71,5 +71,5 @@ actual="$(restored -c "SELECT id||':'||payload FROM fixture_evidence ORDER BY id
 [[ "$expected" == "$actual" ]]
 # SQL writer must be rejected while candidate is quarantined/read-only.
 if restored -c "INSERT INTO fixture_evidence VALUES(2000,'must-not-write')" >/dev/null 2>&1; then exit 4; fi
-end="$(date +%s)"
-printf '{"scope":"isolated_pg17_physical_backup_named_target","base_backup_manifest_verified":true,"target_wal_archived":true,"source_rows":1199,"restored_rows":1100,"post_target_excluded":99,"whole_row_digest_equal":true,"in_recovery_paused":true,"write_rejected":true,"promotion":false,"restore_validation_seconds":%s}\n' "$((end-start))"
+end="$(date +%s%3N)"
+printf '{"scope":"isolated_pg17_physical_backup_named_target","base_backup_manifest_verified":true,"target_wal_archived":true,"source_rows":1199,"restored_rows":1100,"post_target_excluded":99,"whole_row_digest_equal":true,"in_recovery_paused":true,"write_rejected":true,"promotion":false,"restore_validation_ms":%s}\n' "$((end-start))"

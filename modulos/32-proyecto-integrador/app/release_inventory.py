@@ -47,7 +47,7 @@ def audit_summary(raw,inventory):
     """No fix; omitted/skipped/invalid data is HOLD, never a green result."""
     require(isinstance(raw,dict) and isinstance(raw.get("dependencies"),list),"AUDIT_FORMAT")
     expected={c["name"]:c["version"] for c in inventory["components"]}
-    seen={};findings=0;affected=0;skipped=0
+    seen={};findings=0;affected=0;skipped=0;advisories=[]
     for dep in raw["dependencies"]:
         require(isinstance(dep,dict),"AUDIT_DEPENDENCY")
         name=norm(dep.get("name"));require(name not in seen and name in expected,"AUDIT_COVERAGE")
@@ -58,11 +58,14 @@ def audit_summary(raw,inventory):
         if dep["vulns"]:affected+=1
         for v in dep["vulns"]:
             require(isinstance(v,dict) and isinstance(v.get("id"),str) and re.fullmatch(r"[A-Za-z0-9_-]{1,100}",v["id"]),"ADVISORY_ID")
+            fixes=v.get("fix_versions",[])
+            require(isinstance(fixes,list) and all(isinstance(f,str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+!_-]{0,127}",f) for f in fixes),"FIX_VERSION")
             findings+=1
+            advisories.append({"package":name,"version":expected[name],"id":v["id"],"reported_fix_versions":sorted(set(fixes))})
     missing=len(set(expected)-set(seen))
     return {"packages":len(expected),"observed":len(seen),"unobserved":missing,"skipped":skipped,
             "findings":findings,"affected_packages":affected,"gate":"PASS" if not (missing or skipped or findings) else "HOLD",
-            "scope":"python-installed-distributions-only"}
+            "scope":"python-installed-distributions-only","advisories":sorted(advisories,key=lambda x:(x["package"],x["id"]))}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
