@@ -10,3 +10,6 @@ __pycache__/
 *.pem
 keys.json
 credentials.json
+
+history.s3.*.json
+history.key

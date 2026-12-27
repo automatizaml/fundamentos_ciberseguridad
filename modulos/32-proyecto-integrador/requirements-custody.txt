@@ -1,0 +1,2 @@
+# SDK opcional del laboratorio S3, no lock de producción. CI registra versión resuelta.
+boto3>=1.40,<2

@@ -53,7 +53,7 @@ def main():
             if installed:raise ValueError("already installed")
             prepare_storage(root);print(json.dumps(install_sqlite(s.db)));return 0
         if not installed:raise ValueError("extension absent")
-        store,key=load_storage(root)
+        store,key=load_storage(root,write=a.operation!="scrub")
         if a.operation=="scrub":
             print(json.dumps({t:scrub(s,t,store,key) for t in TENANTS},sort_keys=True));return 0
         while not stop.is_set():

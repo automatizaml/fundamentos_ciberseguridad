@@ -349,6 +349,7 @@ async function historyPanel(main,overview){
     if(!panel.isConnected)return;
     status.replaceChildren();controls.replaceChildren();query.replaceChildren();results.replaceChildren();
     if(!d.available){status.append(p('Extensión no disponible. '+(d.active?'Política activa: revisa el almacén antes de operar.':'Instalación opcional según runbook.'),'muted'));return;}
+    status.append(p(d.storage_mode==='dual-s3'?'Custodia dual S3 · 2 copias requeridas para confirmar; scrub verifica ambas.':'Custodia local · una copia; no WORM.','muted'));
     revision=d.policy?.revision||0;seconds.value=d.policy?.hot_seconds||86400;quota.value=d.policy?.hot_limit||2000;
     if(d.active){
       status.append(metric('Pendientes',d.pending,'Máximo '+d.outbox_cap),metric('Archivados',d.indexed,'Máximo '+d.history_cap),metric('Lotes',d.batches,'Confirmados'),metric('Conciliación',d.reconciled?'Cuadra':'HOLD',d.capacity_hold?'Capacidad agotada':'Conteos de metadatos; no scrub completo'));

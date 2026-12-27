@@ -58,6 +58,32 @@ def backup(db,keys,path):
         write_private(path,b)
         return {"bytes":len(b),"sha256":sha(b)}
 
+def quarantine_sqlite(db,rows):
+    """Revoke restored credentials and apply independent deletion ledger. No promotion."""
+    with db.tx(True) as c:
+        c.execute("UPDATE system_state SET status='RESTORE_PENDING' WHERE id=1")
+        c.execute("UPDATE sessions SET revoked=1")
+        # No reintroducir códigos de recuperación ni altas pendientes de un snapshot antiguo.
+        tables={r["name"] for r in c.all("SELECT name FROM sqlite_master WHERE type='table'")}
+        for table in ("mfa_pending","mfa_recovery"):
+            if table in tables: c.execute("DELETE FROM "+table)
+        # Una copia anterior no debe reactivar credenciales de agentes revocadas.
+        if "agent_credentials" in tables: c.execute("DELETE FROM agent_credentials")
+        if "assets" in tables: c.execute("UPDATE assets SET enabled=0,revision=revision+1")
+        for table in ("siem_runtime","siem_collector_report"):
+            if table in tables:c.execute("DELETE FROM "+table)
+        if "siem_stream" in tables: c.execute("DELETE FROM siem_stream")
+        if "siem_queue" in tables: c.execute("UPDATE siem_queue SET state='held',reason='restore_quarantine'")
+        if "soc_incidents" in tables: c.execute("UPDATE soc_incidents SET signal='unknown',revision=revision+1 WHERE workflow<>'resolved'")
+    with db.tx(True) as c:
+        if c.one("PRAGMA integrity_check")[0]!="ok" or c.all("PRAGMA foreign_key_check"): raise ValueError("integrity_failed")
+        for row in rows:
+            existing=c.one("SELECT id FROM docs WHERE tenant=? AND id=?",(row["tenant"],row["doc"]))
+            if existing:
+                c.execute("UPDATE docs SET deleted=1 WHERE tenant=? AND id=?",(row["tenant"],row["doc"]))
+                c.execute("INSERT INTO suppressions VALUES(?,?,?) ON CONFLICT(tenant,doc) DO NOTHING",
+                          (row["tenant"],row["doc"],row["created"]))
+
 def restore_candidate(archive,destination,ledger,keys):
     dest=Path(destination)
     if dest.exists(): raise FileExistsError("destino existente")
@@ -75,28 +101,7 @@ def restore_candidate(archive,destination,ledger,keys):
             from .history_schema import present
             if present(c) and c.one("SELECT 1 FROM history_policy LIMIT 1"):
                 raise ValueError("history_restore_requires_coordinated_snapshot")
-            c.execute("UPDATE system_state SET status='RESTORE_PENDING' WHERE id=1")
-            c.execute("UPDATE sessions SET revoked=1")
-            # No reintroducir códigos de recuperación ni altas pendientes de un snapshot antiguo.
-            tables={r["name"] for r in c.all("SELECT name FROM sqlite_master WHERE type='table'")}
-            for table in ("mfa_pending","mfa_recovery"):
-                if table in tables: c.execute("DELETE FROM "+table)
-            # Una copia anterior no debe reactivar credenciales de agentes revocadas.
-            if "agent_credentials" in tables: c.execute("DELETE FROM agent_credentials")
-            if "assets" in tables: c.execute("UPDATE assets SET enabled=0,revision=revision+1")
-            for table in ("siem_runtime","siem_collector_report"):
-                if table in tables:c.execute("DELETE FROM "+table)
-            if "siem_stream" in tables: c.execute("DELETE FROM siem_stream")
-            if "siem_queue" in tables: c.execute("UPDATE siem_queue SET state='held',reason='restore_quarantine'")
-            if "soc_incidents" in tables: c.execute("UPDATE soc_incidents SET signal='unknown',revision=revision+1 WHERE workflow<>'resolved'")
-        with db.tx(True) as c:
-            if c.one("PRAGMA integrity_check")[0]!="ok" or c.all("PRAGMA foreign_key_check"): raise ValueError("integrity_failed")
-            for row in rows:
-                existing=c.one("SELECT id FROM docs WHERE tenant=? AND id=?",(row["tenant"],row["doc"]))
-                if existing:
-                    c.execute("UPDATE docs SET deleted=1 WHERE tenant=? AND id=?",(row["tenant"],row["doc"]))
-                    c.execute("INSERT INTO suppressions VALUES(?,?,?) ON CONFLICT(tenant,doc) DO NOTHING",
-                              (row["tenant"],row["doc"],row["created"]))
+        quarantine_sqlite(db,rows)
         anchors=audit_check(db,keys)
         # SQLite backup again to a single consistent file; verify its state.
         final=Path(work)/"final.db"
