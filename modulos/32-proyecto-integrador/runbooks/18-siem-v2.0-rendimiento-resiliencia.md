@@ -163,6 +163,7 @@ Sólo VM descartable autorizada Linux, usuario sin root, Docker local e instalac
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
 python -m pip install -r requirements-test.txt -r requirements-postgres.txt
 python -m app.performance --help
 python -m app.performance --profile smoke

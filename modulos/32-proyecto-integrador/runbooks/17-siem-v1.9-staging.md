@@ -85,6 +85,7 @@ bash scripts/staging-ubuntu.sh --authorized-disposable-linux-vm
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
 python -m pip install -r requirements-test.txt -r requirements-postgres.txt
 python -m app.staging preflight
 python -m unittest discover -s tests -q

@@ -8,6 +8,7 @@ En Linux/macOS, crear venv local. Revisar disponibilidad, origen y avisos de ver
 ~~~bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
 python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 python -m app.demo

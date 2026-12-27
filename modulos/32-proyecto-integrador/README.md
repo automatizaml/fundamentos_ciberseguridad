@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 294 tests aprobados · 18 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 319 tests aprobados (local y CI) · 19 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v2.1
+
+[Ingeniería de evidencia histórica y PITR](runbooks/19-siem-v2.1-evidencia-historica-pitr.md). Snapshot consistente del SIEM, warm cifrado y segmentado con ancla, consulta selectiva y cold copy de ciphertext con scrub preservando HMAC originales. Millón de filas sintéticas offline: 1.000 segmentos, 55,91 MB cifrados frente a 429,75 MB JSON (sin manifiesto), 37,8434 s local, 100.000 copias cold comprobadas; no es EPS de API. Aceptación SQLite/PG real de 48 filas exactas y hot intacto. PITR aislado PG 17 con 1.100 filas recuperadas, 99 posteriores excluidas y digest exacto. Inventario Python CycloneDX parcial y gate de advisories, bootstrap pip 26.3.1 con wheel/hash fijado; escaneo final 23/23 componentes, 0 avisos conocidos, 0 omitidos, imagen reconstruida y pip check PASS. [Cinco jobs CI PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52176805136). No hay poda coordinada, custodia externa, servicio API de archivo ni failover automático. Gate producción HOLD.
 
 ## Ampliación LAB32 v2.0
 
@@ -202,6 +206,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 16 · Escala SIEM v1.8](runbooks/16-siem-v1.8-escala.md)
 - [Runbook 17 · Staging y recuperación v1.9](runbooks/17-siem-v1.9-staging.md)
 - [Runbook 18 · Rendimiento, resiliencia y browser v2.0](runbooks/18-siem-v2.0-rendimiento-resiliencia.md)
+- [Runbook 19 · Evidencia histórica, PITR y supply chain v2.1](runbooks/19-siem-v2.1-evidencia-historica-pitr.md)
 
 ## Anexos y proyecto
 
@@ -210,6 +215,6 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Despliegue por niveles](anexos/J-despliegue.md) · [Aplicaciones de negocio](anexos/K-arquitecturas-negocio.md) · [Traza de 31 módulos](anexos/L-matriz-curso.md)
 - [24 plantillas](plantillas/README.md) · [Glosario](glosario.md) · [Fuentes](referencia/fuentes.md) · [Evaluación](evaluacion.md) · [Soluciones](soluciones.md)
 
-**Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones v1.9 y v2.0 se desplegaron en runner efímero de CI; no se desplegaron en infraestructura propia ni productiva. Revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
+**Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones de staging v1.9 y v2.0 se desplegaron en runner efímero de CI; no se desplegaron en infraestructura propia ni productiva. Revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
 
 Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerario de 32 módulos; siguiente paso recomendado: revisión editorial, staging autorizado y mantenimiento continuo.
