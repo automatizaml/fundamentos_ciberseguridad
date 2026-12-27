@@ -1,0 +1,15 @@
+groups:
+  - name: lab32
+    rules:
+      - alert: LabApiUnavailable
+        expr: up{job="lab32"} == 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Scrape del laboratorio no disponible; comprobar readiness separadamente"
+      - alert: LabErrorRate
+        expr: (sum(rate(lab32_http_requests_total{status_class="5xx"}[5m])) / clamp_min(sum(rate(lab32_http_requests_total[5m])), 0.001) > 0.05) and (sum(increase(lab32_http_requests_total[5m])) >= 20)
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Proporción de respuestas 5xx elevada en laboratorio; no diagnostica causa"

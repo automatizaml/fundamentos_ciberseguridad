@@ -1,0 +1,2 @@
+id,activo,dueno,accion,ventana,restriccion,evidencia,estado
+A01,LAB32,ROL-TI,prueba API,fecha aula,loopback y datos ficticios,fixture,permitido

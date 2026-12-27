@@ -1,0 +1,21 @@
+# Registro de validación técnica
+
+Corte editorial: 27-12-2026. Entorno de ejecución Linux x86_64, Python 3.12.16, SQLite 3.55.0; FastAPI 0.141.1, Uvicorn 0.52.1, HTTPX 0.28.1, Pydantic 2.13.4, cryptography 50.0.0, PyYAML 6.0.3. No instalar dependencias externas en el entorno editorial; las versiones observadas se registran, no son lock con hashes.
+
+## Resultados
+- 94 tests de regresión pasaron (incluyen API ASGI, SQLite disco temporal/WAL, scrypt, AES-GCM, CAS concurrente, rollback, sesiones, tenant, intención y recuperación; TLS real loopback; modelos y YAML; firma Ed25519 de manifiesto).
+- Prueba TLS: socket 127.0.0.1 puerto efímero, certificado/CA propia, rechazo sin CA, logout; segundo recorrido manual CLI TLS 127.0.0.1:9443 en temporal, cliente, auditoría, backup, ledger, restore; procesos cerrados y temporales retirados.
+- 29 laboratorios locales y 69 invocaciones individuales pasaron; 3 laboratorios staging no ejecutados.
+- 20 de 20 versiones de paquete listadas coincidieron con observación del entorno. No se comprobó disponibilidad de ruedas en índice ni ausencia de CVE. Ed25519 efímera verificada, manifiesto parcial de fuentes; no SBOM ni firma de release acreditada.
+- YAML parseado y política estática base sin findings del conjunto cerrado. No se dispone en este entorno de Docker, Nginx, PostgreSQL/psycopg ni Prometheus; no se validó daemon, SQL nativo, regla PromQL con promtool ni build.
+- 48 verificaciones staging pendientes. No se desplegó VPS, no se conectó cuenta o proveedor, no se procesó información personal, no se firmaron documentos, no se ejecutó IA externa ni envío de correos/reportes. No se prueba cumplimiento normativo ni certificación.
+- El gate de ejemplo devuelve HOLD. La evidencia de un fixture no es evidencia de sistemas reales. No se autoriza pasar del aula a producción.
+
+| Suite | Tests |
+|---|---:|
+| test_integrator.py | 59 |
+| test_loopback.py | 1 |
+| test_ops.py | 26 |
+| test_supply.py | 8 |
+
+Ver [comandos y casos ejecutados](anexos/A-ejecuciones.md), [regresión](anexos/B-regresion.md), [pendientes](anexos/E-staging.md).

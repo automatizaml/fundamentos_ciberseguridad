@@ -1,0 +1,2 @@
+id,commit,ambiente,version,accion,esperado,observado,resultado,limitacion
+T01,LAB,local,3.12,cross tenant,404,404,PASA_LOCAL,no PG

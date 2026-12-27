@@ -1,0 +1,2 @@
+id,commit,manifest,image_digest,ci,staging,canary,rollback,aprobacion
+REL01,LAB,pendiente,pendiente,local,NO_EJECUTADO,pendiente,pendiente,HOLD

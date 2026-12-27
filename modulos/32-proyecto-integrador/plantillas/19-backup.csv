@@ -1,0 +1,2 @@
+id,fuente,destino,checkpoint,cifrado,llave_id,ancla,verificacion,estado
+B01,LAB,temporal,fixture,AESGCM,kbackup,pendiente,prueba local,PASA_LOCAL

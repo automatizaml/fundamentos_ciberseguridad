@@ -1,0 +1,2 @@
+id,origen,destino,datos,identidad,transporte,control,riesgo
+F01,edge,API,JSON ficticio,servicio,TLS termina en edge,ACL,host comprometido

@@ -1,0 +1,2 @@
+origen,destino,puerto,protocolo,decision,dueno,evidencia
+host local,edge,8443,TLS,permitir,ROL-TI,pendiente

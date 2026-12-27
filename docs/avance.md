@@ -1,6 +1,6 @@
 # Registro editorial y técnico
 
-Versión 0.31 — 26 de diciembre de 2026.
+Versión 0.32 — 27 de diciembre de 2026.
 
 | Módulo | Estado editorial | Estado técnico |
 |---|---|---|
@@ -35,7 +35,7 @@ Versión 0.31 — 26 de diciembre de 2026.
 | 29 | Redactado, pendiente de aprobación | 35 lecciones, 26 laboratorios, 100 pruebas, 182 invocaciones, 76 consultas referencia, 61 recetas, 36 verificaciones staging, 8 talleres, 18 plantillas; muestreo, evidencia, matriz, SQLite real restore/tenant/CAS, gate 26/62 PENDIENTE |
 | 30 | Redactado como libro, pendiente de aprobación | 50 capítulos, 20.481 palabras de teoría, 33 laboratorios, 132 pruebas, 214 invocaciones registradas, 49 referencias de comandos (48 no ejecutadas y una referencia cruzada), 38 verificaciones de staging, 10 talleres, 20 plantillas; Monte Carlo, Bayes, ALE/VaR/ES, dependencia y continuidad; SQLite real CAS/rollback y restore, SGSI/SoA locales; gate 33/71 PENDIENTE |
 | 31 | Redactado como libro, pendiente de aprobación | 45 capítulos, 12.432 palabras de teoría, 34 laboratorios, 158 pruebas aprobadas, 22 plantillas, 10 talleres, 66 referencias de comandos, 40 recetas, 38 verificaciones de staging; SQLite en memoria, HMAC/hash, modelos jurídicos de aula; gate pendiente; revisión de Ley 21.855 y DT ORD 521/603 |
-| 32 | Planificado | Pendiente |
+| 32 | Redactado como proyecto integrador, pendiente de aprobación | 50 capítulos, 11.051 palabras de teoría, aplicación LAB32 con FastAPI/SQLite, TLS real loopback, 32 laboratorios (29 locales y 3 de staging), 94 pruebas aprobadas, 69 invocaciones individuales, 7 runbooks, 24 plantillas, 12 talleres, 80 referencias, 50 recetas, 48 criterios staging; PostgreSQL/Compose/Nginx/Prometheus no ejecutados, gate HOLD |
 
 Decisiones iniciales (revisables): formato Markdown nativo en GitHub; 32 módulos y ampliaciones transversales; caso ficticio; navegación por archivos y prácticas por unidad; enfoque independiente de proveedores. No se ha elegido licencia de contenido ni de código; no se ha publicado PDF/EPUB, una web de documentación ni módulos 31–32.
 
@@ -58,3 +58,7 @@ El titular manifestó acuerdo para avanzar y pidió abordar módulo 28 con espec
 El titular solicitó continuar después del módulo 28; no se registra aprobación formal de 28. Módulo 29 desarrollado para revisión: evaluación y auditoría técnica autorizada, métodos, evidencia, muestra, cobertura, hallazgos y retest, casos SaaS/ERP. Criterios propios, no certificación ni evaluación de activos reales; mecanismos SQLite locales y modelos. Gate 26/62 PASA_LOCAL, 36 NO_EJECUTADO; PENDIENTE. Próxima unidad: 30.
 
 Por solicitud explícita de especial profundidad, el titular pidió desarrollar módulo 30 como un pequeño libro, no simplemente un capítulo. Se publica para revisión (no aprobación formal del 29 ni del 30). 50 capítulos con fundamentos, cuantificación, BIA/continuidad, SGSI y casos SaaS/ERP; Python estándar, 33 prácticas, 132 tests; cálculo y SQLite en memoria comprobados, no evaluación de activos reales o conformidad ISO. Fichas públicas ISO y orientación NIST; no texto normativo reproducido. Gate 33/71 PASA_LOCAL, 38 NO_EJECUTADO, PENDIENTE. Próxima unidad: 31.
+
+El titular manifestó que el módulo 31 era un tema excelente y autorizó avanzar; no se registra aprobación editorial formal del 31. Módulo 31 publicado con 45 capítulos, 34 prácticas y 158 pruebas locales; 38 verificaciones pendientes.
+
+El titular aprobó la iniciativa de desarrollar el integrador como arquitectura robusta y detallada. Se redacta el módulo 32, pendiente de aprobación editorial, culminando el programa de 32 unidades. Aplicación LAB32 de aula, 94 tests y recorrido TLS real; código y configuraciones candidatos PG/Compose sin verificación nativa, 48 criterios de staging pendientes, gate HOLD. No se autoriza despliegue ni se evalúan productos reales. Próximo paso: revisión del curso, laboratorio staging autorizado y mantenimiento.

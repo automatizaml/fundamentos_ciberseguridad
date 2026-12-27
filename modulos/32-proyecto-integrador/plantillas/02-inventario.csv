@@ -1,0 +1,2 @@
+id,activo,propietario,clasificacion,dependencia,entorno,critico,evidencia
+D01,version cifrada,tenant,privado,DB y keyring,LAB,si,fixture

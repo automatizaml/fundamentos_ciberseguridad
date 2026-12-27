@@ -1,0 +1,7 @@
+# 17 · Sesiones opacas, expiración y revocación
+
+Un bearer es credencial de posesión. El laboratorio genera token de 32 bytes con CSPRNG, URL safe; sólo se persiste SHA-256 del token aleatorio en tabla sessions. Un hash simple de una contraseña sería inseguro, pero aquí el token tiene alta entropía y no escogido por persona. El token completo se entrega al cliente una vez, por enlace protegido. No se incluye en URL, logs ni resultados de demo.
+
+Cada llamada consulta sesión y usuario activo, verifica expiración de 900 s y revocación; tenant/rol derivan de la base. Login limita sesiones a 5 por usuario, limpia vencidas/revocadas en ese login. Logout revoca; restore revoca todas las sesiones de copia. En PG se usa orden de lock usuario → tenant, en SQLite transacción write serializada. Una lectura autorizada antes de una revocación concurrente puede completar; definir semántica consistente y revocación de larga duración/streams en producto. No implementar refresh token aquí; el usuario vuelve a autenticarse.
+
+Cookies no usadas: API acepta Authorization Bearer explícito. Un futuro frontend no debe guardar tokens largos en localStorage por riesgo XSS; elegir BFF con cookies Secure, HttpOnly, SameSite y CSRF según arquitectura. Aprender mecanismo del [módulo 20](../20-apis-identidad-ia/README.md). Staging debe probar sesión concurrente, revocación, cambio de rol, failover y filtración de secretos.

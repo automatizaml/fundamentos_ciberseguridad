@@ -1,0 +1,160 @@
+# Módulo 32 · Proyecto integrador de ciberseguridad empresarial
+
+**Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
+
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 94 tests aprobados · 7 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Empezar
+
+Desde carpeta del módulo, en entorno Python 3.12 con dependencias verificadas:
+
+~~~bash
+python3 -m unittest discover -s tests -v
+python3 -m app.demo
+python3 -m app.ops
+python3 -m app.supply
+~~~
+
+Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno editorial tenía dependencias instaladas; consultar requirements-test.txt y revisar versiones/lock si se instala en otro host. Los tests crean temporales e identidades ficticias; no se intercambia información con servicios externos. TLS únicamente loopback, puerto efímero. Nunca publicar archivos privados.
+
+### Arquitectura y madurez
+
+| Capa | Ejecutado localmente | Candidato / pendiente |
+|---|---|---|
+| API/seguridad | FastAPI, DTO, validación, tokens/opacos scrypt, revocación, ACL | IdP/MFA, frontend, protección distribuida |
+| Transporte | HTTPS real loopback y CA efímera | Nginx y TLS de staging, DNS, certificados reales |
+| Datos | SQLite WAL, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17, roles/RLS y contrato SQL no ejecutados |
+| Documento/IA | versionado, intención simulada, filtrado lexical | PDF, FES real, entrega, vector store/LLM, agentes |
+| Operación | auditoría HMAC, métricas, restore sellado, ledger y quarantine | Prometheus/Nginx/Compose, KMS, PITR y DR multidominio |
+| DevSecOps | tests, manifest, inventario versiones, Ed25519 efímera | build/SBOM/provenance/CI, aprobación release |
+
+## Índice del libro
+
+### I · Arquitectura, objetivos, amenazas e infraestructura
+
+- [01 · Del conocimiento fragmentado a un sistema verificable](01-del-curso-al-sistema.md)
+- [02 · Requisitos, límites y criterios de aceptación](02-objetivos-alcance.md)
+- [03 · Inventario y clasificación de activos](03-activos-flujos.md)
+- [04 · Modelado de amenazas y fronteras de confianza](04-modelo-amenazas.md)
+- [05 · Arquitecturas local, staging y producción](05-arquitectura-objetivo.md)
+- [06 · Dimensionamiento VPS y límites medibles](06-vps-capacidad.md)
+- [07 · Host Linux: baseline y seguridad de administración](07-linux-y-hardening.md)
+- [08 · Redes, direccionamiento y segmentación](08-red-segmentacion-dns.md)
+- [09 · TLS real, PKI y gestión de certificados](09-dns-tls-pki.md)
+- [10 · Reverse proxy, validación de origen y límites](10-proxy-y-headers.md)
+- [11 · Contenedores, aislamiento y runtime](11-contenedores.md)
+- [12 · Secretos, llaves y ciclo de vida](12-secretos-y-llaves.md)
+
+### II · Desarrollo seguro de la aplicación y la identidad
+
+- [13 · Preparación local y recorrido inicial](13-instalacion-reproducible.md)
+- [14 · Capas de software y contrato API](14-capas-y-contratos-api.md)
+- [15 · DTO, JSON y control de recursos](15-validacion-entrada.md)
+- [16 · Identidades, almacenamiento de contraseñas y onboarding](16-identidad-y-passwords.md)
+- [17 · Sesiones opacas, expiración y revocación](17-sesiones-revocacion.md)
+- [18 · Autorización por rol, tenant, objeto y propósito](18-autorizacion.md)
+
+### III · Datos, criptografía y lógica de negocio
+
+- [19 · Modelo relacional: identidad, tenant y claves compuestas](19-modelo-relacional.md)
+- [20 · Transacciones, bloqueo, CAS y rollback](20-transacciones-y-concurrencia.md)
+- [21 · PostgreSQL: roles, RLS y contexto por transacción](21-postgres-rls.md)
+- [22 · Conexiones, pools y migraciones sin ampliar privilegios](22-pool-y-migraciones.md)
+- [23 · Cifrado autenticado: AES-GCM aplicado a documentos](23-cifrado-documentos.md)
+- [24 · Versiones inmutables, almacenamiento y límites de archivo](24-documentos-y-versiones.md)
+- [25 · Intención de firma: versión, idempotencia y expediente](25-intencion-firma.md)
+- [26 · RAG: filtrado antes de recuperación, no censura posterior](26-rag-y-permisos.md)
+- [27 · Workers, outbox, tareas diferidas e idempotencia](27-colas-tareas-idempotencia.md)
+
+### IV · Privacidad, operación, respuesta y continuidad
+
+- [28 · Privacidad por diseño y ciclo de vida](28-privacidad-minimizacion.md)
+- [29 · Auditoría transaccional y evidencia de integridad](29-auditoria-y-ancla.md)
+- [30 · Observabilidad: métricas, logs, trazas y privacidad](30-logs-y-metricas.md)
+- [31 · SLI, SLO y presupuesto de error](31-slo-error-budget.md)
+- [32 · Detección defensiva, SIEM y respuesta escalonada](32-deteccion-y-soc.md)
+- [33 · Backup consistente, WAL y cifrado de copias](33-diseno-backup.md)
+- [34 · Restaurar sin reactivar datos ni identidades antiguas](34-restore-cuarentena.md)
+- [35 · BIA, objetivos de recuperación y prueba funcional](35-bia-rto-rpo.md)
+- [36 · Respuesta a incidentes, responsabilidades y comunicación](36-incidentes-runbook.md)
+
+### V · DevSecOps, auditoría y gestión de cambios
+
+- [37 · DevSecOps y el pipeline como sistema de control](37-devsecops.md)
+- [38 · Dependencias, SBOM, VEX y contexto de vulnerabilidad](38-dependencias-sbom.md)
+- [39 · Manifiesto de fuente, integridad y firma de artefacto](39-manifiesto-y-firma-release.md)
+- [40 · Estrategia de pruebas, contratos, oráculos y cobertura](40-estrategia-pruebas.md)
+- [41 · Evaluación autorizada y gate de despliegue](41-auditoria-y-gate.md)
+- [42 · Releases, canary, rollback y deriva](42-gestion-cambios.md)
+
+### VI · Casos de negocio y defensa final
+
+- [43 · Arquitectura de referencia para gestor documental y firma](43-implementacion-firmatraza.md)
+- [44 · Arquitectura de referencia para RAG y agentes](44-implementacion-deepquery.md)
+- [45 · Arquitectura de referencia para ERP, nómina y BI](45-erp-y-nomina.md)
+- [46 · Cumplimiento aplicado: responsabilidades, terceros y fechas](46-privacidad-legal-proveedores.md)
+- [47 · Riesgo residual, controles e integración con SGSI](47-gestion-riesgos-sgsi.md)
+- [48 · Evolución: de single-node a mayor escala](48-multitenancy-escala.md)
+- [49 · Roadmap operativo de 90 días](49-plan-30-60-90.md)
+- [50 · Proyecto integrador y defensa técnica](50-proyecto-final.md)
+
+## Código y configuración
+
+- [Aplicación Python](app): API, dominio, DB, criptografía, TLS, backup, CLI, cliente, operaciones, manifiesto.
+- [Pruebas](tests) y [registro de ejecución](registro-pruebas.md).
+- [Compose base](compose.yaml), [override PostgreSQL](compose.postgres.yaml), [SQL candidato](infra/postgres), [Nginx](infra/nginx), [Prometheus](infra/observabilidad), [CI candidato](infra/ci).
+
+## Laboratorios
+- [L01-arranque](laboratorios/L01-arranque.md)
+- [L02-contratos](laboratorios/L02-contratos.md)
+- [L03-tls](laboratorios/L03-tls.md)
+- [L04-limites](laboratorios/L04-limites.md)
+- [L05-host](laboratorios/L05-host.md)
+- [L06-identidad](laboratorios/L06-identidad.md)
+- [L07-rate](laboratorios/L07-rate.md)
+- [L08-sesion](laboratorios/L08-sesion.md)
+- [L09-revocacion](laboratorios/L09-revocacion.md)
+- [L10-tenant](laboratorios/L10-tenant.md)
+- [L11-roles](laboratorios/L11-roles.md)
+- [L12-rotacion](laboratorios/L12-rotacion.md)
+- [L13-cifrado](laboratorios/L13-cifrado.md)
+- [L14-versiones](laboratorios/L14-versiones.md)
+- [L15-concurrencia](laboratorios/L15-concurrencia.md)
+- [L16-rollback](laboratorios/L16-rollback.md)
+- [L17-firma](laboratorios/L17-firma.md)
+- [L18-reintento](laboratorios/L18-reintento.md)
+- [L19-rag](laboratorios/L19-rag.md)
+- [L20-supresion](laboratorios/L20-supresion.md)
+- [L21-auditoria](laboratorios/L21-auditoria.md)
+- [L22-metricas](laboratorios/L22-metricas.md)
+- [L23-slo](laboratorios/L23-slo.md)
+- [L24-recuperacion](laboratorios/L24-recuperacion.md)
+- [L25-bia](laboratorios/L25-bia.md)
+- [L26-incidente](laboratorios/L26-incidente.md)
+- [L27-contenedores](laboratorios/L27-contenedores.md)
+- [L28-cadena](laboratorios/L28-cadena.md)
+- [L29-gate](laboratorios/L29-gate.md)
+- [L30-compose-staging](laboratorios/L30-compose-staging.md)
+- [L31-postgres-staging](laboratorios/L31-postgres-staging.md)
+- [L32-dr-staging](laboratorios/L32-dr-staging.md)
+
+## Runbooks
+
+- [Runbook 01 · Arranque y validación local](runbooks/01-local.md)
+- [Runbook 02 · Compose, Nginx y monitoreo (candidato no ejecutado)](runbooks/02-compose.md)
+- [Runbook 03 · PostgreSQL 17, roles, RLS y API (candidato no ejecutado)](runbooks/03-postgres.md)
+- [Runbook 04 · Copia y restore en cuarentena (SQLite)](runbooks/04-backup-restore.md)
+- [Runbook 05 · Ejercicio simulado de respuesta a incidentes](runbooks/05-incidente.md)
+- [Runbook 06 · Release y rollback](runbooks/06-release-rollback.md)
+- [Runbook 07 · Custodia y rotación de claves](runbooks/07-claves.md)
+
+## Anexos y proyecto
+
+- [Comandos ejecutados](anexos/A-ejecuciones.md) · [Regresión](anexos/B-regresion.md) · [80 comandos de referencia](anexos/C-catalogo-comandos.md) · [50 recetas](anexos/D-recetas.md)
+- [48 criterios staging](anexos/E-staging.md) · [12 talleres](anexos/F-talleres.md)
+- [Despliegue por niveles](anexos/J-despliegue.md) · [Aplicaciones de negocio](anexos/K-arquitecturas-negocio.md) · [Traza de 31 módulos](anexos/L-matriz-curso.md)
+- [24 plantillas](plantillas/README.md) · [Glosario](glosario.md) · [Fuentes](referencia/fuentes.md) · [Evaluación](evaluacion.md) · [Soluciones](soluciones.md)
+
+**Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones nativas no se desplegaron; revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
+
+Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerario de 32 módulos; siguiente paso recomendado: revisión editorial, staging autorizado y mantenimiento continuo.

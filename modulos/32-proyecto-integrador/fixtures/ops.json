@@ -1,0 +1,8 @@
+{
+  "slo":{"total":10000,"good":9980,"target":0.999},
+  "recovery":{"outage":"2026-12-26T10:00:00-03:00","recovered":"2026-12-26T10:15:00-03:00","checkpoint":"2026-12-26T09:57:00-03:00","rto_sec":1200,"rpo_sec":300,"functional":true},
+  "gate":{"required":["api-asgi","native-rls","compose-runtime","legal-review"],"observations":{
+    "api-asgi":{"status":"PASS","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","owner":"ROL-LAB","scope":"required","at":"2026-12-27T12:00:00Z","until":"2026-12-28T12:00:00Z"},
+    "native-rls":{"status":"NOT_RUN"},"compose-runtime":{"status":"NOT_RUN"},"legal-review":{"status":"UNKNOWN"}
+  },"now":"2026-12-27T13:00:00Z"}
+}

@@ -1,0 +1,7 @@
+# 47 · Riesgo residual, controles e integración con SGSI
+
+Identificar escenario y activos, estimar probabilidad/impacto con incertidumbre, analizar controles y medir efectividad. Ejemplo cross-tenant: consecuencias sobre titulares, confidencialidad, reputación, contractual y disponibilidad. Control preventivo filtro+RLS; detective auditoría y negativos; respuesta contención y comunicación. Residual: cuenta app comprometida, índice/backup no probado, permisos de administrador. No reducir riesgo automáticamente a cero por tests.
+
+Registro: riesgo, dueño, tratamiento, fecha, evidencia, supuestos, residual, autoridad de aceptación y revisión. En SoA, incluir controles aplicables o justificación de exclusión; ninguna tabla interna es certificación ISO. BIA integra RTO/RPO con presupuesto y factibilidad, y prioriza procesos. Medir eficacia: # pruebas negativas con oráculos cumplidos, cobertura de activos críticos, tiempo de remediación, edad de evidencia, backups recuperables, % terceros revisados, cumplimiento de SLO. No confundir 100% de tests diseñados con 100% de cobertura.
+
+El módulo 30 incluye cuantificación y Monte Carlo; usar distribución de pérdidas razonada y sensibilidad, no estimaciones monetarias de empresas reales sin datos. Gate de seguridad y obligación legal no se compensan sólo con una media de pérdida. Dirección debe tener plan, decisiones explícitas y evidencia, no dashboard verde sin contexto.

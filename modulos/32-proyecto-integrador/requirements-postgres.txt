@@ -1,0 +1,2 @@
+# Candidato no instalado ni probado aquí. Resolver versión corregida compatible y lock con hashes antes de build.
+psycopg[binary]>=3.2,<4

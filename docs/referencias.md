@@ -1063,3 +1063,7 @@ Consulta: 26-12-2026. ISO ficha pública; criterios locales no son mapeo formal 
 ## Módulo 31 · Legislación chilena y privacidad
 
 [Fuentes oficiales R926–R945](../modulos/31-legislacion-privacidad/referencia/fuentes.md), consulta 26-12-2026: Constitución, Leyes 19.628, 21.719, 21.855, 21.663 y Decreto 295, resoluciones ANCI, Ley 21.459, 20.393, 19.799, Código del Trabajo y DT (Dictamen 789/15, ORD 521 05-11-2026, ORD 603 03-12-2026), Ley 19.496 y GDPR comparativo. Vigencia general reforma 15-10-2027 por Ley 21.855, revisar texto y fecha del hecho; no es dictamen jurídico.
+
+## Módulo 32 · Proyecto integrador
+
+[Fuentes R1001–R1011](../modulos/32-proyecto-integrador/referencia/fuentes.md), consulta 27-12-2026: PostgreSQL 17, SQLite backup/WAL, FastAPI/Uvicorn/Nginx/TLS, Docker Compose y seguridad Engine, cryptography/Python, OWASP ASVS y cheat sheets, Prometheus, GitHub Actions, NIST CSF 2.0/SP 800-61 rev.3/SP 800-34, y fuentes legales del módulo 31. Versiones observadas y límites en registro de pruebas; no certificación.

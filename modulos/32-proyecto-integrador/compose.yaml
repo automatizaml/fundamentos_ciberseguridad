@@ -1,0 +1,65 @@
+# Sólo sandbox propio local. Requiere init + tls y UID/GID no root, ver anexo.
+name: lab32
+services:
+  api:
+    build: .
+    user: "${LAB_UID:?export LAB_UID}:${LAB_GID:?export LAB_GID}"
+    environment:
+      LAB32_DIR: /data
+    volumes:
+      - ./.lab32:/data
+    networks: [private]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    pids_limit: 128
+    mem_limit: 384m
+    cpus: 2
+    restart: "no"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2).close()"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+      start_period: 10s
+  edge:
+    image: nginx:stable-alpine
+    user: "${LAB_UID:?export LAB_UID}:${LAB_GID:?export LAB_GID}"
+    entrypoint: ["nginx","-g","daemon off;","-c","/etc/nginx/lab.conf"]
+    volumes:
+      - ./infra/nginx/lab.conf:/etc/nginx/lab.conf:ro
+      - ./.lab32-tls:/tls:ro
+    ports:
+      - "127.0.0.1:8443:8443"
+    networks: [private,edge]
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=32m,mode=1777"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 1
+    restart: "no"
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitor]
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.path=/prometheus","--storage.tsdb.retention.time=2d"]
+    volumes:
+      - ./infra/observabilidad/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/observabilidad/rules.yml:/etc/prometheus/rules.yml:ro
+    tmpfs: ["/tmp:size=16m,mode=1777","/prometheus:size=256m,mode=1777"]
+    networks: [private]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 384m
+    restart: "no"
+networks:
+  private:
+    internal: true
+  edge: {}

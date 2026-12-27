@@ -1,0 +1,2 @@
+id,backup,ledger_fresco,integridad,sesiones,restricciones,rto,rpo,estado
+RE01,B01,por validar,ok,revocadas,aplicadas,modelo,modelo,RESTORE_PENDING

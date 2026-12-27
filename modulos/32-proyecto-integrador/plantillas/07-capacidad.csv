@@ -1,0 +1,2 @@
+servicio,cpu,mib,io,cota,medicion,estado
+api,2,384,pendiente,32 concurrencia,pendiente,NO_EJECUTADO

@@ -84,3 +84,7 @@ Libro de gestión de riesgos, SGSI y continuidad. Modelos cuantitativos y criter
 ## Alcance específico del módulo 31
 
 Modelos fechados y offline de aula; Python estándar, datos sintéticos, tres conexiones SQLite exclusivamente en memoria para copia/restore, SHA-256/HMAC de fixture y aritmética de horas UTC/fechas locales indicativas. No se accede a sistemas o datos reales, no se firman documentos, autentican personas, envían correos/reportes ni realizan evaluaciones jurídicas de entidades concretas. No usar los modelos como motores legales o certificación. Verificar norma vigente, circunstancias, autorizaciones y asesoría competente. Referencias nativas no ejecutadas como conjunto; 38 verificaciones de staging pendientes, solo sandbox autorizado sin datos personales.
+
+## Alcance específico del módulo 32
+
+Proyecto LAB32 sólo con usuarios aleatorios ficticios, documentos de texto sintético, SQLite disco temporal/WAL, AES-GCM/HMAC/scrypt/Ed25519 efímera, API FastAPI ASGI in-process y TLS real loopback (puerto efímero y recorrido localhost:9443 cerrado), backup sellado y candidato RESTORE_PENDING. Sin contacto externo, datos privados, secretos reales, firma electrónica real, IA externa, notificaciones, escaneo o intervención. No instalar confianza CA global ni publicar puertos. Docker/Compose/PostgreSQL/RLS/Nginx/Prometheus/CI son candidatos no ejecutados nativamente. 48 criterios staging abiertos, sólo VM/sandbox propio con derecho de evaluación, fixtures, límites y revisión; el gate HOLD no habilita producción.

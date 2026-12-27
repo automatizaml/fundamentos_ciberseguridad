@@ -1,0 +1,2 @@
+id,requisito,control,prueba,oraculo,entorno,evidencia,estado
+C01,aislamiento,tenant filtro,L10,404 B,local,fixture,PASA_LOCAL

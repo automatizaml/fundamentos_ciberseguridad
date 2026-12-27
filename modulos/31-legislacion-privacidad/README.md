@@ -142,4 +142,4 @@ Cada laboratorio incluye mecanismo, resultado esperado y modificación guiada. V
 
 Redactado, pendiente de aprobación del autor. Las prácticas son locales, no hay auditoría, certificación, firma real, evaluación de entidades concretas, reportes enviados ni datos personales. Las 38 verificaciones de staging siguen abiertas. Aplicar legislación y doctrina con asesoría especializada y fuentes vigentes; el módulo no reemplaza decisión de autoridad o abogado.
 
-Anterior: [Módulo 30](../30-riesgos-sgsi-continuidad/README.md). Siguiente planificado: módulo 32, proyecto integrador.
+Anterior: [Módulo 30](../30-riesgos-sgsi-continuidad/README.md). Siguiente: [Módulo 32 — Proyecto integrador](../32-proyecto-integrador/README.md).

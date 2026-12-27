@@ -1,0 +1,52 @@
+"""Comandos explícitos del laboratorio. No gestiona sistemas reales."""
+import argparse
+import json
+import os
+from pathlib import Path
+from .crypto import new_keyring,load_keyring,canonical,write_private
+from .db import Database,init_sqlite
+from .service import seed
+from .backup import backup,ledger_export,restore_candidate,audit_check
+
+def credentials_path(root):
+    root=Path(root)
+    return root.parent/(root.name+"-credentials.json")
+
+def setup(root,dsn_file=None):
+    if credentials_path(root).exists(): raise FileExistsError("credenciales de fixture ya existen")
+    if dsn_file:
+        root.mkdir(mode=0o700,parents=False,exist_ok=False)
+        db=Database(dsn=Path(dsn_file).read_text().strip())
+    else:
+        root.mkdir(mode=0o700,parents=False,exist_ok=False)
+        init_sqlite(root/"lab.db")
+        db=Database(sqlite_path=root/"lab.db")
+    write_private(root/"keys.json",canonical(new_keyring()))
+    records=seed(db)
+    write_private(credentials_path(root),canonical(records))
+    return {"root":str(root),"users":len(records),"credentials":str(credentials_path(root))+" (no publicar/mostrar)"}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--dir",default=".lab32")
+    sub=p.add_subparsers(dest="command",required=True)
+    setup_p=sub.add_parser("init"); setup_p.add_argument("--dsn-file")
+    sub.add_parser("audit")
+    b=sub.add_parser("backup"); b.add_argument("name")
+    l=sub.add_parser("ledger"); l.add_argument("name")
+    r=sub.add_parser("restore"); r.add_argument("archive");r.add_argument("ledger");r.add_argument("candidate")
+    a=p.parse_args();root=Path(a.dir)
+    # CLI only accepts filenames inside the lab; do not publish outputs.
+    def inside(name):
+        if Path(name).name!=name or name in ("","..",".","lab.db","keys.json","credentials.json"):
+            raise ValueError("nombre reservado / fuera de laboratorio")
+        return root/name
+    if a.command=="init": out=setup(root,a.dsn_file)
+    else:
+        db=Database(sqlite_path=root/"lab.db"); keys=load_keyring(root/"keys.json")
+        if a.command=="audit":out=audit_check(db,keys)
+        elif a.command=="backup":out=backup(db,keys,inside(a.name))
+        elif a.command=="ledger":write_private(inside(a.name),ledger_export(db,keys));out={"ledger":"creado"}
+        else:out=restore_candidate(inside(a.archive),inside(a.candidate),inside(a.ledger).read_bytes(),keys)
+    print(json.dumps(out,ensure_ascii=False,indent=2))
+if __name__=="__main__":main()

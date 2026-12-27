@@ -1,0 +1,7 @@
+# 46 · Cumplimiento aplicado: responsabilidades, terceros y fechas
+
+La seguridad técnica no sustituye licitud. Un SaaS en Chile debe evaluar Ley 19.628 vigente, reforma de Ley 21.719 diferida conforme Ley 21.855 al 15-10-2027 al corte del módulo anterior, Ley 21.663 según servicio y calificación, Ley 19.799 y normas laborales/sectoriales según documentos. Verificar fuentes oficiales actuales y asesoría antes de producción. No afirmar que proveedor es OIV o no por tamaño, ni que un hash/OTP satisface todos los requisitos legales.
+
+Inventariar cada relación con proveedores: rol independiente/encargado según finalidad, instrucciones, datos y ubicación, acceso remoto, subencargados, retención, salida, incidentes y pruebas. Correo, APM, backups, modelos y CDN pueden transferir datos aun si VPS es chileno. Evaluar mecanismo legal aplicable y contrato por destino. Preparar plan de derechos y EIPD cuando corresponda; habilitar workflow real con identidad, reloj, alcance y evidencia. La supresión lógica del aula no es respuesta jurídica completa.
+
+Conectar SGSI/SoA, BIA, matriz de obligaciones y responsables. Una certificación ISO no valida todas las bases de licitud; una prueba técnica de campo tampoco. El gate mantiene revisión jurídica pendiente, no simula autoridad. Para incidentes, aplicar rutas independientes y relojes desde conocimiento conforme al caso; usar metodología del módulo 31.

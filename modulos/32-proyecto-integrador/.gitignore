@@ -1,0 +1,12 @@
+.lab32*
+resultados/
+__pycache__/
+*.pyc
+.venv/
+*.db
+*.db-wal
+*.db-shm
+*.enc
+*.pem
+keys.json
+credentials.json

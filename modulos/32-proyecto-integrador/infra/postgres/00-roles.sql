@@ -1,0 +1,9 @@
+-- Ejecución única por administrador en una base LAB32 nueva, no en un cluster real.
+-- Roles NOLOGIN de privilegios; crear login runtime y seed aparte con `\password` interactivo.
+\set ON_ERROR_STOP on
+CREATE ROLE lab32_owner NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+CREATE ROLE lab32_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+CREATE ROLE lab32_seed NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;
+CREATE SCHEMA lab32 AUTHORIZATION lab32_owner;
+REVOKE ALL ON SCHEMA lab32 FROM PUBLIC;
+GRANT USAGE ON SCHEMA lab32 TO lab32_app,lab32_seed;

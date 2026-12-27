@@ -1,0 +1,2 @@
+id,escenario,activo,impacto,control,residual,dueno,revision
+R01,cross tenant,doc,alto,ACL/RLS,staging pendiente,ROL,por revisar

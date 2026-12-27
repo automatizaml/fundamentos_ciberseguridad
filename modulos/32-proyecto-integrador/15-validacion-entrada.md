@@ -1,0 +1,7 @@
+# 15 · DTO, JSON y control de recursos
+
+Un validador no es un sanitizador universal. Los DTO Pydantic estrictos rechazan campos extras y tipos no previstos; versión booleana true no se interpreta como 1; tenant no aceptado en body porque debe derivarse de sesión. Id de documento con formato UUID es validación de formato, no permiso. Texto no vacío máximo de caracteres y luego máximo de bytes UTF-8; el doble límite evita que Unicode exceda el presupuesto.
+
+El middleware ASGI acumula cuerpo con cota 270000 bytes antes de JSON, rechaza content-length duplicado o inválido, codificación diferente de identity y media type inesperado. No confundir body total con contenido decodificado: el JSON puede expandir bytes escapados, así que el límite puede rechazar un texto que individualmente cabe. Evitar procesar cargas arbitrarias y considerar parser HTTP/cuerpos lentos en edge. No procesa archivos ZIP, PDF o URLs externos; dichos casos requieren análisis MIME, cuarentena, antivirus y safe parsing.
+
+Los mensajes de validación no devuelven contenido del request, porque el dato inválido podría contener secreto. Las excepciones del dominio son códigos cerrados. Pruebas: token ausente/duplicado, Host extraño, body grande, tipo erróneo, campo tenant inesperado, caracteres multibyte y rollback. El test no es fuzzing ni exhaustividad. Para staging, probar HTTP real, proxy, WAF si se usa, concurrencia, límites de memoria y timeout (módulos 06, 19, 20).

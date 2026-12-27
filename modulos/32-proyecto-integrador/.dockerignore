@@ -1,0 +1,11 @@
+.lab32*
+**/__pycache__
+**/*.pyc
+.git
+.env*
+resultados
+*.db
+*.enc
+credentials.json
+keys.json
+*.pem

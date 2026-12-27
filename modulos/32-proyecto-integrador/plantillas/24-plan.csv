@@ -1,0 +1,2 @@
+id,accion,prioridad,dueno,fecha,criterio,resultado,estado
+R01,staging PG,alta,ROL-TI,60 dias,RLS,pendiente,abierto
