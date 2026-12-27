@@ -36,6 +36,8 @@ def run(executable=None):
         tok=s.login("lab-a-manager",creds["lab-a-manager"])["access_token"]
         asset=Assets(s).create(tok,"historical-browser")
         siem=Siem(s);siem.ingest(asset["agent_token"],scenario(1,clock[0],"normal"));siem.tick(tok);clock[0]+=901
+        # The previous token expires after 900 s. Renew the fixture session, not the policy.
+        tok=s.login("lab-a-manager",creds["lab-a-manager"])["access_token"]
         sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1];url=f"https://127.0.0.1:{port}"
         server=uvicorn.Server(uvicorn.Config(create_app(s,web_origins={url},history_storage=storage),host="127.0.0.1",port=port,
                     ssl_keyfile=str(tls/"server-key.pem"),ssl_certfile=str(tls/"server.pem"),access_log=False,log_level="critical"))
@@ -62,23 +64,23 @@ def run(executable=None):
                     page.get_by_role("button",name="Ingresar al laboratorio").click()
                     expect(page.get_by_role("heading",name="Panel general")).to_be_visible()
                     page.get_by_role("button",name="Explorador SIEM",exact=True).click()
-                page.goto(url);login("lab-a-manager")
+                page.goto(url);login("lab-a-manager");print("BROWSER_MANAGER_LOGIN",flush=True)
                 expect(page.get_by_role("heading",name="Historial continuo")).to_be_visible()
                 page.get_by_label("Retención caliente en segundos").fill("900")
                 page.get_by_label("Límite caliente").fill("128")
                 page.get_by_role("button",name="Activar archivo").click()
-                expect(page.get_by_role("button",name="Actualizar política")).to_be_visible()
+                expect(page.get_by_role("button",name="Actualizar política")).to_be_visible();print("BROWSER_POLICY",flush=True)
                 siem.tick(tok)
                 page.get_by_role("button",name="Actualizar estado",exact=True).click()
-                expect(page.get_by_text("Pendiente de sellado",exact=True)).to_have_count(3)
+                expect(page.get_by_text("Pendiente de sellado",exact=True)).to_have_count(3);print("BROWSER_PENDING",flush=True)
                 drain(s,"lab-a",*storage)
                 page.get_by_role("button",name="Actualizar estado",exact=True).click()
-                expect(page.get_by_text("Archivo confirmado",exact=True)).to_have_count(3)
+                expect(page.get_by_text("Archivo confirmado",exact=True)).to_have_count(3);print("BROWSER_ARCHIVED",flush=True)
                 page.get_by_label("Fuente histórica").select_option("collector")
                 page.get_by_role("button",name="Buscar histórico").click()
-                expect(page.get_by_text("Archivo confirmado",exact=True)).to_have_count(1)
+                expect(page.get_by_text("Archivo confirmado",exact=True)).to_have_count(1);print("BROWSER_FILTER",flush=True)
                 page.set_viewport_size({"width":390,"height":844})
-                require(page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"MOBILE_OVERFLOW")
+                require(page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"MOBILE_OVERFLOW");print("BROWSER_MOBILE",flush=True)
                 page.get_by_role("button",name="Cerrar sesión").click()
                 login("lab-b-reader")
                 expect(page.get_by_role("heading",name="Acceso restringido")).to_be_visible()
