@@ -19,3 +19,12 @@ Corte editorial: 27-12-2026. Entorno de ejecución Linux x86_64, Python 3.12.16,
 | test_supply.py | 8 |
 
 Ver [comandos y casos ejecutados](anexos/A-ejecuciones.md), [regresión](anexos/B-regresion.md), [pendientes](anexos/E-staging.md).
+
+## Ampliación frontend (27-12-2026)
+
+Se conservan las 94 pruebas originales. Se añadieron seis pruebas ASGI de autenticación, cookies, CSRF, CSP, separación Bearer, autorización, consultas, intenciones, auditoría y restauración aislada, más un recorrido real por HTTPS con CA propia en loopback. Total: 101 pruebas. El JavaScript pasó comprobación sintáctica Node. El smoke automatizado Playwright quedó incluido, pero el lanzamiento de Chromium falló antes de abrir una página (binario ausente); no se hicieron pruebas visuales ni de interacción en navegador. No se probó Next.js: se eligió ES modules nativo para evitar dependencias no disponibles. Persisten las limitaciones de staging.
+
+| Suite adicional | Tests |
+|---|---:|
+| test_web.py | 6 |
+| test_web_loopback.py | 1 |

@@ -1,0 +1,128 @@
+// ES modules sin dependencias. Todo dato dinámico entra como texto, nunca HTML.
+const root=document.querySelector('#app');
+const views=[['overview','▦','Panel general'],['documents','▤','Documentos'],['signature','✎','Firma simulada'],['search','⌕','Búsqueda RAG'],['users','◉','Usuarios y tenant'],['audit','≡','Auditoría'],['monitor','▥','Monitoreo'],['backup','↻','Continuidad'],['compliance','✓','Cumplimiento'],['labs','◇','Laboratorios']];
+const messages={invalid_credentials:'Credenciales incorrectas.',invalid_session:'Sesión expirada o revocada. Vuelve a ingresar.',forbidden:'Tu rol no tiene permiso para esta operación.',not_found:'Recurso no encontrado o no autorizado.',stale_version:'La versión cambió. Abre el documento otra vez antes de editar.',digest_mismatch:'El hash no coincide con la versión.',idempotency_conflict:'La clave se usó con otra intención.',invalid_size:'El texto debe ocupar entre 1 y 65.536 bytes UTF-8.',invalid_request:'Revisa los datos ingresados.',login_limited:'Demasiados intentos. Espera un minuto.',session_limit:'Límite de sesiones activas. Espera su expiración.',origin_denied:'Origen no autorizado. Usa la URL HTTPS del runbook.',restore_pending:'La instancia está en cuarentena.',drill_busy:'Ejercicio ocupado o en pausa. Espera 10 segundos.',explicit_confirmation_required:'Debes confirmar explícitamente.'};
+const labels={hr:'Recursos humanos',operations:'Operaciones',reader:'Lector',editor:'Editor',manager:'Gestor',login_ok:'Inicio de sesión',logout:'Cierre de sesión',document_created:'Documento creado',document_read:'Documento leído',document_list:'Listado consultado',document_updated:'Versión actualizada',document_suppressed:'Documento suprimido',intent_recorded:'Intención registrada',retrieval:'Búsqueda realizada'};
+let actor=null, page='overview', generation=0, draftIntent=null, chosenPurpose='operations', notice=null;
+const txt=(v)=>String(v??'');
+function el(tag,props={},...children){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(props)){
+    if(k==='class')n.className=v;else if(k==='on')n.addEventListener('click',v);
+    else if(k==='submit')n.addEventListener('submit',v);else if(k==='change')n.addEventListener('change',v);
+    else if(k==='disabled'||k==='required'||k==='checked'){n[k]=Boolean(v);}
+    else if(k==='value')n.value=v;else n.setAttribute(k,txt(v));
+  }
+  for(const c of children.flat(Infinity)){if(c!==null&&c!==undefined)n.append(c instanceof Node?c:document.createTextNode(txt(c)));}
+  return n;
+}
+const div=(cls,...parts)=>el('div',{class:cls},...parts), p=(v,cls='')=>el('p',{class:cls},v), h2=v=>el('h2',{},v);
+const btn=(title,run,style='',disabled=false)=>el('button',{class:'btn '+style,type:'button',on:run,disabled},title);
+const card=(title,...children)=>div('card',h2(title),children);
+const pill=v=>el('span',{class:'pill'},labels[v]||v);
+const date=v=>new Intl.DateTimeFormat('es-CL',{dateStyle:'short',timeStyle:'short'}).format(new Date(v*1000));
+const manager=()=>actor?.role==='manager', writer=()=>actor?.role==='manager'||actor?.role==='editor';
+function feedback(message,kind=''){if(notice){notice.textContent=message;notice.className='notice '+kind;}}
+function lock(button,task){return async e=>{button.disabled=true;try{await task(e);}catch(err){feedback(err.message,'error');}finally{button.disabled=false;}};}
+async function api(path,method='GET',body){
+  const requestActor=actor;
+  const opts={method,credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json','X-Lab32-Request':'1'}};
+  if(method!=='GET'){opts.headers['X-Lab32-Request']='1';opts.headers['Content-Type']='application/json';if(method!=='DELETE')opts.body=JSON.stringify(body??{});}
+  let r;try{r=await fetch('/ui/api'+path,opts);}catch{throw Error('No se pudo conectar al laboratorio. Comprueba TLS y servidor.');}
+  if(r.status===204)return null;
+  let data;try{data=await r.json();}catch{throw Error('Respuesta inesperada del servidor.');}
+  if(!r.ok){if(r.status===401&&path!=='/login'&&actor&&actor===requestActor){actor=null;draftIntent=null;loginScreen(messages.invalid_session);}throw Error(messages[data.error]||'Operación rechazada ('+r.status+').');}
+  return data;
+}
+function brand(){return div('brand',div('brandmark','32'),div('',el('strong',{},'LAB32'),el('small',{},'Seguridad aplicada')));}
+function loginScreen(error=''){
+  generation++;root.replaceChildren();
+  const login=el('input',{id:'login',name:'login',autocomplete:'username',required:true,maxlength:'80',placeholder:'lab-a-manager'});
+  const password=el('input',{id:'password',name:'password',type:'password',autocomplete:'current-password',required:true,maxlength:'128'});
+  notice=div('notice'+(error?' error':''),error);notice.setAttribute('role','status');
+  const submit=el('button',{class:'btn',type:'submit'},'Ingresar al laboratorio');
+  const form=el('form',{class:'form',submit:async e=>{e.preventDefault();submit.disabled=true;feedback('Verificando identidad…');try{actor=await api('/login','POST',{login:login.value,password:password.value});password.value='';page='overview';await navigate('overview');}catch(err){feedback(err.message,'error');}finally{submit.disabled=false;}}},el('label',{for:'login'},'Usuario',login),el('label',{for:'password'},'Contraseña',password),submit);
+  root.append(div('login',div('intro',brand(),div('',p('PROYECTO INTEGRADOR · MÓDULO 32','kicker'),el('h1',{},'Seguridad que puedes practicar.'),p('Explora un SaaS documental con separación de organizaciones, cifrado, auditoría y continuidad operativa.')),p('Entorno local de aprendizaje · Solo datos sintéticos','foot')),div('loginpane',div('loginform',h2('Inicia sesión'),p('Accede con una de las cuentas ficticias creadas al inicializar el laboratorio.'),notice,form,p('Las credenciales se generan en .lab32-credentials.json. No uses contraseñas reales ni compartas ese archivo.','muted')))));
+}
+function shell(){
+  const items=views.map(([id,icon,title])=>el('button',{type:'button','aria-current':id===page?'page':'false',on:()=>navigate(id)},el('span',{class:'glyph','aria-hidden':'true'},icon),title));
+  const logout=btn('Cerrar sesión',async()=>{try{await api('/logout','POST');actor=null;draftIntent=null;loginScreen();}catch(err){feedback(err.message,'error');}},'secondary');
+  const sidebar=el('aside',{class:'sidebar'},brand(),el('nav',{class:'nav','aria-label':'Secciones'},items),div('userbox',div('',el('strong',{},actor.tenant),p(labels[actor.role])),logout));
+  notice=div('notice');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
+  const main=el('main',{class:'main'},notice);
+  root.replaceChildren(div('shell',sidebar,main));return main;
+}
+function header(title,subtitle){return div('header',div('',el('h1',{},title),p(subtitle)),el('span',{class:'status'},'Entorno de laboratorio'));}
+function table(headers,rows,empty='Sin registros todavía.'){
+  if(!rows.length)return div('empty',empty);
+  return div('tablewrap',el('table',{},el('thead',{},el('tr',{},headers.map(v=>el('th',{scope:'col'},v)))),el('tbody',{},rows.map(row=>el('tr',{},row.map(v=>el('td',{},v)))))));
+}
+function metric(label,n,detail){return div('card metric',el('span',{},label),el('strong',{},n),el('small',{},detail));}
+function bars(series){if(!series.length)return div('empty','Todavía no hay actividad.');const max=Math.max(...series.map(s=>s.n),1);return div('bars',series.map(s=>div('barrow',div('barlabel',labels[s.event]||s.event,el('strong',{},s.n)),el('progress',{max,value:s.n,'aria-label':labels[s.event]||s.event}))));}
+function eventTable(rows,full=false){return table(full?['Secuencia','Fecha','Evento','Objeto','Huella']:['Fecha','Evento','Objeto'],rows.map(r=>[...(full?[r.seq]:[]),date(r.stamp),pill(r.event),el('span',{class:'mono'},r.obj),...(full?[el('span',{class:'mono',title:r.hash},r.hash.slice(0,16)+'…')]:[])]));}
+function selectPurpose(value=chosenPurpose){
+  const sel=el('select',{'aria-label':'Finalidad'},el('option',{value:'operations'},'Operaciones'),el('option',{value:'hr'},'Recursos humanos'));sel.value=value;return sel;
+}
+async function overview(main){
+  main.append(header('Panel general','Actividad y documentos del ámbito autorizado.'));
+  const data=await api('/overview');if(!main.isConnected)return;
+  main.append(div('cards',metric('Documentos visibles',(data.documents.hr||0)+(data.documents.operations||0),'Versiones vigentes'),metric('Intenciones',data.intents,'Registros de firma simulada'),metric('Eventos de auditoría',data.events,manager()?'Tenant actual':'Mi actividad'),metric('Estado',data.ready?'Listo':'Pendiente','Base de datos y servicio')));
+  main.append(div('grid',card('Actividad por evento',bars(data.series)),card('Documentos por finalidad',bars([{event:'Operaciones',n:data.documents.operations||0},{event:'Recursos humanos',n:data.documents.hr||0}]),div('actions',btn('Ver documentos',()=>navigate('documents'))))),div('section',card('Actividad reciente',eventTable(data.recent))));
+}
+function detailFields(d){return el('dl',{class:'meta'},[['ID',d.id],['Versión',d.version],['Finalidad',labels[d.purpose]],['SHA-256',d.digest]].map(([k,v])=>div('',el('dt',{},k),el('dd',{class:k==='SHA-256'||k==='ID'?'mono':''},v))));}
+async function documents(main){
+  main.append(header('Documentos','Administra textos ficticios cifrados y sus versiones.'));
+  const purpose=selectPurpose(), left=card('Documentos disponibles'), list=div(''), right=card('Detalle del documento',p('Selecciona un documento para consultar su contenido.'));
+  const load=async()=>{const selected=purpose.value;chosenPurpose=selected;const data=await api('/docs?purpose='+selected);if(!main.isConnected||purpose.value!==selected)return;list.replaceChildren(table(['Documento','Versión','Acción'],data.map(d=>[el('span',{class:'mono'},d.id),d.version,btn('Abrir',()=>openDoc(d.id),'secondary small')])));};
+  async function openDoc(id){try{const d=await api('/docs/'+id);if(!main.isConnected)return;right.replaceChildren(h2('Detalle del documento'),detailFields(d),el('pre',{class:'detail'},d.text));const actions=div('actions');if(writer())actions.append(btn('Editar versión',()=>editDoc(d),'secondary'));actions.append(btn('Registrar intención',()=>{draftIntent=d;navigate('signature');}));if(manager())actions.append(btn('Suprimir',async()=>{if(!confirm('¿Restringir este documento? No es borrado físico.'))return;try{await api('/docs/'+id,'DELETE');right.replaceChildren(h2('Documento suprimido'),p('La supresión lógica se registró.'));await load();feedback('Documento suprimido.','success');}catch(err){feedback(err.message,'error');}},'danger'));right.append(actions);}catch(err){feedback(err.message,'error');}}
+  function editDoc(d=null){
+    right.replaceChildren(h2(d?'Nueva versión':'Nuevo documento'));
+    const kind=selectPurpose(d?.purpose||purpose.value), text=el('textarea',{rows:'8',maxlength:'65536',required:true,placeholder:'Escribe datos ficticios…'});text.value=d?.text||'';
+    const size=p('0 bytes UTF-8','muted');function count(){size.textContent=new TextEncoder().encode(text.value).length+' / 65.536 bytes UTF-8';}text.addEventListener('input',count);count();
+    const save=el('button',{class:'btn',type:'submit'},d?'Guardar nueva versión':'Crear documento');
+    const form=el('form',{class:'form',submit:async e=>{e.preventDefault();save.disabled=true;try{const out=await api(d?'/docs/'+d.id:'/docs',d?'PUT':'POST',d?{expected_version:d.version,text:text.value}:{purpose:kind.value,text:text.value});if(!d)purpose.value=kind.value;await load();await openDoc(out.id);feedback('Documento guardado.','success');}catch(err){feedback(err.message,'error');}finally{save.disabled=false;}}},...(d?[]:[el('label',{},'Finalidad',kind)]),el('label',{},'Contenido',text),size,save);
+    right.append(form);
+  }
+  purpose.addEventListener('change',()=>load().catch(e=>feedback(e.message,'error')));
+  left.append(div('toolbar',purpose,writer()?btn('Nuevo documento',()=>editDoc()):null),list);
+  main.append(div('split',left,right));await load();
+}
+async function signature(main){
+  main.append(header('Firma simulada','Vincula una confirmación explícita al hash y versión. No es firma electrónica legal.'));
+  const formCard=card('Nueva intención'), history=card('Intenciones registradas'), kind=selectPurpose(draftIntent?.purpose), pick=el('select',{'aria-label':'Documento'}), show=div(''), check=el('input',{type:'checkbox',required:true}), confirmLabel=el('label',{class:'checkbox'},check,'Confirmo la intención sobre esta versión y contenido ficticio.');
+  let current=null, key=null;
+  const submit=el('button',{class:'btn',type:'submit',disabled:true},'Registrar intención');
+  async function choose(){current=null;key=null;check.checked=false;submit.disabled=true;show.replaceChildren();if(!pick.value)return;const d=await api('/docs/'+pick.value);if(pick.value!==d.id||!main.isConnected)return;current=d;key=crypto.randomUUID();show.append(detailFields(d),el('pre',{class:'detail'},d.text));submit.disabled=false;}
+  async function fill(selected=''){const k=kind.value, rows=await api('/docs?purpose='+k);if(kind.value!==k||!main.isConnected)return;pick.replaceChildren(el('option',{value:''},'Seleccionar documento'),rows.map(d=>el('option',{value:d.id},d.id+' · v'+d.version)));if(selected)pick.value=selected;await choose();}
+  async function loadHistory(){const rows=await api('/intents');history.replaceChildren(h2('Intenciones registradas'),table(['Fecha','Documento','Versión','ID intención'],rows.map(r=>[date(r.created),el('span',{class:'mono'},r.doc),r.version,el('span',{class:'mono'},r.id)])));}
+  const form=el('form',{class:'form',submit:async e=>{e.preventDefault();if(!current||!check.checked)return;submit.disabled=true;try{const r=await api('/docs/'+current.id+'/intent','POST',{version:current.version,digest:current.digest,idempotency_key:key,confirm:true});feedback((r.replayed?'Intención ya registrada: ':'Intención registrada: ')+r.intent_id,'success');await loadHistory();}catch(err){feedback(err.message,'error');}finally{submit.disabled=!current;}}},el('label',{},'Finalidad',kind),el('label',{},'Documento',pick),show,confirmLabel,submit);
+  kind.addEventListener('change',()=>fill().catch(e=>feedback(e.message,'error')));pick.addEventListener('change',()=>choose().catch(e=>feedback(e.message,'error')));
+  formCard.append(form);main.append(div('split',formCard,history));const selected=draftIntent?.id||'';draftIntent=null;await fill(selected);await loadHistory();
+}
+async function search(main){
+  main.append(header('Búsqueda RAG','Recuperación léxica local, filtrada por permisos antes del descifrado.'));
+  const kind=selectPurpose(), q=el('input',{maxlength:'256',required:true,placeholder:'Ej. contrato operaciones'}), results=card('Resultados',p('Ingresa palabras para buscar coincidencias.')), submit=el('button',{class:'btn',type:'submit'},'Buscar');
+  const f=el('form',{class:'form',submit:async e=>{e.preventDefault();submit.disabled=true;try{const rows=await api('/retrieve','POST',{purpose:kind.value,query:q.value});results.replaceChildren(h2('Resultados'),table(['Documento','Versión','Coincidencias','Acción'],rows.map(r=>[el('span',{class:'mono'},r.id),r.version,r.score,btn('Leer',async()=>{try{const d=await api('/docs/'+r.id);results.append(div('section',detailFields(d),el('pre',{class:'detail'},d.text)));}catch(err){feedback(err.message,'error');}},'secondary small')]),'No hay coincidencias autorizadas.'));}catch(err){feedback(err.message,'error');}finally{submit.disabled=false;}}},el('label',{},'Finalidad',kind),el('label',{},'Consulta',q),submit,p('No usa modelos de lenguaje externos ni embeddings. Máximo cinco coincidencias.','muted'));
+  main.append(div('split',card('Consultar documentos',f),results));
+}
+async function users(main){
+  main.append(header('Usuarios y tenant','Identidad y autorizaciones de la sesión actual.'));
+  const d=await api('/users');main.append(div('grid',card('Organización',el('dl',{class:'meta'},div('',el('dt',{},'Tenant'),el('dd',{},d.tenant)),div('',el('dt',{},'Rol'),el('dd',{},labels[actor.role])),div('',el('dt',{},'Identidad'),el('dd',{class:'mono'},actor.uid))),p('Identidades de fixture. No se permite gestionar credenciales ni roles desde este panel.','muted')),card('Permisos',div('stack',p('Lector: lee documentos permitidos y registra intenciones.'),p('Editor: además crea y edita documentos propios.'),p('Gestor: documentos del tenant, supresión lógica y verificación de auditoría.')))),div('section',card(manager()?'Usuarios del tenant':'Mi cuenta',table(['Usuario','Rol','Estado'],d.users.map(u=>[u.login,pill(u.role),u.enabled?'Habilitado':'Deshabilitado'])))));
+}
+async function audit(main){
+  main.append(header('Auditoría','Eventos del ámbito autorizado y comprobación de la cadena HMAC.'));
+  const data=await api('/audit');const results=card('Verificación de integridad',p(manager()?'Comprueba enlaces, secuencias y HMAC del tenant (hasta 5.000 eventos).':'La verificación completa está reservada al gestor.'));
+  if(manager()){const b=btn('Verificar cadena',async()=>{b.disabled=true;try{const r=await api('/audit/check');feedback(r.status==='valid'?'Cadena válida: '+r.checked+' eventos. No sustituye un ancla externa.':r.status==='limit'?'Límite de verificación local alcanzado.':'Cadena inconsistente.',r.status==='valid'?'success':'error');}catch(err){feedback(err.message,'error');}finally{b.disabled=false;}});results.append(div('actions',b));}
+  main.append(results,div('section',card('Últimos 100 eventos',eventTable(data,true))));
+}
+async function monitor(main){
+  main.append(header('Monitoreo','Métricas derivadas de auditoría, sin revelar actividad de otros tenants.'));
+  const d=await api('/overview');main.append(div('cards',metric('Disponibilidad',d.ready?'Listo':'No listo','Consulta de estado'),metric('Eventos',d.events,'Ámbito autorizado'),metric('Intenciones',d.intents,'Registros'),metric('Tipos de evento',d.series.length,'Agrupación registrada')),div('grid',card('Actividad registrada',bars(d.series)),card('Alcance',p('Este panel no representa latencia, CPU, disponibilidad histórica ni métricas globales. El endpoint Prometheus es interno.'),div('actions',btn('Actualizar',()=>navigate('monitor'),'secondary')))));
+}
+function drillWidget(){const box=card('Ensayo de recuperación y aislamiento',p('Crea una base y claves efímeras, opera exclusivamente con datos nuevos, cifra un respaldo y restaura en cuarentena. No toca la instancia en uso.'));const out=div('section');const run=btn('Ejecutar ensayo',async()=>{run.disabled=true;out.replaceChildren(p('Ejecutando controles…'));try{const d=await api('/drills/restore','POST');out.replaceChildren(div('stack',d.checks.map(x=>div('checkitem',el('span',{class:x.ok?'good':'bad'},x.ok?'✓':'×'),el('span',{},x.label))),p('Tamaño del respaldo sintético: '+d.bytes+' bytes.')));feedback(d.ok?'Ensayo aprobado.':'Ensayo con controles fallidos.',d.ok?'success':'error');}catch(err){out.replaceChildren();feedback(err.message,'error');}finally{run.disabled=false;}},'',!manager());box.append(div('actions',run),!manager()?p('Operación reservada al gestor.','muted'):null,out);return box;}
+function backupView(main){main.append(header('Continuidad y recuperación','Prueba restauración sin intervenir datos activos.'),div('grid',drillWidget(),card('Procedimiento operativo',p('La copia completa de una instancia exige acceso operativo separado. Nunca se descarga desde un tenant.'),el('pre',{class:'pre'},'python -m app.cli backup copia.enc\npython -m app.cli ledger supresiones.json\npython -m app.cli restore copia.enc supresiones.json candidato.db'),p('Los comandos son para el sandbox local. Candidato RESTORE_PENDING; validar antes de una promoción manual.','muted'))));}
+function compliance(main){main.append(header('Cumplimiento','Evidencias de aula y controles pendientes para una salida real a producción.'),card('Matriz de madurez',table(['Control','Estado','Evidencia o pendiente'],[['Separación de tenants',pill('Local'),'ACL y ensayo 404'],['Cifrado de documentos',pill('Local'),'AES-GCM y versiones'],['Cadena de auditoría',pill('Local'),'Verificación HMAC; ancla externa pendiente'],['Continuidad',pill('Local'),'Restore aislado en cuarentena'],['Identidad fuerte',pill('Pendiente'),'IdP, MFA y recuperación'],['PostgreSQL / RLS',pill('Pendiente'),'Pruebas staging'],['Firma legal',pill('Pendiente'),'Análisis jurídico, flujo y evidencias'],['Gobierno y privacidad',pill('Pendiente'),'Evaluación jurídica, clasificación y contratos'],['Distribución / operación',pill('Pendiente'),'CI, carga, monitoreo y respuesta a incidentes']])));}
+function labs(main){main.append(header('Laboratorios','Practica los controles del proyecto con datos sintéticos.'),div('grid',drillWidget(),card('Practicar en la aplicación',div('stack',p('1. Crea un documento de operaciones y uno de RRHH.'),p('2. Prueba una nueva versión y revisa el hash.'),p('3. Registra una intención confirmada; repite el envío para verificar idempotencia.'),p('4. Busca palabras y consulta la auditoría.'),p('5. Cierra sesión e ingresa como otro rol o tenant para observar restricciones.'),div('actions',btn('Ir a documentos',()=>navigate('documents'))))),card('Pruebas reproducibles',el('pre',{class:'pre'},'python -m unittest discover -s tests -v'),p('Usa los laboratorios escritos del módulo 32 para inspeccionar contratos, excepciones y amenazas. Los tests de CLI no se ejecutan a través de la interfaz.'))));}
+const renderers={overview,documents,signature,search,users,audit,monitor,backup:backupView,compliance,labs};
+async function navigate(id){if(!actor)return loginScreen();page=renderers[id]?id:'overview';const seq=++generation;const main=shell();try{await renderers[page](main);}catch(err){if(seq===generation&&actor)feedback(err.message,'error');}}
+try{actor=await api('/me');await navigate('overview');}catch{loginScreen();}

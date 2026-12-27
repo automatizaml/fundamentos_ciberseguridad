@@ -1,0 +1,189 @@
+"""Pantalla de aula: misma procedencia, cookie separada de la API Bearer."""
+import hmac
+import re
+import tempfile
+import threading
+import time
+from pathlib import Path
+from fastapi import Request
+from fastapi.responses import FileResponse, JSONResponse, Response
+from .api import Login, Create, Update, Intent, Query, obj_id
+from .service import Service, Rechazo, seed, deny
+from .crypto import new_keyring, mac
+from .db import Database, init_sqlite
+from .backup import backup, restore_candidate, ledger_export
+
+ASSETS=Path(__file__).with_name("web_static")
+COOKIE="__Host-lab32"
+ORIGINS={"https://127.0.0.1:9443","https://localhost:9443",
+         "https://127.0.0.1:8443","https://localhost:8443"}
+DRILL_LOCK=threading.Lock()
+last_drill=0.0
+
+def token(r):
+    if r.headers.getlist("x-lab32-request")!=["1"]: deny(403,"origin_denied")
+    if r.headers.getlist("authorization"): deny(401,"invalid_session")
+    # Rechazar cookie duplicada, no seleccionar arbitrariamente.
+    values=[]
+    for header in r.headers.getlist("cookie"):
+        for part in header.split(";"):
+            k,_,v=part.strip().partition("=")
+            if k==COOKIE: values.append(v)
+    if len(values)!=1 or not re.fullmatch(r"[A-Za-z0-9_-]{43}",values[0]):
+        deny(401,"invalid_session")
+    return values[0]
+
+def csrf(r,origins=ORIGINS):
+    if r.headers.getlist("origin") not in [[origin] for origin in origins] or r.headers.getlist("x-lab32-request")!=["1"]:
+        deny(403,"origin_denied")
+    if r.headers.getlist("authorization"): deny(401,"invalid_session")
+
+def scoped(s,r,c,manager=False):
+    a=s.actor(c,token(r))
+    if manager and a["role"]!="manager": deny(403,"forbidden")
+    return a
+
+def audit_scope(a):
+    return (a["tenant"], a["role"], a["uid"])
+
+def restore_drill():
+    """Sin conexión a la instancia activa: DB y claves efímeras, seis cuentas ficticias."""
+    with tempfile.TemporaryDirectory() as work:
+        root=Path(work); path=root/"isolated.db"; init_sqlite(path)
+        db=Database(sqlite_path=path); records=seed(db); keys=new_keyring(); svc=Service(db,keys)
+        credentials={r["login"]:r["password"] for r in records}
+        t=svc.login("lab-a-manager",credentials["lab-a-manager"])["access_token"]
+        other=svc.login("lab-b-manager",credentials["lab-b-manager"])["access_token"]
+        doc=svc.create(t,"operations","Documento íntegramente sintético de ejercicio")
+        try: svc.read(other,doc["id"])
+        except Rechazo as e:
+            distinct=e.status==404
+        else: distinct=False
+        archive=root/"backup.enc"; result=backup(db,keys,archive)
+        svc.suppress(t,doc["id"])
+        candidate=root/"candidate.db"
+        restored=restore_candidate(archive,candidate,ledger_export(db,keys),keys)
+        with Database(sqlite_path=candidate).tx() as c:
+            suppressed=c.one("SELECT deleted FROM docs WHERE id=?",(doc["id"],))["deleted"]==1
+            sessions=c.one("SELECT count(*) AS n FROM sessions WHERE revoked=0")["n"]==0
+            quarantine=c.one("SELECT status FROM system_state WHERE id=1")["status"]=="RESTORE_PENDING"
+        checks=[{"label":"Aislamiento entre tenants (404)","ok":distinct},
+                {"label":"Backup cifrado creado y autenticado","ok":result["bytes"]>0},
+                {"label":"Supresión posterior reaplicada","ok":suppressed},
+                {"label":"Sesiones revocadas","ok":sessions},
+                {"label":"Restauración en cuarentena","ok":quarantine and restored["state"]=="RESTORE_PENDING"}]
+        return {"checks":checks,"ok":all(x["ok"] for x in checks),"bytes":result["bytes"],"scope":"synthetic"}
+
+def include_web(api,s,web_origins=None):
+    origins=ORIGINS if web_origins is None else frozenset(web_origins)
+    def verify(r): csrf(r,origins)
+    @api.get("/",include_in_schema=False)
+    def index(): return FileResponse(ASSETS/"index.html",media_type="text/html")
+    @api.get("/ui/assets/{name}",include_in_schema=False)
+    def asset(name:str):
+        allowed={"app.js":"text/javascript","style.css":"text/css"}
+        if name not in allowed: deny(404,"not_found")
+        return FileResponse(ASSETS/name,media_type=allowed[name])
+    @api.post("/ui/api/login")
+    def login(body:Login,r:Request):
+        verify(r)
+        # Evitar dejar una sesión activa olvidada al autenticar otra identidad.
+        try: s.logout(token(r))
+        except Rechazo as e:
+            if e.status!=401: raise
+        result=s.login(body.login,body.password)
+        t=result["access_token"]
+        response=JSONResponse(s.me(t))
+        response.set_cookie(COOKIE,t,max_age=result["expires_in"],secure=True,httponly=True,samesite="strict",path="/")
+        return response
+    @api.post("/ui/api/logout")
+    def logout(r:Request):
+        verify(r)
+        try: s.logout(token(r))
+        except Rechazo as e:
+            if e.status!=401: raise
+        response=Response(status_code=204)
+        response.delete_cookie(COOKIE,secure=True,httponly=True,samesite="strict",path="/")
+        return response
+    @api.get("/ui/api/me")
+    def me(r:Request): return s.me(token(r))
+    @api.get("/ui/api/docs")
+    def docs(r:Request,purpose:str):
+        if purpose not in ("hr","operations"): deny(422,"invalid_request")
+        return s.listing(token(r),purpose)
+    @api.post("/ui/api/docs",status_code=201)
+    def create(body:Create,r:Request):
+        verify(r); return s.create(token(r),body.purpose,body.text)
+    @api.get("/ui/api/docs/{doc}")
+    def read(doc:str,r:Request): return s.read(token(r),obj_id(doc))
+    @api.put("/ui/api/docs/{doc}")
+    def update(doc:str,body:Update,r:Request):
+        verify(r); return s.update(token(r),obj_id(doc),body.expected_version,body.text)
+    @api.delete("/ui/api/docs/{doc}",status_code=204)
+    def suppress(doc:str,r:Request):
+        verify(r); s.suppress(token(r),obj_id(doc)); return Response(status_code=204)
+    @api.post("/ui/api/docs/{doc}/intent")
+    def intent(doc:str,body:Intent,r:Request):
+        verify(r); return s.intent(token(r),obj_id(doc),body.version,body.digest,body.idempotency_key,body.confirm)
+    @api.post("/ui/api/retrieve")
+    def retrieve(body:Query,r:Request):
+        verify(r); return s.retrieve(token(r),body.purpose,body.query)
+    @api.get("/ui/api/overview")
+    def overview(r:Request):
+        with s.db.tx() as c:
+            a=scoped(s,r,c)
+            docs=c.all("""SELECT purpose,count(*) AS n FROM docs WHERE tenant=? AND deleted=0
+                AND (?='manager' OR purpose='operations' OR owner=?) GROUP BY purpose""",audit_scope(a))
+            intents=c.one("SELECT count(*) AS n FROM intents WHERE tenant=? AND (?='manager' OR actor=?)",audit_scope(a))["n"]
+            events=c.one("SELECT count(*) AS n FROM audit WHERE tenant=? AND (?='manager' OR actor=?)",audit_scope(a))["n"]
+            series=c.all("""SELECT event,count(*) AS n FROM audit WHERE tenant=? AND
+                (?='manager' OR actor=?) GROUP BY event ORDER BY n DESC,event LIMIT 15""",audit_scope(a))
+            recent=c.all("""SELECT seq,stamp,event,obj FROM audit WHERE tenant=? AND
+                (?='manager' OR actor=?) ORDER BY seq DESC LIMIT 8""",audit_scope(a))
+            return {"documents":{x["purpose"]:x["n"] for x in docs},"intents":intents,"events":events,
+                    "series":[dict(x) for x in series],"recent":[dict(x) for x in recent],"ready":True}
+    @api.get("/ui/api/users")
+    def users(r:Request):
+        with s.db.tx() as c:
+            a=scoped(s,r,c)
+            rows=c.all("SELECT id,login,role,enabled FROM users WHERE tenant=? AND (?='manager' OR id=?) ORDER BY login",audit_scope(a))
+            return {"tenant":a["tenant"],"users":[dict(x) for x in rows]}
+    @api.get("/ui/api/intents")
+    def intents(r:Request):
+        with s.db.tx() as c:
+            a=scoped(s,r,c)
+            rows=c.all("""SELECT id,doc,version,digest,created FROM intents WHERE tenant=? AND
+                (?='manager' OR actor=?) ORDER BY created DESC,id LIMIT 100""",audit_scope(a))
+            return [dict(x) for x in rows]
+    @api.get("/ui/api/audit")
+    def audit(r:Request):
+        with s.db.tx() as c:
+            a=scoped(s,r,c)
+            rows=c.all("""SELECT seq,stamp,actor,event,obj,hash FROM audit WHERE tenant=? AND
+                (?='manager' OR actor=?) ORDER BY seq DESC LIMIT 100""",audit_scope(a))
+            return [dict(x) for x in rows]
+    @api.get("/ui/api/audit/check")
+    def check(r:Request):
+        with s.db.tx() as c:
+            a=scoped(s,r,c,True)
+            rows=c.all("SELECT seq,stamp,actor,event,obj,prev,hash FROM audit WHERE tenant=? ORDER BY seq LIMIT 5001",(a["tenant"],))
+            if len(rows)>5000: return {"status":"limit","checked":0}
+            prev="0"*64
+            for n,row in enumerate(rows,1):
+                digest=mac(bytes.fromhex(s.keys["audit"]),[a["tenant"],n,row["stamp"],row["actor"],row["event"],row["obj"],prev])
+                if row["seq"]!=n or row["prev"]!=prev or not hmac.compare_digest(digest,row["hash"]):
+                    return {"status":"invalid","checked":n-1}
+                prev=digest
+            return {"status":"valid","checked":len(rows),"head":prev}
+    @api.post("/ui/api/drills/restore")
+    def drill(r:Request):
+        global last_drill
+        verify(r)
+        with s.db.tx() as c: scoped(s,r,c,True)
+        if not DRILL_LOCK.acquire(blocking=False): deny(429,"drill_busy")
+        try:
+            now=time.monotonic()
+            if now-last_drill<10: deny(429,"drill_busy")
+            last_drill=now
+            return restore_drill()
+        finally: DRILL_LOCK.release()

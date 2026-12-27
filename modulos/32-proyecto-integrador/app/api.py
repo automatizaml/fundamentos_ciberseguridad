@@ -1,4 +1,4 @@
-"""API FastAPI de laboratorio; sin interfaz pública, sin cookies, sin llamadas externas."""
+"""API FastAPI de laboratorio; API original Bearer y frontend de laboratorio separado, sin llamadas externas."""
 import os
 import re
 import threading
@@ -74,8 +74,10 @@ class Boundary:
             nonlocal status
             if message["type"]=="http.response.start":
                 status=message["status"]
+                path=scope.get("path","")
+                csp=(b"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'" if path=="/" else b"default-src 'none'; frame-ancestors 'none'")
                 message["headers"] += [(b"cache-control",b"no-store"),(b"x-content-type-options",b"nosniff"),
-                                      (b"referrer-policy",b"no-referrer"),(b"content-security-policy",b"default-src 'none'; frame-ancestors 'none'")]
+                                      (b"referrer-policy",b"no-referrer"),(b"content-security-policy",csp)]
             await send(message)
         async def error(code,tag):
             await JSONResponse({"error":tag},status_code=code)(scope,receive,guarded)
@@ -112,7 +114,7 @@ class Boundary:
         finally:
             self.meter.observe(status,time.monotonic()-began)
 
-def create_app(s:Service):
+def create_app(s:Service,web_origins=None):
     api=FastAPI(title="LAB32",docs_url=None,redoc_url=None,openapi_url=None,debug=False)
     meter=Meter()
     api.add_middleware(TrustedHostMiddleware,allowed_hosts=["lab.test","localhost","127.0.0.1","api"])
@@ -155,6 +157,8 @@ def create_app(s:Service):
     def intent(doc:str,body:Intent,r:Request): return s.intent(bearer(r),obj_id(doc),body.version,body.digest,body.idempotency_key,body.confirm)
     @api.post("/retrieve")
     def retrieve(body:Query,r:Request): return s.retrieve(bearer(r),body.purpose,body.query)
+    from .web import include_web
+    include_web(api,s,web_origins)
     return api
 
 def factory():

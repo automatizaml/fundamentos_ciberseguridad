@@ -26,6 +26,8 @@ python -m app.tls_lab .lab32-tls
 python -m uvicorn app.api:factory --factory --host 127.0.0.1 --port 9443 --ssl-certfile .lab32-tls/server.pem --ssl-keyfile .lab32-tls/server-key.pem --no-access-log --no-proxy-headers --limit-concurrency 32
 ~~~
 
+La [interfaz web](08-frontend.md) se sirve en la raíz HTTPS del mismo proceso (https://127.0.0.1:9443/). Usa exclusivamente las credenciales de fixture y la CA local controlada.
+
 En otra terminal, mismo entorno:
 ~~~bash
 python -m app.client

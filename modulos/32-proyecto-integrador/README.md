@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 94 tests aprobados · 7 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 101 tests aprobados · 8 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Interfaz web LAB32
+
+[Guía de arranque y diez pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
 
 ## Empezar
 
@@ -21,7 +25,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 
 | Capa | Ejecutado localmente | Candidato / pendiente |
 |---|---|---|
-| API/seguridad | FastAPI, DTO, validación, tokens/opacos scrypt, revocación, ACL | IdP/MFA, frontend, protección distribuida |
+| API/seguridad | FastAPI, DTO, validación, tokens opacos, scrypt, revocación, ACL, frontend web y contratos TLS | IdP/MFA, validación visual y protección distribuida |
 | Transporte | HTTPS real loopback y CA efímera | Nginx y TLS de staging, DNS, certificados reales |
 | Datos | SQLite WAL, CAS concurrente/rollback, AES-GCM AAD | PostgreSQL 17, roles/RLS y contrato SQL no ejecutados |
 | Documento/IA | versionado, intención simulada, filtrado lexical | PDF, FES real, entrega, vector store/LLM, agentes |
