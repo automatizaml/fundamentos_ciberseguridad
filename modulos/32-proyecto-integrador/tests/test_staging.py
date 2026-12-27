@@ -96,6 +96,10 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(self.data["networks"]["monitor"]["internal"])
         self.assertEqual(services["worker"]["networks"],["data"])
         self.assertEqual(services["exporter"]["networks"],["monitor"])
+        for name,net in (("db","db_host"),("prometheus","prom_host"),("grafana","graf_host")):
+            self.assertIn(net,services[name]["networks"])
+            self.assertEqual([k for k,v in services.items() if net in v["networks"]],[name])
+            self.assertEqual(self.data["networks"][net]["driver"],"bridge")
         for name,service in services.items():
             for port in service.get("ports",[]):self.assertTrue(port.startswith("127.0.0.1:"))
             self.assertNotIn("privileged",service)

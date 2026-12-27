@@ -177,6 +177,10 @@ class Stage:
                 check(re.fullmatch(r"[A-Za-z0-9_-]{24,100}",password),"ROLE_SECRET")
                 statements.append(f"CREATE ROLE {role} LOGIN IN ROLE {parent} NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION PASSWORD '{password}';")
             self.sql("postgres","lab32",("\n".join(statements)).encode())
+            phase="HOST_DB_TCP"
+            try:
+                with socket.create_connection(("127.0.0.1",55432),timeout=5):pass
+            except OSError:raise Hold("HOST_DB_PORT_UNREACHABLE") from None
             phase="SEED_HOST_CONNECTION_AND_INSERT"
             setup(self.root/"instance",self.root/"seed-host.dsn")
             phase="AUDIT_KEY"

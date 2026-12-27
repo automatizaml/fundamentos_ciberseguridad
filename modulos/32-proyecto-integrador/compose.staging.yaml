@@ -9,7 +9,8 @@ services:
       POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
     secrets: [pg_admin]
     volumes: [pgdata:/var/lib/postgresql/data]
-    networks: [data]
+    # La red data permanece interna. Bridge exclusivo para NAT loopback de aceptación host.
+    networks: [data,db_host]
     ports: ["127.0.0.1:55432:5432"]
     healthcheck:
       test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d lab32"]
@@ -106,7 +107,7 @@ services:
       - ./infra/observabilidad/prometheus-staging.yml:/etc/prometheus/prometheus.yml:ro
       - ./infra/observabilidad/rules-siem.yml:/etc/prometheus/rules-siem.yml:ro
       - "${LAB32_STAGE_ROOT}/prometheus:/prometheus"
-    networks: [monitor]
+    networks: [monitor,prom_host]
     ports: ["127.0.0.1:19090:9090"]
     read_only: true
     cap_drop: [ALL]
@@ -134,7 +135,7 @@ services:
       - "${LAB32_STAGE_ROOT}/grafana:/var/lib/grafana"
       - ./infra/observabilidad/provisioning:/etc/grafana/provisioning:ro
       - "${LAB32_STAGE_ROOT}/dashboards:/etc/grafana/lab32-dashboards:ro"
-    networks: [monitor]
+    networks: [monitor,graf_host]
     ports: ["127.0.0.1:13000:3000"]
     read_only: true
     cap_drop: [ALL]
@@ -147,6 +148,12 @@ networks:
   data: {internal: true}
   monitor: {internal: true}
   edge: {}
+  # Una red por servicio publicado: sin red común entre DB, Prometheus y Grafana.
+  # Bridges normales para que Docker pueda publicar el puerto en loopback.
+  # No suponen aislamiento de egress: VM descartable y firewall del host son necesarios.
+  db_host: {driver: bridge}
+  prom_host: {driver: bridge}
+  graf_host: {driver: bridge}
 volumes:
   pgdata: {}
 secrets:

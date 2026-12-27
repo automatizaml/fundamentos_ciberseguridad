@@ -29,10 +29,8 @@ jobs:
           python3 -m venv .venv
           .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
           .venv/bin/python -m app.staging preflight
-      - name: Regression
-        run: .venv/bin/python -m unittest discover -s tests -q
-      - name: Local TLS recovery
-        run: .venv/bin/python -m app.staging_local --authorized-disposable-linux-vm --agents-per-tenant 8
+      - name: Orchestration contracts
+        run: .venv/bin/python -m unittest tests.test_staging -q
       - name: Prepare isolated Compose fixture
         run: .venv/bin/python -m app.staging prepare --authorized-disposable-linux-vm
       - name: PostgreSQL bootstrap
@@ -53,3 +51,24 @@ jobs:
           if test -f .lab32-stage/stage.json; then
             .venv/bin/python -m app.staging stop --authorized-disposable-linux-vm
           fi
+
+  local-regression:
+    if: github.ref == 'refs/heads/lab32-v19-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve lab dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Regression
+        run: .venv/bin/python -m unittest discover -s tests -q
+      - name: Local TLS recovery
+        run: .venv/bin/python -m app.staging_local --authorized-disposable-linux-vm --agents-per-tenant 8
