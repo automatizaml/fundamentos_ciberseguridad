@@ -73,6 +73,13 @@ class StageTests(unittest.TestCase):
         with patch.object(stage,"run") as run:
             self.assertEqual(stage.stop(),{"state":"hold","volumes_preserved":True})
             run.assert_called_once_with("stop",timeout=180)
+    def test_safe_diagnostic_and_release_gate(self):
+        class FixtureError(Exception):sqlstate="42501"
+        self.assertEqual(str(s.diagnostic("SEED_HOST",FixtureError("secret URL"))),"SEED_HOST:FixtureError:SQLSTATE=42501")
+        stage=s.Stage(self.root,{**self.marker,"state":"bootstrapped"})
+        with patch.object(stage,"run") as run:
+            with self.assertRaisesRegex(s.Hold,"NATIVE_AND_RESTORE_REQUIRED"):stage.up()
+            run.assert_not_called()
     def test_bootstrap_dependency_guard(self):
         stage=s.Stage(self.root,self.marker)
         with patch.object(s,"preflight",return_value={"ready_for_bootstrap":False}),patch.object(stage,"run") as run:

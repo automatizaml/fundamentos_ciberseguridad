@@ -45,6 +45,14 @@ class Hold(RuntimeError):pass
 def check(condition,code):
     if not condition:raise Hold(code)
 
+def diagnostic(phase,exc):
+    """Vocabulario acotado. Nunca imprime mensaje, DSN, SQL o valores de excepción."""
+    name=type(exc).__name__
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,64}",name):name="Exception"
+    state=getattr(exc,"sqlstate",None)
+    code=state if isinstance(state,str) and re.fullmatch(r"[A-Z0-9]{5}",state) else "NONE"
+    return Hold(f"{phase}:{name}:SQLSTATE={code}")
+
 def path_for(raw):
     p=Path(raw).absolute()
     if p.parent.resolve()!=MODULE or not re.fullmatch(r"\.lab32-stage(?:-[a-z0-9-]{1,32})?",p.name):
@@ -150,11 +158,16 @@ class Stage:
         check(preflight()["ready_for_bootstrap"],"DEPENDENCIES")
         self.run("config","--quiet")
         self.save(state="bootstrapping")
+        phase="DB_START"
         try:
             self.run("up","-d","--wait","--wait-timeout","120","db",timeout=180)
             # Fresh cluster required. Refuse an existing lab schema (never run migration twice).
+            phase="FRESH_CLUSTER"
             check(self.sql("postgres","lab32",b"SELECT to_regnamespace('lab32') IS NULL;").strip()==b"t","CLUSTER_NOT_EMPTY")
-            for name in MIGRATIONS:self.sql("postgres","lab32",(SQL/name).read_bytes())
+            for name in MIGRATIONS:
+                phase="MIGRATION_"+name[:2]
+                self.sql("postgres","lab32",(SQL/name).read_bytes())
+            phase="CREATE_LOGINS"
             from psycopg.conninfo import conninfo_to_dict
             role_specs=(("lab32_runtime","lab32_app","api-host.dsn"),("lab32_bootstrap","lab32_seed","seed-host.dsn"),
                         ("lab32_worker_runtime","lab32_worker","worker-host.dsn"))
@@ -164,21 +177,33 @@ class Stage:
                 check(re.fullmatch(r"[A-Za-z0-9_-]{24,100}",password),"ROLE_SECRET")
                 statements.append(f"CREATE ROLE {role} LOGIN IN ROLE {parent} NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS NOREPLICATION PASSWORD '{password}';")
             self.sql("postgres","lab32",("\n".join(statements)).encode())
+            phase="SEED_HOST_CONNECTION_AND_INSERT"
             setup(self.root/"instance",self.root/"seed-host.dsn")
+            phase="AUDIT_KEY"
             prepare_audit(self.root/"instance/keys.json",self.root/"worker-audit.json")
+            phase="DISABLE_SEED"
             self.sql("postgres","lab32",b"ALTER ROLE lab32_bootstrap NOLOGIN; REVOKE lab32_seed FROM lab32_bootstrap;")
             (self.root/"seed-host.dsn").unlink()
             self.save(state="bootstrapped")
             return {"state":"bootstrapped","schema_pg":9,"bootstrap_disabled":True}
+        except Exception as exc:
+            self.save(state="hold")
+            if isinstance(exc,Hold):raise Hold(phase+":"+str(exc)) from None
+            raise diagnostic(phase,exc) from None
         except BaseException:
             self.save(state="hold");raise
     def native(self,batches=32):
         self.allowed("bootstrapped")
         check(not self.marker["native"],"NATIVE_ALREADY_RUN")
         self.save(state="validating")
+        phase="SQL_CONTRACT"
         try:
-            for name in CONTRACTS:self.sql("lab32_runtime","lab32",(SQL/name).read_bytes())
+            for name in CONTRACTS:
+                phase="CONTRACT_"+name[:2]
+                self.sql("lab32_runtime","lab32",(SQL/name).read_bytes())
+            phase="CONTRACT_19"
             self.sql("lab32_worker_runtime","lab32",(SQL/"19-v9-worker-contract.sql").read_bytes())
+            phase="PG_NATIVE_HARNESS"
             from .pg_siem_acceptance import run
             from .db import Database
             keys=validate_keyring(json.loads(private_read(self.root/"instance/keys.json",32768)))
@@ -188,6 +213,10 @@ class Stage:
                        self.root/"worker-host.dsn",self.root/"worker-audit.json",batches)
             self.save(state="bootstrapped",native=True)
             return result
+        except Exception as exc:
+            self.save(state="hold")
+            if isinstance(exc,Hold):raise Hold(phase+":"+str(exc)) from None
+            raise diagnostic(phase,exc) from None
         except BaseException:self.save(state="hold");raise
     def restore_check(self):
         """Dump/restore separate DB, no promotion. Fixture only; no destructive cleanup."""
@@ -214,6 +243,7 @@ class Stage:
         except BaseException:self.save(state="hold");raise
     def up(self):
         self.allowed("bootstrapped","stopped","started")
+        check(self.marker["native"] and self.marker["restore"],"NATIVE_AND_RESTORE_REQUIRED")
         self.save(state="starting")
         try:
             self.run("up","-d","--build","--wait","--wait-timeout","180",timeout=600)
@@ -271,5 +301,5 @@ def main():
                 else:out=getattr(stage,a.action.replace("-","_"))()
         print(json.dumps(out,sort_keys=True));return 0
     except Hold as exc:print("HOLD_STAGE: "+str(exc),flush=True);return 1
-    except Exception:print("HOLD_STAGE: dependencia, fase, archivos o contrato; conservar directorio",flush=True);return 1
+    except Exception as exc:print("HOLD_STAGE: "+str(diagnostic("GENERAL",exc)),flush=True);return 1
 if __name__=="__main__":raise SystemExit(main())
