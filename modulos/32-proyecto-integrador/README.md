@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 284 tests aprobados · 17 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 294 tests aprobados · 18 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v2.0
+
+[Rendimiento, resiliencia y aceptación visual](runbooks/18-siem-v2.0-rendimiento-resiliencia.md). Pool PostgreSQL limitado y separado por rol con limpieza de sesión y backpressure, carga sintética controlada 3.456 eventos/MAC por modo, 1.152 lotes, 288 reenvíos, cero pendientes. **294 pruebas aprobadas**, [cuatro jobs PASS en CI](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52169061355): 357,23 frente a 173,42 lotes/s PG pool/directo (corridas distintas; no SLA). Caída deliberada DB, readiness 503/liveness 200, alerta Prometheus disparada y recibida por Alertmanager interno, 202 filas preservadas por recuento y 8 nuevas verificadas tras recuperación. Chromium real PASS en ocho contratos. Compose ocho servicios; esquema sin cambio; no HA/PITR, escaneo de release ni carga sostenida; gate producción HOLD.
 
 ## Ampliación LAB32 v1.9
 
@@ -42,7 +46,7 @@
 
 ## Interfaz web LAB32
 
-[Guía de arranque y catorce pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual de navegador pendiente.
+[Guía de arranque y catorce pantallas](runbooks/08-frontend.md) · [Código frontend](app/web_static/) · [Contratos de seguridad web](tests/test_web.py). Interfaz local en https://127.0.0.1:9443/ después de iniciar Uvicorn y configurar TLS de aula; prueba visual Chromium real aprobada en v2.0 (ocho contratos); Safari, Firefox y auditoría de accesibilidad pendientes.
 
 ## Empezar
 
@@ -197,6 +201,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 15 · Autonomía y supervisión SIEM v1.7](runbooks/15-siem-v1.7-operacion.md)
 - [Runbook 16 · Escala SIEM v1.8](runbooks/16-siem-v1.8-escala.md)
 - [Runbook 17 · Staging y recuperación v1.9](runbooks/17-siem-v1.9-staging.md)
+- [Runbook 18 · Rendimiento, resiliencia y browser v2.0](runbooks/18-siem-v2.0-rendimiento-resiliencia.md)
 
 ## Anexos y proyecto
 
@@ -205,6 +210,6 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Despliegue por niveles](anexos/J-despliegue.md) · [Aplicaciones de negocio](anexos/K-arquitecturas-negocio.md) · [Traza de 31 módulos](anexos/L-matriz-curso.md)
 - [24 plantillas](plantillas/README.md) · [Glosario](glosario.md) · [Fuentes](referencia/fuentes.md) · [Evaluación](evaluacion.md) · [Soluciones](soluciones.md)
 
-**Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones v1.9 se desplegaron en runner efímero de CI; no se desplegaron en infraestructura propia ni productiva. Revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
+**Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones v1.9 y v2.0 se desplegaron en runner efímero de CI; no se desplegaron en infraestructura propia ni productiva. Revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
 
 Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerario de 32 módulos; siguiente paso recomendado: revisión editorial, staging autorizado y mantenimiento continuo.

@@ -271,6 +271,10 @@ Disponible para revisión: 46 lecciones, 32 laboratorios/programas Python, 173 p
 - [Arquitectura de despliegue](modulos/32-proyecto-integrador/anexos/J-despliegue.md) · [Arquitecturas de negocio](modulos/32-proyecto-integrador/anexos/K-arquitecturas-negocio.md) · [Traza 31 módulos](modulos/32-proyecto-integrador/anexos/L-matriz-curso.md)
 - [Registro de pruebas](modulos/32-proyecto-integrador/registro-pruebas.md) · [48 criterios staging](modulos/32-proyecto-integrador/anexos/E-staging.md) · [24 plantillas](modulos/32-proyecto-integrador/plantillas/README.md) · [Evaluación final](modulos/32-proyecto-integrador/evaluacion.md)
 
+### LAB32 v2.0 · Rendimiento y resiliencia
+
+[Runbook 18](modulos/32-proyecto-integrador/runbooks/18-siem-v2.0-rendimiento-resiliencia.md): pool PostgreSQL separado por rol, capacidad medida, caída real del servicio y recuperación, Prometheus → Alertmanager privado y aceptación visual Chromium. 294 pruebas y [cuatro jobs CI PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52169061355), 3.456 eventos/MAC por modo de carga. Gate de producción HOLD.
+
 ## Uso y seguridad
 
 Utiliza los ejercicios únicamente en equipos propios, laboratorios aislados o sistemas cuya evaluación esté expresamente autorizada. No uses datos reales, secretos, dominios o credenciales de producción.
