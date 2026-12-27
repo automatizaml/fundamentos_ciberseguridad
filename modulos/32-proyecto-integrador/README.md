@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 203 tests aprobados · 13 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 226 tests aprobados · 14 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v1.6
+
+[Ingeniería de recolección SIEM](runbooks/14-siem-v1.6-recoleccion.md): seis perfiles nativos de exportación, lectura real acotada, proyección sin texto libre, cursor atómico ligado al ACK, rotación coordinada, separación de procedencia, ventana local por observación y recepción, filtro de origen, archivo HMAC v2 compatible con v1. SQLite esquema 7, 226 pruebas y trayecto de HTTPS real sobre fixture. Productores nativos, navegador, PostgreSQL y worker continuo pendientes. No se conectan servidores productivos; gate HOLD.
 
 ## Ampliación LAB32 v1.5
 
@@ -177,6 +181,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 11 · Inventario y agentes v1.3](runbooks/11-activos-agentes-v1.3.md)
 - [Runbook 12 · Centro SOC v1.4](runbooks/12-soc-v1.4.md)
 - [Runbook 13 · SIEM propio v1.5](runbooks/13-siem-v1.5.md)
+- [Runbook 14 · Ingeniería de recolección SIEM v1.6](runbooks/14-siem-v1.6-recoleccion.md)
 
 ## Anexos y proyecto
 

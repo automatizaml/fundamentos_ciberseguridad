@@ -98,7 +98,7 @@ def reconcile_signals(s,c,t,aid,signals):
         # Un sweep repetido no cuenta otra observación; stale cuenta al cambiar a present.
         count=int(signal=="present" and (sign_changed and prior!="present" or new_obs))
         old_e=json.loads(x["last_evidence"])
-        window_changed=e.get("source")=="siem" and any(e.get(k)!=old_e.get(k) for k in ("value","coverage","event_refs"))
+        window_changed=e.get("source")=="siem" and any(e.get(k)!=old_e.get(k) for k in ("value","coverage","event_refs","mode"))
         if not sign_changed and not new_obs and not window_changed and e["policy_revision"]==old_e["policy_revision"]: continue
         c.execute("""UPDATE soc_incidents SET signal=?,severity=?,peak=?,last_seen=?,last_sample=?,occurrences=occurrences+?,
           last_evidence=?,last_tag=?,revision=revision+?,updated_at=? WHERE tenant=? AND id=?""",
@@ -211,6 +211,7 @@ class Soc:
                         e=signals(s,c,t,x["asset"],now)[x["rule"]]
                     else:
                         config,rev=rules(c,t);e=evaluate(config,rev,snapshot(c,t,x["asset"]),now)[x["rule"]]
+                    if e.get("source")=="siem" and e["signal"]=="clear" and json.loads(x["first_evidence"]).get("mode")!=e.get("mode"): deny(409,"soc_unverified")
                     if x["signal"] not in ("clear","inactive") or e["signal"]!=x["signal"]: deny(409,"soc_unverified")
                     if not args["confirm"]: deny(422,"explicit_confirmation_required")
                     resolution="recovered" if e["signal"]=="clear" else "retired"

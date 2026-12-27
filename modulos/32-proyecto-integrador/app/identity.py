@@ -34,7 +34,7 @@ class Identity:
             a=s.actor(c,token)
             count=c.one("""SELECT count(*) AS n FROM sessions
                WHERE tenant=? AND uid=? AND revoked=0 AND expires>?""",(a["tenant"],a["uid"],s.now()))["n"]
-            return {"policy":asdict(s.policy),"current_expires":a["expires"],"active_sessions":count,"schema_version":6}
+            return {"policy":asdict(s.policy),"current_expires":a["expires"],"active_sessions":count,"schema_version":7}
 
     def create(self,token,alias,role):
         s=self.s; bounded_role(role)

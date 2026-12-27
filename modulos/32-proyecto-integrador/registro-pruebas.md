@@ -69,3 +69,13 @@ Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).
 - test_web_loopback.py: una prueba nueva HTTPS real con Uvicorn y CA explícita, emisor sintético, cola, procesamiento, búsqueda y caso SOC. No ejecuta JavaScript.
 - Regresión inicial y repetida tras marca de flujo en estado local, ambas 203 aprobadas; node --check y compileall aprobados. Playwright no dispone del ejecutable Chromium. Smoke visual preparado; PostgreSQL nativo/RLS, Compose, Nginx, carga y worker permanente no desplegados. No logs reales, servicios externos, credenciales de sistemas productivos ni remediación.
 - [Runbook 13](runbooks/13-siem-v1.5.md). Gate HOLD.
+
+## Ampliación v1.6 (27-12-2026)
+
+- Regresión final: **226 pruebas aprobadas** (203 previas + 23 nuevas), 74,534 segundos. Python 3.12.16, SQLite 3.55.0, FastAPI 0.141.1, HTTPX 0.28.1, Node 24.24.0.
+- Primera regresión completa 226 invocaciones: un error de prueba por versión futura obsoleta (insertaba 7, nueva versión vigente); se corrigió a 8 y se repitió la suite completa sin errores.
+- test_log_collection.py: 22 pruebas nuevas (5 adaptadores, 12 lector/outbox/instrumentación, 5 procedencia). Seis perfiles, minimización y canary, duplicados JSON, timestamps, ausencia de inferencia, parcial, FIFO/enlaces/permisos, inode/ancla, rotación .1 completa/incompleta, pérdida de ACK y HTTP inválido, binding y round-robin, cuota de lote, formato de aplicación, MAC, migración v6 con evidencia intacta, modo fijo y ventana de eventos antiguos, señal unknown.
+- test_web_loopback.py: una prueba HTTPS real adicional desde archivo propio minimizado, generado tras observar respuesta 401 de API de aula, hasta filtro local por modo del SIEM, con CA explícita y sin red externa. No ejecuta JavaScript.
+- Se ejecutaron compileall de app/tests, node --check de frontend y smoke_logs.cjs, ayuda de agent_logs y app_log. Se intentó smoke_logs.cjs con proceso TLS propio: el lanzador /usr/bin/chromium no encuentra /usr/lib/chromium/chromium (exit 127); no hubo renderizado. Playwright disponible, no binario Chromium. Laptop/Safari, Firefox, layout y accesibilidad pendientes.
+- Archivos leídos en pruebas: temporales privados con datos ficticios, no journal del host, logs productivos, Docker socket o sistemas ajenos. Nginx, PostgreSQL y Docker nativos no disponibles; las configuraciones de productor, SQL 13/14, RLS, carga, rotación de productores nativos y worker continuo son candidatos no ejecutados. Las pruebas verifican el protocolo de rotación coordinada con ficheros reales, no logrotate ni escritura concurrente del productor. Sin certificación de procedencia, exactamente-una-vez global o cobertura de fuentes.
+- [Runbook 14](runbooks/14-siem-v1.6-recoleccion.md). Gate HOLD.

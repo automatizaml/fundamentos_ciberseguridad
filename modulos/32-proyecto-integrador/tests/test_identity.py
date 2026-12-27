@@ -151,7 +151,7 @@ class IdentityContract(unittest.IsolatedAsyncioTestCase):
         manager=await self.login("lab-a-manager")
         cfg=(await manager.get("/ui/api/settings")).json()
         self.assertEqual(cfg["policy"]["session_seconds"],300)
-        self.assertEqual(cfg["schema_version"],6)
+        self.assertEqual(cfg["schema_version"],7)
         p=await self.client().post("/ui/api/login",headers=H,json={"login":"lab-a-manager","password":self.records["lab-a-manager"]["password"]})
         self.assertEqual(p.status_code,429)
         for n in range(4):
@@ -182,8 +182,8 @@ class MigrationPolicy(unittest.TestCase):
         d=s.create(t,"operations","texto de esquema anterior")
         before=s.read(t,d["id"])
         with self.db.tx() as c: self.assertRaises(sqlite3.OperationalError,assert_schema,c)
-        self.assertEqual(migrate_sqlite(self.path),{"version":6,"changed":True})
-        self.assertEqual(migrate_sqlite(self.path),{"version":6,"changed":False})
+        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":True})
+        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":False})
         with self.db.tx() as c: assert_schema(c)
         self.assertEqual(s.read(t,d["id"]),before)
         self.assertEqual(Identity(s).users(t)["users"][0]["revision"],1)
@@ -201,7 +201,7 @@ class MigrationPolicy(unittest.TestCase):
         with self.assertRaises(ValueError): migrate_sqlite(self.path)
     def test_future_version_refused(self):
         init_sqlite(self.path)
-        with Database(sqlite_path=self.path).tx(True) as c: c.execute("INSERT INTO schema_migrations VALUES(7)")
+        with Database(sqlite_path=self.path).tx(True) as c: c.execute("INSERT INTO schema_migrations VALUES(8)")
         with self.assertRaises(ValueError): migrate_sqlite(self.path)
     def test_quarantine_preserved(self):
         self.legacy()

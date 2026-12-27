@@ -8,11 +8,11 @@ BEGIN
  IF EXISTS(SELECT FROM pg_roles WHERE rolname=current_user AND (rolsuper OR rolbypassrls))
  OR pg_has_role(current_user,'lab32_owner','MEMBER')
  OR NOT pg_has_role(current_user,'lab32_app','MEMBER') THEN RAISE EXCEPTION 'unsafe role'; END IF;
- IF (SELECT array_agg(version ORDER BY version) FROM schema_migrations) IS DISTINCT FROM ARRAY[1,2,3,4,5,6]
+ IF (SELECT array_agg(version ORDER BY version) FROM schema_migrations) NOT IN (ARRAY[1,2,3,4,5,6],ARRAY[1,2,3,4,5,6,7])
  THEN RAISE EXCEPTION 'v6 expected'; END IF;
  PERFORM set_config('lab32.tenant','lab-a',true);
  INSERT INTO assets VALUES('lab-a','siem-rls-fixture','fixture',1,1,1,0);
- INSERT INTO siem_stream VALUES('lab-a','siem-rls-fixture','fixture-gen',1,'fixture',1);
+ INSERT INTO siem_stream(tenant,asset,generation,last_seq,last_digest,last_received) VALUES('lab-a','siem-rls-fixture','fixture-gen',1,'fixture',1);
  INSERT INTO siem_queue VALUES('lab-a','siem-rls-fixture','fixture-gen',1,1,'{}','fixture','pending',NULL);
  INSERT INTO siem_events(tenant,event_no,asset,generation,batch_seq,offset_no,source,code,category,severity,count,observed,received,processed,tag)
  VALUES('lab-a',900000001,'siem-rls-fixture','fixture-gen',1,1,'linux','linux_auth_failure','authentication','warning',1,1,1,1,'fixture');

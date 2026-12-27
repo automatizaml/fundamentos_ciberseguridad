@@ -110,3 +110,7 @@ La decimotercera pantalla incorpora una cola filtrable, indicadores operativos, 
 ## Ampliación v1.5 · Explorador SIEM
 
 La decimocuarta pantalla ofrece estado de cola, procesamiento acotado, búsqueda por fuente/código/activo/ventana y cursor, HMAC de detalle y métricas de latencia. Sólo gestor. El SOC recibe los casos; el editor conserva sólo casos asignados. Smoke HTTPS pasó, smoke_siem.cjs candidato visual sin navegador ejecutable. Ver [runbook 13](13-siem-v1.5.md).
+
+## Ampliación v1.6 · Procedencia en Explorador SIEM
+
+Nuevo filtro de origen declarado (simulación/exportación local), etiqueta junto a evento y fuente, desglose por fuente y modo; detalle conserva timestamps, integridad y límite de atribución. Prueba HTTPS de archivo y filtro aprobada; smoke_logs.cjs preparado y se intentó con Chromium, cuyo lanzador no encuentra el binario subyacente. La aceptación visual no llegó a ejecutarse. Ver [runbook 14](14-siem-v1.6-recoleccion.md).

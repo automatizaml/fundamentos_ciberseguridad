@@ -205,8 +205,8 @@ class SocContract(unittest.IsolatedAsyncioTestCase):
         with self.db.tx(True) as c:
             for k in ("siem_events","siem_queue","siem_stream","siem_stats","soc_events","soc_incidents","soc_policy","soc_overflow"):c.execute("DROP TABLE "+k)
             c.execute("DELETE FROM schema_migrations WHERE version>=5")
-        self.assertEqual(migrate_sqlite(self.path),{"version":6,"changed":True})
-        self.assertEqual(migrate_sqlite(self.path),{"version":6,"changed":False})
+        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":True})
+        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":False})
         with self.db.tx() as c:assert_schema(c);self.assertEqual(c.one("SELECT count(*) n FROM assets")["n"],1)
         self.assertEqual((await self.send(disk_used_pct=97)).status_code,200);self.assertEqual((await self.case())["signal"],"present")
     async def test_manager_mfa_and_machine_separation(self):

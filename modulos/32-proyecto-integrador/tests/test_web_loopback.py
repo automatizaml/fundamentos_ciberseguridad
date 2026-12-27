@@ -29,6 +29,8 @@ class WebTLS(unittest.TestCase):
         self.run_tls("soc")
     def test_siem_real_https(self):
         self.run_tls("siem")
+    def test_local_logs_real_https(self):
+        self.run_tls("local_logs")
     def run_tls(self,probe):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/"lab"; setup(root); tls=Path(d)/"tls"; generate(tls)
@@ -46,6 +48,29 @@ class WebTLS(unittest.TestCase):
                     time.sleep(.05)
                 self.assertTrue(server.started)
                 ctx=ssl.create_default_context(cafile=str(tls/"ca.pem"))
+                if probe=="local_logs":
+                    from app.agent_logs import run
+                    from app.app_log import emit
+                    inputs=Path(d)/"exports";inputs.mkdir(mode=0o700)
+                    state=Path(d)/"local-state";state.mkdir(mode=0o700)
+                    with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,headers={"Origin":url,"X-Lab32-Request":"1"}) as c:
+                        self.assertEqual(c.post("/ui/api/login",json={k:rec[k] for k in ("login","password")}).status_code,200)
+                        item=c.post("/ui/api/assets",json={"label":"real-https-local-logs"}).json()
+                        # Actual local API response triggers minimal app writer; no external attempt.
+                        anonymous=httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,headers={"Origin":url,"X-Lab32-Request":"1"})
+                        with anonymous:
+                            r=anonymous.get("/ui/api/siem/events")
+                            self.assertEqual(r.status_code,401)
+                            emit(inputs,"access_denied")
+                        with httpx.Client(base_url=url,verify=ctx,trust_env=False,follow_redirects=False,timeout=5) as agent:
+                            ack=run(agent,item["agent_token"],state,inputs,("application.jsonl",))
+                        self.assertEqual(ack["seen"],1)
+                        self.assertEqual(c.post("/ui/api/siem/process",json={}).json()["events"],2)
+                        result=c.get("/ui/api/siem/events?mode=local_vm&source=application").json()["events"]
+                        self.assertEqual(len(result),1);self.assertEqual(result[0]["mode"],"local_vm")
+                        self.assertEqual(result[0]["code"],"application_access_denied")
+                        self.assertEqual(c.get("/ui/api/siem/events?mode=synthetic").json()["events"],[])
+                    return
                 if probe=="siem":
                     from app.agent_client import run_once
                     from app.siem_model import Batch,scenario
@@ -143,7 +168,7 @@ class WebTLS(unittest.TestCase):
                     with httpx.Client(base_url=url,verify=ctx,trust_env=False,timeout=5,
                             headers={"Origin":url,"X-Lab32-Request":"1"}) as editor:
                         self.assertEqual(editor.post("/ui/api/login",json={"login":u["login"],"password":u["initial_password"]}).status_code,200)
-                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],6)
+                        self.assertEqual(editor.get("/ui/api/settings").json()["schema_version"],7)
                         self.assertEqual(c.put("/ui/api/users/"+u["id"],json={"expected_revision":1,"role":"reader","enabled":True}).status_code,200)
                         self.assertEqual(editor.get("/ui/api/me").status_code,401)
                     self.assertEqual(c.get("/ui/api/audit/check").json()["status"],"valid")

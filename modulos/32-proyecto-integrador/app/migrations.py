@@ -1,7 +1,7 @@
-"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4 -> v5 -> v6."""
+"""Migraciones SQLite explícitas y transaccionales: v1 -> v2 -> v3 -> v4 -> v5 -> v6 -> v7."""
 from .db import Database
 
-EXPECTED=(1,2,3,4,5,6)
+EXPECTED=(1,2,3,4,5,6,7)
 BASE_TABLES={"tenants","users","sessions","attempts","docs","versions","intents",
              "audit","suppressions","system_state"}
 V2_TABLES=BASE_TABLES|{"schema_migrations"}
@@ -78,6 +78,13 @@ SIEM_SQL=(
  last_tick INTEGER,gap_until INTEGER NOT NULL DEFAULT 0)""",
 )
 
+V6_TABLES=V5_TABLES|SIEM_TABLES
+ORIGIN_SQL=(
+"ALTER TABLE siem_stream ADD COLUMN mode TEXT NOT NULL DEFAULT 'synthetic' CHECK(mode IN ('synthetic','local_vm'))",
+"ALTER TABLE siem_events ADD COLUMN mode TEXT NOT NULL DEFAULT 'synthetic' CHECK(mode IN ('synthetic','local_vm'))",
+"CREATE INDEX idx_siem_mode ON siem_events(tenant,mode,event_no)",
+)
+
 def assert_schema(c):
     versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
     if versions!=EXPECTED: raise ValueError("versión de esquema incompatible; revisar migraciones")
@@ -92,9 +99,9 @@ def assert_schema(c):
     c.execute("SELECT event_index FROM soc_incidents WHERE 1=0")
     c.execute("SELECT event_no FROM soc_events WHERE 1=0")
     c.execute("SELECT n FROM soc_overflow WHERE 1=0")
-    c.execute("SELECT last_seq FROM siem_stream WHERE 1=0")
+    c.execute("SELECT last_seq,mode FROM siem_stream WHERE 1=0")
     c.execute("SELECT state FROM siem_queue WHERE 1=0")
-    c.execute("SELECT event_no FROM siem_events WHERE 1=0")
+    c.execute("SELECT event_no,mode FROM siem_events WHERE 1=0")
     c.execute("SELECT event_cursor FROM siem_stats WHERE 1=0")
 
 def migrate_sqlite(path):
@@ -105,8 +112,8 @@ def migrate_sqlite(path):
             versions=tuple(r["version"] for r in c.all("SELECT version FROM schema_migrations ORDER BY version"))
             if versions==EXPECTED:
                 assert_schema(c)
-                return {"version":6,"changed":False}
-            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES),((1,2,3,4),V4_TABLES),((1,2,3,4,5),V5_TABLES)]:
+                return {"version":7,"changed":False}
+            if (versions,tables) not in [((1,2),V2_TABLES),((1,2,3),V3_TABLES),((1,2,3,4),V4_TABLES),((1,2,3,4,5),V5_TABLES),((1,2,3,4,5,6),V6_TABLES)]:
                 raise ValueError("esquema previo desconocido")
             c.execute("SELECT revision FROM users WHERE 1=0")
         else:
@@ -133,7 +140,10 @@ def migrate_sqlite(path):
         if len(versions)<5:
             for sql in SOC_SQL: c.execute(sql)
             c.execute("INSERT INTO schema_migrations(version) VALUES(5)")
-        for sql in SIEM_SQL: c.execute(sql)
-        c.execute("INSERT INTO schema_migrations(version) VALUES(6)")
+        if len(versions)<6:
+            for sql in SIEM_SQL: c.execute(sql)
+            c.execute("INSERT INTO schema_migrations(version) VALUES(6)")
+        for sql in ORIGIN_SQL: c.execute(sql)
+        c.execute("INSERT INTO schema_migrations(version) VALUES(7)")
         assert_schema(c)
-        return {"version":6,"changed":True}
+        return {"version":7,"changed":True}

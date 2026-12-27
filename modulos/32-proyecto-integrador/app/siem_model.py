@@ -2,11 +2,12 @@
 from typing import Literal
 from pydantic import BaseModel,ConfigDict,Field,StrictInt,model_validator
 
+Mode=Literal["synthetic","local_vm"]
 Source=Literal["linux","nginx","postgres","application","docker","collector"]
 Code=Literal["linux_auth_failure","linux_auth_success","linux_config_change",
              "nginx_http_4xx","nginx_http_5xx","postgres_auth_failure","postgres_connection_error",
              "application_auth_failure","application_auth_success","application_access_denied","application_error",
-             "docker_service_stopped","docker_service_started","collector_checkpoint"]
+             "docker_service_stopped","docker_service_started","collector_checkpoint","collector_gap"]
 CATALOG={
  "linux_auth_failure":("linux","authentication","warning"),
  "linux_auth_success":("linux","authentication","info"),
@@ -22,6 +23,7 @@ CATALOG={
  "docker_service_stopped":("docker","availability","warning"),
  "docker_service_started":("docker","availability","info"),
  "collector_checkpoint":("collector","coverage","info"),
+ "collector_gap":("collector","coverage","warning"),
 }
 SOURCES=tuple(dict.fromkeys(v[0] for v in CATALOG.values()))
 SIEM_RULES=("siem_auth_burst","siem_http_errors","siem_multi_source_auth","siem_change_service")
@@ -29,6 +31,8 @@ WINDOW_MAX=300
 BATCH_MAX=16
 PERIOD=5
 CLOCK_SKEW=300
+LOCAL_MAX_AGE=86400
+LOCAL_FUTURE=30
 
 class Closed(BaseModel):
     model_config=ConfigDict(extra="forbid",strict=True)
@@ -45,12 +49,16 @@ class WireEvent(Closed):
 class Batch(Closed):
     schema_version:Literal[1]
     sequence:StrictInt=Field(ge=1,le=2_000_000_000)
-    mode:Literal["synthetic"]
+    mode:Mode
     events:list[WireEvent]=Field(min_length=1,max_length=BATCH_MAX)
     @model_validator(mode="after")
     def checkpoint(self):
         if sum(x.code=="collector_checkpoint" for x in self.events)>1:
             raise ValueError("duplicate checkpoint")
+        if self.mode=="local_vm" and any(x.count!=1 for x in self.events if x.code!="collector_gap"):
+            raise ValueError("local observations must be individual")
+        if self.mode=="synthetic" and any(x.code=="collector_gap" for x in self.events):
+            raise ValueError("gap reserved for local collector")
         return self
 
 def normalize(event):
@@ -79,10 +87,13 @@ def scenario(sequence,now,name="normal"):
     events=[parse_fixture(f"LAB32|{now}|{CATALOG[code][0]}|{code}|{count}") for code,count in scenarios[name]]
     return Batch(schema_version=1,sequence=sequence,mode="synthetic",events=events)
 
-def correlate(rows,now,coverage,enabled=True):
+def correlate(rows,now,coverage,enabled=True,mode="synthetic"):
     """Ventanas por hora de recepción; no atribuye actores ni prueba ataques."""
     auth={"linux_auth_failure","postgres_auth_failure","application_auth_failure"}
-    def select(codes,window):return [r for r in rows if r["code"] in codes and 0<=now-r["received"]<=window]
+    coverage=bool(coverage and mode=="synthetic")
+    def select(codes,window):
+        return [r for r in rows if r["code"] in codes and 0<=now-r["received"]<=window
+                and (mode=="synthetic" or 0<=now-r["observed"]<=window)]
     out={}
     def emit(rule,matching,present,severity,value,threshold):
         state="inactive" if not enabled else "present" if present else "clear" if coverage else "unknown"
@@ -90,7 +101,7 @@ def correlate(rows,now,coverage,enabled=True):
         last=refs[0] if refs else None
         out[rule]={"rule":rule,"policy_revision":1,"signal":state,"severity":severity if state=="present" else "info",
                    "sample_no":last["event_no"] if last else 0,"received":last["received"] if last else None,
-                   "observed_at":last["observed"] if last else None,"mode":"synthetic","evaluated_at":now,
+                   "observed_at":last["observed"] if last else None,"mode":mode,"evaluated_at":now,
                    "value":value,"threshold":threshold,"source":"siem","coverage":bool(coverage),
                    "event_refs":[r["event_no"] for r in refs[:10]]}
     recent=select(auth,120);n=sum(r["count"] for r in recent)

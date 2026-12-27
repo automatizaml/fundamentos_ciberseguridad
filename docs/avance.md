@@ -74,3 +74,7 @@ Nueva pantalla de activos por tenant, agente Python de sólo lectura con fixture
 ### LAB32 v1.5 · SIEM propio (27-12-2026)
 
 Cola de eventos persistente con ACK idempotente, 14 códigos de seis fuentes sintéticas, índice/búsqueda por tenant con cursor, cuatro reglas temporales, HMAC de registros y archivo privado, retención y métricas, integración de casos SOC. 203 tests aprobados, esquema SQLite 6, recorrido HTTPS loopback. PostgreSQL/Nginx/Compose y visual pendientes; gate HOLD. [Runbook 13](../modulos/32-proyecto-integrador/runbooks/13-siem-v1.5.md).
+
+### LAB32 v1.6 · Recolección SIEM (27-12-2026)
+
+Seis perfiles de exportación de formato nativo (journald, Syslog RFC5424 acotado, Nginx, PostgreSQL, Docker Engine y aplicación), lector incremental real privado, cursor por inode/ancla, rotación coordinada, outbox transaccional y replay exacto, modo local declarado separado de simulado, ventanas por observación y recepción, búsqueda por origen, migración SQLite 7 compatible con MAC anterior y exportación v2. 226 pruebas aprobadas, recorrido archivo→HTTPS→SIEM a partir de respuesta real de API propia; productores nativos, PostgreSQL/RLS, Compose, Nginx, browser visual y worker continuo pendientes. [Runbook 14](../modulos/32-proyecto-integrador/runbooks/14-siem-v1.6-recoleccion.md). Gate HOLD, no conecta VPS productivos.

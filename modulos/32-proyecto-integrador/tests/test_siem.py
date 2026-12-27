@@ -30,7 +30,7 @@ class Models(unittest.TestCase):
         self.assertEqual(len(scenario(1,1800000000,"auth_burst").events),4)
     def test_closed_schema(self):
         d=scenario(1,1800000000).model_dump()
-        for changes in ({"mode":"local_vm"},{"sequence":True},{"events":[]},{"events":d["events"]*6},{"raw":"fixture"}):
+        for changes in ({"mode":"invalid"},{"sequence":True},{"events":[]},{"events":d["events"]*6},{"raw":"fixture"}):
             with self.assertRaises(ValueError):Batch.model_validate({**d,**changes})
         for changes in ({"source":"postgres"},{"severity":"critical"},{"observed_at":"1"},{"count":True},{"message":"secret"}):
             with self.assertRaises(ValueError):WireEvent.model_validate({**d["events"][0],**changes})
@@ -235,9 +235,9 @@ class SiemContract(unittest.IsolatedAsyncioTestCase):
     async def test_migration_v5_and_mfa(self):
         with self.db.tx(True) as c:
             for k in ("siem_events","siem_queue","siem_stream","siem_stats"):c.execute("DROP TABLE "+k)
-            c.execute("DELETE FROM schema_migrations WHERE version=6")
-        self.assertEqual(migrate_sqlite(self.path),{"version":6,"changed":True})
-        self.assertEqual(migrate_sqlite(self.path),{"version":6,"changed":False})
+            c.execute("DELETE FROM schema_migrations WHERE version>=6")
+        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":True})
+        self.assertEqual(migrate_sqlite(self.path),{"version":7,"changed":False})
         with self.db.tx() as c:assert_schema(c);self.assertEqual(c.one("SELECT count(*) n FROM assets")["n"],1)
         self.s.policy=Policy(require_manager_mfa_for_identity_admin=True)
         self.assertEqual((await self.send()).status_code,200)

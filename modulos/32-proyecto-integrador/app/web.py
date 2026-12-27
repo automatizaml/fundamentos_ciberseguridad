@@ -15,7 +15,7 @@ from .mfa import Mfa
 from .assets import Assets
 from .soc import Soc
 from .siem import Siem
-from .siem_model import Batch,Source,Code
+from .siem_model import Batch,Source,Code,Mode
 from .soc_rules import Rules
 from .telemetry import Telemetry
 from .service import Service, Rechazo, seed, deny
@@ -248,10 +248,10 @@ def include_web(api,s,web_origins=None):
     @api.get("/ui/api/siem")
     def siem_overview(r:Request): return siem.overview(token(r))
     @api.get("/ui/api/siem/events")
-    def siem_search(r:Request,source:Source|None=None,code:Code|None=None,asset:str|None=None,
+    def siem_search(r:Request,source:Source|None=None,code:Code|None=None,asset:str|None=None,mode:Mode|None=None,
                     hours:int=Param(default=24,ge=1,le=24),before:int=Param(default=9007199254740991,ge=1,le=9007199254740991),
                     limit:int=Param(default=50,ge=1,le=100)):
-        return siem.search(token(r),source or "",code or "",obj_id(asset) if asset else "",hours,before,limit)
+        return siem.search(token(r),source or "",code or "",obj_id(asset) if asset else "",hours,before,limit,mode or "")
     @api.get("/ui/api/siem/events/{no}")
     def siem_detail(no:int,r:Request):
         if not 1<=no<=9007199254740991:deny(404,"not_found")
