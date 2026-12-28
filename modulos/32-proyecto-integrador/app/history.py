@@ -10,6 +10,7 @@ from .siem import Siem,proof,stats
 from .service import deny
 from .agent_client import AgentError
 from .siem_model import SOURCES,CATALOG
+from .history_keys import validate as validate_history_key, encrypt_history, decrypt_history, enforce as enforce_key, matches as matches_key, metadata as key_metadata
 
 META=("tenant","batch_id","state","row_count","raw_bytes","created","committed","cipher_sha","cipher_bytes")
 LOC=("event_no","asset","source","code","received")
@@ -37,18 +38,19 @@ def decoded(s,t,b,blob,key):
     require(35<=len(blob)<=MAX_BLOB,"CIPHER_BOUND")
     if b["state"]=="committed":
         require(len(blob)==b["cipher_bytes"] and sha(blob)==b["cipher_sha"],"CIPHER_ANCHOR")
-    raw=unpack(unseal(key,purpose(t,b["batch_id"]),blob),b["raw_bytes"])
+    raw=unpack(decrypt_history(key,purpose(t,b["batch_id"]),blob),b["raw_bytes"])
     rows=strict_json(raw)
     require(isinstance(rows,list) and all(isinstance(r,dict) and set(r)==set(FIELDS) for r in rows),"ROW_FIELDS")
     rows=material(s,t,rows);match(b,rows)
     return rows
-def claim(s,t,store=None):
+def claim(s,t,store=None,key=None):
     with s.db.tx(True) as c:
         s.ready(c);c.tenant(t,True)
         if not policy(c,t):return None
         if store is not None:
             from .custody_binding import enforce
             enforce(c,store)
+        if key is not None:enforce_key(c,key)
         pending=c.one("SELECT * FROM history_batch WHERE tenant=? AND state='pending'",(t,))
         if pending:
             b=checked(s,t,pending);return b,batch_rows(c,s,t,b)
@@ -66,18 +68,18 @@ def verify_locators(c,t,b,rows):
     actual=[tuple(r[k] for k in LOC) for r in c.all("SELECT event_no,asset,source,code,received FROM history_index WHERE tenant=? AND batch_id=? ORDER BY event_no",(t,b["batch_id"]))]
     require(actual==[tuple(r[k] for k in LOC) for r in rows],"INDEX_PROOF")
 def drain(s,t,store,key,hook=lambda phase:None):
-    require(t in TENANTS,"TENANT");validate_keys(s.keys["audit"],key)
-    claimed=claim(s,t,store)
+    require(t in TENANTS,"TENANT");validate_history_key(s.keys["audit"],key)
+    claimed=claim(s,t,store,key)
     if claimed is None:return {"rows":0,"replay":False}
     b,rows=claimed;hook("claimed")
-    raw=match(b,rows);candidate=seal(key,purpose(t,b["batch_id"]),zlib.compress(raw,6))
+    raw=match(b,rows);candidate=encrypt_history(key,purpose(t,b["batch_id"]),zlib.compress(raw,6))
     blob=store.put_once(t,b["batch_id"],candidate)
     require(decoded(s,t,b,blob,key)==rows,"PUBLISH_PROOF")
     hook("published")
     with s.db.tx(True) as c:
         s.ready(c);c.tenant(t,True)
         from .custody_binding import enforce
-        enforce(c,store)
+        enforce(c,store);enforce_key(c,key)
         cur=checked(s,t,c.one("SELECT * FROM history_batch WHERE tenant=? AND batch_id=?",(t,b["batch_id"])))
         if cur["state"]=="committed":
             require(decoded(s,t,cur,blob,key)==rows,"REPLAY_PROOF")
@@ -109,16 +111,26 @@ def safe_call(fn):
 class History:
     def __init__(self,s,store=None,key=None):
         self.s=s;self.store=store;self.key=key;self.siem=Siem(s)
-        if store is not None:validate_keys(s.keys["audit"],key)
+        if store is not None:validate_history_key(s.keys["audit"],key)
     def status(self,token):
         with self.s.db.tx() as c:
             snapshot(c);a=self.siem.actor(c,token);t=a["tenant"]
             installed=present(c);p=policy(c,t) if installed else None
             from .custody_binding import binding,matches
             mode=binding(c) if installed else "local"
-            return {"available":installed and matches(c,self.store),"storage_mode":"dual-s3" if mode!="local" else "local","required_copies":2 if mode!="local" else 1,"active":p is not None,
+            return {"available":installed and matches(c,self.store) and matches_key(c,self.key),"storage_mode":"dual-s3" if mode!="local" else "local","required_copies":2 if mode!="local" else 1,"active":p is not None,
+                    "crypto_generation":(key_metadata(self.key) or {}).get("generation",0),
                     "policy":p,"outbox_cap":OUTBOX_CAP,"history_cap":HISTORY_CAP,
                     **(counts(c,t,p) if p else {})}
+    def resilience(self,token):
+        from .resilience import scan
+        with self.s.db.tx() as c:
+            snapshot(c);a=self.siem.actor(c,token);t=a["tenant"]
+            from .custody_binding import matches,binding
+            if not policy(c,t) or not matches(c,self.store) or not matches_key(c,self.key) or binding(c)=="local":
+                deny(409,"history_unavailable")
+            result=safe_call(lambda:scan(c,self.s,t,self.store,self.key))
+            return {k:v for k,v in result.items() if k not in ("tenant","binding","records")}
     def configure(self,token,revision,hot_seconds,hot_limit):
         if not integer(revision,0,2_000_000_000) or not integer(hot_seconds,900,86400) or not integer(hot_limit,128,2000):
             deny(422,"invalid_request")
@@ -126,7 +138,7 @@ class History:
         with s.db.tx(True) as c:
             a=self.siem.actor(c,token,True);t=a["tenant"]
             from .custody_binding import matches
-            if not present(c) or not matches(c,self.store):deny(409,"history_unavailable")
+            if not present(c) or not matches(c,self.store) or not matches_key(c,self.key):deny(409,"history_unavailable")
             p=policy(c,t)
             if revision!=(p["revision"] if p else 0):deny(409,"history_revision")
             if not p:
@@ -149,7 +161,7 @@ class History:
             snapshot(c);a=self.siem.actor(c,token);t=a["tenant"]
             p=policy(c,t)
             from .custody_binding import matches
-            if not p or not matches(c,self.store):deny(409,"history_unavailable")
+            if not p or not matches(c,self.store) or not matches_key(c,self.key):deny(409,"history_unavailable")
             if not counts(c,t,p)["reconciled"]:deny(503,"history_integrity")
             locs=c.all("""SELECT * FROM (
                 SELECT event_no,asset,source,code,received,batch_id,'pending' AS tier FROM history_outbox WHERE tenant=?
@@ -183,12 +195,12 @@ class History:
             return safe_call(read)
 
 def scrub(s,t,store,key):
-    require(t in TENANTS,"TENANT");validate_keys(s.keys["audit"],key)
+    require(t in TENANTS,"TENANT");validate_history_key(s.keys["audit"],key)
     with s.db.tx() as c:
         snapshot(c);s.ready(c);c.tenant(t);p=policy(c,t)
         if not p:return {"active":False}
         from .custody_binding import enforce
-        enforce(c,store)
+        enforce(c,store);enforce_key(c,key)
         if hasattr(store,"strict_view"):store=store.strict_view()
         summary=counts(c,t,p);require(summary["reconciled"],"COUNTER_PROOF")
         total=0

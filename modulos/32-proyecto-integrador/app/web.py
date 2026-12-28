@@ -261,6 +261,8 @@ def include_web(api,s,web_origins=None,history_storage=None):
         return siem.search(token(r),source or "",code or "",obj_id(asset) if asset else "",hours,before,limit,mode or "")
     @api.get("/ui/api/siem/history/status")
     def history_status(r:Request):return history.status(token(r))
+    @api.get("/ui/api/siem/history/resilience")
+    def history_resilience(r:Request):return history.resilience(token(r))
     @api.post("/ui/api/siem/history/policy")
     def history_policy(body:HistoryPolicy,r:Request):
         verify(r);return history.configure(token(r),body.expected_revision,body.hot_seconds,body.hot_limit)

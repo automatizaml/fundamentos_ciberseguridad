@@ -27,8 +27,8 @@ MAX_MANIFEST=1024*1024
 MANIFEST_AAD="lab32/custody-backup/v1/manifest"
 def db_aad(bid):return "lab32/custody-backup/v1/"+bid+"/database"
 def keys_ok(keys,key):
-    validate_keyring(keys);validate_keys(keys["audit"],key)
-    require(key not in [*keys["data"].values(),keys["backup"],keys["ledger"],keys["limiter"]],"HISTORY_KEY_REUSE")
+    from .history_keys import validate
+    validate_keyring(keys);validate(keys["audit"],key,[*keys["data"].values(),keys["backup"],keys["ledger"],keys["limiter"]])
 def snapshot_file(source,dest):
     """Online backup API: un estado de DB consistente, no copia cruda del WAL."""
     with closing(sqlite3.connect(Path(source).resolve().as_uri()+"?mode=ro",uri=True)) as src,closing(sqlite3.connect(dest)) as dst:

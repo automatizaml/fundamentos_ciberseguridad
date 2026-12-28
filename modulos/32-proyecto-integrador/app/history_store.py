@@ -54,8 +54,8 @@ def load_storage(root,optional=False,write=False):
     names=("history.s3.read.json","history.s3.write.json")
     remote=any(os.path.lexists(root/n) for n in names)
     if optional and not remote and not os.path.lexists(root/"history") and not os.path.lexists(root/"history.key"):return None
-    with private_dir(root) as fd:key=read_at(fd,"history.key",64).decode("ascii")
-    require(hexstr(key,64),"HISTORY_KEY")
+    from .history_keys import read_key
+    key=read_key(root)
     if remote:
         from .custody import load_config
         with private_dir(root) as fd:record=read_at(fd,names[1 if write else 0],16384)

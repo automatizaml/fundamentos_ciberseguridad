@@ -26,12 +26,30 @@ from .siem import Siem
 from .siem_model import scenario
 from .tls_lab import generate
 
-def run(executable=None):
+def run(executable=None,resilience=False):
     from playwright.sync_api import sync_playwright,expect
     with tempfile.TemporaryDirectory(prefix="history-browser-") as tmp:
         root=Path(tmp)/"instance";setup(root);tls=Path(tmp)/"tls";generate(tls)
         db=Database(sqlite_path=root/"lab.db");install_sqlite(db);storage=prepare_storage(root)
         clock=[int(time.time())-1200];s=Service(db,load_keyring(root/"keys.json"),clock=lambda:clock[0])
+        if resilience:
+            # Browser contract uses actual local files + explicit synthetic metadata;
+            # S3 protocol is validated independently by the native jobs.
+            from .custody import ReplicaStore
+            from .custody_binding import bind_sqlite
+            from .history_store import Store
+            from .history_keys import advance_sqlite
+            from .crypto import sha
+            class BrowserDisk(Store):
+                def observe(self,t,b):
+                    blob=self.get(t,b)
+                    return blob,{"version_id":"browser-fixture","retain_until":int(time.time())+86400,"sha256":sha(blob),"bytes":len(blob)}
+            dirs=[root/"replica-a",root/"replica-b"]
+            for path in dirs:path.mkdir(mode=0o700)
+            rep=ReplicaStore("a"*32,*[BrowserDisk(path) for path in dirs],write=True)
+            bind_sqlite(db,rep.binding)
+            key=advance_sqlite(db,root,s.keys["audit"],[*s.keys["data"].values(),s.keys["backup"],s.keys["ledger"],s.keys["limiter"]])
+            storage=(rep,key)
         creds={x["login"]:x["password"] for x in json.loads(private_read(credentials_path(root),32768))}
         tok=s.login("lab-a-manager",creds["lab-a-manager"])["access_token"]
         asset=Assets(s).create(tok,"historical-browser")
@@ -76,6 +94,12 @@ def run(executable=None):
                 drain(s,"lab-a",*storage)
                 page.get_by_role("button",name="Actualizar estado",exact=True).click()
                 expect(page.get_by_text("Archivo confirmado",exact=True)).to_have_count(3);print("BROWSER_ARCHIVED",flush=True)
+                if resilience:
+                    expect(page.get_by_text("Generación criptográfica",exact=True)).to_be_visible()
+                    page.get_by_role("button",name="Comprobar resiliencia").click()
+                    expect(page.get_by_text("Observados sin incidencias",exact=False)).to_be_visible()
+                    expect(page.get_by_text("1 de 1 lotes",exact=False)).to_be_visible()
+                    print("BROWSER_RESILIENCE",flush=True)
                 page.get_by_label("Fuente histórica").select_option("collector")
                 page.get_by_role("button",name="Buscar histórico").click()
                 expect(page.get_by_text("Archivo confirmado",exact=True)).to_have_count(1);print("BROWSER_FILTER",flush=True)
@@ -86,15 +110,15 @@ def run(executable=None):
                 expect(page.get_by_role("heading",name="Acceso restringido")).to_be_visible()
                 require(not errors and not external,"BROWSER_BOUNDARY")
                 return {"browser":browser.version,"policy":True,"pending":3,"archived":3,"filter":1,"reader_restricted":True,
-                        "mobile_no_page_overflow":True,"js_errors":len(errors),"external_requests":len(external)}
+                        "resilience_panel_contract":resilience,"mobile_no_page_overflow":True,"js_errors":len(errors),"external_requests":len(external)}
         finally:
             server.should_exit=True;thread.join(10);sock.close()
             require(not thread.is_alive(),"SERVER_STOP")
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--authorized-disposable-linux-vm",action="store_true");p.add_argument("--chromium")
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--authorized-disposable-linux-vm",action="store_true");p.add_argument("--chromium");p.add_argument("--resilience",action="store_true")
     a=p.parse_args()
     if os.getuid()==0 or not a.authorized_disposable_linux_vm:p.error("VM propia autorizada sin privilegios")
-    try:print(json.dumps(run(a.chromium),sort_keys=True));return 0
+    try:print(json.dumps(run(a.chromium,a.resilience),sort_keys=True));return 0
     except Exception as e:print("HOLD_HISTORY_BROWSER: "+type(e).__name__);return 1
 if __name__=="__main__":raise SystemExit(main())

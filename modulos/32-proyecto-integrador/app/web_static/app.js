@@ -350,6 +350,21 @@ async function historyPanel(main,overview){
     status.replaceChildren();controls.replaceChildren();query.replaceChildren();results.replaceChildren();
     if(!d.available){status.append(p('Extensión no disponible. '+(d.active?'Política activa: revisa el almacén antes de operar.':'Instalación opcional según runbook.'),'muted'));return;}
     status.append(p(d.storage_mode==='dual-s3'?'Custodia dual S3 · 2 copias requeridas para confirmar; scrub verifica ambas.':'Custodia local · una copia; no WORM.','muted'));
+    status.append(metric('Generación criptográfica',d.crypto_generation===0?'Legado v1':d.crypto_generation,'Generación activa; no certifica las claves antiguas'));
+    if(d.active&&d.storage_mode==='dual-s3'){
+      const health=div(''),check=btn('Comprobar resiliencia',async()=>{
+        check.disabled=true;
+        health.replaceChildren(p('Comprobando hasta cuatro lotes recientes…','muted'));
+        try{
+          const x=await api('/siem/history/resilience');
+          const title={HOLD:'HOLD',DEGRADED:'Degradado',EXPIRING:'Retención próxima a vencer',EMPTY:'Sin lotes',OBSERVED:'Observados sin incidencias'}[x.state]||'Desconocido';
+          health.replaceChildren(p(title+' · '+x.scanned+' de '+x.total_batches+' lotes · '+(x.complete?'inventario completo':'muestra parcial')+' · '+when(x.at)),
+            table(['Réplica','Verificados','Próximos a vencer','No disponibles','HOLD'],Object.entries(x.replicas).map(([k,r])=>[k.toUpperCase(),r.ok,r.expiring,r.unavailable,r.hold])),
+            p('Vencimiento mínimo observado: '+when(x.earliest_retention)+' · Sin reparación automática. No certifica RPO/RTO.','muted'));
+        }catch(e){health.replaceChildren(p(e.message));}finally{check.disabled=false;}
+      },'secondary');
+      controls.append(check,health);
+    }
     revision=d.policy?.revision||0;seconds.value=d.policy?.hot_seconds||86400;quota.value=d.policy?.hot_limit||2000;
     if(d.active){
       status.append(metric('Pendientes',d.pending,'Máximo '+d.outbox_cap),metric('Archivados',d.indexed,'Máximo '+d.history_cap),metric('Lotes',d.batches,'Confirmados'),metric('Conciliación',d.reconciled?'Cuadra':'HOLD',d.capacity_hold?'Capacidad agotada':'Conteos de metadatos; no scrub completo'));

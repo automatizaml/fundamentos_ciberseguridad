@@ -1,0 +1,125 @@
+name: LAB32 v2.4 cryptographic lifecycle and resilience
+on:
+  push:
+    branches: [lab32-v24-validation]
+    paths:
+      - 'modulos/32-proyecto-integrador/**'
+      - '.github/workflows/lab32-v24.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab32-v24-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression-sqlite:
+    if: github.ref == 'refs/heads/lab32-v24-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Regression and SQLite custody contract
+        run: |
+          .venv/bin/python -m unittest discover -s tests -q
+          node --check app/web_static/app.js
+  native-s3-sqlite:
+    if: github.ref == 'refs/heads/lab32-v24-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt -r requirements-custody.txt
+      - name: Build pinned upstream community protocol fixture
+        run: |
+          umask 077
+          mkdir .lab32-bin
+          export GOBIN="$PWD/.lab32-bin"
+          export GOTOOLCHAIN=auto
+          go version
+          go install github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z
+          go install github.com/minio/mc@RELEASE.2025-04-16T18-13-26Z
+          .lab32-bin/minio --version
+          .lab32-bin/mc --version
+      - name: Real S3, WORM, outages and offline SQLite restore
+        run: .venv/bin/python -m app.custody_native --resilience --authorized-disposable-linux-vm
+  native-s3-postgres:
+    if: github.ref == 'refs/heads/lab32-v24-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt -r requirements-custody.txt
+      - name: Fresh PG staging
+        run: |
+          .venv/bin/python -m app.staging prepare --authorized-disposable-linux-vm
+          .venv/bin/python -m app.staging bootstrap --authorized-disposable-linux-vm
+      - name: Build pinned upstream community protocol fixture
+        run: |
+          umask 077
+          mkdir .lab32-bin
+          export GOBIN="$PWD/.lab32-bin"
+          export GOTOOLCHAIN=auto
+          go version
+          go install github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z
+          go install github.com/minio/mc@RELEASE.2025-04-16T18-13-26Z
+          .lab32-bin/minio --version
+          .lab32-bin/mc --version
+      - name: Real S3 and coordinated PG physical PITR
+        run: .venv/bin/python -m app.custody_native --pg-stage --resilience --authorized-disposable-linux-vm
+      - name: Stop owned PG fixture
+        if: always()
+        run: |
+          if test -f .lab32-stage/stage.json; then
+            .venv/bin/python -m app.staging stop --authorized-disposable-linux-vm
+          fi
+  history-browser:
+    if: github.ref == 'refs/heads/lab32-v24-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Runtime and browser
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt playwright==1.62.0
+          .venv/bin/python -m playwright install chromium
+      - name: Real browser regression
+        run: .venv/bin/python -m app.history_browser --resilience --authorized-disposable-linux-vm

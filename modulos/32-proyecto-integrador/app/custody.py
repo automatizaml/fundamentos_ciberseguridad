@@ -42,14 +42,21 @@ class S3Store:
             if status in (409,412) and action=="put_object":return None # recuperar ganador
             if status in (408,429,500,502,503,504):raise Unavailable("S3_UNAVAILABLE") from None
             raise ArchiveError("S3_REJECTED") from None
-    def get(self,t,b):
+    def get(self,t,b):return self.observe(t,b)[0]
+    def observe(self,t,b,version_id=None):
+        """Read and attest the exact returned version; optional pinned version retrieval."""
         name=object_key(t,b)
-        r=self.call("get_object",Key=name)
+        args={"Key":name}
+        if version_id is not None:
+            require(isinstance(version_id,str) and 1<=len(version_id)<=1024 and version_id!="null","S3_VERSION")
+            args["VersionId"]=version_id
+        r=self.call("get_object",**args)
         body=r["Body"]
         try:
             n=r["ContentLength"];version=r.get("VersionId")
             require(type(n) is int and 35<=n<=MAX_BLOB,"S3_OBJECT_BOUND")
             require(isinstance(version,str) and 1<=len(version)<=1024 and version!="null","S3_VERSION")
+            require(version_id is None or version==version_id,"S3_VERSION_MISMATCH")
             # La retención se consulta por versión, no por nombre lógico.
             retention=self.call("get_object_retention",Key=name,VersionId=version).get("Retention",{})
             until=retention.get("RetainUntilDate");now=self.clock()
@@ -58,7 +65,8 @@ class S3Store:
             # Limitar lectura incluso si la cabecera es falsa. Cerrar socket siempre.
             blob=body.read(MAX_BLOB+1)
             require(isinstance(blob,bytes) and len(blob)==n,"S3_BODY_LENGTH")
-            return blob
+            from .crypto import sha
+            return blob,{"version_id":version,"retain_until":int(until.timestamp()),"sha256":sha(blob),"bytes":n}
         except ArchiveError:raise
         except OSError:raise Unavailable("S3_READ") from None
         except Exception as exc:

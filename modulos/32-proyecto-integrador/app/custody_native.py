@@ -312,7 +312,7 @@ def pg_restore_fixture(f,stage,root,reader,key,keys):
     return {"pg_restore_quarantined":True,"pg_exact_tables":len(after),"pg_objects_verified":len(objects),"pg_archive_bytes":len(encrypted)}
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--pg-stage",action="store_true")
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--pg-stage",action="store_true");p.add_argument("--resilience",action="store_true")
     p.add_argument("--authorized-disposable-linux-vm",action="store_true");a=p.parse_args()
     if os.getuid()==0 or not a.authorized_disposable_linux_vm:p.error("fixture Linux propio, no root")
     try:
@@ -324,7 +324,11 @@ def main():
                 install_sqlite(db);ns=f.provision(root);bind_sqlite(db,identity(ns))
                 keys=validate_keyring(json.loads(private_read(root/"keys.json",32768)))
                 creds=json.loads(private_read(credentials_path(root),32768))
-                result,_,_=proof(f,root,db,db,keys,creds,"sqlite")
+                result,reader,key=proof(f,root,db,db,keys,creds,"sqlite")
+                if a.resilience:
+                    from .resilience_native import rotation,drift
+                    extra,reader,key,_=rotation(f,root,db,db,keys,creds,reader,key)
+                    result.update(extra);result.update(drift(f,db,keys,reader,key))
             else:
                 with Stage.open(".lab32-stage") as stage:
                     stage.allowed("bootstrapped")
@@ -340,7 +344,14 @@ def main():
                         db=Database(dsn=read_dsn(stage.root/"api-host.dsn","lab32_runtime"));wk=Database(dsn=read_dsn(stage.root/"worker-host.dsn"))
                         result,reader,key=proof(f,root,db,wk,keys,creds,"direct")
                         # The stage is frozen; backup/copy and logical restore are test-only. No actual external endpoint.
-                        result.update(pg_restore_fixture(f,stage,tmp,reader,key,keys))
+                        if a.resilience:
+                            from .resilience_native import rotation,drift
+                            from .resilience_pg import prepare,recovery
+                            base=prepare(stage)
+                            extra,reader,key,clock=rotation(f,root,db,wk,keys,creds,reader,key,stage)
+                            result.update(extra);result.update(recovery(f,stage,root,db,wk,keys,creds,reader,key,clock,base))
+                            result.update(drift(f,db,keys,reader,key))
+                        else:result.update(pg_restore_fixture(f,stage,tmp,reader,key,keys))
                     finally:stage.save(state="hold")
             print(json.dumps({**result,"boto3":boto3.__version__,"minio_fixture":MINIO_VERSION,"mc_fixture":MC_VERSION},sort_keys=True))
         return 0
