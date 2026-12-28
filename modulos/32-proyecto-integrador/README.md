@@ -238,3 +238,7 @@ Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerar
 ### v2.5 candidato: vigilancia autónoma
 
 [Runbook 23](runbooks/23-siem-v2.5-vigilancia-custodia.md) · 356 pruebas locales PASS (348 previas + 8 nuevas). Snapshot, exportador y reglas; [CI 2/2 PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52204087272); aceptación nativa S3/PG v2.5 pendiente. Gate HOLD.
+
+### v2.5.1 candidata
+
+[Runbook 24](runbooks/24-siem-v2.5.1-auditoria-versiones.md) · Auditoría de versiones por empresa con referencia externa y hasta 128 lotes SQL. 46/46 pruebas focalizadas, incluidas 9 nuevas. SQLite real y metadatos S3 simulados. Producción en HOLD.
