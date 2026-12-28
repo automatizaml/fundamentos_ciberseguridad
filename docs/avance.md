@@ -116,3 +116,7 @@ Generaciones de clave de archivo append-only, compatibilidad V1/V2, ancla SQL ex
 ### 28-12-2026 · LAB32 v2.5.1 candidata
 
 [Runbook 24](../modulos/32-proyecto-integrador/runbooks/24-siem-v2.5.1-auditoria-versiones.md) · Auditoría de versiones por empresa con referencia externa y hasta 128 lotes SQL. 46/46 pruebas focalizadas, incluidas 9 nuevas. SQLite real y metadatos S3 simulados. Producción en HOLD. Linux x86_64, Python 3.12.16, 24,587 s. Se ejecutó python -m unittest tests.test_custody_audit tests.test_custody_monitor tests.test_resilience tests.test_history tests.test_custody. Pendientes regresión global de esta revisión, S3/PG nativos y paginación.
+
+### 28-12-2026 · LAB32 v2.6 candidata
+
+[Runbook 25](../modulos/32-proyecto-integrador/runbooks/25-siem-v2.6-inventario-reanudable.md) · Recorrido reanudable por empresa, prioridad por retención y detección de cambios de versión. 62/62 pruebas focalizadas, 16 nuevas. Se verificaron 129 lotes en cinco páginas con SQLite y metadatos S3 simulados. Aceptación nativa pendiente. Producción en HOLD. Linux x86_64, Python 3.12.16, 33,984 s. Se ejecutó `python -m unittest tests.test_custody_sweep tests.test_custody_audit tests.test_custody_monitor tests.test_resilience tests.test_history tests.test_custody`. Sin Docker, MinIO ni boto3 en este entorno. Regresión global y aceptación SQLite/S3 y PG/S3 pendientes. La paginación acota las lecturas de objetos, no el coste del manifiesto SQL.

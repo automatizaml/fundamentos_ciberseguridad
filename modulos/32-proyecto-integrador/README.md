@@ -242,3 +242,7 @@ Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerar
 ### v2.5.1 candidata
 
 [Runbook 24](runbooks/24-siem-v2.5.1-auditoria-versiones.md) · Auditoría de versiones por empresa con referencia externa y hasta 128 lotes SQL. 46/46 pruebas focalizadas, incluidas 9 nuevas. SQLite real y metadatos S3 simulados. Producción en HOLD.
+
+### v2.6 candidata
+
+[Runbook 25](runbooks/25-siem-v2.6-inventario-reanudable.md) · Recorrido reanudable por empresa, prioridad por retención y detección de cambios de versión. 62/62 pruebas focalizadas, 16 nuevas. Se verificaron 129 lotes en cinco páginas con SQLite y metadatos S3 simulados. Aceptación nativa pendiente. Producción en HOLD.
