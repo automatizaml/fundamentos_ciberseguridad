@@ -254,7 +254,7 @@ def import_schedule(client, schedule):
         wrapped = wrap_key(pem, key)
         client.request("POST", "import", name, {"ciphertext": wrapped, "hash_function": "SHA256",
                        "type": "aes256-gcm96", "allow_rotation": False, "exportable": False,
-                       "allow_plaintext_backup": False, "derived": False, "convergent_encryption": False})
+                       "allow_plaintext_backup": False, "derived": False})
         secret = secrets.token_bytes(32)
         nonce = secrets.token_bytes(12)
         witness = ciphertext(nonce + AESGCM(key).encrypt(nonce, secret, proof_aad(an, i)))

@@ -148,8 +148,7 @@ listener "tcp" {
             pem = probe.request("GET","wrapping_key")["public_key"]
             payload = {"ciphertext":wrap_key(pem,secrets.token_bytes(32)),
                        "hash_function":"SHA256","type":"aes256-gcm96","allow_rotation":False,
-                       "exportable":False,"allow_plaintext_backup":False,"derived":False,
-                       "convergent_encryption":False}
+                       "exportable":False,"allow_plaintext_backup":False,"derived":False}
             result = probe.client.post("/v1/transit/keys/"+probe_name+"/import",json=payload)
             if result.status_code not in (200,204):
                 raw = result.json().get("errors",[])
