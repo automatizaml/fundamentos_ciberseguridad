@@ -10,7 +10,7 @@ from .archive_tiers import read_at, require, strict_json
 from .crypto import canonical
 from .custody_metrics import SWEEP_FILE, validate_sweep
 from .custody_monitor import open_sqlite
-from .custody_sweep import step
+from .custody_sweep import MAX_PAGE, PAGE, step
 from .history_schema import TENANTS
 from .log_reader import private_dir
 
@@ -83,7 +83,7 @@ def initialize(work):
 
 
 def operate(work, action, *, metrics=None, factory=None, identifier=None, reason=None,
-            clock=time.time, progress=None):
+            clock=time.time, progress=None, size=PAGE):
     with private_dir(work) as fd:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         book = read_book(fd)
@@ -96,6 +96,7 @@ def operate(work, action, *, metrics=None, factory=None, identifier=None, reason
             book["updated"] = now
             save(fd, BOOK, book)
             return {"acknowledged": identifier}
+        require(type(size) is int and 1 <= size <= MAX_PAGE, "OPS_SIZE")
         require(action == "run" and metrics.resolve() != work.resolve(), "OPS_ACTION")
         with private_dir(metrics) as mfd:
             # El exportador conserva la ronda anterior durante el trabajo.
@@ -109,7 +110,7 @@ def operate(work, action, *, metrics=None, factory=None, identifier=None, reason
                 try:
                     require(context is not None, "OPS_CONFIG")
                     folder = progress[tenant] if progress else work / tenant
-                    page = step(context, tenant, folder, clock=clock)
+                    page = step(context, tenant, folder, clock=clock, size=size)
                 except Exception:
                     page = dict(state="HOLD", verified=0, target=0)
                 rows.append(page)
@@ -139,6 +140,7 @@ def main(argv=None):
     parser.add_argument("--metrics-dir", type=Path)
     parser.add_argument("--progress-a", type=Path)
     parser.add_argument("--progress-b", type=Path)
+    parser.add_argument("--size", type=int, choices=range(1, MAX_PAGE + 1), default=PAGE)
     parser.add_argument("--id", type=int)
     parser.add_argument("--reason", choices=sorted(CRITICAL | WARNING))
     parser.add_argument("--authorized-disposable-linux-vm", action="store_true")
@@ -158,7 +160,7 @@ def main(argv=None):
             require(len(set(paths)) == len(paths) and not any(x in y.parents for x in paths for y in paths),
                     "OPS_SEPARATE")
         result = operate(a.work, a.action, metrics=a.metrics_dir, factory=lambda: open_sqlite(a.dir),
-                         identifier=a.id, reason=a.reason, progress=progress)
+                         identifier=a.id, reason=a.reason, progress=progress, size=a.size)
         print(canonical(result).decode())
         return 3 if result.get("critical") else 0
     except Exception:
