@@ -104,7 +104,10 @@ def run(executable=None,resilience=False):
                 page.get_by_role("button",name="Buscar histórico").click()
                 expect(page.get_by_text("Archivo confirmado",exact=True)).to_have_count(1);print("BROWSER_FILTER",flush=True)
                 page.set_viewport_size({"width":390,"height":844})
-                require(page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"MOBILE_OVERFLOW");print("BROWSER_MOBILE",flush=True)
+                fit=page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                if not fit:
+                    print("BROWSER_OVERFLOW_DIMENSIONS",page.evaluate("({page:document.documentElement.scrollWidth,viewport:innerWidth,health:document.querySelector('.resilience-panel')?.getBoundingClientRect().width})"),flush=True)
+                require(fit,"MOBILE_OVERFLOW");print("BROWSER_MOBILE",flush=True)
                 page.get_by_role("button",name="Cerrar sesión").click()
                 login("lab-b-reader")
                 expect(page.get_by_role("heading",name="Acceso restringido")).to_be_visible()

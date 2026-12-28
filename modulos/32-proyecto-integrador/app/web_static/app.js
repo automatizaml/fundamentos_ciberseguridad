@@ -319,8 +319,8 @@ async function socView(main){
 }
 async function historyPanel(main,overview){
   const when=v=>v==null?'—':date(v);
-  const panel=card('Historial continuo'),status=div('metrics'),controls=div('actions'),results=div(''),query=div('siem-filters');
-  panel.append(p('Búsqueda unificada de evidencia sintética caliente, pendiente y archivada. El historial se conserva desde la activación.','muted'),status,controls,query,results);
+  const panel=card('Historial continuo'),status=div('metrics'),controls=div('actions'),results=div(''),query=div('siem-filters'),resilienceArea=div('resilience-panel');
+  panel.append(p('Búsqueda unificada de evidencia sintética caliente, pendiente y archivada. El historial se conserva desde la activación.','muted'),status,controls,resilienceArea,query,results);
   main.append(panel);
   let revision=0,cursor=null,seq=0;
   const seconds=el('input',{type:'number',min:'900',max:'86400',step:'1','aria-label':'Retención caliente en segundos'});
@@ -347,7 +347,7 @@ async function historyPanel(main,overview){
   async function load(){
     const d=await api('/siem/history/status');
     if(!panel.isConnected)return;
-    status.replaceChildren();controls.replaceChildren();query.replaceChildren();results.replaceChildren();
+    status.replaceChildren();controls.replaceChildren();resilienceArea.replaceChildren();query.replaceChildren();results.replaceChildren();
     if(!d.available){status.append(p('Extensión no disponible. '+(d.active?'Política activa: revisa el almacén antes de operar.':'Instalación opcional según runbook.'),'muted'));return;}
     status.append(p(d.storage_mode==='dual-s3'?'Custodia dual S3 · 2 copias requeridas para confirmar; scrub verifica ambas.':'Custodia local · una copia; no WORM.','muted'));
     status.append(metric('Generación criptográfica',d.crypto_generation===0?'Legado v1':d.crypto_generation,'Generación activa; no certifica las claves antiguas'));
@@ -363,7 +363,7 @@ async function historyPanel(main,overview){
             p('Vencimiento mínimo observado: '+when(x.earliest_retention)+' · Sin reparación automática. No certifica RPO/RTO.','muted'));
         }catch(e){health.replaceChildren(p(e.message));}finally{check.disabled=false;}
       },'secondary');
-      controls.append(check,health);
+      controls.append(check);resilienceArea.append(health);
     }
     revision=d.policy?.revision||0;seconds.value=d.policy?.hot_seconds||86400;quota.value=d.policy?.hot_limit||2000;
     if(d.active){

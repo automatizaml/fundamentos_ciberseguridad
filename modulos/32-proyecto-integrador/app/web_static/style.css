@@ -12,3 +12,8 @@
 
 .siem-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.siem-filters label{display:grid;gap:4px;min-width:0}.siem-filters select{min-width:0;width:100%}
 @media(max-width:680px){.siem-filters{grid-template-columns:1fr}}
+
+/* Resilience results are a full-width section, not a flex item in action controls. */
+.resilience-panel{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.resilience-panel .tablewrap{min-width:0;max-width:100%}
+.resilience-panel p{margin:8px 0}
