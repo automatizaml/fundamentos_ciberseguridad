@@ -145,6 +145,10 @@ def denied(fn,code,locked=False):
     except ClientError as exc:
         status=exc.response["ResponseMetadata"]["HTTPStatusCode"]
         err=exc.response.get("Error",{})
+        # Diagnostic only: numeric status and known S3 code, never raw response/credentials.
+        import re
+        safe_code=err.get("Code","")
+        print("CUSTODY_DENIAL",code,status,safe_code if re.fullmatch(r"[A-Za-z0-9]{1,60}",safe_code) else "UNKNOWN",flush=True)
         if locked:
             # MinIO maps ErrObjectLocked to InvalidRequest/400, unlike AWS's AccessDenied.
             require(status==400 and err.get("Code")=="InvalidRequest"
@@ -201,8 +205,16 @@ def proof(f,root,db,wdb,keys,creds,mode):
             denied(lambda:admin.delete_object(Bucket=bucket,Key=name,VersionId=ids[0]),"COMPLIANCE_DELETE",locked=True)
             denied(lambda:writer_client.delete_object(Bucket=bucket,Key=name,VersionId=ids[0]),"RUNTIME_DELETE")
             denied(lambda:store.client.put_object(Bucket=bucket,Key=name+"-forbidden",Body=b"synthetic"),"READER_WRITE")
-            denied(lambda:writer_client.put_object_retention(Bucket=bucket,Key=name,VersionId=ids[0],
-                Retention={"Mode":"GOVERNANCE","RetainUntilDate":datetime.now(timezone.utc)+timedelta(hours=2)}),"RUNTIME_RETENTION")
+            # An extension in COMPLIANCE is valid with admin rights. A forbidden
+            # downgrade would exercise WORM, not necessarily the writer IAM policy.
+            current=admin.get_object_retention(Bucket=bucket,Key=name,VersionId=ids[0])["Retention"]
+            extension={"Mode":"COMPLIANCE","RetainUntilDate":current["RetainUntilDate"]+timedelta(days=1)}
+            args={"Bucket":bucket,"Key":name,"VersionId":ids[0],"Retention":extension,"ChecksumAlgorithm":"SHA256"}
+            denied(lambda:writer_client.put_object_retention(**args),"RUNTIME_RETENTION")
+            require(admin.get_object_retention(Bucket=bucket,Key=name,VersionId=ids[0])["Retention"]==current,"RETENTION_UNCHANGED")
+            # Same well-formed request with independent admin credential must succeed.
+            admin.put_object_retention(**args)
+            require(admin.get_object_retention(Bucket=bucket,Key=name,VersionId=ids[0])["Retention"]==extension,"ADMIN_RETENTION_EXTENSION")
             after=admin.list_object_versions(Bucket=bucket,Prefix=name)
             require([v["VersionId"] for v in after.get("Versions",[]) if v["Key"]==name]==ids
                     and not after.get("DeleteMarkers") and store.get(t,b)==original,"WORM_BYTES_PRESERVED")
