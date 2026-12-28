@@ -61,7 +61,7 @@ listener "tcp" {
                         "--cap-drop","ALL","--security-opt","no-new-privileges",
                         "--read-only","--tmpfs","/tmp:rw,nosuid,nodev,mode=1777",
                         "--mount",f"type=bind,source={self.tls},target=/lab,readonly",
-                        "--publish","127.0.0.1:18200:8200","--entrypoint","/bin/bao",
+                        "--publish","127.0.0.1:18200:8200","--entrypoint","/usr/bin/bao",
                         IMAGE,"server","-config=/lab/config.hcl"], check=True)
         self.bootstrap = TransitHTTP(self.ca, "bootstrap-placeholder")
         self.addCleanup(self.bootstrap.close)
