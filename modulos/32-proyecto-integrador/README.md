@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 339 tests aprobados (local) · 21 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 348 tests aprobados (local) · 22 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v2.4 · Resiliencia criptográfica y PITR coordinado
+
+[Runbook 22](runbooks/22-siem-v2.4-resiliencia-criptografica-pitr.md): generaciones de clave append-only con ancla SQL, blobs V1/V2, rotación offline y resume, recibos por versión y réplica, detección de sombreado incluso con bytes idénticos, panel de salud con cobertura y retención. 348 pruebas locales. Aceptación nativa SQLite/S3: 54 eventos mixtos y recuperación offline. PG17/S3: backup físico anterior a la rotación, WAL hasta restore point, 54 filas y 9 tablas exactas, 4 objetos verificados, 6 filas posteriores excluidas en candidato pausado. [CI final](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52200724206): 4 jobs PASS, incluida la validación visual móvil corregida. Gate producción HOLD: sin KMS, WAL cifrado/offsite, HA física, promoción o SLA.
 
 ## Ampliación LAB32 v2.3 · Custodia distribuida
 
@@ -217,6 +221,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 19 · Evidencia histórica, PITR y supply chain v2.1](runbooks/19-siem-v2.1-evidencia-historica-pitr.md)
 - [Runbook 20 · Historia continua y búsqueda unificada v2.2](runbooks/20-siem-v2.2-historia-continua.md)
 - [Runbook 21 · Custodia distribuida y restore coordinado v2.3](runbooks/21-siem-v2.3-custodia-distribuida.md)
+- [Runbook 22 · Resiliencia criptográfica y PITR coordinado v2.4](runbooks/22-siem-v2.4-resiliencia-criptografica-pitr.md)
 
 ## Anexos y proyecto
 
