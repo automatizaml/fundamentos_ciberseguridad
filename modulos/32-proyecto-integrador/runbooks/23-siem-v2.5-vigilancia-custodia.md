@@ -97,4 +97,4 @@ Ocho pruebas nuevas verificadas localmente: SQL SQLite y discos reales con doble
 - Separación real de custodio, verificador y exportador, y pruebas de alertas entregadas al SOC.
 - Ningún cambio de retención o promoción sin aprobación operativa separada.
 
-**Registro 27-12-2026 (Chile):** regresión completa local 356/356 en 102,984 s; módulo nuevo 8/8 en 3,715 s; YAML cargado correctamente. promtool/Prometheus no instalados en este executor; evaluación nativa de reglas encargada a CI, sin declarar PASS anticipado.
+**Registro 27-12-2026 (Chile):** regresión completa local 356/356 en 102,984 s; módulo nuevo 8/8 en 3,715 s; YAML cargado correctamente. promtool/Prometheus no instalados en este executor; evaluación nativa posterior en [GitHub Actions](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52204087272): 2/2 jobs PASS, regresión completa y promtool check config/test rules con Prometheus v3.5.0. No se ejecutó monitor con S3 nativo/PG en la v2.5.

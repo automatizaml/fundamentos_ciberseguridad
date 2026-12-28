@@ -237,4 +237,4 @@ Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerar
 
 ### v2.5 candidato: vigilancia autónoma
 
-[Runbook 23](runbooks/23-siem-v2.5-vigilancia-custodia.md) · 356 pruebas locales PASS (348 previas + 8 nuevas). Snapshot, exportador y reglas; CI y aceptación nativa pendientes. Gate HOLD.
+[Runbook 23](runbooks/23-siem-v2.5-vigilancia-custodia.md) · 356 pruebas locales PASS (348 previas + 8 nuevas). Snapshot, exportador y reglas; [CI 2/2 PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52204087272); aceptación nativa S3/PG v2.5 pendiente. Gate HOLD.
