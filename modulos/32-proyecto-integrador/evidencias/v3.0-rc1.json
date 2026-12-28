@@ -1,0 +1,73 @@
+{
+  "base": "f0b4fe08925087662faf97ceb5efc42eb530381c",
+  "platform": "Debian 13 x86_64",
+  "python": "3.12.16",
+  "tests": {
+    "passed": 412,
+    "seconds": 137.764
+  },
+  "archive": {
+    "automatic_purge": false,
+    "backend": "sqlite",
+    "cold_verified_rows": 48,
+    "cross_tenant_rejected": 2,
+    "keys_ephemeral": true,
+    "original_hot_unchanged": true,
+    "rows_exact": 48,
+    "scope": "actual_fixture_hot_to_encrypted_warm_cold",
+    "sql_rls_checked": false
+  },
+  "diagnostic": {
+    "ack_max_ms": 5.94,
+    "ack_p50_ms": 1.72,
+    "ack_p95_ms": 5.94,
+    "api_survived": true,
+    "assets": 8,
+    "backup_bytes": 364579,
+    "cases_visible": 16,
+    "elapsed_seconds": 32.972,
+    "first_drain_seconds": 0.424,
+    "hmac_verified": 56,
+    "indexed_rows": 56,
+    "pending": 0,
+    "recovery_drain_seconds": 0.64,
+    "replayed_batches": 8,
+    "resources": {
+      "api": {
+        "cpu_seconds": 1.16,
+        "peak_rss_kib": 87480,
+        "rss_kib": 56820
+      },
+      "exporter": {
+        "cpu_seconds": 0.24,
+        "peak_rss_kib": 33808,
+        "rss_kib": 33808
+      },
+      "worker_before_crash": {
+        "cpu_seconds": 0.23,
+        "peak_rss_kib": 66784,
+        "rss_kib": 37720
+      },
+      "worker_restarted": {
+        "cpu_seconds": 0.41,
+        "peak_rss_kib": 66784,
+        "rss_kib": 37716
+      }
+    },
+    "restore_quarantined": true,
+    "restore_seconds": 0.134,
+    "restore_verified_rows": 56,
+    "scope": "sqlite_real_child_processes_loopback_tls",
+    "snapshot_stale_observed": true,
+    "stale_wait_seconds": 25.457,
+    "tenant_isolation": true,
+    "tenants": 2,
+    "unique_batches": 16,
+    "untrusted_ca_rejected": true,
+    "worker_sigkill": true
+  },
+  "clean_ubuntu_install": false,
+  "browser_render": false,
+  "native_advanced_stack": false,
+  "production": "HOLD"
+}

@@ -122,3 +122,7 @@ LAB32 v2.4: sólo VM propia descartable, claves aleatorias de archivo en fichero
 ### LAB32 v2.7 · Notificaciones locales
 
 [Runbook 26](../modulos/32-proyecto-integrador/runbooks/26-siem-v2.7-operacion-incidentes.md). Mantener los sumideros SMTP y webhook solo en loopback de la VM descartable, sin reenvío ni datos reales. Mantener el libro privado separado de las métricas. No publicar los puertos de observabilidad. Revisar las rutas y los dos recorridos antes de habilitar el temporizador de usuario. No inicializar referencias existentes. Aceptación integrada pendiente.
+
+### LAB32 3.0 RC1 · Consola local
+
+[Guía](../modulos/32-proyecto-integrador/runbooks/28-lab32-3.0-ubuntu.md). Solo VM propia descartable, sin root y con datos sintéticos. Conservar fuera del código las credenciales y la base. No exponer el puerto local. Usar únicamente el perfil de navegador de ensayo para la CA de sesión. El diagnóstico crea sus propios procesos y datos temporales. La entrega no instala servicios del sistema ni cambia reglas de red.

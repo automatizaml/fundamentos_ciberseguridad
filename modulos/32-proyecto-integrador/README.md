@@ -2,7 +2,13 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 348 tests aprobados (local) · 22 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 412 pruebas locales superadas · 28 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Edición 3.0 RC1 · Laboratorio local
+
+[Guía Ubuntu y primer recorrido](runbooks/28-lab32-3.0-ubuntu.md) · [Lanzador](scripts/lab32.sh) · [Validación](registro-pruebas.md#lab32-30-rc1) · [Revisión del curso](../../docs/revision-3.0.md)
+
+Empezar por la guía para probar las dos empresas de demostración. El perfil local es independiente del entorno Docker de aceptación avanzada. Las secciones siguientes registran hitos anteriores.
 
 ## Ampliación LAB32 v2.4 · Resiliencia criptográfica y PITR coordinado
 

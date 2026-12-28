@@ -1,5 +1,16 @@
 # Registro de validación técnica
 
+## LAB32 3.0 RC1
+
+28-12-2026 · [Instalación y demostración](runbooks/28-lab32-3.0-ubuntu.md) · [Evidencia agregada](evidencias/v3.0-rc1.json).
+
+- Regresión completa de esta copia del módulo con el lanzador Bash, 412 pruebas en 137,764 s, sin errores. Incluye siete [pruebas adicionales](tests/test_lab30.py). Entorno Debian 13 x86_64, Python 3.12.16, SQLite 3.55.0, FastAPI 0.141.1, Uvicorn 0.52.1. Se verificó la sintaxis Bash, compilación Python y sintaxis JavaScript con Node 24.24.0.
+- Lanzador con entorno virtual privado y paquetes previamente instalados accesibles mediante system-site-packages. Preparación, arranque en 127.0.0.1:9443, comprobación de HTTPS y del trabajador, detención y rechazo de instalación sobre datos previos. Se procesaron ocho eventos recientes. La prueba automatizada de reinicio sobre puerto efímero verificó dos sesiones, siete eventos por empresa, tres archivados en cada una, activos disjuntos y conservación del archivo de claves. El primer ensayo del nuevo test omitió el JSON exigido por logout y recibió 415. Se corrigió el cliente de prueba y se repitió la regresión.
+- Diagnóstico con procesos independientes de prueba, ocho activos, 16 lotes nuevos y ocho repetidos, caída deliberada del trabajador propio, API disponible, detección de observación vencida, 56 filas verificadas, cero pendientes, 16 casos y restauración en cuarentena. Recuperación de cola tras reinicio en 0,64 s en esta ejecución. La prueba de archivo separada conservó 48 filas y rechazó dos consultas cruzadas.
+- Se comprobó la resolución local de las dependencias de prueba sin índice. No se descargaron paquetes ni se ejecutó la instalación limpia en Ubuntu. Siguen pendientes validación visual en Chromium, PG/MinIO, temporizador y observabilidad integrada en esta revisión. Sin promoción de copias ni despliegue productivo. HOLD.
+
+## Registro histórico
+
 Corte editorial: 27-12-2026. Entorno de ejecución Linux x86_64, Python 3.12.16, SQLite 3.55.0; FastAPI 0.141.1, Uvicorn 0.52.1, HTTPX 0.28.1, Pydantic 2.13.4, cryptography 50.0.0, PyYAML 6.0.3. No instalar dependencias externas en el entorno editorial; las versiones observadas se registran, no son lock con hashes.
 
 ## Resultados
