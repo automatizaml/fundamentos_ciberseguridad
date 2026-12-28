@@ -295,6 +295,10 @@ Disponible para revisión: 46 lecciones, 32 laboratorios/programas Python, 173 p
 
 [Runbook 23](modulos/32-proyecto-integrador/runbooks/23-siem-v2.5-vigilancia-custodia.md): observación acotada por tenant, snapshot local atómico, exportador loopback sin I/O de S3 durante scrape, métricas de frescura/cobertura y siete reglas Prometheus. 356 pruebas locales aprobadas (8 nuevas); [CI específico 2/2 PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52204087272). SQLite y metadatos S3 controlados; no inventario exhaustivo, comparación periódica de VersionId ni aceptación nativa v2.5. Gate HOLD.
 
+### LAB32 v2.6 · Custodio criptográfico separado (candidato)
+
+[Runbook 24](modulos/32-proyecto-integrador/runbooks/24-siem-v2.6-custodio-criptografico.md): broker software local por socket Unix, roles lector/escritor por UID, generación/ancla SQL, AES-GCM compatible y sin exportación de claves por protocolo. 360 pruebas locales ejecutadas sin fallos; clase nativa omitida por restricción AF_UNIX, CI obligatorio pendiente. No es un KMS/HSM certificado; Gate producción HOLD.
+
 ## Uso y seguridad
 
 Utiliza los ejercicios únicamente en equipos propios, laboratorios aislados o sistemas cuya evaluación esté expresamente autorizada. No uses datos reales, secretos, dominios o credenciales de producción.

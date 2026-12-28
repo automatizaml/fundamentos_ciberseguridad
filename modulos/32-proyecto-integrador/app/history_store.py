@@ -44,6 +44,7 @@ class Store:
 def prepare_storage(root):
     root=Path(root)
     with private_dir(root) as fd:
+        require("history.kms.json" not in os.listdir(fd),"HISTORY_REMOTE_ALREADY_CONFIGURED")
         os.mkdir("history",0o700,dir_fd=fd)
         write_at(fd,"history.key",secrets.token_hex(32).encode())
         os.fsync(fd)
@@ -53,9 +54,9 @@ def load_storage(root,optional=False,write=False):
     root=Path(root)
     names=("history.s3.read.json","history.s3.write.json")
     remote=any(os.path.lexists(root/n) for n in names)
-    if optional and not remote and not os.path.lexists(root/"history") and not os.path.lexists(root/"history.key"):return None
-    from .history_keys import read_key
-    key=read_key(root)
+    if optional and not remote and not os.path.lexists(root/"history") and not os.path.lexists(root/"history.key") and not os.path.lexists(root/"history.kms.json"):return None
+    from .history_keys import read_runtime_key
+    key=read_runtime_key(root)
     if remote:
         from .custody import load_config
         with private_dir(root) as fd:record=read_at(fd,names[1 if write else 0],16384)

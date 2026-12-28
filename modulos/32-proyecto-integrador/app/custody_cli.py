@@ -26,8 +26,8 @@ def main():
         root=a.dir
         with private_dir(root):
             keys=validate_keyring(json.loads(private_read(root/"keys.json",32768)))
-            from .history_keys import read_key
-            key=read_key(root)
+            from .history_keys import read_runtime_key
+            key=read_runtime_key(root)
             if a.operation=="restore":
                 require(a.dest and a.bundle and a.anchor and a.ledger,"RESTORE_ARGS")
                 result=restore_bundle(a.bundle,a.dest,a.anchor,private_read(a.ledger,1024*1024),keys,key)

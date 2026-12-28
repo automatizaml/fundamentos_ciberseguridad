@@ -238,3 +238,8 @@ Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerar
 ### v2.5 candidato: vigilancia autónoma
 
 [Runbook 23](runbooks/23-siem-v2.5-vigilancia-custodia.md) · 356 pruebas locales PASS (348 previas + 8 nuevas). Snapshot, exportador y reglas; [CI 2/2 PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52204087272); aceptación nativa S3/PG v2.5 pendiente. Gate HOLD.
+
+
+### v2.6 candidato: custodio criptográfico separado
+
+[Runbook 24](runbooks/24-siem-v2.6-custodio-criptografico.md) · 360 pruebas locales sin fallos; clase nativa AF_UNIX omitida en executor, CI obligatorio pendiente. Broker software; no HSM. Gate HOLD.

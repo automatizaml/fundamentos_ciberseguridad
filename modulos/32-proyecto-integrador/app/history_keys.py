@@ -1,4 +1,4 @@
-"""Ciclo de vida opt-in de la clave de archivo. Sólo laboratorio; no KMS ni borrado de claves.
+"""Ciclo de vida opt-in de la clave de archivo. Sólo laboratorio; broker software opcional, sin borrado.
 El ancla SQL es un compromiso con el conjunto ordenado de claves (no almacena claves).
 Cada generación es un archivo de creación exclusiva. Una transición incompleta queda HOLD.
 """
@@ -12,6 +12,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from .archive_tiers import require,hexstr,integer,read_at,write_at,strict_json
 from .crypto import canonical,sha,seal,unseal
 from .log_reader import private_dir
+from .history_kms import RemoteSchedule, CONFIG
 
 MAX_GENERATIONS=16
 NAME=re.compile(r"history\.keys\.([0-9]{2})\.json")
@@ -31,16 +32,24 @@ class Schedule:
 
 def commitment(values):
     return sha(canonical(["lab32/history/key-schedule/v1",[sha(bytes.fromhex(v)) for v in values]]))
-def material(key):return key.values if isinstance(key,Schedule) else (key,)
+def material(key):
+    require(not isinstance(key,RemoteSchedule),"HISTORY_REMOTE_NO_EXPORT")
+    return key.values if isinstance(key,Schedule) else (key,)
 def metadata(key):
-    return {"generation":key.generation,"anchor":key.anchor} if isinstance(key,Schedule) else None
+    return {"generation":key.generation,"anchor":key.anchor} if isinstance(key,(Schedule,RemoteSchedule)) else None
 def validate(audit,key,other=()):
+    if isinstance(key,RemoteSchedule):
+        forbidden=(audit,*other)
+        require(all(hexstr(k,64) for k in forbidden) and not ({sha(bytes.fromhex(k)) for k in forbidden}&set(key.fingerprints))
+                and key.live(),"HISTORY_REMOTE_SCOPE")
+        return
     vals=material(key)
     require(hexstr(audit,64) and all(hexstr(k,64) for k in vals)
             and not set(vals)&{audit,*other},"HISTORY_KEY_SCOPE")
 
 def read_key(root):
     with private_dir(root) as fd:
+        require(CONFIG not in os.listdir(fd),"HISTORY_REMOTE_NO_LOCAL")
         legacy=read_at(fd,"history.key",64).decode("ascii")
         require(hexstr(legacy,64),"HISTORY_KEY")
         names=[n for n in os.listdir(fd) if n.startswith("history.keys.")]
@@ -55,6 +64,17 @@ def read_key(root):
                     and hexstr(r["key"],64) and r["key"] not in vals,"HISTORY_KEY_RECORD")
             vals.append(r["key"])
         return Schedule(tuple(vals)) if names else legacy
+
+def read_runtime_key(root):
+    """Modo explícito; nunca caer a llaves locales si falla el proveedor."""
+    with private_dir(root) as fd:
+        names=os.listdir(fd)
+        if CONFIG in names:
+            require(not any(n=="history.key" or n.startswith("history.keys.") for n in names),"HISTORY_KMS_MIXED")
+            record=strict_json(read_at(fd,CONFIG,4096))
+            remote=True
+        else:remote=False;record=None
+    return RemoteSchedule.from_config(record) if remote else read_key(root)
 
 def append_key(root,current,forbidden=()):
     """Operator only: append, fsync. No overwrite, no deletion. DB CAS follows separately."""
@@ -78,7 +98,8 @@ def db_state(c):
             and hexstr(rows[0]["anchor"],64),"HISTORY_CRYPTO_STATE")
     return {"generation":rows[0]["generation"],"anchor":rows[0]["anchor"]}
 
-def matches(c,key):return db_state(c)==metadata(key) and key is not None
+def matches(c,key):
+    return db_state(c)==metadata(key) and key is not None and (not isinstance(key,RemoteSchedule) or key.live())
 def enforce(c,key):require(matches(c,key),"HISTORY_KEY_BINDING")
 
 def advance_sqlite(db,root,audit,other=(),expected=0,resume=False):
@@ -111,6 +132,7 @@ def advance_sqlite(db,root,audit,other=(),expected=0,resume=False):
     return new
 
 def encrypt_history(key,purpose,data):
+    if isinstance(key,RemoteSchedule):return key.encrypt(purpose,data)
     if not isinstance(key,Schedule):return seal(key,purpose,data)
     gen=key.generation.to_bytes(4,"big");nonce=secrets.token_bytes(12)
     aad=canonical(["lab32/history/seal/v2",purpose,gen.hex()])
@@ -123,6 +145,7 @@ def generation(blob):
     require(integer(gen,1,MAX_GENERATIONS),"HISTORY_BLOB_GENERATION")
     return gen
 def decrypt_history(key,purpose,blob):
+    if isinstance(key,RemoteSchedule):return key.decrypt(purpose,blob)
     gen=generation(blob);vals=material(key)
     require(gen<len(vals),"HISTORY_KEY_MISSING")
     if gen==0:return unseal(vals[0],purpose,blob)

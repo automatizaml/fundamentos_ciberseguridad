@@ -1,0 +1,51 @@
+name: LAB32 v2.6 external cryptographic custodian
+on:
+  push:
+    branches: [lab32-v26-validation]
+    paths:
+      - 'modulos/32-proyecto-integrador/**'
+      - '.github/workflows/lab32-v26.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab32-v26-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression-native-unix:
+    if: github.ref == 'refs/heads/lab32-v26-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Regression (Unix transport mandatory, no skip)
+        env:
+          LAB32_REQUIRE_UNIX: "1"
+        run: .venv/bin/python -m unittest discover -s tests -q
+  independent-os-identities:
+    if: github.ref == 'refs/heads/lab32-v26-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Real independent non-root UIDs on disposable runner
+        env:
+          LAB32_DISPOSABLE_UID_FIXTURE: "1"
+        run: bash infra/ci/kms-uid-acceptance.sh

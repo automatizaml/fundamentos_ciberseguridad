@@ -12,7 +12,8 @@ from .crypto import validate_keyring,write_private
 from .custody_backup import create_bundle,restore_bundle
 from .db import Database
 from .history import scrub
-from .history_keys import read_key,Schedule,advance_sqlite
+from .history_keys import Schedule,advance_sqlite
+from .history_kms import RemoteSchedule
 from .history_schema import TENANTS
 from .history_store import load_storage
 from .log_reader import private_dir
@@ -38,6 +39,7 @@ def main():
             db=Database(sqlite_path=path)
             svc=Service(db,keys);store,key=load_storage(root)
             if a.operation in ("rotate","resume"):
+                require(not isinstance(key,RemoteSchedule),"KMS_ROTATE_NOT_IMPLEMENTED")
                 require(a.offline_api_and_workers_stopped and a.expected is not None,"OFFLINE_REQUIRED")
                 # Resume only the single staged successor; scrub the current DB generation.
                 if a.operation=="resume":
