@@ -2,7 +2,11 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 329 tests aprobados (local) · 20 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 339 tests aprobados (local) · 21 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Ampliación LAB32 v2.3 · Custodia distribuida
+
+[Runbook 21](runbooks/21-siem-v2.3-custodia-distribuida.md): contrato dual S3 con PUT condicional, retención por versión COMPLIANCE, binding persistente, escritura con dos copias obligatorias y lectura degradada sólo ante transporte. Backup coordinado SQLite (snapshot, objetos cifrados y manifiesto anclado) y restore en cuarentena sin S3. [CI final](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52191711294): 4 jobs PASS (339 regresión, Chromium real, S3 SQLite y PG; 48 eventos exactos por backend, restore SQLite offline de 48 filas y PG en cuarentena de 7 tablas y 2 objetos). 339 pruebas locales, 10 nuevas. No HA física, rotación de claves ni respaldo PG genérico. Gate producción HOLD.
 
 ## Ampliación LAB32 v2.2 · Historia continua
 
@@ -212,6 +216,7 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 - [Runbook 18 · Rendimiento, resiliencia y browser v2.0](runbooks/18-siem-v2.0-rendimiento-resiliencia.md)
 - [Runbook 19 · Evidencia histórica, PITR y supply chain v2.1](runbooks/19-siem-v2.1-evidencia-historica-pitr.md)
 - [Runbook 20 · Historia continua y búsqueda unificada v2.2](runbooks/20-siem-v2.2-historia-continua.md)
+- [Runbook 21 · Custodia distribuida y restore coordinado v2.3](runbooks/21-siem-v2.3-custodia-distribuida.md)
 
 ## Anexos y proyecto
 

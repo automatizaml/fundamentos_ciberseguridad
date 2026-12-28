@@ -283,6 +283,10 @@ Disponible para revisión: 46 lecciones, 32 laboratorios/programas Python, 173 p
 
 [Runbook 20](modulos/32-proyecto-integrador/runbooks/20-siem-v2.2-historia-continua.md): retención caliente por tenant, captura outbox en la misma transacción de poda, transferencia idempotente a objetos cifrados, búsqueda hot/pendiente/archivo, verificación y recuperación de interrupción. 329 pruebas locales; aceptación exacta de 48 eventos por backend SQLite/PG, RLS y frontend Chromium real. [Validación CI](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52187184441). Sólo sintético; S3, WORM, HA y restauración coordinada pendientes. Gate producción HOLD.
 
+### LAB32 v2.3 · Custodia dual S3 y restauración coordinada
+
+[Runbook 21](modulos/32-proyecto-integrador/runbooks/21-siem-v2.3-custodia-distribuida.md): creación condicional, retención COMPLIANCE, dos copias verificadas antes de retirar outbox, binding persistente, lectura degradada sólo por transporte y backup SQLite más objetos cifrados con ancla externa. 339 pruebas locales. [CI final](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52191711294): 4 jobs PASS (339 regresión, Chromium real, S3 SQLite y PG; 48 eventos exactos por backend, restore SQLite offline de 48 filas y PG en cuarentena de 7 tablas y 2 objetos). No independencia física, HA, rotación de claves o restore PG general. Gate HOLD.
+
 ## Uso y seguridad
 
 Utiliza los ejercicios únicamente en equipos propios, laboratorios aislados o sistemas cuya evaluación esté expresamente autorizada. No uses datos reales, secretos, dominios o credenciales de producción.

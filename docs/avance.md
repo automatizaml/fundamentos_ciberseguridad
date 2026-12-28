@@ -104,3 +104,7 @@ Snapshot hot consistente por tenant, warm segmentado/comprimido/cifrado AES-GCM,
 ### LAB32 v2.2 · Historia continua (27-12-2026)
 
 Extensión opcional v1 sobre esquemas base existentes, políticas por tenant, captura transaccional de podas, publicación local cifrada sin sobrescritura y confirmación atómica de índice+outbox. Consulta unificada con autorización manager. Aceptación local SQLite de 48 eventos y pruebas de caída, carrera, corrupción y límites. Ver [runbook 20](../modulos/32-proyecto-integrador/runbooks/20-siem-v2.2-historia-continua.md). 329 pruebas locales; aceptación PG 17 y Chromium 151 PASS en [CI](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52187184441); no HA ni retención legal/restore coordinado.
+
+### LAB32 v2.3 · Custodia dual (27-12-2026)
+
+Binding persistente, contrato dual S3 con creación condicional y COMPLIANCE, credenciales por réplica y rol, continuidad de lectura por transporte, scrub de ambas copias, backup coordinado SQLite y restore en cuarentena. 339 pruebas locales; [CI final](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52191711294): 4 jobs PASS (339 regresión, Chromium real, S3 SQLite y PG; 48 eventos exactos por backend, restore SQLite offline de 48 filas y PG en cuarentena de 7 tablas y 2 objetos). [Runbook 21](../modulos/32-proyecto-integrador/runbooks/21-siem-v2.3-custodia-distribuida.md). MinIO Community archivado se emplea exclusivamente como fixture de protocolo; producción HOLD.
