@@ -1,6 +1,7 @@
 """Real disposable OpenBao TLS acceptance; explicitly invoked on owned CI runner."""
 import os
 import re
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -18,7 +19,7 @@ from app.history_store import load_storage
 from app.siem_model import scenario
 from app.service import Rechazo
 from app.tls_lab import generate
-from app.history_transit import TransitHTTP, URL, name_for, MANIFEST, PIN
+from app.history_transit import TransitHTTP, URL, name_for, MANIFEST, PIN, wrap_key
 from tests import test_history as fixture
 
 IMAGE = "ghcr.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
@@ -45,8 +46,8 @@ class NativeTransit(unittest.TestCase):
         self.tls = self.root/"tls"
         generate(self.tls)
         write_private(self.tls/"config.hcl", b'''
-disable_mlock = true
 ui = false
+api_addr = "https://127.0.0.1:18200"
 storage "inmem" {}
 listener "tcp" {
   address = "0.0.0.0:8200"
@@ -137,8 +138,23 @@ listener "tcp" {
             import_policy += stanza("transit/encrypt/"+name,["update"])
             if i==1:
                 runtime_policy += stanza("transit/encrypt/"+name,["update"])
+        # A disposable, unrelated key checks the exact import HTTP contract before
+        # importing historic material. It is not in the manifest or runtime ACL.
+        probe_name = name_for(schedule.anchor,2)
+        import_policy += stanza("transit/keys/"+probe_name+"/import",["create","update"])
         importer = self.token("lab32-importer",import_policy)
         runtime = self.token("lab32-runtime",runtime_policy)
+        with __import__("contextlib").closing(TransitHTTP(self.ca,importer)) as probe:
+            pem = probe.request("GET","wrapping_key")["public_key"]
+            payload = {"ciphertext":wrap_key(pem,secrets.token_bytes(32)),
+                       "hash_function":"SHA256","type":"aes256-gcm96","allow_rotation":False,
+                       "exportable":False,"allow_plaintext_backup":False,"derived":False,
+                       "convergent_encryption":False}
+            result = probe.client.post("/v1/transit/keys/"+probe_name+"/import",json=payload)
+            if result.status_code not in (200,204):
+                raw = result.json().get("errors",[])
+                safe = re.sub(r"[A-Za-z0-9_+/=.:-]{16,}", "[redacted]",str(raw))[:400]
+                self.fail(f"Synthetic probe import HTTP {result.status_code}: {safe}")
         for dirname in ("custodian","admin","runtime","socket"):
             (self.root/dirname).mkdir(mode=0o700)
         offline = self.root/"custodian"
