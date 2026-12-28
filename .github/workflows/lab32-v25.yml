@@ -1,0 +1,49 @@
+name: LAB32 v2.5 custody observation
+on:
+  push:
+    branches: [lab32-v25-validation]
+    paths:
+      - 'modulos/32-proyecto-integrador/**'
+      - '.github/workflows/lab32-v25.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab32-v25-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/lab32-v25-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Regression
+        run: .venv/bin/python -m unittest discover -s tests -q
+  prometheus-rules:
+    if: github.ref == 'refs/heads/lab32-v25-validation' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador/infra/observabilidad
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check config and evaluate synthetic alert timelines
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,mode=1777 --cap-drop ALL --security-opt no-new-privileges --entrypoint /bin/promtool -v "$PWD:/checks:ro" -w /checks prom/prometheus:v3.5.0 check config prometheus-custody.yml
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,mode=1777 --cap-drop ALL --security-opt no-new-privileges --entrypoint /bin/promtool -v "$PWD:/checks:ro" -w /checks prom/prometheus:v3.5.0 test rules test-rules-custody.yml

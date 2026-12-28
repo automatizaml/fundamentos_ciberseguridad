@@ -1,0 +1,11 @@
+# Sólo ejecución Prometheus nativa en la misma VM de laboratorio, sin publicar puertos.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files:
+  - rules-custody.yml
+scrape_configs:
+  - job_name: lab32-custody
+    static_configs:
+      - targets: ["127.0.0.1:9472"]
+    scrape_timeout: 5s

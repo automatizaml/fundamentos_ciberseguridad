@@ -291,6 +291,10 @@ Disponible para revisión: 46 lecciones, 32 laboratorios/programas Python, 173 p
 
 [Runbook 22](modulos/32-proyecto-integrador/runbooks/22-siem-v2.4-resiliencia-criptografica-pitr.md): rotación versionada sin modificar WORM, ancla SQL, recibos de versión y panel de resiliencia. 348 pruebas locales. S3 real con SQLite y PG17: 54 eventos mixtos por backend, restore SQLite con ambos S3 apagados; PG17 backup físico, WAL y 54 eventos de objetivo con 6 posteriores excluidos, 9 tablas exactas, 4 objetos verificados, candidato sin promoción. [CI final](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52200724206): 4 jobs PASS, incluida la validación visual móvil corregida. Gate HOLD producción.
 
+### LAB32 v2.5 · Vigilancia autónoma de custodia (candidato)
+
+[Runbook 23](modulos/32-proyecto-integrador/runbooks/23-siem-v2.5-vigilancia-custodia.md): observación acotada por tenant, snapshot local atómico, exportador loopback sin I/O de S3 durante scrape, métricas de frescura/cobertura y siete reglas Prometheus. 356 pruebas locales aprobadas (8 nuevas); CI específico pendiente. SQLite y metadatos S3 controlados; no inventario exhaustivo, comparación periódica de VersionId ni aceptación nativa v2.5. Gate HOLD.
+
 ## Uso y seguridad
 
 Utiliza los ejercicios únicamente en equipos propios, laboratorios aislados o sistemas cuya evaluación esté expresamente autorizada. No uses datos reales, secretos, dominios o credenciales de producción.

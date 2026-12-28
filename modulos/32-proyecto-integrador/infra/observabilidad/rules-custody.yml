@@ -1,0 +1,42 @@
+groups:
+  - name: lab32-custody
+    rules:
+      - alert: Lab32CustodyExporterUnavailable
+        expr: absent(up{job="lab32-custody"}) or up{job="lab32-custody"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Exportador de vigilancia de custodia no disponible"
+      - alert: Lab32CustodyObservationUnavailable
+        expr: absent(lab32_custody_snapshot_fresh{job="lab32-custody"}) or absent(lab32_custody_snapshot_valid{job="lab32-custody"}) or lab32_custody_snapshot_fresh{job="lab32-custody"} != 1 or lab32_custody_snapshot_valid{job="lab32-custody"} != 1
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "No existe observación reciente y válida de la custodia"
+      - alert: Lab32CustodyIntegrityHold
+        expr: sum(lab32_custody_tenants{job="lab32-custody",state=~"HOLD|ERROR"}) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Fallo de integridad, permisos o comprobación de custodia"
+      - alert: Lab32CustodyReplicaDegraded
+        expr: lab32_custody_tenants{job="lab32-custody",state="DEGRADED"} > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Transporte degradado en al menos una réplica"
+      - alert: Lab32CustodyRetentionExpiring
+        expr: lab32_custody_sample_min_retention_seconds{job="lab32-custody"} <= 21600
+        labels: {severity: warning}
+        annotations:
+          summary: "Retención de un objeto de la muestra próxima a vencer"
+      - alert: Lab32CustodyCoverageIncomplete
+        expr: lab32_custody_incomplete_tenants{job="lab32-custody"} > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "La muestra no cubre todos los lotes o tenants"
+      - alert: Lab32CustodyPendingEvents
+        expr: lab32_custody_known_pending_events{job="lab32-custody"} > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Persisten eventos históricos en outbox"

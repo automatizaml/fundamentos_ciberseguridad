@@ -233,3 +233,8 @@ Para preparar entorno vea [runbook local](runbooks/01-local.md). El entorno edit
 **Estado:** redactado y probado localmente, pendiente de aprobación editorial. Gate HOLD para staging/producción. Las pruebas no son certificación, ni acreditación legal, ni evaluación de ningún SaaS real. Las configuraciones de staging v1.9 y v2.0 se desplegaron en runner efímero de CI; no se desplegaron en infraestructura propia ni productiva. Revisar requisitos, dependencias, versiones, roles, secretos y controles en sandbox propio. No usar datos reales. No se asigna licencia.
 
 Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerario de 32 módulos; siguiente paso recomendado: revisión editorial, staging autorizado y mantenimiento continuo.
+
+
+### v2.5 candidato: vigilancia autónoma
+
+[Runbook 23](runbooks/23-siem-v2.5-vigilancia-custodia.md) · 356 pruebas locales PASS (348 previas + 8 nuevas). Snapshot, exportador y reglas; CI y aceptación nativa pendientes. Gate HOLD.

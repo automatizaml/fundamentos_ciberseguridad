@@ -1,0 +1,72 @@
+rule_files:
+  - rules-custody.yml
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'up{job="lab32-custody"}'
+        values: '1+0x12'
+      - series: 'lab32_custody_snapshot_fresh{job="lab32-custody"}'
+        values: '1+0x12'
+      - series: 'lab32_custody_snapshot_valid{job="lab32-custody"}'
+        values: '1+0x12'
+      - series: 'lab32_custody_tenants{job="lab32-custody",state="HOLD"}'
+        values: '0 1+0x11'
+      - series: 'lab32_custody_tenants{job="lab32-custody",state="DEGRADED"}'
+        values: '0 1+0x11'
+      - series: 'lab32_custody_incomplete_tenants{job="lab32-custody"}'
+        values: '0 1+0x11'
+      - series: 'lab32_custody_sample_min_retention_seconds{job="lab32-custody"}'
+        values: '86400 1800+0x11'
+    alert_rule_test:
+      - eval_time: 0m
+        alertname: Lab32CustodyIntegrityHold
+        exp_alerts: []
+      - eval_time: 15s
+        alertname: Lab32CustodyIntegrityHold
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "Fallo de integridad, permisos o comprobación de custodia"}
+      - eval_time: 15s
+        alertname: Lab32CustodyReplicaDegraded
+        exp_alerts:
+          - exp_labels: {job: lab32-custody, state: DEGRADED, severity: warning}
+            exp_annotations: {summary: "Transporte degradado en al menos una réplica"}
+      - eval_time: 15s
+        alertname: Lab32CustodyRetentionExpiring
+        exp_alerts:
+          - exp_labels: {job: lab32-custody, severity: warning}
+            exp_annotations: {summary: "Retención de un objeto de la muestra próxima a vencer"}
+      - eval_time: 1m
+        alertname: Lab32CustodyCoverageIncomplete
+        exp_alerts: []
+      - eval_time: 2m15s
+        alertname: Lab32CustodyCoverageIncomplete
+        exp_alerts:
+          - exp_labels: {job: lab32-custody, severity: warning}
+            exp_annotations: {summary: "La muestra no cubre todos los lotes o tenants"}
+  - interval: 15s
+    input_series:
+      - series: 'up{job="lab32-custody"}'
+        values: '1+0x8'
+      - series: 'lab32_custody_snapshot_fresh{job="lab32-custody"}'
+        values: '0+0x8'
+      - series: 'lab32_custody_snapshot_valid{job="lab32-custody"}'
+        values: '1+0x8'
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: Lab32CustodyObservationUnavailable
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: Lab32CustodyObservationUnavailable
+        exp_alerts:
+          - exp_labels: {job: lab32-custody, severity: critical}
+            exp_annotations: {summary: "No existe observación reciente y válida de la custodia"}
+  - interval: 15s
+    input_series: []
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: Lab32CustodyExporterUnavailable
+        exp_alerts:
+          - exp_labels: {job: lab32-custody, severity: critical}
+            exp_annotations: {summary: "Exportador de vigilancia de custodia no disponible"}
