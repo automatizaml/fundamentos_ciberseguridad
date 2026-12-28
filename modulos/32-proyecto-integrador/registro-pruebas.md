@@ -1,5 +1,16 @@
 # Registro de validación técnica
 
+## LAB32 3.0 RC1
+
+28-12-2026 · [Instalación y demostración](runbooks/28-lab32-3.0-ubuntu.md) · [Evidencia agregada](evidencias/v3.0-rc1.json).
+
+- Regresión completa de esta copia del módulo con el lanzador Bash, 412 pruebas en 137,764 s, sin errores. Incluye siete [pruebas adicionales](tests/test_lab30.py). Entorno Debian 13 x86_64, Python 3.12.16, SQLite 3.55.0, FastAPI 0.141.1, Uvicorn 0.52.1. Se verificó la sintaxis Bash, compilación Python y sintaxis JavaScript con Node 24.24.0.
+- Lanzador con entorno virtual privado y paquetes previamente instalados accesibles mediante system-site-packages. Preparación, arranque en 127.0.0.1:9443, comprobación de HTTPS y del trabajador, detención y rechazo de instalación sobre datos previos. Se procesaron ocho eventos recientes. La prueba automatizada de reinicio sobre puerto efímero verificó dos sesiones, siete eventos por empresa, tres archivados en cada una, activos disjuntos y conservación del archivo de claves. El primer ensayo del nuevo test omitió el JSON exigido por logout y recibió 415. Se corrigió el cliente de prueba y se repitió la regresión.
+- Diagnóstico con procesos independientes de prueba, ocho activos, 16 lotes nuevos y ocho repetidos, caída deliberada del trabajador propio, API disponible, detección de observación vencida, 56 filas verificadas, cero pendientes, 16 casos y restauración en cuarentena. Recuperación de cola tras reinicio en 0,64 s en esta ejecución. La prueba de archivo separada conservó 48 filas y rechazó dos consultas cruzadas.
+- Se comprobó la resolución local de las dependencias de prueba sin índice. No se descargaron paquetes ni se ejecutó la instalación limpia en Ubuntu. Siguen pendientes validación visual en Chromium, PG/MinIO, temporizador y observabilidad integrada en esta revisión. Sin promoción de copias ni despliegue productivo. HOLD.
+
+## Registro histórico
+
 Corte editorial: 27-12-2026. Entorno de ejecución Linux x86_64, Python 3.12.16, SQLite 3.55.0; FastAPI 0.141.1, Uvicorn 0.52.1, HTTPX 0.28.1, Pydantic 2.13.4, cryptography 50.0.0, PyYAML 6.0.3. No instalar dependencias externas en el entorno editorial; las versiones observadas se registran, no son lock con hashes.
 
 ## Resultados
@@ -170,3 +181,7 @@ Ver [runbook 09](runbooks/09-ampliacion-v1.1.md).
   - SQLite S3 161421646524: 54 eventos mixtos y recuperación offline de 54; backup 0,320287 s; restore + verificación 0,213151 s. VersionId antiguo obtenido; sombra con bytes idénticos detectada y versiones previas no modificadas; permisos v2.3 revalidados.
   - PG17 S3 161421646577: 54 filas de target exactas, 6 posteriores excluidas, 9 tablas exactas, 4 objetos offline verificados, 3 segmentos WAL, backup base verificado anterior a rotación; candidato recovery pause sin promoción; captura inventario/WAL 5,018016 s, recovery + verificación 2,275183 s. MinIO fixture y mc fuente fijada, SDK boto3 1.45.8. Ejecución 27-12-2026 hora Chile, UTC 28-12.
   - Ningún tiempo anterior certifica SLA, RTO o RPO empresarial. Gate producción HOLD.
+
+## 28-12-2026 · v2.8 candidata
+
+Dos productores concurrentes, recuperación tras fallo de réplica y comparación de páginas de 4 y 16 lotes. 405 pruebas locales en dos ejecuciones. SQLite y copias locales con metadatos simulados. Aceptación nativa pendiente. Producción en HOLD. Linux x86_64, Python 3.12.16, SQLite 3.55.0. Regresión de 397 pruebas (127,133 s) más 8 de inventario de publicación (0,002 s), incluidas 9 pruebas nuevas en la primera tanda. Cuatro perfiles con tres repeticiones cada uno, tres escalones de cola con tres repeticiones cada uno, aceptación de archivo SQLite de 48 filas. [Método y límites](runbooks/27-siem-v2.8-rendimiento-y-recuperacion.md) y [datos medidos](evidencias/v2.8-laboratorio.json). Sin Chromium ejecutable ni ensayo integrado de S3/PG y observabilidad nativa.

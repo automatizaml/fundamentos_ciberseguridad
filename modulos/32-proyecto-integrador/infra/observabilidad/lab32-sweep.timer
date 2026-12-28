@@ -1,0 +1,11 @@
+[Unit]
+Description=LAB32 - Temporizador de recorridos
+
+[Timer]
+OnActiveSec=10s
+OnUnitInactiveSec=60s
+AccuracySec=1s
+Unit=lab32-sweep.service
+
+[Install]
+WantedBy=timers.target

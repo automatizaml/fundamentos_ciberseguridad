@@ -1,6 +1,6 @@
 # Registro editorial y técnico
 
-Versión 0.32 — 27 de diciembre de 2026.
+Edición 3.0 RC1 · 28 de diciembre de 2026. [Revisión estructural](revision-3.0.md) · [Guía local](../modulos/32-proyecto-integrador/runbooks/28-lab32-3.0-ubuntu.md). La aprobación editorial de cada módulo se conserva.
 
 | Módulo | Estado editorial | Estado técnico |
 |---|---|---|
@@ -35,7 +35,7 @@ Versión 0.32 — 27 de diciembre de 2026.
 | 29 | Redactado, pendiente de aprobación | 35 lecciones, 26 laboratorios, 100 pruebas, 182 invocaciones, 76 consultas referencia, 61 recetas, 36 verificaciones staging, 8 talleres, 18 plantillas; muestreo, evidencia, matriz, SQLite real restore/tenant/CAS, gate 26/62 PENDIENTE |
 | 30 | Redactado como libro, pendiente de aprobación | 50 capítulos, 20.481 palabras de teoría, 33 laboratorios, 132 pruebas, 214 invocaciones registradas, 49 referencias de comandos (48 no ejecutadas y una referencia cruzada), 38 verificaciones de staging, 10 talleres, 20 plantillas; Monte Carlo, Bayes, ALE/VaR/ES, dependencia y continuidad; SQLite real CAS/rollback y restore, SGSI/SoA locales; gate 33/71 PENDIENTE |
 | 31 | Redactado como libro, pendiente de aprobación | 45 capítulos, 12.432 palabras de teoría, 34 laboratorios, 158 pruebas aprobadas, 22 plantillas, 10 talleres, 66 referencias de comandos, 40 recetas, 38 verificaciones de staging; SQLite en memoria, HMAC/hash, modelos jurídicos de aula; gate pendiente; revisión de Ley 21.855 y DT ORD 521/603 |
-| 32 | Redactado como proyecto integrador, pendiente de aprobación | 50 capítulos, 11.051 palabras de teoría, aplicación LAB32 con FastAPI/SQLite, TLS real loopback, 32 laboratorios (29 locales y 3 de staging), 203 pruebas aprobadas (178 anteriores + 25 v1.5), 69 invocaciones individuales, 13 runbooks, frontend local con 14 pantallas, identidades/roles/sesiones, MFA TOTP y recuperación, inventario y agentes push, centro SOC, SIEM sintético, migración SQLite v6, política TOML; smoke visual pendiente, 24 plantillas, 12 talleres, 80 referencias, 50 recetas, 48 criterios staging; PostgreSQL/Compose/Nginx/Prometheus no ejecutados, gate HOLD |
+| 32 | Proyecto integrador disponible para revisión de Luciano | 50 capítulos, 32 laboratorios y 28 guías operativas. 412 pruebas locales superadas en una ejecución. [Resultados](../modulos/32-proyecto-integrador/registro-pruebas.md#lab32-30-rc1). Ubuntu limpio, aceptación nativa y aprobación del autor pendientes. Producción en HOLD. |
 
 Decisiones iniciales (revisables): formato Markdown nativo en GitHub; 32 módulos y ampliaciones transversales; caso ficticio; navegación por archivos y prácticas por unidad; enfoque independiente de proveedores. No se ha elegido licencia de contenido ni de código; no se ha publicado PDF/EPUB, una web de documentación ni módulos 31–32.
 
@@ -112,3 +112,23 @@ Binding persistente, contrato dual S3 con creación condicional y COMPLIANCE, cr
 ### LAB32 v2.4 · Resiliencia criptográfica y recuperación física coordinada (27-12-2026)
 
 Generaciones de clave de archivo append-only, compatibilidad V1/V2, ancla SQL exacta y transición offline, recuperación de sucesor preparado, bloqueo de worker obsoleto; recibos de observación por versión y réplica con HMAC/ancla externa y comparación de continuidad. Nuevo panel de resiliencia acotado por tenant, sólo managers. 348 pruebas locales. [CI final 52200724206](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52200724206): cuatro jobs PASS. La primera revisión tuvo HOLD visual móvil, corregido y repetido sin desborde, cero errores JS y solicitudes externas. PG17 PITR coordinado sobre backup base previo a rotación, tres segmentos WAL, igualdad exacta 9 tablas/54 filas y cuatro objetos cifrados con S3 apagado, seis posteriores excluidos y candidato pausado sin promoción. [Runbook 22](../modulos/32-proyecto-integrador/runbooks/22-siem-v2.4-resiliencia-criptografica-pitr.md). Sin SLA, KMS, renovación automática, WAL offsite/cifrado, HA ni instalación productiva. Gate HOLD.
+
+### 28-12-2026 · LAB32 v2.5.1 candidata
+
+[Runbook 24](../modulos/32-proyecto-integrador/runbooks/24-siem-v2.5.1-auditoria-versiones.md) · Auditoría de versiones por empresa con referencia externa y hasta 128 lotes SQL. 46/46 pruebas focalizadas, incluidas 9 nuevas. SQLite real y metadatos S3 simulados. Producción en HOLD. Linux x86_64, Python 3.12.16, 24,587 s. Se ejecutó python -m unittest tests.test_custody_audit tests.test_custody_monitor tests.test_resilience tests.test_history tests.test_custody. Pendientes regresión global de esta revisión, S3/PG nativos y paginación.
+
+### 28-12-2026 · LAB32 v2.6 candidata
+
+[Runbook 25](../modulos/32-proyecto-integrador/runbooks/25-siem-v2.6-inventario-reanudable.md) · Recorrido reanudable por empresa, prioridad por retención y detección de cambios de versión. 62/62 pruebas focalizadas, 16 nuevas. Se verificaron 129 lotes en cinco páginas con SQLite y metadatos S3 simulados. Aceptación nativa pendiente. Producción en HOLD. Linux x86_64, Python 3.12.16, 33,984 s. Se ejecutó `python -m unittest tests.test_custody_sweep tests.test_custody_audit tests.test_custody_monitor tests.test_resilience tests.test_history tests.test_custody`. Sin Docker, MinIO ni boto3 en este entorno. Regresión global y aceptación SQLite/S3 y PG/S3 pendientes. La paginación acota las lecturas de objetos, no el coste del manifiesto SQL.
+
+### 28-12-2026 · LAB32 v2.7 candidata
+
+[Runbook 26](../modulos/32-proyecto-integrador/runbooks/26-siem-v2.7-operacion-incidentes.md) · Operación programable por empresa, incidentes con reconocimiento y cierre verificado, métricas agregadas, tablero y canales locales de ensayo. 77/77 pruebas focalizadas, 15 nuevas. Aceptación nativa pendiente. Producción en HOLD. Linux x86_64, Python 3.12.16, 39,193 s. Se ejecutó `python -m unittest tests.test_custody_ops tests.test_custody_sink tests.test_custody_sweep tests.test_custody_audit tests.test_custody_monitor tests.test_resilience tests.test_history tests.test_custody`. SQLite y discos reales, metadatos de réplica simulados, HTTP y SMTP en loopback. YAML y JSON comprobados estructuralmente. systemd-analyze 257 verificó copias con las rutas adaptadas al executor. Sin instalación ni activación del temporizador. Pendientes regresión global, S3/PG y ensayo integrado Prometheus, Alertmanager y Grafana.
+
+### 28-12-2026 · LAB32 v2.8 candidata
+
+[Runbook 27](../modulos/32-proyecto-integrador/runbooks/27-siem-v2.8-rendimiento-y-recuperacion.md) · Dos productores concurrentes, recuperación tras fallo de réplica y comparación de páginas de 4 y 16 lotes. 405 pruebas locales en dos ejecuciones. SQLite y copias locales con metadatos simulados. Aceptación nativa pendiente. Producción en HOLD. Operador con --size opcional de 1 a 32, cuatro por defecto. Con 129 lotes por empresa el ensayo requirió 65 rondas tras la recuperación con páginas de 4 y 17 con páginas de 16. Sin modificación de temporizadores. [Resultados locales](../modulos/32-proyecto-integrador/evidencias/v2.8-laboratorio.json).
+
+## 28-12-2026 · Consolidación LAB32 3.0 RC1
+
+La rama de integración parte de la candidata 2.8 e incorpora las revisiones 2.5.1, 2.6 y 2.7. La [revisión de índices](revision-3.0.md) incluye navegación, capítulos, prácticas, evaluaciones, soluciones y registros. Se conserva la distinción entre la demostración SQLite de una copia y los ensayos de doble custodia. La entrega no habilita producción.

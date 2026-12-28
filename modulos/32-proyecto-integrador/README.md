@@ -2,7 +2,13 @@
 
 **Libro final y aplicación de referencia LAB32.** Un SaaS documental multitenant sintético: arquitectura, implementación, pruebas, infraestructura candidata, operación, continuidad, auditoría y gobierno. La aplicación de aula es funcional en entorno local; **no es un producto listo para producción**.
 
-50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 348 tests aprobados (local) · 22 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+50 capítulos · 11.051 palabras de teoría · 32 laboratorios (29 comprobados + 3 staging pendientes) · 412 pruebas locales superadas · 28 runbooks · 24 plantillas · 12 talleres · 80 comandos de referencia · 50 recetas.
+
+## Edición 3.0 RC1 · Laboratorio local
+
+[Guía Ubuntu y primer recorrido](runbooks/28-lab32-3.0-ubuntu.md) · [Lanzador](scripts/lab32.sh) · [Validación](registro-pruebas.md#lab32-30-rc1) · [Revisión del curso](../../docs/revision-3.0.md)
+
+Empezar por la guía para probar las dos empresas de demostración. El perfil local es independiente del entorno Docker de aceptación avanzada. Las secciones siguientes registran hitos anteriores.
 
 ## Ampliación LAB32 v2.4 · Resiliencia criptográfica y PITR coordinado
 
@@ -238,3 +244,19 @@ Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerar
 ### v2.5 candidato: vigilancia autónoma
 
 [Runbook 23](runbooks/23-siem-v2.5-vigilancia-custodia.md) · 356 pruebas locales PASS (348 previas + 8 nuevas). Snapshot, exportador y reglas; [CI 2/2 PASS](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52204087272); aceptación nativa S3/PG v2.5 pendiente. Gate HOLD.
+
+### v2.5.1 candidata
+
+[Runbook 24](runbooks/24-siem-v2.5.1-auditoria-versiones.md) · Auditoría de versiones por empresa con referencia externa y hasta 128 lotes SQL. 46/46 pruebas focalizadas, incluidas 9 nuevas. SQLite real y metadatos S3 simulados. Producción en HOLD.
+
+### v2.6 candidata
+
+[Runbook 25](runbooks/25-siem-v2.6-inventario-reanudable.md) · Recorrido reanudable por empresa, prioridad por retención y detección de cambios de versión. 62/62 pruebas focalizadas, 16 nuevas. Se verificaron 129 lotes en cinco páginas con SQLite y metadatos S3 simulados. Aceptación nativa pendiente. Producción en HOLD.
+
+### v2.7 candidata
+
+[Runbook 26](runbooks/26-siem-v2.7-operacion-incidentes.md) · Operación programable por empresa, incidentes con reconocimiento y cierre verificado, métricas agregadas, tablero y canales locales de ensayo. 77/77 pruebas focalizadas, 15 nuevas. Aceptación nativa pendiente. Producción en HOLD.
+
+### v2.8 candidata
+
+[Runbook 27](runbooks/27-siem-v2.8-rendimiento-y-recuperacion.md) · [Mediciones](evidencias/v2.8-laboratorio.json) · Dos productores concurrentes, recuperación tras fallo de réplica y comparación de páginas de 4 y 16 lotes. 405 pruebas locales en dos ejecuciones. SQLite y copias locales con metadatos simulados. Aceptación nativa pendiente. Producción en HOLD.

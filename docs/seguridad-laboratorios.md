@@ -118,3 +118,11 @@ LAB32 v2.2: activar sólo en fixture sintético nuevo autorizado. La cola de his
 LAB32 v2.3: dos endpoints S3 únicamente loopback en VM propia aislada; no credenciales, datos ni cuentas cloud reales. No confundir Object Lock por versión con protección de nombre lógico, disco o servidor. Verificar ambas copias antes de confirmar y scrub; no ocultar divergencia. Binding offline sólo antes de políticas activas; no degradar a local. Custodia de ancla, claves y ledger externa al backup; restore en cuarentena sin promoción. El fixture MinIO Community archivado no se recomienda para despliegue; se compila versión fijada y no se usa STS. [Runbook 21](../modulos/32-proyecto-integrador/runbooks/21-siem-v2.3-custodia-distribuida.md).
 
 LAB32 v2.4: sólo VM propia descartable, claves aleatorias de archivo en ficheros privados y anclas SQL sin secretos, transición offline; no exportar claves/DSN/recibos a terceros. Dos procesos MinIO históricos sólo loopback (no recomendación de producción), observación acotada sin reparaciones ni borrado. PG17 físico: únicamente clúster propio del stage, archive_mode habilitado dentro del contenedor de prueba, WAL/base privados, candidato socket Unix privado sin TCP, recovery pause sin promoción; se detienen sólo PID/procesos propios. No conectar S3 externo ni realizar restauraciones operativas, no medir RPO/RTO empresarial a partir de pruebas pequeñas. Gate producción HOLD.
+
+### LAB32 v2.7 · Notificaciones locales
+
+[Runbook 26](../modulos/32-proyecto-integrador/runbooks/26-siem-v2.7-operacion-incidentes.md). Mantener los sumideros SMTP y webhook solo en loopback de la VM descartable, sin reenvío ni datos reales. Mantener el libro privado separado de las métricas. No publicar los puertos de observabilidad. Revisar las rutas y los dos recorridos antes de habilitar el temporizador de usuario. No inicializar referencias existentes. Aceptación integrada pendiente.
+
+### LAB32 3.0 RC1 · Consola local
+
+[Guía](../modulos/32-proyecto-integrador/runbooks/28-lab32-3.0-ubuntu.md). Solo VM propia descartable, sin root y con datos sintéticos. Conservar fuera del código las credenciales y la base. No exponer el puerto local. Usar únicamente el perfil de navegador de ensayo para la CA de sesión. El diagnóstico crea sus propios procesos y datos temporales. La entrega no instala servicios del sistema ni cambia reglas de red.
