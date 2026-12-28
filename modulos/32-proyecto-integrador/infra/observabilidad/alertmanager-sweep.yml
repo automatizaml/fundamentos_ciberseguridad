@@ -1,0 +1,18 @@
+# Receptores de laboratorio en loopback únicamente.
+route:
+  receiver: lab-local
+  group_by: [alertname, severity]
+  group_wait: 5s
+  group_interval: 1m
+  repeat_interval: 2h
+receivers:
+  - name: lab-local
+    email_configs:
+      - to: soc@lab.invalid
+        from: lab32@lab.invalid
+        smarthost: "127.0.0.1:1025"
+        require_tls: false
+        send_resolved: true
+    webhook_configs:
+      - url: "http://127.0.0.1:9087/alerts"
+        send_resolved: true

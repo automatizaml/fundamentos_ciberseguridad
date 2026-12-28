@@ -246,3 +246,7 @@ Anterior: [Módulo 31](../31-legislacion-privacidad/README.md). Fin del itinerar
 ### v2.6 candidata
 
 [Runbook 25](runbooks/25-siem-v2.6-inventario-reanudable.md) · Recorrido reanudable por empresa, prioridad por retención y detección de cambios de versión. 62/62 pruebas focalizadas, 16 nuevas. Se verificaron 129 lotes en cinco páginas con SQLite y metadatos S3 simulados. Aceptación nativa pendiente. Producción en HOLD.
+
+### v2.7 candidata
+
+[Runbook 26](runbooks/26-siem-v2.7-operacion-incidentes.md) · Operación programable por empresa, incidentes con reconocimiento y cierre verificado, métricas agregadas, tablero y canales locales de ensayo. 77/77 pruebas focalizadas, 15 nuevas. Aceptación nativa pendiente. Producción en HOLD.

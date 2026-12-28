@@ -1,0 +1,33 @@
+rule_files: [rules-sweep.yml]
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'lab32_custody_sweep_fresh{job="lab32-sweep"}'
+        values: '1 1 1 1 1 1 1 1 1 1'
+      - series: 'lab32_custody_sweep_critical{job="lab32-sweep"}'
+        values: '0 1 1 0'
+      - series: 'lab32_custody_sweep_active{job="lab32-sweep"}'
+        values: '0 1 2 0'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: Lab32SweepCritical
+        exp_alerts:
+          - exp_labels: {job: lab32-sweep, severity: critical}
+            exp_annotations: {summary: "Incidente crítico de inventario pendiente de verificación completa"}
+      - eval_time: 30s
+        alertname: Lab32SweepReview
+        exp_alerts:
+          - exp_labels: {job: lab32-sweep, severity: warning}
+            exp_annotations: {summary: "Hay recorridos que requieren revisión"}
+      - eval_time: 45s
+        alertname: Lab32SweepCritical
+        exp_alerts: []
+  - interval: 15s
+    input_series: []
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: Lab32SweepUnavailable
+        exp_alerts:
+          - exp_labels: {job: lab32-sweep, severity: critical}
+            exp_annotations: {summary: "Faltan resultados recientes de inventario"}
