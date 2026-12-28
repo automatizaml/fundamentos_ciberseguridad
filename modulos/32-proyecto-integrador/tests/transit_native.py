@@ -215,15 +215,18 @@ listener "tcp" {
         self.assertEqual(sorted(generation(p.read_bytes()) for p in self.store.path.glob("*.enc")),[0,1,1])
         self.assertFalse((self.root/"history.key").exists())
         self.assertFalse(list(self.root.glob("history.keys.*")))
+        history_online = History(self.s,self.store,remote)
         self.add_more(4)
         def outage(phase):
             if phase=="published":
                 subprocess.run(["docker","stop","-t","1",self.docker],check=True)
         with self.assertRaises(ArchiveError):
             drain(self.s,self.t,self.store,remote,outage)
-        self.assertFalse(History(self.s,self.store,remote).status(self.tok)["available"])
+        self.assertFalse(history_online.status(self.tok)["available"])
         with self.assertRaises(Rechazo):
-            History(self.s,self.store,remote).search(self.tok)
+            history_online.search(self.tok)
+        with self.assertRaises(ArchiveError):
+            History(self.s,self.store,remote)
         with self.assertRaises(ArchiveError):
             load_storage(self.root)
         with self.db.tx() as c:
