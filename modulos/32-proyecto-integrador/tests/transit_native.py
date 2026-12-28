@@ -1,5 +1,6 @@
 """Real disposable OpenBao TLS acceptance; explicitly invoked on owned CI runner."""
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -20,7 +21,7 @@ from app.tls_lab import generate
 from app.history_transit import TransitHTTP, URL, name_for, MANIFEST, PIN
 from tests import test_history as fixture
 
-IMAGE = "ghcr.io/openbao/openbao:2.5.3@sha256:adc30a9eb5c80093730ded08d5487b5ce03b55ab84ede907bb64cb408f841096"
+IMAGE = "ghcr.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
 
 
 class NativeTransit(unittest.TestCase):
@@ -55,7 +56,7 @@ listener "tcp" {
 }
 ''')
         self.ca = (self.tls/"ca.pem").read_bytes()
-        subprocess.run(["docker","run","-d","--name",self.docker,
+        subprocess.run(["docker","run","-d","--platform","linux/amd64","--name",self.docker,
                         "--user",f"{os.getuid()}:{os.getgid()}",
                         "--cap-drop","ALL","--security-opt","no-new-privileges",
                         "--read-only","--tmpfs","/tmp:rw,nosuid,nodev,mode=1777",
@@ -151,6 +152,14 @@ listener "tcp" {
                           "--authorized-disposable-linux-vm","--offline-api-and-workers-stopped",
                           "--keys-dir",str(offline),"--admin-dir",str(admin),"--manifest-dir",str(dest)],
                           capture_output=True,text=True,timeout=90)
+        if result.returncode:
+            # Synthetic fixture only, no audit log or unfiltered secrets.
+            logs = subprocess.run(["docker","logs","--tail","100",self.docker],
+                                  capture_output=True,text=True,timeout=10)
+            for line in (logs.stdout+"\n"+logs.stderr).splitlines():
+                if "[ERROR]" in line or "[WARN]" in line:
+                    safe = re.sub(r"[A-Za-z0-9_+/=.:-]{16,}", "[redacted]", line)
+                    print("BAO_FIXTURE_DIAGNOSTIC:", safe[:500])
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         self.assertIn("TRANSIT_IMPORT_VERIFIED",result.stdout)
         write_private(dest/PIN, canonical({"version":1,"manifest_sha256":sha((dest/MANIFEST).read_bytes())}))

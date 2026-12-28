@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lab32-v261-${{ github.ref }}
+  group: lab32-v261-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   regression-native-unix:

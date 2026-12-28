@@ -103,7 +103,7 @@ y un plan verificado. No se promete disponibilidad de históricos ante caída de
 - tests/test_history_transit.py: servidor de contrato independiente con RSA-OAEP, AES-KWP y
   AES-GCM reales; verifica ambas generaciones, AAD, manifiesto, metadata, permisos del
   broker, fallo cerrado y ausencia de fallback.
-- tests/transit_native.py: servidor OpenBao real con imagen fijada por digest, TLS de CA
+- tests/transit_native.py: servidor OpenBao real 2.7.4 con imagen fijada por digest, TLS de CA
   efímera, almacenamiento en memoria y root token sólo en el bootstrap del fixture.
   Importación offline mediante CLI, ACL negativa y revocación del importador, broker real
   por socket Unix, SQLite y archivos reales, comparación de bytes antes/después, scrub
@@ -117,6 +117,11 @@ independencia de identidades y un host separado antes de producción. No existe 
 autorización para operaciones sensibles; será la siguiente etapa.
 
 ## 6. Fuentes de implementación
+
+La prueba usa una versión actualizada respecto al primer ensayo 2.5.3. Revisar siempre avisos de seguridad y ciclo de soporte antes de cualquier despliegue.
+
+- https://github.com/openbao/openbao/releases/tag/v2.7.4
+- https://github.com/openbao/openbao/security/advisories/
 
 - https://openbao.org/docs/secrets/transit/
 - https://openbao.org/docs/secrets/transit/keys/
