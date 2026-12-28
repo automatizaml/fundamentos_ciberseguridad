@@ -92,9 +92,9 @@ python -m unittest tests.test_history_kms -v
 LAB32_REQUIRE_UNIX=1 python -m unittest discover -s tests -q
 ```
 
-Las cuatro pruebas unitarias del núcleo cubren AES real, compatibilidad, ACL, alcance AAD, pin, huellas y rechazo de exportación. Nueve pruebas adicionales requieren AF_UNIX nativo y un proceso de custodia separado: archivo legado, nuevo lote, scrub, backup/restauración, interrupción tras publicación, replay, ACL, archivo local mixto, frame hostil y permisos. En el executor local AF_UNIX está restringido por el sandbox y la clase nativa se omite de forma explícita; CI establece LAB32_REQUIRE_UNIX para que esa omisión sea fallo. La aceptación de UIDs independientes provisiona identidades únicamente en una VM descartable GitHub-hosted y verifica falta de permisos de lectura de llaves, escritor, lector y UID no autorizado con acceso al socket.
+Las cuatro pruebas unitarias del núcleo cubren AES real, compatibilidad, ACL, alcance AAD, pin, huellas y rechazo de exportación. Diez pruebas adicionales requieren AF_UNIX nativo y un proceso de custodia separado: archivo legado, nuevo lote, scrub, backup/restauración, interrupción tras publicación, replay, ACL, archivo local mixto, frame hostil y permisos. En el executor local AF_UNIX está restringido por el sandbox y la clase nativa se omite de forma explícita; CI establece LAB32_REQUIRE_UNIX para que esa omisión sea fallo. La aceptación de UIDs independientes provisiona identidades únicamente en una VM descartable GitHub-hosted y verifica falta de permisos de lectura de llaves, escritor, lector y UID no autorizado con acceso al socket.
 
-**Registro local:** 360 pruebas ejecutadas en 101,845 s sin fallos, clase nativa omitida por EPERM (9 casos reservados para CI obligatorio); 4 pruebas de núcleo aprobadas. Sintaxis Python y shell comprobada. No se declara resultado CI antes de su ejecución.
+**Registro local:** 360 pruebas ejecutadas en 101,845 s sin fallos, clase nativa omitida por EPERM (10 casos reservados para CI obligatorio); 4 pruebas de núcleo aprobadas. Sintaxis Python y shell comprobada. No se declara resultado CI antes de su ejecución.
 
 ## 6. Próxima fase
 

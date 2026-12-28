@@ -77,10 +77,15 @@ timeout --kill-after=5s 90s sudo -n -u "$custodian" -- env PYTHONPATH="$fixture/
     --reader-uid "$(id -u "$reader")" --writer-uid "$(id -u "$writer")" > "$fixture/broker.log" 2>&1 &
 broker_pid=$!
 for _ in $(seq 1 40); do
-    if test -S "$fixture/socket/history-kms.sock"; then break; fi
+    if sudo -n -u "$reader" -- test -S "$fixture/socket/history-kms.sock"; then break; fi
     sleep .25
 done
-test -S "$fixture/socket/history-kms.sock"
+if ! sudo -n -u "$reader" -- test -S "$fixture/socket/history-kms.sock"; then
+    echo "KMS_FIXTURE_SOCKET_NOT_READY"
+    cat "$fixture/broker.log"
+    exit 1
+fi
+echo "CUSTODIAN_SOCKET_READY"
 
 run_as "$writer" - "$fixture/config.json" > "$fixture/ciphertext" <<'PY'
 import sys,json

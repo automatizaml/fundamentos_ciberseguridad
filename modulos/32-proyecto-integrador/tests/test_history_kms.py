@@ -3,6 +3,8 @@ import errno
 import multiprocessing
 import os
 import socket
+import subprocess
+import sys
 import time
 import unittest
 from unittest.mock import patch
@@ -176,6 +178,17 @@ class KmsTest(unittest.TestCase):
             drain(self.s, self.t, self.store, remote)
         with self.db.tx() as c:
             self.assertEqual(c.one("SELECT count(*) n FROM history_outbox")["n"], 3)
+
+    def test_cli_configure_real_process(self):
+        self.rotate_and_transfer()
+        self.start()
+        r=subprocess.run([sys.executable,"-m","app.history_kms","--authorized-disposable-linux-vm",
+                          "configure","--dir",str(self.root),"--socket-dir",str(self.sockets),
+                          "--server-uid",str(os.getuid()),"--offline-api-and-workers-stopped"],
+                         capture_output=True,text=True,timeout=12)
+        self.assertEqual(r.returncode,0,r.stdout)
+        self.assertIn("KMS_CONFIGURED_RESTART_REQUIRED",r.stdout)
+        self.assertTrue(read_runtime_key(self.root).live())
 
     def test_key_reuse_detected_without_export(self):
         sched = self.rotate_and_transfer()

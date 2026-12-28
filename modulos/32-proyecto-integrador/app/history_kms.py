@@ -327,10 +327,20 @@ def main():
             configure(a.dir, a.socket_dir, a.server_uid)
             print("KMS_CONFIGURED_RESTART_REQUIRED")
         return 0
-    except Exception:
-        print("HOLD_KMS: revisar identidad, alcance, ancla y disponibilidad; no borrar claves")
+    except Exception as error:
+        # Diagnóstico fijo: sólo códigos internos con alfabeto acotado o errno,
+        # jamás rutas, material, argumentos del usuario o tracebacks.
+        code="KMS_FAILURE"
+        if isinstance(error,ArchiveError) and re.fullmatch(r"[A-Z_]{3,64}",str(error)):
+            code=str(error)
+        elif isinstance(error,OSError) and type(error.errno) is int:
+            code="OS_ERRNO_"+str(error.errno)
+        print("HOLD_KMS:",code,"revisar identidad, alcance, ancla y disponibilidad; no borrar claves")
         return 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # Evitar dos identidades de tipo RemoteSchedule cuando history_keys importa
+    # app.history_kms desde una ejecución python -m.
+    from .history_kms import main as canonical_main
+    raise SystemExit(canonical_main())
