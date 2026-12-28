@@ -109,7 +109,7 @@ class TransitHTTP:
             with self.client.stream(method, path, json=payload) as response:
                 if missing and op == "keys" and response.status_code == 404:
                     return None
-                require(response.status_code in (200, 204), "TRANSIT_HTTP_REJECTED")
+                require(response.status_code in (200, 204), "TRANSIT_HTTP_" + op.upper() + "_" + str(response.status_code))
                 raw = bytearray()
                 for chunk in response.iter_bytes():
                     require(len(raw) + len(chunk) <= MAX_RESPONSE, "TRANSIT_RESPONSE_BOUND")
@@ -121,8 +121,10 @@ class TransitHTTP:
                     return {}
                 require(isinstance(body.get("data"), dict), "TRANSIT_RESPONSE")
                 return body["data"]
+        except ArchiveError:
+            raise
         except Exception:
-            raise ArchiveError("TRANSIT_UNAVAILABLE_OR_REJECTED") from None
+            raise ArchiveError("TRANSIT_UNAVAILABLE_" + op.upper()) from None
 
 
 def name_for(anchor, gen):
@@ -317,8 +319,9 @@ def main():
             os.fsync(fd)
         print("TRANSIT_IMPORT_VERIFIED manifest_sha256=" + sha(raw))
         return 0
-    except Exception:
-        print("HOLD_TRANSIT_IMPORT: revisar importación parcial y custodia; no borrar ni reintentar ciegamente")
+    except Exception as error:
+        code = str(error) if isinstance(error, ArchiveError) and re.fullmatch(r"[A-Z0-9_]{3,64}", str(error)) else "TRANSIT_IMPORT_FAILURE"
+        print("HOLD_TRANSIT_IMPORT:", code, "revisar importación parcial y custodia; no borrar ni reintentar ciegamente")
         return 1
 
 
