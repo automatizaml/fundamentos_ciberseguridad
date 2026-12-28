@@ -76,6 +76,31 @@ def rotation(f,root,db,wdb,keys,creds,reader,key,stage=None,pitr=None):
     return result,reader,new,clock
 
 def drift(f,db,keys,reader,key):
+    """Ejecutar la misma prueba en el fixture SQLite o PG ya aislado."""
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+    from .custody_sweep import step
+
+    context = (Service(db, keys), reader, key)
+    with TemporaryDirectory() as directory:
+        progress = Path(directory)
+        for tenant in TENANTS:
+            page = step(context, tenant, progress, action="init", size=1)
+            require(page["state"] == "PARTIAL", "SWEEP_NATIVE_FIRST")
+            while page["remaining"]:
+                previous = page["remaining"]
+                page = step(context, tenant, progress, size=1)
+                require(page["remaining"] < previous, "SWEEP_NATIVE_PROGRESS")
+            require(page["state"] == "COMPLETE", "SWEEP_NATIVE_COMPLETE")
+        result = _drift(f, db, keys, reader, key)
+        changed = step(context, "lab-a", progress, size=32)
+        require(changed["state"] == "HOLD" and changed["failed"] == 1, "SWEEP_NATIVE_DRIFT")
+        require(step(context, "lab-b", progress, size=32)["state"] == "COMPLETE",
+                "SWEEP_NATIVE_ISOLATION")
+        return {**result, "sweep_resume_and_drift": True}
+
+
+def _drift(f,db,keys,reader,key):
     """Same bytes, same logical name, new version: first anchor must detect drift."""
     svc=Service(db,keys);t="lab-a"
     raw,anchor=report(svc,t,reader,key);before=parse(raw,anchor,keys["audit"])

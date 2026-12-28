@@ -18,7 +18,7 @@ REPORT_CAP=128
 UI_CAP=4
 MAX_REPORT=1024*1024
 LABELS=("a","b")
-def scan(c,s,t,store,key,limit=UI_CAP,now=None):
+def scan(c,s,t,store,key,limit=UI_CAP,now=None,*,batch_ids=None):
     """Caller owns read snapshot and tenant scope. Always check both replicas independently."""
     require(t in TENANTS and integer(limit,1,REPORT_CAP),"RESILIENCE_LIMIT")
     enforce(c,store);enforce_key(c,key)
@@ -28,7 +28,14 @@ def scan(c,s,t,store,key,limit=UI_CAP,now=None):
     now=int(datetime.now(timezone.utc).timestamp()) if now is None else now
     require(integer(now,0,4102444800),"RESILIENCE_CLOCK")
     n=c.one("SELECT count(*) n FROM history_batch WHERE tenant=? AND state='committed'",(t,))["n"]
-    rows=c.all("SELECT * FROM history_batch WHERE tenant=? AND state='committed' ORDER BY committed DESC,batch_id LIMIT ?",(t,limit))
+    if batch_ids is None:
+        rows=c.all("SELECT * FROM history_batch WHERE tenant=? AND state='committed' ORDER BY committed DESC,batch_id LIMIT ?",(t,limit))
+    else:
+        require(isinstance(batch_ids,list) and 0<len(batch_ids)<=limit
+                and all(hexstr(b,64) for b in batch_ids)
+                and len(set(batch_ids))==len(batch_ids),"RESILIENCE_PAGE")
+        rows=[c.one("SELECT * FROM history_batch WHERE tenant=? AND state='committed' AND batch_id=?",
+                    (t,b)) for b in batch_ids]
     records=[];unreadable=0;status={label:{k:0 for k in ("ok","expiring","unavailable","hold")} for label in LABELS}
     min_until=None;key_counts={}
     for r in rows:
