@@ -1,0 +1,13 @@
+[Unit]
+Description=LAB32 - Recorridos e incidentes de custodia
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/lab32
+ExecStart=%h/lab32/.venv/bin/python -m app.custody_ops run --work .ops --dir .lab32-custodia --metrics-dir .lab32-custody-metrics --authorized-disposable-linux-vm
+SuccessExitStatus=3
+TimeoutStartSec=120
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_INET

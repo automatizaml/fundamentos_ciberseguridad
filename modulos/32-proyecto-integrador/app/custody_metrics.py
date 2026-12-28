@@ -77,6 +77,41 @@ def render(fd, now=None):
     return out
 
 
+SWEEP_FILE = "sweep-summary.json"
+
+
+def validate_sweep(o):
+    counts = ("active", "acknowledged", "critical", "partial", "complete", "unknown")
+    require(isinstance(o, dict) and set(o) == set(counts) | {"started", "finished", "verified", "target"}
+            and bounded(o["started"], MAX_STAMP) and bounded(o["finished"], MAX_STAMP)
+            and o["started"] <= o["finished"]
+            and all(bounded(o[k], len(TENANTS)) for k in counts)
+            and max(o["acknowledged"], o["critical"]) <= o["active"]
+            and o["unknown"] <= o["critical"]
+            and o["active"] + o["complete"] <= len(TENANTS)
+            and o["complete"] + o["partial"] + o["unknown"] <= len(TENANTS)
+            and o["active"] + o["complete"] + o["partial"] >= len(TENANTS)
+            and bounded(o["target"], len(TENANTS) * HISTORY_CAP)
+            and bounded(o["verified"], o["target"])
+            and (not o["complete"] or o["target"] >= o["complete"])
+            and (o["complete"] != len(TENANTS) or o["verified"] == o["target"]),
+            "OPS_SUMMARY")
+    return o
+
+
+def render_sweep(fd, now):
+    try:
+        o = validate_sweep(strict_json(read_at(fd, SWEEP_FILE, 4096)))
+        require(o["finished"] <= now <= o["started"] + FRESH, "OPS_STALE")
+    except Exception:
+        return gauges([("sweep_fresh", 0)])
+    keys = ("active", "acknowledged", "critical", "partial", "complete", "unknown")
+    values = [("sweep_fresh", 1)] + [("sweep_" + k, o[k]) for k in keys]
+    if not o["unknown"]:
+        values.extend([("sweep_verified", o["verified"]), ("sweep_target", o["target"])])
+    return gauges(values)
+
+
 def handler(fd, clock=time.time):
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -88,7 +123,8 @@ def handler(fd, clock=time.time):
             if self.path != "/metrics":
                 self.send_error(404)
                 return
-            body = render(fd, int(clock())).encode()
+            now = int(clock())
+            body = (render(fd, now) + render_sweep(fd, now)).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/plain; version=0.0.4; charset=utf-8")
             self.send_header("Cache-Control", "no-store")

@@ -1,0 +1,19 @@
+groups:
+  - name: lab32-sweep
+    rules:
+      - alert: Lab32SweepUnavailable
+        expr: absent(lab32_custody_sweep_fresh{job="lab32-sweep"}) or lab32_custody_sweep_fresh{job="lab32-sweep"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "Faltan resultados recientes de inventario"
+      - alert: Lab32SweepCritical
+        expr: lab32_custody_sweep_critical{job="lab32-sweep"} > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Incidente crítico de inventario pendiente de verificación completa"
+      - alert: Lab32SweepReview
+        expr: lab32_custody_sweep_active{job="lab32-sweep"} > lab32_custody_sweep_critical{job="lab32-sweep"}
+        labels: {severity: warning}
+        annotations:
+          summary: "Hay recorridos que requieren revisión"
