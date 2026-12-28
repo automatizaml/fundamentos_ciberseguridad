@@ -94,8 +94,13 @@ LAB32_REQUIRE_UNIX=1 python -m unittest discover -s tests -q
 
 Las cuatro pruebas unitarias del núcleo cubren AES real, compatibilidad, ACL, alcance AAD, pin, huellas y rechazo de exportación. Diez pruebas adicionales requieren AF_UNIX nativo y un proceso de custodia separado: archivo legado, nuevo lote, scrub, backup/restauración, interrupción tras publicación, replay, ACL, archivo local mixto, frame hostil y permisos. En el executor local AF_UNIX está restringido por el sandbox y la clase nativa se omite de forma explícita; CI establece LAB32_REQUIRE_UNIX para que esa omisión sea fallo. La aceptación de UIDs independientes provisiona identidades únicamente en una VM descartable GitHub-hosted y verifica falta de permisos de lectura de llaves, escritor, lector y UID no autorizado con acceso al socket.
 
-**Registro local:** 360 pruebas ejecutadas en 101,845 s sin fallos, clase nativa omitida por EPERM (10 casos reservados para CI obligatorio); 4 pruebas de núcleo aprobadas. Sintaxis Python y shell comprobada. No se declara resultado CI antes de su ejecución.
+**Registro local:** 360 pruebas ejecutadas en 101,845 s sin fallos, clase nativa omitida por EPERM (10 casos reservados para CI obligatorio); 4 pruebas de núcleo aprobadas. Sintaxis Python y shell comprobada. La clase nativa se ejecutó en CI obligatorio y pasó.
 
 ## 6. Próxima fase
 
 Proveedor de operaciones realmente externo (p. ej. motor transit o HSM con API mantenida); usar identidad de máquina de corto plazo, TLS mutuo, políticas verificables por tenant y propósito, anclaje/auditoría independiente, rotación aprobada por dos operadores y simulacro de restauración con material/control de claves segregado. Medir latencia, concurrencia, límites y comportamiento ante caída de cada dominio. No implementar servicios criptográficos propios como sustituto de un KMS/HSM certificado sin evaluación formal.
+
+
+## 7. Evidencia final del candidato
+
+[Run de GitHub Actions 52206427709](https://github.com/automatizaml/fundamentos_ciberseguridad/actions/runs/52206427709), commit de código `3de0385b97c815bfe768cc397c6b94cb0407bc68`: 2/2 jobs PASS. Regresión 370/370 en 95,926 s sin omisiones; aceptación de UIDs independientes: CUSTODIAN_SOCKET_READY, READER_READ_ONLY_PASS, UNAUTHORIZED_UID_DENIED, UID_ISOLATION_PASS. Las dos ejecuciones iniciales fallaron porque el orquestador intentó comprobar el socket sin permisos de grupo y el SQLite clonado del test tenía modo 0644; se corrigieron los fixtures sin debilitar los controles. Se verificó también el comando CLI con identidad de tipo canónica. El guard de permisos rechaza SQLite no privado, incluso en prueba. La aceptación de UIDs no equivale a HSM ni a dos hosts independientes. Gate HOLD.
