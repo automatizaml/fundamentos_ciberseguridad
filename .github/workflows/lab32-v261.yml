@@ -1,0 +1,50 @@
+name: LAB32 v2.6.1 OpenBao Transit validation
+on:
+  push:
+    branches: [lab32-v261-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab32-v261-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  regression-native-unix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Regression Unix mandatory
+        env:
+          LAB32_REQUIRE_UNIX: "1"
+        run: .venv/bin/python -m unittest discover -s tests -q
+  openbao-real-tls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: modulos/32-proyecto-integrador
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Requirements
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --only-binary=:all: -r requirements-tooling.txt
+          .venv/bin/python -m pip install -r requirements-test.txt -r requirements-postgres.txt
+      - name: Real TLS BYOK and archive acceptance
+        env:
+          LAB32_DISPOSABLE_TRANSIT_FIXTURE: "1"
+          LAB32_REQUIRE_UNIX: "1"
+        run: .venv/bin/python -m tests.transit_native

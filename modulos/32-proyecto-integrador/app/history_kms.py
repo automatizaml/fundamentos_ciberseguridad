@@ -187,13 +187,15 @@ class RemoteSchedule:
 class Broker:
     def __init__(self, schedule, readers, writers):
         from .history_keys import Schedule
-        require(isinstance(schedule, Schedule) and isinstance(readers, frozenset)
+        from .history_transit import TransitBackend
+        require(isinstance(schedule, (Schedule, TransitBackend)) and isinstance(readers, frozenset)
                 and isinstance(writers, frozenset) and bool(readers | writers)
                 and all(integer(uid, 1, MAX_UID) for uid in readers | writers), "KMS_POLICY")
         self.schedule = schedule
         self.readers = readers
         self.writers = writers
-        self.fps = tuple(sha(bytes.fromhex(v)) for v in schedule.values)
+        self.external = isinstance(schedule, TransitBackend)
+        self.fps = schedule.fingerprints if self.external else tuple(sha(bytes.fromhex(v)) for v in schedule.values)
 
     def process(self, uid, request):
         # Ningún UID no autorizado recibe siquiera metadata.
@@ -207,6 +209,7 @@ class Broker:
         base = {"op", "generation", "anchor"}
         if op == "describe":
             require(set(request) == base, "KMS_REQUEST")
+            if self.external:self.schedule.verify_active()
             return {"generation": self.schedule.generation, "anchor": self.schedule.anchor,
                     "fingerprints": list(self.fps)}
         require(op in ("encrypt", "decrypt") and set(request) == base | {"purpose", "data"}
@@ -215,8 +218,11 @@ class Broker:
         require(op != "encrypt" or uid in self.writers, "KMS_DENIED")
         raw = decode(request["data"])
         from .history_keys import encrypt_history, decrypt_history
-        result = (encrypt_history if op == "encrypt" else decrypt_history)(
-            self.schedule, request["purpose"], raw)
+        if self.external:
+            result = (self.schedule.encrypt if op == "encrypt" else self.schedule.decrypt)(request["purpose"], raw)
+        else:
+            result = (encrypt_history if op == "encrypt" else decrypt_history)(
+                self.schedule, request["purpose"], raw)
         return b64(result)
 
     def handle(self, conn):
@@ -301,7 +307,9 @@ def main():
     p.add_argument("--authorized-disposable-linux-vm", action="store_true")
     sub = p.add_subparsers(dest="action", required=True)
     srv = sub.add_parser("serve")
-    srv.add_argument("--keys-dir", type=Path, required=True)
+    provider = srv.add_mutually_exclusive_group(required=True)
+    provider.add_argument("--keys-dir", type=Path)
+    provider.add_argument("--transit-dir", type=Path)
     srv.add_argument("--socket-dir", type=Path, required=True)
     srv.add_argument("--reader-uid", type=int, action="append", default=[])
     srv.add_argument("--writer-uid", type=int, action="append", default=[])
@@ -316,12 +324,18 @@ def main():
     try:
         if a.action == "serve":
             from .history_keys import read_key
-            require(a.keys_dir.resolve() != a.socket_dir.resolve(), "KMS_SEPARATE_DIR")
-            broker = Broker(read_key(a.keys_dir), frozenset(a.reader_uid), frozenset(a.writer_uid))
+            from .history_transit import load_backend
+            source = a.transit_dir or a.keys_dir
+            require(source.resolve() != a.socket_dir.resolve(), "KMS_SEPARATE_DIR")
+            schedule = load_backend(source) if a.transit_dir else read_key(source)
+            broker = Broker(schedule, frozenset(a.reader_uid), frozenset(a.writer_uid))
             stop = threading.Event()
             for sig in (signal.SIGINT, signal.SIGTERM):
                 signal.signal(sig, lambda *_: stop.set())
-            broker.serve(a.socket_dir, stop, lambda: print("KMS_READY", flush=True))
+            try:
+                broker.serve(a.socket_dir, stop, lambda: print("KMS_READY", flush=True))
+            finally:
+                if broker.external:schedule.close()
         else:
             require(a.offline_api_and_workers_stopped, "KMS_OFFLINE_REQUIRED")
             configure(a.dir, a.socket_dir, a.server_uid)
