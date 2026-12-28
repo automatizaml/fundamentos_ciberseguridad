@@ -47,6 +47,9 @@ class KmsTest(unittest.TestCase):
 
     def setUp(self):
         fixture.HistoryTest.setUp(self)
+        # HistoryTest creates its sandbox copy via sqlite3.connect (umask 022).
+        # Real LAB32 init uses 0600; mirror production-fixture permissions.
+        os.chmod(self.path,0o600)
         self.keys = self.root / "custodian"
         self.sockets = self.root / "socket"
         self.keys.mkdir(mode=0o700)
@@ -224,6 +227,10 @@ class KmsTest(unittest.TestCase):
             configure(self.root, self.sockets, os.getuid())
         self.assertFalse((self.root / CONFIG).exists())
         (self.root / "history.key").unlink()
+        os.chmod(self.path,0o644)
+        with self.assertRaises(ArchiveError):
+            configure(self.root, self.sockets, os.getuid())
+        os.chmod(self.path,0o600)
         with self.db.tx(True) as c:
             c.execute("DELETE FROM history_crypto")
         with self.assertRaises(ArchiveError):
